@@ -72,6 +72,34 @@ module npu_program_core #(
     reg [31:0] src_span,dst_span,weight_span,param_span;
     reg [15:0] positions;
     reg [15:0] src_pixels,dst_pixels;
+    // Skewed K-group schedule (MAC ops, words 13/14). Without it every TILE
+    // positions finish together in the last K group and the four result slots
+    // throttle that burst. With it, K-group phase g of pass t issues the
+    // sliding window [16(t-1)+e(g), 16t+e(g)) of positions; e(g) is the
+    // compiler's strictly increasing table (e(G-1)=16), so every position still
+    // meets each K group exactly once and completions spread over all phases.
+    // Positions index psum modulo 16. word14[31] enables; word13 holds e(0..7),
+    // word14[27:0] e(8..14). Requires TILE=16, 2..16 K groups and no fused pool.
+    reg skew;
+    wire [63:0] skew_table={4'd0,d[14][27:0],d[13]};
+    wire [3:0] sk_gl=groups[3:0]-4'd1;
+    // Pure function of its arguments, so continuous assignments stay
+    // sensitive to the descriptor table in simulation as in synthesis.
+    function automatic [4:0] skew_e_of(input [63:0] table_v,input [3:0] last_g,input [3:0] g);
+        skew_e_of=g==last_g ? 5'd16 : {1'b0,table_v[g*4+:4]};
+    endfunction
+    reg skew_table_ok;
+    integer sg;
+    always @* begin
+        skew_table_ok=1;
+        // Entry 0 must be at least 1; each later used entry exceeds its predecessor.
+        if(skew_table[3:0]==0) skew_table_ok=0;
+        for(sg=1;sg<15;sg=sg+1)
+            if(sg<groups-1) begin
+                if(skew_table[sg*4+:4]<=skew_table[(sg-1)*4+:4]) skew_table_ok=0;
+            end else if(skew_table[sg*4+:4]!=0) skew_table_ok=0;
+    end
+    wire skew_bad=skew && (!mac_op || pool_enable || TILE!=16 || groups<2 || groups>16 || !skew_table_ok);
     // Descriptor/tile setup products share one 16x16 multiplier, one product
     // per cycle (DERIVE steps 0-7, SETUP steps 0-9) instead of ~20 parallel
     // multipliers that sat idle during execution.
@@ -183,7 +211,7 @@ module npu_program_core #(
                          $signed({1'b0,iw})+$signed({1'b0,pl})+$signed({1'b0,pr})<$signed({1'b0,kw}) || xk>MAX_K)) ||
             (elem_pool && (ih<pkh || iw<pkw || pool_chk_h+pkh>ih || pool_chk_h+psh+pkh<=ih ||
                            pool_chk_w+pkw>iw || pool_chk_w+psw+pkw<=iw)) ||
-            d[10]!={xdw[15:0],xdh[15:0]};
+            d[10]!={xdw[15:0],xdh[15:0]} || skew_bad;
         range_bad=(SHARED_MODEL && (src+xsrc>(ACT_BYTES-model_bytes)*2 ||
             dst+xdst>(ACT_BYTES-model_bytes)*2 ||
             (op==ADD && src2+xsrc>(ACT_BYTES-model_bytes)*2))) || xsrc<1 || xsrc>ACT_BYTES*2 || xdst<1 || xdst>ACT_BYTES*2 ||
@@ -346,18 +374,51 @@ module npu_program_core #(
     wire [31:0] remaining=positions-issue_tile*TILE;
     reg [4:0] tile_positions;
     reg last_group;
+    // Skewed schedule, phase (t=issue_tile, g=issue_g): window start W, the
+    // previous window's end (positions at or beyond it enter now: first) and
+    // the next window's start (positions below it leave now: last). All are
+    // evaluated only on the closing kernel_prepare edge and registered.
+    wire sk_wrap=issue_g[3:0]==sk_gl;
+    wire signed [21:0] sk_t16=$signed({2'b0,issue_tile,4'b0});
+    wire signed [21:0] sk_n=$signed({6'b0,positions});
+    wire signed [21:0] sk_w=sk_t16-22'sd16+$signed({17'd0,skew_e_of(skew_table,sk_gl,issue_g[3:0])});
+    wire signed [21:0] sk_first_end=sk_t16+$signed({17'd0,issue_g[3:0]==0 ? 5'd0 : skew_e_of(skew_table,sk_gl,issue_g[3:0]-4'd1)});
+    wire signed [21:0] sk_w_next=sk_wrap ? sk_t16+$signed({17'd0,skew_e_of(skew_table,sk_gl,4'd0)}) :
+        sk_t16-22'sd16+$signed({17'd0,skew_e_of(skew_table,sk_gl,issue_g[3:0]+4'd1)});
+    wire signed [21:0] sk_start=sk_w<0 ? 22'sd0 : sk_w;
+    wire signed [21:0] sk_end=sk_w+22'sd16>sk_n ? sk_n : sk_w+22'sd16;
+    wire signed [21:0] sk_next_start=sk_w_next<0 ? 22'sd0 : sk_w_next;
+    wire signed [21:0] sk_fdelta=sk_first_end-sk_start;
+    // Window length and advance are both at most 16 positions.
+    wire [4:0] sk_count=sk_end[4:0]-sk_start[4:0];
+    wire [4:0] sk_adv_now=sk_next_start[4:0]-sk_start[4:0];
+    wire [4:0] sk_fidx_now=sk_fdelta<0 ? 5'd0 : sk_fdelta[4:0];
+    // Positions [start, start+sk_adv) leave in this phase; index sk_adv is the
+    // next phase's start (bookmarked into tile_*). Indices >= sk_fidx enter.
+    // Loader: start of the phase after the one just loaded (same formula).
+    wire ld_wrap=load_g[3:0]==sk_gl;
+    wire signed [21:0] ld_t16=$signed({2'b0,load_tile,4'b0});
+    wire signed [21:0] ld_w_next=ld_wrap ? ld_t16+$signed({17'd0,skew_e_of(skew_table,sk_gl,4'd0)}) :
+        ld_t16-22'sd16+$signed({17'd0,skew_e_of(skew_table,sk_gl,load_g[3:0]+4'd1)});
+    reg [4:0] sk_adv,sk_fidx;
+    reg [3:0] sk_pos;
+    reg sk_last_q,sk_first_q,sk_more;
+    wire last_flag=skew ? sk_last_q : last_group;
+    wire first_flag=skew ? sk_first_q : issue_g==0;
     // Fused pooling: 2x2 windows take four positions per output, 1x2 two.
     // Position tag: with TILE=8 the spare top bit carries the tile parity, so a
     // 2x2 pool's slot index (bits 3:2) is still the output number modulo four.
-    wire [3:0] tag_pos=TILE==16 ? issue_p[3:0] : {issue_tile[0],issue_p[2:0]};
+    // Skewed tags are the absolute position modulo 16, kept in a counter so
+    // the issue/slot path sees a register rather than an adder.
+    wire [3:0] tag_pos=skew ? sk_pos : TILE==16 ? issue_p[3:0] : {issue_tile[0],issue_p[2:0]};
     wire [1:0] issue_slot=!pool_enable ? tag_pos[1:0] : pool1d ? tag_pos[2:1] : tag_pos[3:2];
     wire reserve_slot=!pool_enable || (pool1d ? !issue_p[0] : issue_p[1:0]==0);
     wire pool_tap_last=pool1d ? issue_p[0] : issue_p[1:0]==3;
-    wire slot_available=!last_group || !reserve_slot || !slot_busy[issue_slot];
+    wire slot_available=!last_flag || !reserve_slot || !slot_busy[issue_slot];
     wire issue_can_fire=mac_op && issue_more && gather_full && bank_ready[issue_seq[0]] && slot_available;
     wire issue_fire=state==EXECUTE && issue_can_fire;
     // First and last flags plus position (six bits total).
-    wire [5:0] in_tag={issue_g==0,last_group,tag_pos};
+    wire [5:0] in_tag={first_flag,last_flag,tag_pos};
     wire out_valid,out_bank; wire [5:0] out_tag; wire [COLS*11-1:0] out_sum;
     npu_mac_array #(.ARRAY_ROWS(ROWS),.ARRAY_COLS(COLS),.ACC_WIDTH(11),.TAG_WIDTH(6)) i_array (
         .clk(clk),.rst(rst),.weight_we(array_weight_we),.weight_bank(load_bank),
@@ -631,6 +692,7 @@ module npu_program_core #(
             ret_pos_addr<=dst; element_addr<=dst;
             cursor_y<=0; cursor_x<=0; tile_y<=0; tile_x<=0;cursor_at_last_x<=0;
             tile_positions<=TILE;last_group<=0;has_next_q<=TILE>1;
+            sk_adv<=0;sk_fidx<=0;sk_pos<=0;sk_last_q<=0;sk_first_q<=0;sk_more<=1;
             kernel_c<=0; kernel_x<=0; kernel_y<=0;kernel_offset<=0;kernel_prepare<=1;prep_row<=0;
             element_y<=0; element_x<=0;
         end
@@ -794,7 +856,9 @@ module npu_program_core #(
                         9: if(m_data[31:10]!=0) fetch_bad<=1;
                         11: if(d[0][7:0]==ADD ? (m_data[31:15]!=0 || m_data[1:0]!=0) : m_data!=0) fetch_bad<=1;
                         12: if(d[0][7:0]==ADD ? m_data[31:16]!=0 : m_data!=0) fetch_bad<=1;
-                        13,14: if(m_data!=0) fetch_bad<=1;
+                        // Words 13/14 carry the skew schedule of MAC ops only.
+                        13: if(m_data!=0 && d[0][7:0]!=CONV && d[0][7:0]!=FC) fetch_bad<=1;
+                        14: if(m_data[30:28]!=0 || (m_data!=0 && d[0][7:0]!=CONV && d[0][7:0]!=FC)) fetch_bad<=1;
                         15: if(m_data!=(32'h49340f80|COLS)) fetch_bad<=1;
                         default: ;
                     endcase
@@ -806,6 +870,7 @@ module npu_program_core #(
                         pool_enable<=d[0][10] && (d[0][7:0]==CONV || d[0][7:0]==FC);
                         pool1d<=d[0][14];
                         dwconv<=d[0][13];
+                        skew<=d[14][31];
                         elem_pool<=d[0][7:0]==POOL || d[0][7:0]==AVGPOOL;
                         state<=BASIC;
                     end
@@ -997,9 +1062,11 @@ module npu_program_core #(
                                 peek_request_mask<=request_mask[1];peek_first<=request_first[1];
                                 peek_first_addr<=prepared_first_addr;peek_any<=request_any[1];
                                 kernel_prepare<=0;
-                                tile_positions<=remaining<TILE ? remaining[4:0] : TILE;
-                                has_next_q<=remaining>1;
+                                tile_positions<=skew ? sk_count : remaining<TILE ? remaining[4:0] : TILE;
+                                has_next_q<=skew ? sk_count>5'd1 : remaining>1;
                                 last_group<=issue_g==groups-16'd1;
+                                sk_adv<=sk_adv_now; sk_fidx<=sk_fidx_now; sk_pos<=sk_start[3:0];
+                                sk_last_q<=sk_adv_now!=0; sk_first_q<=sk_fidx_now==0; sk_more<=sk_w_next<sk_n;
                             end
                         end
                         if(load_start) begin lstate<=L_REQ; req_row<=0; req_addr<=load_address; end
@@ -1017,7 +1084,13 @@ module npu_program_core #(
                                 dwconv && (load_row!=ROWS-1 || ((load_g+1)%(COLS/ROWS)!=0)) ? load_address : load_address+row_bytes;
                             if(load_row==ROWS-1) begin
                                 load_row<=0; lstate<=L_IDLE; bank_ready[load_bank]<=1; load_seq<=load_seq+1'b1;
-                                if(load_g!=groups-1) load_g<=load_g+1'b1;
+                                // Skewed: load the same phase sequence the issue side walks.
+                                if(skew) begin
+                                    if(ld_w_next>=sk_n) load_more<=0;
+                                    else if(ld_wrap) begin load_g<=0; load_tile<=load_tile+1'b1; end
+                                    else load_g<=load_g+1'b1;
+                                end
+                                else if(load_g!=groups-1) load_g<=load_g+1'b1;
                                 else begin
                                     load_g<=0;
                                     if((load_tile+1)*TILE<positions) load_tile<=load_tile+1'b1;
@@ -1049,12 +1122,35 @@ module npu_program_core #(
                             gather_mask<=calc_mask;
                             gathered<=0; gather_row<=calc_first;
                             gather_state<=!has_next ? 0 : calc_mask==0 ? 3 : (a_valid && a_ready ? 2 : 1);
-                            if(last_group && reserve_slot) slot_busy[issue_slot]<=1;
+                            if(last_flag && reserve_slot) slot_busy[issue_slot]<=1;
+                            if(has_next) begin
+                                sk_last_q<=issue_p+5'd1<sk_adv; sk_first_q<=issue_p+5'd1>=sk_fidx;
+                                sk_pos<=sk_pos+4'd1;
+                            end
+                            // Bookmark the next phase's first position as it passes.
+                            if(skew && issue_p+5'd1==sk_adv) begin
+                                tile_base<=peek_base; tile_y<=peek_y; tile_x<=peek_x;
+                            end
                             if(!has_next) begin
                                 issue_p<=0;has_next_q<=tile_positions>1;
                                 prep_row<=0;
                                 bank_ready[issue_seq[0]]<=0; issue_seq<=issue_seq+1'b1;
-                                if(!last_group) begin
+                                if(skew) begin
+                                    kernel_prepare<=1;
+                                    if(issue_p+5'd1==sk_adv) begin
+                                        cursor_base<=peek_base; cursor_y<=peek_y; cursor_x<=peek_x;
+                                        cursor_at_last_x<=peek_x==scan_last_x;
+                                    end else begin
+                                        cursor_base<=tile_base; cursor_y<=tile_y; cursor_x<=tile_x;
+                                        cursor_at_last_x<=tile_x==scan_last_x;
+                                    end
+                                    if(sk_wrap) begin
+                                        issue_g<=0; issue_tile<=issue_tile+1'b1;
+                                        kernel_c<=0;kernel_x<=0;kernel_y<=0;kernel_offset<=0;
+                                    end else issue_g<=issue_g+1'b1;
+                                    if(!sk_more) issue_more<=0;
+                                end
+                                else if(!last_group) begin
                                     issue_g<=issue_g+1'b1;
                                     kernel_prepare<=1;cursor_base<=tile_base;
                                     cursor_y<=tile_y; cursor_x<=tile_x;

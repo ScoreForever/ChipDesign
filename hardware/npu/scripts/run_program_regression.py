@@ -247,7 +247,13 @@ def negative_tests(out,image):
         ('add_fused_pool','residual_add',1,0,lambda w:w|(1<<10),18),          # MaxPool fusion on Add
         ('u4_int32','host_i32_pool',0,0,lambda w:w|(1<<15),18),               # u4 source declared INT32
         ('dw_on_fc','mlp',0,0,lambda w:w|(1<<13),18),                         # depthwise flag on FC
-        ('pool1d_unfused','cnn',0,0,lambda w:(w&~(1<<10))|(1<<14),18)]                 # 1x2 flag without fused pool
+        ('pool1d_unfused','cnn',0,0,lambda w:(w&~(1<<10))|(1<<14),18),                 # 1x2 flag without fused pool
+        # Skewed K-group schedule (words 13/14).
+        ('skew_on_add','residual_add',1,14,lambda w:1<<31,18),                # schedule on a non-MAC op
+        ('skew_reserved','rect_kernels',0,14,lambda w:w|(1<<28),18),          # reserved word-14 bits
+        ('skew_table','rect_kernels',0,13,lambda w:0,19),                     # e(0)=0: table not increasing from 1
+        ('skew_fused_pool','cnn',0,14,lambda w:1<<31,19),                     # skew with fused MaxPool
+        ('skew_one_group','slot_pressure',0,14,lambda w:1<<31,19)]            # a single K group
     results=[]
     targets=[(n,base,o,v,e) for n,o,v,e in mutations]
     for n,fixture,op,word,f,error in v4:

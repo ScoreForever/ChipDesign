@@ -322,9 +322,43 @@ def fuse_policy(fuse):
         if kind not in FUSE_KINDS or (head and head not in FUSE_HEADS):raise ValueError(f'unknown fusion switch {item!r}')
     return lambda head,kind:kind in allowed or f'{head}.{kind}' in allowed
 
-def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_ops=128):
+def k_groups(n):
+    """Hardware K groups of a Conv/FC node (descriptor xk/8, rounded up)."""
+    if n['depthwise']:return n['kernel_h']*n['kernel_w']
+    if n['input_shape'][2]==1 and n['kernel_w']<=8 and n['kernel_h']>1:return n['kernel_h']
+    return -(-n['k']//8)
+
+
+def skew_words(g,positions,schedule):
+    """Descriptor words 13/14 for the skewed K-group schedule, or (0, 0).
+
+    Phase g of pass t issues the 16-position window [16(t-1)+e(g), 16t+e(g)),
+    with e(g)=floor(16(g+1)/G), so completions (and result-slot demand) are
+    spread over all G phases instead of bursting in the last K group."""
+    n=g[0]
+    if schedule=='off' or n['op'] not in ('Conv','FC') or any(v['op']=='MaxPool' for v in g[1:]):return 0,0
+    G=k_groups(n)
+    if not 2<=G<=16:return 0,0
+    if schedule=='auto' and not skew_profitable(G,positions):return 0,0
+    table=0
+    for i in range(G-1):table|=(16*(i+1)//G)<<(4*i)
+    return table&0xffffffff,(table>>32)|(1<<31)
+
+
+def skew_profitable(G,positions):
+    """Skew only pays when positions span more than one 16-position tile:
+    it overlaps a tile's completions with the next tile's K groups. A single
+    tile only gains G-1 partially filled phases (RTL sweep, G 2..16: up to
+    +23% at 16 positions, never slower above 16)."""
+    return positions>16
+
+
+def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_ops=128,schedule='auto'):
     """fuse: True, False, or an iterable of switches such as {'requant','relu','conv.maxpool'}.
-    A node with "fuse": false is never absorbed into a preceding operator."""
+    A node with "fuse": false is never absorbed into a preceding operator.
+    schedule: K-group schedule of unpooled Conv/FC layers: 'off' (tile-aligned),
+    'on' (skewed wherever legal) or 'auto' (skewed where the cost rule predicts a gain)."""
+    if schedule not in ('off','on','auto'):raise ValueError('schedule must be off, on or auto')
     tensors,nodes=analyze(model)
     if cols!=8:raise ValueError('ABI 5 requires 8 array columns')
     if not 1<=max_ops<=128:raise ValueError('max_ops must be in 1..128')
@@ -415,6 +449,7 @@ def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_o
                (clamp[0]&31)|((clamp[1]&31)<<5),tout.shape[0]|(tout.shape[1]<<16),
                allocation[n['input2']][0] if op=='Add' else 0,
                ((n['weights'][0]&255)|((n['weights'][1]&255)<<8)) if op=='Add' else 0,0,0,0]
+        if op in ('Conv','FC'):words[13],words[14]=skew_words(g,tout.shape[0]*tout.shape[1],schedule)
         words[15]=FORMAT_MAGIC|cols
         records.append(words)
     while len(image)%4:image.append(0)
