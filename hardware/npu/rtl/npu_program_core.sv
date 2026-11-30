@@ -23,6 +23,7 @@ module npu_program_core #(
     output reg validation_done,validation_ok,done,
     output reg [4:0] error, output reg [7:0] error_op,
     output reg [31:0] cycles,issues,model_reads,act_reads,act_writes,
+    output reg [31:0] exit_status,exit_margin,
     output wire [24*32-1:0] perf_counters,
     output wire trace_clear,trace_active,
     output wire [127:0] trace_sample,
@@ -38,18 +39,26 @@ module npu_program_core #(
 );
     localparam IDLE=0,FREQ=1,FWAIT=2,BASIC=3,CHECK=4,PREQ=5,PWAIT=6,
         SETUP=7,EXECUTE=8,NEXT=9,FAILED=10,INIT_A=11,INIT_B=12,
-        LOOKUP_WAIT=13,DERIVE=14;
-    localparam CONV=1,FC=2,POOL=3,RELU=4,REQUANT=5,AVGPOOL=6,ADD=7;
+        LOOKUP_WAIT=13,DERIVE=14,EXIT_RUN=15;
+    localparam CONV=1,FC=2,POOL=3,RELU=4,REQUANT=5,AVGPOOL=6,ADD=7,EXIT=8;
     localparam L_IDLE=0,L_REQ=1,L_WAIT=2,L_HAVE=3;
     reg [3:0] state;
     reg checking;
     reg [7:0] pc;
     reg [3:0] fetch_word;
-    reg [31:0] d[0:15];
+    (* ram_style = "distributed" *) reg [31:0] d[0:15];
     // Full opcode is checked before execution. Cache the hot one-bit modes
     // rather than repeating wide opcode comparisons on memory address paths.
-    wire [2:0] op=d[0][2:0];
-    reg q_enable,relu_enable,pool_enable,mac_op,dwconv,pool1d,elem_pool;
+    wire [3:0] op=d[0][3:0];
+    reg q_enable,relu_enable,pool_enable,mac_op,dwconv,pool1d,elem_pool,exit_op;
+    reg [1:0] w_mode;
+    reg w2_mode;
+    wire [1:0] exit_mode=d[0][19:18];
+    wire [7:0] exit_target_pc=d[8][7:0],exit_id_field=d[8][15:8];
+    reg [2:0] exit_phase;
+    reg [8:0] exit_idx;
+    reg [7:0] exit_max1_idx;
+    reg signed [31:0] exit_max1,exit_max2,exit_copy_word;
     wire src32=d[0][11],dst32=d[0][12];
     // u4: 4-bit tensors holding unsigned 0..15 (post-ReLU activations).
     wire su=d[0][15],su2=d[0][16],du=d[0][17];
@@ -143,7 +152,8 @@ module npu_program_core #(
     // per descriptor; execution never recomputes tensor-size multiplications.
     integer xoh,xow,xdh,xdw,xk,xsrc,xdst,xweight,xparam;
     reg basic_bad,shape_bad,range_bad;
-    wire output_bad=pc==op_count-1 && (dst!=(output_base<<1) || dst_span!=(output_bytes<<1));
+    wire output_bad=(pc==op_count-1 || (exit_op && exit_target_pc==op_count)) &&
+        (dst!=(output_base<<1) || dst_span!=(output_bytes<<1));
     // Provenance is checked only while validating; a run repeats no lookup.
     wire lookup_save=checking && state==CHECK && lookup_done && source_known && source2_known && !output_bad;
     wire lookup_seed=state==IDLE && validate;
@@ -151,7 +161,7 @@ module npu_program_core #(
     // Validation must not publish its result while record writes are queued.
     wire validation_drained=!lookup_busy && memory_idle;
     (* keep_hierarchy = "yes" *) npu_tensor_lookup #(.MAX_OPS(MAX_OPS)) i_tensor_lookup (
-        .clk(clk),.rst(rst),.seed(lookup_seed),.start(lookup_start),.save(lookup_save),.pc(pc),
+        .clk(clk),.rst(rst),.seed(lookup_seed),.start(lookup_start),.save(lookup_save),.no_write(exit_op),.pc(pc),
         .input_i32(input_i32),.input_first(input_first),.input_end(input_end),
         .src_i32(src32),.src(src),.src_end(src_end),.add_op(op==ADD),.src2(src2),.src2_end(src2_end),
         .dst_i32(dst32),.dst(dst),.dst_end(dst_end),
@@ -162,10 +172,17 @@ module npu_program_core #(
     );
     assign lookup_rsp_valid=checking && a_rsp_valid;
     always @* begin
-        basic_bad=fetch_bad || d[0][7:0]<CONV || d[0][7:0]>ADD ||
+        basic_bad=fetch_bad || d[0][7:0]<CONV || d[0][7:0]>EXIT ||
             ih==0 || iw==0 || ic==0 || ic>MAX_K || oc==0 || oc>256 ||
             (su && src32) || (su2 && op!=ADD) || (du && dst32);
-        if(mac_op) begin
+        if(exit_op) begin
+            // ABI 6.0 Early-Exit / Conditional Forward Branch: strictly forward DAG.
+            basic_bad=basic_bad || oc!=ic || ih!=1 || iw!=1 || d[0][14:13]!=0 || d[0][10:8]!=0 ||
+                d[5]!=0 || d[6]!=0 || d[9][9:0]!=0 || src32!=dst32 || su!=du ||
+                exit_mode==2'b11 || (exit_mode==2'b00 && ic<2) ||
+                exit_target_pc<=pc || exit_target_pc>op_count ||
+                (exit_target_pc<op_count && src!=dst);
+        end else if(mac_op) begin
             // Rectangular kernels up to 7x7. Depthwise convolution keeps one
             // input channel per output channel and whole COLS-wide tiles.
             basic_bad=basic_bad || src32 || (q_enable==dst32) ||
@@ -219,7 +236,7 @@ module npu_program_core #(
             (mac_op && ($signed({1'b0,weights})+xweight>model_bytes || weights<op_count*64)) ||
             (need_params && ($signed({1'b0,params})+xparam>model_bytes || params<op_count*64)) ||
             (($signed({1'b0,src})<$signed({1'b0,dst})+xdst && $signed({1'b0,dst})<$signed({1'b0,src})+xsrc) &&
-             !((op==RELU || op==ADD) && src==dst && xsrc==xdst)) ||
+             !((op==RELU || op==ADD || exit_op) && src==dst && xsrc==xdst)) ||
             // Elementwise ops read every element before writing it, so ReLU
             // and Add may run exactly in place (Add onto either operand).
             (op==ADD && ($signed({1'b0,src2})+xsrc>ACT_BYTES*2 ||
@@ -241,7 +258,30 @@ module npu_program_core #(
     // An eight-column tail of <=4 channels also uses a 2-byte row.
     wire [15:0] tile_channels=channels-oct*COLS;
     wire narrow=COLS==8 && tile_channels<=4;
-    wire [15:0] row_bytes=narrow ? 16'd2 : COLS/2;
+    // W2 (BitNet-1.58b ternary / INT2) packs 8 lanes into 16 bits (2 bytes/row),
+    // cutting weight SRAM footprint in half while reusing 2-byte aligned reads.
+    wire [15:0] row_bytes=(narrow || w2_mode) ? 16'd2 : COLS/2;
+    reg [COLS*4-1:0] unpacked_w2;
+    integer wl;
+    always @* begin
+        unpacked_w2=0;
+        for(wl=0;wl<COLS;wl=wl+1) begin
+            case(w_mode)
+                2'b01: case(m_data[wl*2+:2])
+                    2'b01: unpacked_w2[wl*4+:4]=4'sd1;
+                    2'b10: unpacked_w2[wl*4+:4]=-4'sd1;
+                    default: unpacked_w2[wl*4+:4]=4'sd0;
+                endcase
+                2'b10: unpacked_w2[wl*4+:4]={{2{m_data[wl*2+1]}},m_data[wl*2+:2]};
+                default: case(m_data[wl*2+:2])
+                    2'b00: unpacked_w2[wl*4+:4]=-4'sd2;
+                    2'b01: unpacked_w2[wl*4+:4]=-4'sd1;
+                    2'b10: unpacked_w2[wl*4+:4]=4'sd1;
+                    default: unpacked_w2[wl*4+:4]=4'sd2;
+                endcase
+            endcase
+        end
+    end
     // Padded K rows still program zero into every PE, but consume no model
     // read bandwidth. This matters for eight-row groups and narrow kernels.
     // Zero rows are always a suffix of a bank load.
@@ -260,7 +300,8 @@ module npu_program_core #(
     wire load_req=state==EXECUTE && mac_op && lstate==L_REQ && req_row<ROWS && !req_zero &&
         {1'b0,l_out}+{1'b0,lq_count}<LQ;
     wire load_rsp=m_rsp_valid && l_out!=0;
-    wire [COLS*4-1:0] response_row=narrow ? (m_data & 32'h0000ffff) : m_data;
+    wire [COLS*4-1:0] response_row=w2_mode ? (narrow ? (unpacked_w2 & 32'h0000ffff) : unpacked_w2) :
+        (narrow ? (m_data & 32'h0000ffff) : m_data);
     wire dw_hold=dwconv && load_row!=0;
     wire row_avail=load_zero || dw_hold || lq_count!=0 || load_rsp;
     wire array_weight_we=state==EXECUTE && mac_op && lstate==L_REQ && row_avail && inflight[load_bank]==0;
@@ -278,8 +319,8 @@ module npu_program_core #(
 
     // At most four completed vectors are resident. Reserve their slots before
     // issuing the final K group, including outputs still inside the MAC pipe.
-    reg [COLS*PSUM_BITS-1:0] psum[0:TILE-1];
-    reg [COLS*32-1:0] results[0:3];
+    (* ram_style = "distributed" *) reg [COLS*PSUM_BITS-1:0] psum[0:TILE-1];
+    (* ram_style = "distributed" *) reg [COLS*32-1:0] results[0:3];
     // Each completed slot keeps its output-position address dst+pos*channels;
     // positions complete in order, so it is a running sum, not a product.
     reg [15:0] result_addr[0:3];
@@ -337,11 +378,21 @@ module npu_program_core #(
     wire write_two=q_enable ? rq_pair : lane1_valid;
     wire [15:0] write_at=q_enable ? rq_addr : post_addr;
     wire write_tail_pad=dst_pixels[0] && channels[0] && write_at+write_two==packed_tail_addr;
-    // Validation (lookup records) and execution never own the write port together.
-    assign w_valid=core_w_valid || lookup_wr_valid;
-    assign w_addr=checking ? {5'd0,lookup_wr_index,3'd0} : write_addr[write_head];
-    assign w_data=checking ? lookup_wr_data : write_data[write_head];
-    assign w_mask=checking ? 8'hff : write_mask[write_head];
+    // ABI 6.0 EXIT_RUN scan/copy datapath (off MAC/SRAM critical paths).
+    wire signed [31:0] exit_sample=src32 ? $signed(a_data) :
+        (su ? $signed({28'd0,a_data[3:0]}) : $signed({{28{a_data[3]}},a_data[3:0]}));
+    wire signed [31:0] exit_diff=$signed(exit_max1)-$signed(exit_max2);
+    wire exit_cond=(exit_mode==2'b10) ||
+        (exit_mode==2'b01 ? ($signed(exit_max1)>=$signed(d[7])) :
+                            ($signed(exit_diff)>=$signed(d[7])));
+    wire [15:0] exit_step_off=src32 ? {4'd0,exit_idx,3'd0} : {7'd0,exit_idx};
+    wire exit_w_valid=(state==EXIT_RUN) && (exit_phase==3'd5);
+    wire exit_tail_pad=!src32 && ic[0] && (exit_idx==ic[8:0]-9'd1);
+    // Validation (lookup records), EXIT copy, and execution never own the write port together.
+    assign w_valid=core_w_valid || lookup_wr_valid || exit_w_valid;
+    assign w_addr=checking ? {5'd0,lookup_wr_index,3'd0} : exit_w_valid ? (dst+exit_step_off) : write_addr[write_head];
+    assign w_data=checking ? lookup_wr_data : exit_w_valid ? (src32 ? exit_copy_word : {28'd0,exit_copy_word[3:0]}) : write_data[write_head];
+    assign w_mask=checking ? 8'hff : exit_w_valid ? (src32 ? 8'hff : (exit_tail_pad ? 8'h03 : 8'h01)) : write_mask[write_head];
 
     // Gather one address-consecutive subset per read. Irregular channel
     // groups may cross kernel rows: consume each subset once instead of
@@ -653,6 +704,9 @@ module npu_program_core #(
                 a_valid=|gather_mask;
             end else if(!mac_op && estate==1) begin a_valid=1; end
         end
+        if(state==EXIT_RUN && (exit_phase==3'd0 || exit_phase==3'd3)) begin
+            a_valid=1; a_addr=src+exit_step_off;
+        end
         // Validation never executes, so the provenance scan owns the read port.
         if(checking) begin a_valid=lookup_rd_valid; a_addr={5'd0,lookup_rd_index,3'd0}; end
     end
@@ -686,7 +740,7 @@ module npu_program_core #(
 
     task automatic begin_tile;
         begin
-            ret2_valid<=0; e_data_q<=0;
+            ret2_valid<=0; ret2_slot<=0; ret2_tap_first<=0; ret2_tap_last<=0; ret2_pos_addr<=0; e_data_q<=0;
             load_seq<=0; issue_seq<=0; load_g<=0; issue_g<=0; load_tile<=0; issue_tile<=0;
             load_row<=0; lstate<=L_IDLE; load_more<=1; issue_more<=1;
             req_row<=0; l_out<=0; lq_head<=0; lq_tail<=0; lq_count<=0;
@@ -713,6 +767,7 @@ module npu_program_core #(
     // A partial write-combining word must reach physical SRAM before the next
     // channel tile/layer can reuse its address, or before done is published.
     assign memory_flush=(state==EXECUTE && compute_drained) ||
+        (state==EXIT_RUN && exit_phase==3'd6) ||
         (checking && (state==FAILED || (state==NEXT && pc==op_count-1)));
     wire drained=compute_drained && memory_idle;
 
@@ -823,7 +878,10 @@ module npu_program_core #(
     always @(posedge clk) begin
         if(rst) begin
             state<=IDLE; checking<=0; pc<=0; fetch_word<=0; l_out<=0; lq_count<=0; lq_head<=0; lq_tail<=0;
-            q_enable<=0;relu_enable<=0;pool_enable<=0;mac_op<=0;dwconv<=0;pool1d<=0;elem_pool<=0;
+            q_enable<=0;relu_enable<=0;pool_enable<=0;mac_op<=0;dwconv<=0;pool1d<=0;elem_pool<=0;exit_op<=0;
+            w_mode<=0;w2_mode<=0;
+            exit_phase<=0;exit_idx<=0;exit_max1_idx<=0;exit_max1<=0;exit_max2<=0;exit_copy_word<=0;
+            exit_status<=0;exit_margin<=0;
             astep<=0;fetch_bad<=0;
             validation_done<=0; validation_ok<=0; done<=0; error<=0; error_op<=0;
             cycles<=0; issues<=0; model_reads<=0; act_reads<=0; act_writes<=0;
@@ -831,6 +889,7 @@ module npu_program_core #(
             oct<=0; param_channel<=0;
             oh<=1; ow<=1; dh<=1; dw<=1; k_count<=1; groups<=1; octs<=1; positions<=1; row_stride<=1;
             src_span<=0; dst_span<=0; weight_span<=0; param_span<=0;src_pixels<=0;dst_pixels<=0;
+            for(v=0;v<WRITE_DEPTH;v=v+1)begin write_addr[v]<=0;write_mask[v]<=0;write_data[v]<=0;end
             begin_tile;
         end else begin
             validation_done<=0; done<=0;
@@ -843,6 +902,7 @@ module npu_program_core #(
                     checking<=validate; pc<=0; fetch_word<=0; error<=0; error_op<=0;
                     validation_ok<=0; state<=FREQ; cycles<=0; issues<=0;
                     model_reads<=0; act_reads<=0; act_writes<=0;
+                    exit_status<=0; exit_margin<=0;
                     if(op_count==0 || op_count>MAX_OPS || model_bytes>MODEL_BYTES ||
                        model_bytes<op_count*64 || input_bytes==0 || output_bytes==0 ||
                        input_base[1:0]!=0 || output_base[1:0]!=0 ||
@@ -853,13 +913,21 @@ module npu_program_core #(
                 end
                 FREQ: begin if(m_ready) state<=FWAIT; if(fetch_word==0) fetch_bad<=0; end
                 FWAIT: if(m_rsp_valid) begin
-                    d[fetch_word]<=m_data;
+                    case(fetch_word)
+                        4'd0:d[0]<=m_data; 4'd1:d[1]<=m_data; 4'd2:d[2]<=m_data; 4'd3:d[3]<=m_data;
+                        4'd4:d[4]<=m_data; 4'd5:d[5]<=m_data; 4'd6:d[6]<=m_data; 4'd7:d[7]<=m_data;
+                        4'd8:d[8]<=m_data; 4'd9:d[9]<=m_data; 4'd10:d[10]<=m_data; 4'd11:d[11]<=m_data;
+                        4'd12:d[12]<=m_data; 4'd13:d[13]<=m_data; 4'd14:d[14]<=m_data; default:d[15]<=m_data;
+                    endcase
                     // Reserved/range fields are checked here so they are never stored.
                     case(fetch_word)
-                        0: if(m_data[31:18]!=0) fetch_bad<=1;
+                        0: if(m_data[31:22]!=0 ||
+                              (m_data[7:0]!=CONV && m_data[7:0]!=FC && m_data[21:20]!=0) ||
+                              (m_data[7:0]!=EXIT && m_data[19:18]!=0)) fetch_bad<=1;
                         1,2: if(m_data[31:15]!=0 || m_data[1:0]!=0) fetch_bad<=1;
                         3: if(m_data[15:8]!=0 || m_data[31:24]!=0) fetch_bad<=1;
-                        7,8: if(m_data[31:16]!=0) fetch_bad<=1;
+                        7: if(d[0][7:0]!=EXIT && m_data[31:16]!=0) fetch_bad<=1;
+                        8: if(m_data[31:16]!=0) fetch_bad<=1;
                         9: if(m_data[31:10]!=0) fetch_bad<=1;
                         11: if(d[0][7:0]==ADD ? (m_data[31:15]!=0 || m_data[1:0]!=0) : m_data!=0) fetch_bad<=1;
                         12: if(d[0][7:0]==ADD ? m_data[31:16]!=0 : m_data!=0) fetch_bad<=1;
@@ -879,6 +947,9 @@ module npu_program_core #(
                         dwconv<=d[0][13];
                         skew<=d[14][31];
                         elem_pool<=d[0][7:0]==POOL || d[0][7:0]==AVGPOOL;
+                        exit_op<=d[0][7:0]==EXIT;
+                        w_mode<=d[0][21:20];
+                        w2_mode<=d[0][21:20]!=2'b00;
                         state<=BASIC;
                     end
                     else begin fetch_word<=fetch_word+1'b1; state<=m_ready ? FWAIT : FREQ; end
@@ -899,8 +970,9 @@ module npu_program_core #(
                         5:pool_chk_h<=mul_p;
                         6:pool_chk_w<=mul_p;
                         default:begin
-                            weight_span<=dwconv ? mul_p*(ROWS/2) :
-                                mul_p*ROWS*(COLS/2)-(COLS==8 && oc%8!=0 && oc%8<=4 ? groups*ROWS*2 : 0);
+                            weight_span<=dwconv ? mul_p*(w2_mode ? 16'd2 : (ROWS/2)) :
+                                mul_p*ROWS*(w2_mode ? 16'd2 : (COLS/2))-
+                                (!w2_mode && COLS==8 && oc%8!=0 && oc%8<=4 ? groups*ROWS*2 : 0);
                             param_span<=channels*4;
                             positions<=dst_pixels<<(!pool_enable ? 0 : pool1d ? 1 : 2);
                             lookup_done<=0;
@@ -920,7 +992,14 @@ module npu_program_core #(
                     else begin
                         oct<=0; param_channel<=0;
                         astep<=0;
-                        if(need_params) state<=PREQ;
+                        if(exit_op) begin
+                            if(checking) state<=NEXT;
+                            else begin
+                                exit_phase<=0; exit_idx<=0; exit_max1_idx<=0;
+                                exit_max1<=32'sh8000_0000; exit_max2<=32'sh8000_0000;
+                                state<=EXIT_RUN;
+                            end
+                        end else if(need_params) state<=PREQ;
                         else state<=checking ? NEXT : SETUP;
                     end
                 end
@@ -957,9 +1036,9 @@ module npu_program_core #(
                         6:origin_y<=mul_p;
                         7:origin_x<=mul_p;
                         8:begin
-                            // Depthwise tiles hold one COLS-lane row per tap: groups*2 bytes.
-                            weight_tile_base<=weights+mul_p*(dwconv ? ROWS/2 : ROWS*(COLS/2));
-                            load_address<=weights+mul_p*(dwconv ? ROWS/2 : ROWS*(COLS/2));
+                            // Depthwise tiles hold one COLS-lane row per tap; W2 halves row bytes from 4 to 2.
+                            weight_tile_base<=weights+mul_p*(dwconv ? (w2_mode ? 16'd2 : ROWS/2) : ROWS*(w2_mode ? 16'd2 : COLS/2));
+                            load_address<=weights+mul_p*(dwconv ? (w2_mode ? 16'd2 : ROWS/2) : ROWS*(w2_mode ? 16'd2 : COLS/2));
                         end
                         default:begin
                             // Normal kernels step over IC contiguous channels per tap;
@@ -1259,6 +1338,39 @@ module npu_program_core #(
                         end
                     end
                 end
+                EXIT_RUN: case(exit_phase)
+                    3'd0: if(a_ready) exit_phase<=3'd1;
+                    3'd1: if(a_rsp_valid) begin
+                        if(exit_sample>$signed(exit_max1)) begin
+                            exit_max2<=exit_max1; exit_max1<=exit_sample; exit_max1_idx<=exit_idx[7:0];
+                        end else if(exit_sample>$signed(exit_max2)) begin
+                            exit_max2<=exit_sample;
+                        end
+                        if(exit_idx==ic[8:0]-9'd1) exit_phase<=3'd2;
+                        else begin exit_idx<=exit_idx+9'd1; exit_phase<=3'd0; end
+                    end
+                    3'd2: begin
+                        if(!exit_cond) state<=NEXT;
+                        else begin
+                            exit_status<={1'b1,7'd0,exit_id_field,pc,exit_max1_idx};
+                            exit_margin<=exit_diff;
+                            if(exit_target_pc==op_count) begin
+                                if(src==dst) begin done<=1; state<=IDLE; end
+                                else begin exit_idx<=0; exit_phase<=3'd3; end
+                            end else begin
+                                pc<=exit_target_pc; fetch_word<=0; state<=FREQ;
+                            end
+                        end
+                    end
+                    3'd3: if(a_ready) exit_phase<=3'd4;
+                    3'd4: if(a_rsp_valid) begin exit_copy_word<=a_data; exit_phase<=3'd5; end
+                    3'd5: if(w_ready) begin
+                        if(exit_idx==ic[8:0]-9'd1) exit_phase<=3'd6;
+                        else begin exit_idx<=exit_idx+9'd1; exit_phase<=3'd3; end
+                    end
+                    3'd6: if(memory_idle) begin done<=1; state<=IDLE; end
+                    default: state<=IDLE;
+                endcase
                 NEXT: if(pc==op_count-1) begin
                     if(!checking) begin done<=1; state<=IDLE; end
                     else if(validation_drained) begin validation_done<=1; validation_ok<=1; state<=IDLE; end
@@ -1288,7 +1400,7 @@ endmodule
 // waits, so every read observes all earlier record updates. done is raised
 // only after the scan's own writes have been accepted.
 module npu_tensor_lookup #(parameter MAX_OPS=128) (
-    input wire clk,rst,seed,start,save,
+    input wire clk,rst,seed,start,save,no_write,
     input wire [7:0] pc,
     input wire input_i32,src_i32,dst_i32,add_op,
     input wire [15:0] input_first,input_end,src,src_end,src2,src2_end,dst,dst_end,
@@ -1305,7 +1417,7 @@ module npu_tensor_lookup #(parameter MAX_OPS=128) (
     wire record_valid=record[31],record_i32=record[30];
     wire [15:0] record_base={1'b0,record[14:0]};
     wire [15:0] record_end={1'b0,record[29:15]}+16'd1;
-    wire overlap=record_valid && dst<record_end && record_base<dst_end;
+    wire overlap=!no_write && record_valid && dst<record_end && record_base<dst_end;
     function automatic [31:0] pack(input i32,input [15:0] first,input [15:0] last_exclusive);
         reg [15:0] last;
         begin last=last_exclusive-16'd1; pack={1'b1,i32,last[14:0],first[14:0]}; end
@@ -1326,7 +1438,7 @@ module npu_tensor_lookup #(parameter MAX_OPS=128) (
             if(seed) begin
                 wr_valid<=1; wr_index<=0; wr_data<=pack(input_i32,input_first,input_end);
             end else if(save) begin
-                wr_valid<=1; wr_index<=pc+8'd1; wr_data<=pack(dst_i32,dst,dst_end);
+                wr_valid<=1; wr_index<=pc+8'd1; wr_data<=no_write ? 32'd0 : pack(dst_i32,dst,dst_end);
             end
             if(start) begin
                 state<=S_READ; index<=0;
