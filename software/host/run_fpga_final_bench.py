@@ -450,7 +450,7 @@ def bench_resnet(args, transport, npu, name, plan_dir, samples_path):
         cycles = int(tel['npu_cycles']) if real else None
         compute_ms = cycles / (args.sys_clk_mhz * 1000.0) if cycles is not None else None
         # Without real cycles the remainder is mock reference time, not JTAG.
-        jtag_ms = tel['wall_ms'] - tel['host_ms'] - compute_ms if compute_ms is not None else None
+        jtag_ms = tel['wall_ms'] - tel['host_ms'] - tel['rice_encode_ms'] - compute_ms if compute_ms is not None else None
         rows.append(dict(
             index=i, label=int(labels[i]) if labels is not None else None,
             predicted=int(np.argmax(out.reshape(-1))), bit_exact=exact,
@@ -459,7 +459,8 @@ def bench_resnet(args, transport, npu, name, plan_dir, samples_path):
             npu_cycles=cycles, wall_ms=tel['wall_ms'], host_ms=tel['host_ms'],
             npu_compute_ms=compute_ms, jtag_transfer_ms=jtag_ms,
             telemetry={k: tel[k] for k in ('model_loads', 'tile_infers', 'jtag_model_bytes',
-                                           'jtag_input_bytes', 'jtag_output_bytes')}))
+                                           'jtag_input_bytes', 'jtag_output_bytes', 'model_image_bytes',
+                                           'rice_model_loads', 'rice_encode_ms')}))
         print(f'[resnet] {name} sample {i}: bit_exact={exact} wall={tel["wall_ms"]:.0f} ms', flush=True)
 
     def med(key):

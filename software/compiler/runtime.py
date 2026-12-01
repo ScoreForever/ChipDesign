@@ -145,17 +145,27 @@ class _Counters:
         self.model_loads = 0
         self.tile_infers = 0
         self.jtag_model_bytes = 0
+        self.model_image_bytes = 0
+        self.rice_model_loads = 0
+        self.rice_encode_ms = 0.0
         self.jtag_input_bytes = 0
         self.jtag_output_bytes = 0
         self.npu_cycles = 0
 
-    def _needs_load(self, group: ProgramGroup) -> bool:
+    def _needs_load(self, group: ProgramGroup, load_stats=None) -> bool:
         key = _package_residency_key(group.package)
         if self.resident_key == key:
             return False
         self.resident_key = key
         self.model_loads += 1
-        self.jtag_model_bytes += len(group.package.image)
+        image_bytes = len(group.package.image)
+        self.model_image_bytes += image_bytes
+        if load_stats is None:
+            self.jtag_model_bytes += image_bytes
+        else:
+            self.jtag_model_bytes += load_stats['payload_bytes']
+            self.rice_model_loads += int(load_stats['rice_used'])
+            self.rice_encode_ms += load_stats['rice_encode_ms']
         return True
 
     def load_program(self, group: ProgramGroup) -> None:
@@ -184,18 +194,20 @@ class ReferenceBackend(_Counters):
 class NpuBackend(_Counters):
     """Real hardware / EGo1 FPGA backend over nocpu_jtag.Npu with weight-stationary caching."""
 
-    def __init__(self, npu, *, read_cycles: bool = True, timeout: float = 30.0) -> None:
+    def __init__(self, npu, *, read_cycles: bool = True, timeout: float = 30.0, rice='auto') -> None:
         super().__init__()
         self.npu = npu
         self.read_cycles = read_cycles
         self.timeout = timeout
+        self.rice = rice
 
     def load_program(self, group: ProgramGroup) -> None:
         key = _package_residency_key(group.package)
         if self.resident_key != key:
             self.resident_key = None  # a failed load leaves nothing resident
-            self.npu.load_model(group.package)
-            self._needs_load(group)
+            stats = (self.npu.load_model(group.package) if self.rice == 'auto'
+                     else self.npu.load_model(group.package, rice=self.rice))
+            self._needs_load(group, stats)
 
     def infer_tile(self, group: ProgramGroup, *tiles: np.ndarray) -> np.ndarray:
         m = group.package.manifest
@@ -330,7 +342,7 @@ class RtlBackend(_Counters):
 
         rec = _FullSramRecorder(pkg, expected_bytes)
         host = Npu(rec)
-        host.load_model(pkg)
+        host.load_model(pkg, rice=False)
         if host.infer(in_bytes) != expected_bytes:
             raise AssertionError(f'RTL recorder mismatch on {group.program_id}')
         rec.rows.extend(['01 00000038 0 0 0 0', '01 00000040 0 0 0 0'])
@@ -435,7 +447,8 @@ def _run_host_op(step: HostPostOp, buffers: dict[str, np.ndarray]) -> np.ndarray
     raise ValueError(f'Unknown HostPostOp: {step.op!r}')
 
 
-_TELEMETRY = ('model_loads', 'tile_infers', 'jtag_model_bytes', 'jtag_input_bytes', 'jtag_output_bytes', 'npu_cycles')
+_TELEMETRY = ('model_loads', 'tile_infers', 'jtag_model_bytes', 'jtag_input_bytes', 'jtag_output_bytes', 'npu_cycles',
+              'model_image_bytes', 'rice_model_loads', 'rice_encode_ms')
 
 
 class TiledRuntime:

@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 import numpy as np
@@ -27,12 +28,33 @@ from software.compiler import (  # noqa: E402
     verify_plan,
 )
 from software.compiler.ir import requant_np  # noqa: E402
-from software.compiler.runtime import TiledPlanRunner, encode_tensor_np, decode_tensor_np, pack_i4_np, unpack_i4_np  # noqa: E402
+from software.compiler.runtime import NpuBackend, TiledPlanRunner, encode_tensor_np, decode_tensor_np, pack_i4_np, unpack_i4_np  # noqa: E402
 from software.compiler.tiler import _choose_conv_tiling, _choose_fc_tiling, _Ctx  # noqa: E402
 from software.tests.test_mpsse_transport import MockFtdiMpsseTap  # noqa: E402
 
 
 class ResidencyAndTransportTests(unittest.TestCase):
+    def test_model_telemetry_only_counts_successful_loads(self):
+        package = abi.Package.load(_ROOT / 'software/zoo/pretrained/ecg/c8')
+        group = SimpleNamespace(package=package)
+        image_bytes = len(package.image)
+        npu = Mock()
+        npu.load_model.side_effect = [RuntimeError('failed load'),
+                                     dict(payload_bytes=image_bytes - 4, rice_used=True, rice_encode_ms=2.0)]
+        backend = NpuBackend(npu)
+        with self.assertRaisesRegex(RuntimeError, 'failed load'):
+            backend.load_program(group)
+        self.assertEqual(backend.model_loads, 0)
+        self.assertEqual(backend.jtag_model_bytes, 0)
+        backend.load_program(group)
+        backend.load_program(group)
+        self.assertEqual(npu.load_model.call_count, 2)
+        self.assertEqual(backend.model_loads, 1)
+        self.assertEqual(backend.model_image_bytes, image_bytes)
+        self.assertEqual(backend.jtag_model_bytes, image_bytes - 4)
+        self.assertEqual(backend.rice_model_loads, 1)
+        self.assertEqual(backend.rice_encode_ms, 2.0)
+
     def test_repeated_ir_is_not_shifted(self):
         transport = object.__new__(FtdiMpsseTransport)
         transport.ftdi = Mock()

@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 from enum import IntEnum
+from functools import lru_cache
 import json
 from pathlib import Path
 import socket
@@ -10,6 +11,12 @@ import time
 
 from npu_program import ABI, NUMERIC_FORMAT, encode_tensor, decode_tensor
 import rice_codec
+
+
+@lru_cache(maxsize=128)
+def _encode_rice_image(image, op_count):
+    words, stats = rice_codec.encode_image(image, op_count)
+    return tuple(words), {**stats, 'modes': tuple(stats['modes'])}
 
 
 class Op(IntEnum):
@@ -154,11 +161,11 @@ proc chipdesign_rblock_v5 {tap timeout_ms burst addr count} {
     }
     return $vals
 }
-proc chipdesign_load_v5 {tap timeout_ms burst regs_flat image_words} {
+proc chipdesign_load_v5 {tap timeout_ms burst regs_flat image_words {image_addr 0x10000}} {
     if {[catch {
     chipdesign_checked_v5 $tap $timeout_ms 0x03 0 0
     foreach {addr data} $regs_flat { chipdesign_checked_v5 $tap $timeout_ms 0x02 $addr $data }
-    chipdesign_wblock_v5 $tap $timeout_ms $burst 0x10000 $image_words
+    chipdesign_wblock_v5 $tap $timeout_ms $burst $image_addr $image_words
     chipdesign_checked_v5 $tap $timeout_ms 0x04 0 0
     return OK
     } err]} { return $err }
@@ -258,8 +265,10 @@ class JtagTransport:
     def read_words_batch(self, addrs):
         return self._words(self._pipeline(f'chipdesign_reads_v5 {self.tap} {max(1,int(self.timeout*1000))} {self._hexlist(addrs)}'))
 
-    def pipeline_load_model(self, reg_pairs, image_words, burst=True):
-        self._pipeline(f'chipdesign_load_v5 {self.tap} {max(1,int(self.timeout*1000))} {int(burst)} {self._hexlist(v for pair in reg_pairs for v in pair)} {self._hexlist(image_words)}', max(self.timeout*2,10.0))
+    supports_image_addr = True
+
+    def pipeline_load_model(self, reg_pairs, image_words, burst=True, image_addr=0x10000):
+        self._pipeline(f'chipdesign_load_v5 {self.tap} {max(1,int(self.timeout*1000))} {int(burst)} {self._hexlist(v for pair in reg_pairs for v in pair)} {self._hexlist(image_words)} 0x{image_addr:x}', max(self.timeout*2,10.0))
 
     def pipeline_infer(self, frame_words, expected_in_bytes, timeout=10, burst=True):
         fields=self._pipeline(f'chipdesign_infer_v5 {self.tap} {max(1,int(self.timeout*1000))} {max(1,int(timeout*1000))} {int(burst)} {expected_in_bytes} {self._hexlist(frame_words)}', max(self.timeout,timeout)+max(2.0,self.timeout))
@@ -764,8 +773,6 @@ class FtdiMpsseTransport(JtagTransport):
         else:
             for i, word in enumerate(words[1:], 1): self.exchange(Op.WRITE, addr+4*i, word)
 
-    supports_image_addr = True
-
     def pipeline_load_model(self, reg_pairs, image_words, burst=True, image_addr=0x10000):
         self._cached_io_geometry = None
         if getattr(self, 'fast', False): return self._fast_load_model(reg_pairs, list(image_words), image_addr)
@@ -1141,19 +1148,26 @@ class Npu:
         if self.read(0x2c)!=job or self.read(4)!=status:
             raise RuntimeError('job changed during trace read; discard capture')
         return dict(version=4,job=job,status=status,header=header,operators=operators,samples=samples)
-    def _model_stream(self,package,rice):
-        """(window address, words) of the image load: the Rice-coded stream (feature bit 1)
-        when rice is True, or 'auto' and it is shorter; otherwise the plain image."""
-        plain=(0x10000,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
-        if rice is False or rice is None:return plain
-        if not self.features()&2:
-            if rice is True:raise RuntimeError('hardware lacks the Rice model-load extension')
-            return plain
-        words,stats=rice_codec.encode_image(package.image,package.manifest['op_count'])
-        self.rice_stats=stats
-        if rice!=True and len(words)>=len(plain[1]):return plain
-        return 0x30000,words
+    def _model_stream(self, package, rice, transport_supports_rice):
+        image = package.image
+        stats = None
+        encode_ms = 0.0
+        if rice is not False and rice is not None:
+            if transport_supports_rice and self.features() & 2:
+                start = time.perf_counter()
+                words, stats = _encode_rice_image(image, package.manifest['op_count'])
+                encode_ms = (time.perf_counter() - start) * 1000
+                if rice is True or 4 * len(words) < len(image):
+                    return 0x30000, words, stats, encode_ms
+            elif rice is True:
+                raise RuntimeError('transport or hardware lacks the Rice model-load extension')
+        words = [int.from_bytes(image[o:o+4], 'little') for o in range(0, len(image), 4)]
+        return 0x10000, words, stats, encode_ms
+
     def load_model(self,package,rice='auto'):
+        """Load a model transactionally and return payload statistics for the successful load."""
+        if rice is not True and rice is not False and rice is not None and rice != 'auto':
+            raise ValueError("rice must be 'auto', True, False or None")
         m=package.manifest
         # All host checks happen before MODEL_BEGIN invalidates the old model.
         pipeline=getattr(self.transport,'supports_pipeline_rpc',False)
@@ -1164,30 +1178,29 @@ class Npu:
         if m['abi']!=ABI or m.get('rows')!=(caps[0x58]>>16) or m['cols']!=(caps[0x58]&65535):raise ValueError('ABI/array mismatch; recompile package')
         if len(package.image)!=m['model_bytes'] or len(package.image)%4 or len(package.image)>caps[0x54]:raise ValueError('model capacity/length')
         if not 0<m['op_count']<=caps[0x60] or (m['activation_peak']>caps[0x50] or any(t['base']+t['bytes']>caps[0x50]-len(package.image) for t in m['tensors'].values())):raise ValueError('program/activation capacity')
+        image_addr_supported = getattr(self.transport, 'supports_image_addr', False)
+        addr, words, stats, encode_ms = self._model_stream(package, rice, not pipeline or image_addr_supported)
+        pairs=list(zip(range(0x10,0x28,4),(m[k] for k in ('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes'))))
+        pairs.append((0x64,int(m['input_dtype']=='i32')))
+        if m.get('scratch_base',0):pairs.append((0x78,m['scratch_base']))
+        self.__dict__.pop('manifest', None)
+        self.__dict__.pop('rice_stats', None)
         if pipeline:
-            pairs=list(zip(range(0x10,0x28,4),(m[k] for k in ('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes'))))
-            pairs.append((0x64,int(m['input_dtype']=='i32')))
-            if m.get('scratch_base',0):pairs.append((0x78,m['scratch_base']))
-            try:
-                if getattr(self.transport,'supports_image_addr',False):
-                    addr,words=self._model_stream(package,rice)
-                    self.transport.pipeline_load_model(pairs,words,image_addr=addr)
-                else:
-                    _,words=self._model_stream(package,False)
-                    self.transport.pipeline_load_model(pairs,words)
-            except Exception:
-                self.__dict__.pop('manifest',None)
-                raise
-            self.manifest=dict(m)
-            return
-        self.command(Op.MODEL_BEGIN)
-        for reg,key in zip(range(0x10,0x28,4),('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes')):
-            self.write(reg,m[key])
-        self.write(0x64,int(m['input_dtype']=='i32'))
-        if m.get('scratch_base',0):self.write(0x78,m['scratch_base'])
-        self.write_block(*self._model_stream(package,rice))
-        self.command(Op.MODEL_COMMIT)
+            if image_addr_supported:
+                self.transport.pipeline_load_model(pairs,words,image_addr=addr)
+            else:
+                self.transport.pipeline_load_model(pairs,words)
+        else:
+            self.command(Op.MODEL_BEGIN)
+            for reg, value in pairs:
+                self.write(reg, value)
+            self.write_block(addr, words)
+            self.command(Op.MODEL_COMMIT)
         self.manifest=dict(m)
+        if stats is not None:
+            self.rice_stats = {**stats, 'modes': list(stats['modes'])}
+        return dict(image_bytes=len(package.image), payload_bytes=4 * len(words),
+                    rice_used=addr == 0x30000, rice_encode_ms=encode_ms)
     def infer_values(self,values,timeout=10):
         if not hasattr(self,'manifest'):raise RuntimeError('load a model before typed inference')
         m=self.manifest;values=list(values)
