@@ -1,0 +1,2379 @@
+{
+  "backend": "vc707_pcie",
+  "payload_transport": "xdma",
+  "device": "/dev/xdma0_user",
+  "plan": "/data0/workspace_zgy/Chipdesign/resnet20-public-int4/tiled_plan",
+  "samples": "/data0/workspace_zgy/Chipdesign/resnet20-public-int4/test_samples_10.npz",
+  "frames": [
+    {
+      "sample": 0,
+      "label": 3,
+      "prediction": 3,
+      "output": [
+        -125,
+        -129,
+        77,
+        373,
+        -9,
+        34,
+        -59,
+        -37,
+        -92,
+        -124
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.471396999861099,
+      "wall_ms": 234.76461900000345,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.50034,
+          "tiles": 1,
+          "tile_wall_ms": 5.735992,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.435948,
+          "tiles": 2,
+          "tile_wall_ms": 12.836914,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.450213,
+          "tiles": 2,
+          "tile_wall_ms": 12.371949,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.456689,
+          "tiles": 2,
+          "tile_wall_ms": 12.962017,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.455315,
+          "tiles": 2,
+          "tile_wall_ms": 12.367246999999999,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.455569,
+          "tiles": 2,
+          "tile_wall_ms": 12.800186,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.51556,
+          "tiles": 2,
+          "tile_wall_ms": 12.5105,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.49299,
+          "tiles": 1,
+          "tile_wall_ms": 8.334994,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.581437,
+          "tiles": 1,
+          "tile_wall_ms": 8.557643,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.782327,
+          "tiles": 1,
+          "tile_wall_ms": 5.742064,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.784928,
+          "tiles": 1,
+          "tile_wall_ms": 5.931233,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.807653,
+          "tiles": 1,
+          "tile_wall_ms": 5.442345,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.794481,
+          "tiles": 1,
+          "tile_wall_ms": 5.906784,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.782836,
+          "tiles": 1,
+          "tile_wall_ms": 5.651388,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.535619,
+          "tiles": 1,
+          "tile_wall_ms": 4.964207,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.575407,
+          "tiles": 2,
+          "tile_wall_ms": 10.507173,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.559735,
+          "tiles": 3,
+          "tile_wall_ms": 12.152315,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.560916,
+          "tiles": 3,
+          "tile_wall_ms": 12.19999,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.5735770000000002,
+          "tiles": 3,
+          "tile_wall_ms": 12.038058000000001,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.569013,
+          "tiles": 3,
+          "tile_wall_ms": 12.190230999999999,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.525972,
+          "tiles": 3,
+          "tile_wall_ms": 12.001471000000002,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.517542,
+          "tiles": 1,
+          "tile_wall_ms": 3.138772,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 4.765225
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.25488
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.576439
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.618951
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.748826
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.291533
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.362526
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.293898
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.594487
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.574221
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 5.428632
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 3.395626
+        }
+      }
+    },
+    {
+      "sample": 1,
+      "label": 8,
+      "prediction": 8,
+      "output": [
+        30,
+        77,
+        -87,
+        -64,
+        -95,
+        -75,
+        -42,
+        -129,
+        388,
+        -73
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 5.217356000002837,
+      "wall_ms": 250.48889800001461,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.511246,
+          "tiles": 1,
+          "tile_wall_ms": 5.844977,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.530519,
+          "tiles": 2,
+          "tile_wall_ms": 13.032103,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.528355,
+          "tiles": 2,
+          "tile_wall_ms": 12.619266,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.531896,
+          "tiles": 2,
+          "tile_wall_ms": 13.119415,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.528286,
+          "tiles": 2,
+          "tile_wall_ms": 12.461591,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.527648,
+          "tiles": 2,
+          "tile_wall_ms": 13.105445,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.4698,
+          "tiles": 2,
+          "tile_wall_ms": 12.377699,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.503582,
+          "tiles": 1,
+          "tile_wall_ms": 8.350612,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.579951,
+          "tiles": 1,
+          "tile_wall_ms": 8.351099,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.736576,
+          "tiles": 1,
+          "tile_wall_ms": 5.48441,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.72126,
+          "tiles": 1,
+          "tile_wall_ms": 5.953361,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.781994,
+          "tiles": 1,
+          "tile_wall_ms": 5.354803,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.727959,
+          "tiles": 1,
+          "tile_wall_ms": 5.662655,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.763703,
+          "tiles": 1,
+          "tile_wall_ms": 9.586391,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.970713,
+          "tiles": 1,
+          "tile_wall_ms": 10.237133,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 2.181115,
+          "tiles": 2,
+          "tile_wall_ms": 14.642002,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.62489,
+          "tiles": 3,
+          "tile_wall_ms": 13.04324,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.5739850000000004,
+          "tiles": 3,
+          "tile_wall_ms": 12.202113999999998,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.508641,
+          "tiles": 3,
+          "tile_wall_ms": 11.887098,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.526113,
+          "tiles": 3,
+          "tile_wall_ms": 12.149027,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.522996,
+          "tiles": 3,
+          "tile_wall_ms": 11.736080000000001,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.456358,
+          "tiles": 1,
+          "tile_wall_ms": 3.000527,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 5.396922
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.269606
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.668219
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.687476
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.790156
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.307502
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.397903
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.315053
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.650922
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.605636
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 5.688344
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 3.505044
+        }
+      }
+    },
+    {
+      "sample": 2,
+      "label": 8,
+      "prediction": 1,
+      "output": [
+        -40,
+        101,
+        63,
+        -97,
+        -9,
+        -32,
+        -29,
+        -47,
+        101,
+        -38
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.600658000100566,
+      "wall_ms": 231.02398399998947,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.467647,
+          "tiles": 1,
+          "tile_wall_ms": 5.864935,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.532393,
+          "tiles": 2,
+          "tile_wall_ms": 12.913266,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.430672,
+          "tiles": 2,
+          "tile_wall_ms": 12.16892,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.483768,
+          "tiles": 2,
+          "tile_wall_ms": 12.667307999999998,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.461599,
+          "tiles": 2,
+          "tile_wall_ms": 12.402833999999999,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.484366,
+          "tiles": 2,
+          "tile_wall_ms": 12.811256,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.528412,
+          "tiles": 2,
+          "tile_wall_ms": 12.218418,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.44647,
+          "tiles": 1,
+          "tile_wall_ms": 8.252722,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.577657,
+          "tiles": 1,
+          "tile_wall_ms": 8.535279,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.737247,
+          "tiles": 1,
+          "tile_wall_ms": 5.638067,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.738372,
+          "tiles": 1,
+          "tile_wall_ms": 5.835328,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.735548,
+          "tiles": 1,
+          "tile_wall_ms": 5.389916,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.774352,
+          "tiles": 1,
+          "tile_wall_ms": 5.814677,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.736651,
+          "tiles": 1,
+          "tile_wall_ms": 5.571201,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.486865,
+          "tiles": 1,
+          "tile_wall_ms": 4.970395,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.472871,
+          "tiles": 2,
+          "tile_wall_ms": 10.271984,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.426227,
+          "tiles": 3,
+          "tile_wall_ms": 11.583372,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.4245099999999997,
+          "tiles": 3,
+          "tile_wall_ms": 11.910098,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.424283,
+          "tiles": 3,
+          "tile_wall_ms": 11.619288,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.5312159999999997,
+          "tiles": 3,
+          "tile_wall_ms": 12.106938999999999,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.425703,
+          "tiles": 3,
+          "tile_wall_ms": 11.764792,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.468988,
+          "tiles": 1,
+          "tile_wall_ms": 3.067032,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 4.972283
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.250087
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.526572
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.329008
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.719398
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.280484
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.345718
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.294545
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.587443
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.441729
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 3.97039
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 2.645404
+        }
+      }
+    },
+    {
+      "sample": 3,
+      "label": 0,
+      "prediction": 8,
+      "output": [
+        90,
+        -32,
+        -17,
+        -43,
+        -97,
+        -88,
+        -87,
+        -103,
+        243,
+        54
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 5.4284620001681105,
+      "wall_ms": 245.84462200002122,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.494043,
+          "tiles": 1,
+          "tile_wall_ms": 5.849038,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.527686,
+          "tiles": 2,
+          "tile_wall_ms": 12.975864999999999,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.48265,
+          "tiles": 2,
+          "tile_wall_ms": 12.264636,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.483756,
+          "tiles": 2,
+          "tile_wall_ms": 12.766268,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.483307,
+          "tiles": 2,
+          "tile_wall_ms": 12.449508999999999,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.507268,
+          "tiles": 2,
+          "tile_wall_ms": 12.948635,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.527967,
+          "tiles": 2,
+          "tile_wall_ms": 12.209444,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.4485,
+          "tiles": 1,
+          "tile_wall_ms": 8.246618,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.534564,
+          "tiles": 1,
+          "tile_wall_ms": 8.458305,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.735852,
+          "tiles": 1,
+          "tile_wall_ms": 5.647946,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.741322,
+          "tiles": 1,
+          "tile_wall_ms": 5.841823,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.741139,
+          "tiles": 1,
+          "tile_wall_ms": 5.561935,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.740157,
+          "tiles": 1,
+          "tile_wall_ms": 5.928316,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.73576,
+          "tiles": 1,
+          "tile_wall_ms": 5.546535,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.48678,
+          "tiles": 1,
+          "tile_wall_ms": 5.08715,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.527562,
+          "tiles": 2,
+          "tile_wall_ms": 10.288781,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.3547339999999997,
+          "tiles": 3,
+          "tile_wall_ms": 11.782332,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 4.905722,
+          "tiles": 3,
+          "tile_wall_ms": 20.608219,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.942248,
+          "tiles": 3,
+          "tile_wall_ms": 13.310541,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.502803,
+          "tiles": 3,
+          "tile_wall_ms": 12.006908,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.429595,
+          "tiles": 3,
+          "tile_wall_ms": 11.503073,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.467787,
+          "tiles": 1,
+          "tile_wall_ms": 3.05919,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 5.485268
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.287203
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.762866
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.611849
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.689902
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.303989
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.344224
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.297588
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.660477
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.46683
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 3.953173
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 2.614253
+        }
+      }
+    },
+    {
+      "sample": 4,
+      "label": 6,
+      "prediction": 6,
+      "output": [
+        -89,
+        -55,
+        -6,
+        -23,
+        14,
+        -46,
+        287,
+        -100,
+        -35,
+        -43
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.812814999894499,
+      "wall_ms": 272.50078000000144,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.497891,
+          "tiles": 1,
+          "tile_wall_ms": 5.888394,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.529426,
+          "tiles": 2,
+          "tile_wall_ms": 24.561417,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.688893,
+          "tiles": 2,
+          "tile_wall_ms": 16.911333,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.53893,
+          "tiles": 2,
+          "tile_wall_ms": 18.452401,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.815173,
+          "tiles": 2,
+          "tile_wall_ms": 16.915329,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.446478,
+          "tiles": 2,
+          "tile_wall_ms": 12.631003,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.438525,
+          "tiles": 2,
+          "tile_wall_ms": 12.10349,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.408064,
+          "tiles": 1,
+          "tile_wall_ms": 8.214398,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.494156,
+          "tiles": 1,
+          "tile_wall_ms": 8.535079,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.698277,
+          "tiles": 1,
+          "tile_wall_ms": 5.563265,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.770782,
+          "tiles": 1,
+          "tile_wall_ms": 5.969458,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.74836,
+          "tiles": 1,
+          "tile_wall_ms": 5.728452,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.751004,
+          "tiles": 1,
+          "tile_wall_ms": 6.029517,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.743243,
+          "tiles": 1,
+          "tile_wall_ms": 5.686765,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.496047,
+          "tiles": 1,
+          "tile_wall_ms": 5.076697,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.466106,
+          "tiles": 2,
+          "tile_wall_ms": 10.268123,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 4.211985,
+          "tiles": 3,
+          "tile_wall_ms": 19.852122,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 3.2297130000000003,
+          "tiles": 3,
+          "tile_wall_ms": 15.341453999999999,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.7216750000000003,
+          "tiles": 3,
+          "tile_wall_ms": 11.716494,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.318804,
+          "tiles": 3,
+          "tile_wall_ms": 11.271752,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.389688,
+          "tiles": 3,
+          "tile_wall_ms": 11.788353,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.472194,
+          "tiles": 1,
+          "tile_wall_ms": 3.057675,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 5.918456
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.298363
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.86908
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.620608
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.535963
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.322799
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.369788
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.305133
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.725606
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.580121
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 3.692289
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 2.382229
+        }
+      }
+    },
+    {
+      "sample": 5,
+      "label": 6,
+      "prediction": 6,
+      "output": [
+        -91,
+        -99,
+        -9,
+        34,
+        9,
+        4,
+        264,
+        -39,
+        -101,
+        -73
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.646701000098119,
+      "wall_ms": 234.32614499998294,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.502153,
+          "tiles": 1,
+          "tile_wall_ms": 5.934777,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.52906,
+          "tiles": 2,
+          "tile_wall_ms": 12.684895000000001,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.480857,
+          "tiles": 2,
+          "tile_wall_ms": 12.407722,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.485364,
+          "tiles": 2,
+          "tile_wall_ms": 13.027899999999999,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.483313,
+          "tiles": 2,
+          "tile_wall_ms": 12.441443,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.484467,
+          "tiles": 2,
+          "tile_wall_ms": 13.094335000000001,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.527259,
+          "tiles": 2,
+          "tile_wall_ms": 12.399877,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.492975,
+          "tiles": 1,
+          "tile_wall_ms": 8.293784,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.579342,
+          "tiles": 1,
+          "tile_wall_ms": 8.552329,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.780386,
+          "tiles": 1,
+          "tile_wall_ms": 5.754596,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.785158,
+          "tiles": 1,
+          "tile_wall_ms": 5.938779,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.732742,
+          "tiles": 1,
+          "tile_wall_ms": 5.660442,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.781927,
+          "tiles": 1,
+          "tile_wall_ms": 5.876291,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.740343,
+          "tiles": 1,
+          "tile_wall_ms": 5.57372,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.491972,
+          "tiles": 1,
+          "tile_wall_ms": 5.032622,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.4876239999999998,
+          "tiles": 2,
+          "tile_wall_ms": 10.119164,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.4279400000000004,
+          "tiles": 3,
+          "tile_wall_ms": 11.864308,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.5735069999999998,
+          "tiles": 3,
+          "tile_wall_ms": 12.164189,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.498795,
+          "tiles": 3,
+          "tile_wall_ms": 11.728919999999999,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.5711399999999998,
+          "tiles": 3,
+          "tile_wall_ms": 12.195275,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.5720639999999997,
+          "tiles": 3,
+          "tile_wall_ms": 11.991149,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.512823,
+          "tiles": 1,
+          "tile_wall_ms": 3.169016,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 4.972554
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.253815
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.534036
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.522072
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.74075
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.285121
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.335837
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.28324
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.59872
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.480123
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 4.833406
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 3.08137
+        }
+      }
+    },
+    {
+      "sample": 6,
+      "label": 1,
+      "prediction": 9,
+      "output": [
+        0,
+        63,
+        -45,
+        63,
+        -92,
+        -79,
+        -94,
+        16,
+        -7,
+        119
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.730944999920439,
+      "wall_ms": 246.806265999993,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.513023,
+          "tiles": 1,
+          "tile_wall_ms": 5.887846,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.529486,
+          "tiles": 2,
+          "tile_wall_ms": 13.044841,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.484621,
+          "tiles": 2,
+          "tile_wall_ms": 12.363095999999999,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.484472,
+          "tiles": 2,
+          "tile_wall_ms": 12.984928,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.487047,
+          "tiles": 2,
+          "tile_wall_ms": 12.460647000000002,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.484941,
+          "tiles": 2,
+          "tile_wall_ms": 12.926509,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.483289,
+          "tiles": 2,
+          "tile_wall_ms": 12.395481,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.4112,
+          "tiles": 1,
+          "tile_wall_ms": 8.341193,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.575273,
+          "tiles": 1,
+          "tile_wall_ms": 8.46856,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.740087,
+          "tiles": 1,
+          "tile_wall_ms": 5.668953,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.743642,
+          "tiles": 1,
+          "tile_wall_ms": 5.843068,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.742606,
+          "tiles": 1,
+          "tile_wall_ms": 5.582477,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.744649,
+          "tiles": 1,
+          "tile_wall_ms": 5.836364,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.742256,
+          "tiles": 1,
+          "tile_wall_ms": 5.567336,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.486289,
+          "tiles": 1,
+          "tile_wall_ms": 5.015797,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.490444,
+          "tiles": 2,
+          "tile_wall_ms": 10.318628,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.393264,
+          "tiles": 3,
+          "tile_wall_ms": 11.198148999999999,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.345484,
+          "tiles": 3,
+          "tile_wall_ms": 11.4817,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.422849,
+          "tiles": 3,
+          "tile_wall_ms": 11.674835,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.4868319999999997,
+          "tiles": 3,
+          "tile_wall_ms": 13.109580000000001,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 5.567171999999999,
+          "tiles": 3,
+          "tile_wall_ms": 22.035207,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.554505,
+          "tiles": 1,
+          "tile_wall_ms": 3.703562,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 5.544478
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.291408
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.784897
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.469854
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.620792
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.301353
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.344745
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.29739
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.631966
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.461965
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 4.00991
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 2.576856
+        }
+      }
+    },
+    {
+      "sample": 7,
+      "label": 6,
+      "prediction": 6,
+      "output": [
+        -101,
+        -112,
+        47,
+        -6,
+        147,
+        -40,
+        205,
+        -50,
+        -100,
+        -85
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 5.597363999953586,
+      "wall_ms": 281.4088840000011,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.563651,
+          "tiles": 1,
+          "tile_wall_ms": 6.953994,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.585582,
+          "tiles": 2,
+          "tile_wall_ms": 25.023606,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.648268,
+          "tiles": 2,
+          "tile_wall_ms": 16.735383,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.573708,
+          "tiles": 2,
+          "tile_wall_ms": 13.934342000000001,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.482352,
+          "tiles": 2,
+          "tile_wall_ms": 12.237245999999999,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.48292,
+          "tiles": 2,
+          "tile_wall_ms": 12.658252000000001,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.482707,
+          "tiles": 2,
+          "tile_wall_ms": 12.319934,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.44772,
+          "tiles": 1,
+          "tile_wall_ms": 8.192819,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.541676,
+          "tiles": 1,
+          "tile_wall_ms": 8.4371,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.736352,
+          "tiles": 1,
+          "tile_wall_ms": 9.665405,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.501424,
+          "tiles": 1,
+          "tile_wall_ms": 11.824329,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.027033,
+          "tiles": 1,
+          "tile_wall_ms": 8.250429,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.886343,
+          "tiles": 1,
+          "tile_wall_ms": 7.0774,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.80005,
+          "tiles": 1,
+          "tile_wall_ms": 5.958926,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.476516,
+          "tiles": 1,
+          "tile_wall_ms": 4.964751,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 2.513601,
+          "tiles": 2,
+          "tile_wall_ms": 17.653496,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 3.369394,
+          "tiles": 3,
+          "tile_wall_ms": 15.576616,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.736943,
+          "tiles": 3,
+          "tile_wall_ms": 12.926862,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.4766779999999997,
+          "tiles": 3,
+          "tile_wall_ms": 11.665408,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.4907,
+          "tiles": 3,
+          "tile_wall_ms": 12.053993,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.46048,
+          "tiles": 3,
+          "tile_wall_ms": 11.611629,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.470153,
+          "tiles": 1,
+          "tile_wall_ms": 3.067905,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 6.13128
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.306347
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.905245
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.629392
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.84535
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.327747
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.373819
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.321212
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.801049
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.572012
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 4.480461
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 2.790098
+        }
+      }
+    },
+    {
+      "sample": 8,
+      "label": 3,
+      "prediction": 3,
+      "output": [
+        -109,
+        -151,
+        34,
+        331,
+        159,
+        -26,
+        -62,
+        -60,
+        -91,
+        -125
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.52044100012472,
+      "wall_ms": 230.86871800001063,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.495809,
+          "tiles": 1,
+          "tile_wall_ms": 5.861346,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.529548,
+          "tiles": 2,
+          "tile_wall_ms": 12.678751,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.4871,
+          "tiles": 2,
+          "tile_wall_ms": 12.149131,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.48731,
+          "tiles": 2,
+          "tile_wall_ms": 12.787453,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.479575,
+          "tiles": 2,
+          "tile_wall_ms": 12.426654,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.493037,
+          "tiles": 2,
+          "tile_wall_ms": 12.926808000000001,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.480356,
+          "tiles": 2,
+          "tile_wall_ms": 12.383166,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.493344,
+          "tiles": 1,
+          "tile_wall_ms": 8.234531,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.537941,
+          "tiles": 1,
+          "tile_wall_ms": 8.444707,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.735509,
+          "tiles": 1,
+          "tile_wall_ms": 5.655602,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.738184,
+          "tiles": 1,
+          "tile_wall_ms": 5.622529,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.712742,
+          "tiles": 1,
+          "tile_wall_ms": 5.34982,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.717311,
+          "tiles": 1,
+          "tile_wall_ms": 5.84084,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.754547,
+          "tiles": 1,
+          "tile_wall_ms": 5.582981,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.487874,
+          "tiles": 1,
+          "tile_wall_ms": 5.01136,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.490847,
+          "tiles": 2,
+          "tile_wall_ms": 10.271253999999999,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.434049,
+          "tiles": 3,
+          "tile_wall_ms": 11.685523,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.448928,
+          "tiles": 3,
+          "tile_wall_ms": 11.952871,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.526761,
+          "tiles": 3,
+          "tile_wall_ms": 11.802588,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.434234,
+          "tiles": 3,
+          "tile_wall_ms": 11.70652,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.443143,
+          "tiles": 3,
+          "tile_wall_ms": 11.780327,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.467674,
+          "tiles": 1,
+          "tile_wall_ms": 3.072778,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 5.131315
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.252779
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.530525
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.310471
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.716408
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.285509
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.31533
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.277474
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.635718
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.404331
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 3.784853
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 2.530239
+        }
+      }
+    },
+    {
+      "sample": 9,
+      "label": 1,
+      "prediction": 1,
+      "output": [
+        -101,
+        129,
+        -60,
+        -26,
+        -83,
+        -68,
+        79,
+        -17,
+        -27,
+        110
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.855609999964372,
+      "wall_ms": 249.61498099997925,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.498432,
+          "tiles": 1,
+          "tile_wall_ms": 5.886188,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.481169,
+          "tiles": 2,
+          "tile_wall_ms": 17.247785,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.843311,
+          "tiles": 2,
+          "tile_wall_ms": 21.821368999999997,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.564137,
+          "tiles": 2,
+          "tile_wall_ms": 15.383438,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.493648,
+          "tiles": 2,
+          "tile_wall_ms": 12.464835,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 0.485049,
+          "tiles": 2,
+          "tile_wall_ms": 12.920116,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 0.485623,
+          "tiles": 2,
+          "tile_wall_ms": 12.423487999999999,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.447932,
+          "tiles": 1,
+          "tile_wall_ms": 8.032132,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.537782,
+          "tiles": 1,
+          "tile_wall_ms": 8.46729,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.742326,
+          "tiles": 1,
+          "tile_wall_ms": 5.665577,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.738697,
+          "tiles": 1,
+          "tile_wall_ms": 5.855106,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.738673,
+          "tiles": 1,
+          "tile_wall_ms": 5.573905,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.740674,
+          "tiles": 1,
+          "tile_wall_ms": 5.845134,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.747595,
+          "tiles": 1,
+          "tile_wall_ms": 5.367947,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 0.468692,
+          "tiles": 1,
+          "tile_wall_ms": 4.897848,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 1.480003,
+          "tiles": 2,
+          "tile_wall_ms": 10.121421,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.553763,
+          "tiles": 3,
+          "tile_wall_ms": 12.037146,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.562497,
+          "tiles": 3,
+          "tile_wall_ms": 11.688763999999999,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.492005,
+          "tiles": 3,
+          "tile_wall_ms": 11.704501,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 2.579325,
+          "tiles": 3,
+          "tile_wall_ms": 12.184667999999999,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 2.636177,
+          "tiles": 3,
+          "tile_wall_ms": 11.905451,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 0.512827,
+          "tiles": 1,
+          "tile_wall_ms": 3.180113,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 471,
+          "wall_ms": 5.320257
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.262641
+        },
+        "WRITE": {
+          "count": 231,
+          "wall_ms": 1.657289
+        },
+        "BULK_WRITE": {
+          "count": 72,
+          "wall_ms": 12.600843
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.655691
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.292888
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.344092
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.294402
+        },
+        "BULK_READ": {
+          "count": 39,
+          "wall_ms": 4.675454
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.547093
+        }
+      },
+      "xdma_transfers": {
+        "h2c": {
+          "count": 72,
+          "bytes": 301712,
+          "wall_ms": 4.780608
+        },
+        "c2h": {
+          "count": 39,
+          "bytes": 100400,
+          "wall_ms": 3.13321
+        }
+      }
+    }
+  ]
+}
