@@ -252,12 +252,14 @@ module npu_protocol_checker;
    $fatal(1,"CHK activation read %h inside model image (base %h)",`CHK_CORE.a_addr,model_base);
   if(running && `CHK_CORE.w_valid && `CHK_CORE.w_ready && {1'b0,`CHK_CORE.w_addr}>=model_base)
    $fatal(1,"CHK activation write %h inside model image (base %h)",`CHK_CORE.w_addr,model_base);
-  // --- validation provenance scratch: whole words below 4*(op_count+1) bytes ---
+  // --- validation provenance scratch: whole words in [scratch_base, +4*(op_count+1)) bytes ---
   if(`CHK_SUB.act_owner && !running && `CHK_CORE.a_valid && `CHK_CORE.a_ready &&
-     (`CHK_CORE.a_addr[2:0]!=0 || `CHK_CORE.a_addr>=8*(`CHK_CORE.op_count+1)))
+     (`CHK_CORE.a_addr[2:0]!=0 || `CHK_CORE.a_addr<2*`CHK_CORE.scratch_base ||
+      `CHK_CORE.a_addr>=2*`CHK_CORE.scratch_base+8*(`CHK_CORE.op_count+1)))
    $fatal(1,"CHK validation read %h outside provenance scratch",`CHK_CORE.a_addr);
   if(`CHK_SUB.act_owner && !running && `CHK_CORE.w_valid && `CHK_CORE.w_ready &&
-     (`CHK_CORE.w_addr[2:0]!=0 || `CHK_CORE.w_mask!==8'hff || `CHK_CORE.w_addr>=8*(`CHK_CORE.op_count+1)))
+     (`CHK_CORE.w_addr[2:0]!=0 || `CHK_CORE.w_mask!==8'hff || `CHK_CORE.w_addr<2*`CHK_CORE.scratch_base ||
+      `CHK_CORE.w_addr>=2*`CHK_CORE.scratch_base+8*(`CHK_CORE.op_count+1)))
    $fatal(1,"CHK validation write %h/%h outside provenance scratch",`CHK_CORE.w_addr,`CHK_CORE.w_mask);
   if(`CHK_CORE.validation_done && !`CHK_SUB.act_idle)
    $fatal(1,"CHK validation published before provenance writes drained");

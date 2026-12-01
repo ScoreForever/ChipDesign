@@ -68,6 +68,9 @@ IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型
 | 0x5c / 0x60 | MAX_K / MAX_OPS |
 | 0x64 | 输入 dtype：0=INT4、1=INT32，模型装载时必须配置 |
 | 0x6c | 数值格式=0x0f200404：高到低四 byte 为 Q15 接口小数位数15（硬件保留 8 位有效位，见参数字）、raw位宽32、权重位宽4、激活位宽4 |
+| 0x78 | SCRATCH_BASE：MODEL_COMMIT 来源记录区起点（byte，4 对齐），记录区为 `[base, base+4*(op_count+1))`；与其他模型配置一起写，MODEL_BEGIN 复位为 0 |
+| 0x7c | HOST_SPAN：`{enable[31], bytes[30:16], offset[15:0]}`，INPUT 事务只写输入区 `[input_base+offset, +bytes)`；空闲且不在输入事务时可写，MODEL_BEGIN 复位为 0 |
+| 0x80 | 扩展特性位：bit0=驻留激活（SCRATCH_BASE、HOST_SPAN） |
 | 0x10000 + offset | 模型写窗口 |
 | 0x20000 + offset | 激活读/输入写窗口 |
 
@@ -101,6 +104,28 @@ ASIC综合默认关闭波形RAM，仿真/FPGA默认开启，构建时可显式�
 ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`，
 波形窗口迁至 `0x2000..0x5fff`，sample[127:120] 为完整 PC，原 opcode/quantized 位移除；
 算子类型与量化标志从摘要 descriptor 解码。配置 CSR 的 PC 位为 [11:4]，范围 0..127。
+
+## 驻留激活扩展（特性位 0x80 bit0）
+
+激活 SRAM 在 MODEL_BEGIN、MODEL_COMMIT、RESET 和推理之间都不清零。本扩展让一个程序直接使用前一个程序留在 SRAM 里的张量，
+不经主机回传。ABI 版本寄存器 0x00 仍为 0x00050000；两个新 CSR 为 0 时，所有行为与 ABI 5.0 完全相同。
+
+- **校验输入区**：`input_base/input_bytes`（0x18/0x1c）仍是来源校验的种子区间，可同时覆盖主机输入和多个驻留张量。
+  种子区间内的 4-bit 数据（或全部 INT32）都视为已初始化来源。
+- **来源记录区**：MODEL_COMMIT 把记录写到 `SCRATCH_BASE` 起的 `4*(op_count+1)` byte。要求 4 对齐且不超过
+  `16384-model_bytes`，否则后续模型数据写入报错 6、MODEL_COMMIT 报错 7。记录区不得覆盖任何还要用的驻留数据，
+  编译器自动选择（会避开输入、驻留张量和 reserved 区间）。
+- **主机写入范围**：HOST_SPAN 使能时，INPUT_BEGIN 检查 `offset` 4 对齐且 `offset+bytes<=input_bytes`（否则错误 8），
+  随后只接受该子区间的顺序写入，INPUT_COMMIT 按 `bytes` 判断完整性。`bytes=0` 时 INPUT_BEGIN/INPUT_COMMIT 只表示
+  "输入已驻留"。一次 START 前可以做多次 INPUT 事务，每次换一个 HOST_SPAN。
+- **主机读出**：任务完成后、ACK 前，可以从 `0x20000+offset` 读取任意激活区域（例如需要回传的中间张量）。
+- **模型区**：模型镜像仍占 `[16384-model_bytes,16384)`，驻留张量必须放在所有后续程序的模型区以下。
+
+主机：`Npu.features()`、`Npu.run_resident(writes, reads)`、`Npu.read_activation()`（`software/host/nocpu_jtag.py`）。
+编译器：`compile_model(..., placement=, persist=, reserved=, scratch_base=)` 与模型 JSON 的 `resident` 字段
+（`software/host/npu_program.py`）；ResNet 第 2 阶段驻留调度与按字节模拟 SRAM 的 mock 在 `software/compiler/resident.py`。
+验证：`hardware/npu/scripts/test_resident_activations.py`（RTL 原生/JTAG 链式驻留与 CSR 规则），
+`software/host/run_resident_resnet.py`（ResNet-20 逐位对比 golden，`--rtl` 在 RTL 上回放第 2 阶段驻留链）。
 
 ## 64-byte 物理执行描述符
 

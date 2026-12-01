@@ -184,7 +184,7 @@ def pair(value,name):
     return tuple(map(operator.index,v))
 
 def analyze(model):
-    unknown=set(model)-{'input','nodes','output','metadata'}
+    unknown=set(model)-{'input','nodes','output','metadata','resident'}
     if unknown:raise ValueError(f'unknown model fields: {sorted(unknown)}')
     inp=model['input']
     unknown=set(inp)-{'name','shape','dtype','layout','zero_point','batch'}
@@ -197,6 +197,12 @@ def analyze(model):
     dtype=model['input'].get('dtype','i4')
     if dtype not in ('i4','u4','i32'):raise ValueError('input dtype must be i4, u4 or i32')
     tensors={name:Tensor(shape,dtype)}
+    # Resident tensors: already in activation SRAM, left there by an earlier job.
+    for r in model.get('resident',[]):
+        if set(r)-{'name','shape','dtype'} or r['name'] in tensors:raise ValueError('invalid resident tensor declaration')
+        rshape=tuple(operator.index(v) for v in r['shape']);rdtype=r.get('dtype','i4')
+        if len(rshape)!=3 or min(rshape)<=0 or rdtype not in ('i4','u4','i32'):raise ValueError('resident tensor must be positive HWC i4/u4/i32')
+        tensors[r['name']]=Tensor(rshape,rdtype)
     nodes=[]
     for original in model['nodes']:
         n=dict(original);op=n['op'];src=n['input'];dst=n['output']
@@ -305,13 +311,18 @@ def analyze(model):
     if not nodes or output!=nodes[-1]['output']:raise ValueError('output must be final node')
     return tensors,nodes
 
-def reference(model,values):
-    """Execute logical nodes, without consulting fused descriptors or addresses."""
+def reference(model,values,resident=None):
+    """Execute logical nodes, without consulting fused descriptors or addresses.
+    resident: values of the model's resident tensors, by name."""
     tensors,nodes=analyze(model);values=[operator.index(v) for v in values]
     lo,hi={'i32':(-2**31,2**31),'i4':(-8,8),'u4':(0,16)}[tensors[model['input']['name']].dtype]
     if len(values)!=math.prod(tensors[model['input']['name']].shape) or any(v<lo or v>=hi for v in values):
         raise ValueError('input length/range mismatch')
     data={model['input']['name']:values,'__exit__':dict(taken=False,exit_id=0,pc=0,top1=0,margin=0)}
+    for r in model.get('resident',[]):
+        v=[operator.index(x) for x in (resident or {})[r['name']]]
+        if len(v)!=math.prod(tensors[r['name']].shape):raise ValueError(f"resident {r['name']} length mismatch")
+        data[r['name']]=v
     idx=0
     while idx<len(nodes):
         n=nodes[idx];op=n['op'];a=data[n['input']];t=tensors[n['input']];h,w,c=t.shape;out=[]
@@ -411,8 +422,15 @@ def skew_profitable(G,positions):
     return positions>16
 
 
-def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_ops=128,schedule='auto'):
+def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_ops=128,schedule='auto',
+                  placement=None,persist=(),reserved=(),scratch_base=None):
     """fuse: True, False, or an iterable of switches such as {'requant','relu','conv.maxpool'}.
+    Resident activations (hardware feature bit 0): placement pins tensors to byte offsets
+    (the input and every model['resident'] tensor must be pinned when either is used);
+    persist names tensors that must survive the whole program for later jobs; reserved lists
+    (base, bytes) ranges holding unrelated live data. The validated input span then covers the
+    input and all resident tensors; the host writes only the input part (manifest host_input).
+    scratch_base places the MODEL_COMMIT provenance scratch (auto when residency is used).
     A node with "fuse": false is never absorbed into a preceding operator.
     schedule: K-group schedule of unpooled Conv/FC layers: 'off' (tile-aligned),
     'on' (skewed wherever legal) or 'auto' (skewed where the cost rule predicts a gain)."""
@@ -519,9 +537,29 @@ def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_o
     while len(image)%4:image.append(0)
     if len(image)>model_bytes:raise ValueError(f'model needs {len(image)} bytes, capacity {model_bytes}')
     if tensors[model['input']['name']].size>act_bytes+model_bytes-len(image):raise ValueError('input exceeds usable shared SRAM capacity')
-    live={model['input']['name']:(0,tensors[model['input']['name']].size), '__model__':(act_bytes+model_bytes-len(image),len(image))}
-    allocation={k:v for k,v in live.items() if k!='__model__'};peak=align(tensors[model['input']['name']].size)
+    placement=dict(placement or {});persist=set(persist);reserved=[tuple(r) for r in reserved]
+    in_name=model['input']['name'];resident=[r['name'] for r in model.get('resident',[])]
+    resident_mode=bool(placement or persist or reserved or resident or scratch_base)
+    usable=act_bytes+model_bytes-len(image)
+    if resident_mode:
+        for name in [in_name]+resident:
+            if name not in placement:raise ValueError(f'resident mode: {name} must be pinned in placement')
+        for name,base in placement.items():
+            if name not in tensors:raise ValueError(f'placement of unknown tensor {name}')
+            if base%4 or base<0 or base+tensors[name].size>usable:raise ValueError(f'placement of {name} at {base} is unaligned or outside usable SRAM [0,{usable})')
+        seed_wide={tensors[n].dtype=='i32' for n in [in_name]+resident}
+        if len(seed_wide)!=1:raise ValueError('input and resident tensors must all be INT4/u4 or all INT32')
+    def overlaps(a,b):return a[0]<b[0]+b[1] and b[0]<a[0]+a[1]
+    live={in_name:(placement.get(in_name,0),tensors[in_name].size), '__model__':(usable,len(image))}
+    for name in resident:live[name]=(placement[name],tensors[name].size)
+    for i,r in enumerate(reserved):live[f'__reserved{i}__']=r
+    fixed=[(k,v) for k,v in live.items()]
+    for i,(k,a) in enumerate(fixed):
+        for k2,b in fixed[i+1:]:
+            if overlaps(a,b):raise ValueError(f'{k} and {k2} overlap')
+    allocation={k:v for k,v in live.items() if not k.startswith('__')};peak=max(align(b+n) for b,n in allocation.values())
     last_use={name:-1 for name in tensors}
+    for name in persist:last_use[name]=len(groups)
     for idx,g in enumerate(groups):
         for name in g[0]['inputs']:last_use[name]=idx
         if g[0]['op']=='Exit' and g[0]['target_pc'] is None:
@@ -531,6 +569,14 @@ def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_o
         for base,length in sorted(live.values()):
             if at+size<=base:break
             at=align(max(at,base+length))
+        if name in persist:last_use[name]=len(groups)
+        if name in placement:
+            at=placement[name]
+            # exact in-place elementwise write onto an operand that dies here is legal
+            inplace={o for o in g[0]['inputs'] if g[0]['op'] in ('Add','ReLU') and last_use[o]==idx and
+                     o not in persist and allocation.get(o)==(at,size)}
+            clash=[k for k,v in live.items() if overlaps((at,size),v) and k not in inplace]
+            if clash:raise ValueError(f'pinned {name} at [{at},{at+size}) overlaps live {clash}')
         # Exact in-place elementwise operations: ReLU, and Add onto an operand
         # of the same byte size whose last use is this Add.
         if g[0]['op']=='Exit':
@@ -538,13 +584,15 @@ def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_o
             for old in list(live):
                 if old not in ('__model__',) and last_use.get(old,-1)<=idx:del live[old]
             continue
-        if g[0]['op']=='ReLU' and last_use[g[0]['input']]==idx:
+        if name in placement:pass
+        elif g[0]['op']=='ReLU' and last_use[g[0]['input']]==idx and g[0]['input'] not in persist:
             at=allocation[g[0]['input']][0]
         elif g[0]['op']=='Add':
             for operand in g[0]['inputs']:
-                if last_use[operand]==idx and tensors[operand].size==size and operand!=model['input']['name']:
+                if last_use[operand]==idx and tensors[operand].size==size and operand not in persist and \
+                   (operand!=in_name or resident_mode):
                     at=allocation[operand][0];break
-        if at+size>act_bytes+model_bytes-len(image):raise ValueError(f'activation capacity exceeded: {name} needs [{at},{at+size}), usable {act_bytes+model_bytes-len(image)} bytes after model reservation; consider fusion or a smaller live tensor set')
+        if at+size>usable:raise ValueError(f'activation capacity exceeded: {name} needs [{at},{at+size}), usable {act_bytes+model_bytes-len(image)} bytes after model reservation; consider fusion or a smaller live tensor set')
         allocation[name]=(at,size);live[name]=(at,size);peak=max(peak,at+size)
         for old in list(live):
             if old not in (name,'__model__') and last_use.get(old,-1)<=idx:del live[old]
@@ -560,15 +608,35 @@ def compile_model(model,*,fuse=True,cols=8,act_bytes=8192,model_bytes=8192,max_o
             words[2]=allocation[g[-1]['output']][0]
         if g[0]['op']=='Add':words[11]=allocation[g[0]['input2']][0]
     for i,words in enumerate(records):struct.pack_into('<16I',image,i*64,*words)
+    seed=[in_name]+resident
+    span_base=min(allocation[n][0] for n in seed) if resident_mode else 0
+    span_end=max(allocation[n][0]+allocation[n][1] for n in seed) if resident_mode else tensors[in_name].size
+    if resident_mode and scratch_base is None:
+        # Avoid everything that may hold data before validation: the input (it may
+        # itself be resident, written by an earlier job), resident tensors and reserved ranges.
+        need=4*(len(groups)+1);keep=sorted([allocation[n] for n in seed]+reserved);at=0
+        for base,length in keep:
+            if at+need<=base:break
+            at=align(max(at,base+length))
+        if at+need>usable:raise ValueError('no free activation range for the provenance scratch')
+        scratch_base=at
+    scratch_base=scratch_base or 0
+    if scratch_base%4 or scratch_base+4*(len(groups)+1)>usable:raise ValueError('scratch_base unaligned or outside usable SRAM')
+    if resident_mode and any(overlaps((scratch_base,4*(len(groups)+1)),allocation[n]) for n in seed) or \
+       any(overlaps((scratch_base,4*(len(groups)+1)),r) for r in reserved):
+        raise ValueError('provenance scratch would overwrite resident data')
     manifest=dict(rows=8,activation_bank_bytes=act_bytes,shared_model_tail=True,abi=ABI,numeric_format=NUMERIC_FORMAT,packing='low_nibble_first',cols=cols,model_bytes=len(image),op_count=len(groups),
                   input_elements=math.prod(tensors[model['input']['name']].shape),
-                  input_base=0,input_bytes=tensors[model['input']['name']].size,input_dtype=tensors[model['input']['name']].dtype,
+                  input_base=span_base,input_bytes=span_end-span_base,input_dtype=tensors[model['input']['name']].dtype,
                   output_base=allocation[out_name][0],output_bytes=tensors[out_name].size,
                   output_elements=math.prod(tensors[out_name].shape),
                   output_dtype=tensors[out_name].dtype,output_shape=tensors[out_name].shape,
                   activation_peak=peak,groups=[[n['op'] for n in g] for g in groups],
                   tensors={name:dict(base=base,bytes=size,shape=tensors[name].shape,dtype=tensors[name].dtype)
                            for name,(base,size) in allocation.items()},metadata=model.get('metadata',{}))
+    if resident_mode:
+        manifest.update(scratch_base=scratch_base,resident={n:allocation[n][0] for n in resident},
+                        host_input=dict(offset=allocation[in_name][0]-span_base,bytes=tensors[in_name].size))
     return Package(bytes(image),manifest)
 
 def from_tinycnn_npz(path):

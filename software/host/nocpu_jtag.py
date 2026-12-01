@@ -1154,6 +1154,7 @@ class Npu:
         if pipeline:
             pairs=list(zip(range(0x10,0x28,4),(m[k] for k in ('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes'))))
             pairs.append((0x64,int(m['input_dtype']=='i32')))
+            if m.get('scratch_base',0):pairs.append((0x78,m['scratch_base']))
             try:
                 self.transport.pipeline_load_model(pairs,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
             except Exception:
@@ -1165,6 +1166,7 @@ class Npu:
         for reg,key in zip(range(0x10,0x28,4),('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes')):
             self.write(reg,m[key])
         self.write(0x64,int(m['input_dtype']=='i32'))
+        if m.get('scratch_base',0):self.write(0x78,m['scratch_base'])
         self.write_block(0x10000,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
         self.command(Op.MODEL_COMMIT)
         self.manifest=dict(m)
@@ -1185,6 +1187,8 @@ class Npu:
             if not getattr(self.transport,'acked',False):  # the fast MPSSE path ACKs in its output batch
                 self.command(Op.ACK)
             return result
+        if getattr(self,'_host_span_set',False):
+            self.write(0x7c,0);self._host_span_set=False
         base=self.read(0x18);length=self.read(0x1c)
         if len(frame)!=length:raise ValueError(f'expected {length} input bytes')
         m=getattr(self,'manifest',None)
@@ -1204,6 +1208,46 @@ class Npu:
         result=b''.join(v.to_bytes(4,'little') for v in self.read_block(0x20000+base,(length+3)//4))[:length]
         self.command(Op.ACK)
         return result
+
+    # ---------------------------------------------------------------- resident activations
+    def features(self):
+        """Feature bits at 0x80 (bit0: resident activations);
+        0 on hardware without the register. Read once per Npu."""
+        if not hasattr(self,'_features'):
+            try:self._features=self.read(0x80)
+            except Exception:self._features=0
+        return self._features
+    def read_activation(self,base,length):
+        """Read bytes from activation SRAM while idle or holding an un-ACKed result."""
+        if length<=0:return b''
+        if base%4:raise ValueError('activation reads must be 4-byte aligned')
+        return b''.join(v.to_bytes(4,'little') for v in self.read_block(0x20000+base,(length+3)//4))[:length]
+    def run_resident(self,writes=(),reads=(),timeout=10):
+        """Run the loaded program on activations left in SRAM by earlier jobs.
+
+        writes: (byte offset inside the validated input span, payload) regions the host
+        supplies; every other byte of the span is used as already resident. An empty list
+        runs purely on resident data. reads: (activation base, length) regions returned
+        after completion (before ACK). Requires feature bit 0."""
+        if not self.features()&1:raise RuntimeError('hardware lacks the resident-activation extension')
+        regions=[(off,bytes(data)) for off,data in writes] or [(0,b'')]
+        for off,data in regions:
+            if off%4 or len(data)>=1<<15:raise ValueError('host region offset must be 4-aligned and < 32 KiB long')
+            self.write(0x7c,(1<<31)|(len(data)<<16)|off);self._host_span_set=True
+            self.command(Op.INPUT_BEGIN)
+            if data:self.write_block(0x20000+self.read(0x18)+off,[int.from_bytes(data[o:o+4].ljust(4,b'\0'),'little') for o in range(0,len(data),4)])
+            self.command(Op.INPUT_COMMIT)
+        self.command(Op.START)
+        deadline=time.monotonic()+timeout
+        while True:
+            s=self.read(4)
+            if s&64:raise RuntimeError(f'NPU fault {self.read(8)}, operator {self.read(0x34)}')
+            if s&8:break
+            if time.monotonic()>deadline:raise TimeoutError('inference still active; inspect status, do not automatically retry START')
+            time.sleep(0.001)
+        out=[self.read_activation(b,n) for b,n in reads]
+        self.command(Op.ACK)
+        return out
 
 def main():
     from npu_program import Package
