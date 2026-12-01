@@ -161,6 +161,8 @@ python3 hardware/npu/scripts/rtl2sim_verilator.py --reference build/rtl2sim_run 
 
 ## FPGA 实测 TODO（用户已明确延期）
 
+EGo1 上板配置和同一镜像的默认／优选 DSE 对照包已冻结。相同源码的 50 MHz 镜像已通过 Vivado 布线后验收。详见 [配置、模型包和 RTL 参考](validation/rtl2sim_fpga_freeze_20261130/README.md)。
+
 2026-11-30 用户要求“先不做 FPGA 实测，标为 todo”。本轮不再连接或操作板卡；后续需提供可访问的板卡入口，确认同源 bitstream，执行默认/优选编译包的数值与周期 A/B，并归档硬件时钟和版本。RTL、综合或历史 FPGA 结果均不能代替该 TODO。
 
 ## 冻结后生成的隐藏子图验收
