@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source_commit": "169846fb7d20000cc68b5880fb8172b792337f4f",
+  "target": {
+    "board": "EGo1",
+    "part": "xc7a35tcsg324-1",
+    "system_clock_requested_mhz": 57.143,
+    "array_rows": 8,
+    "array_cols": 8,
+    "tile": 16,
+    "memory": "CHIPDESIGN_FPGA_MEM",
+    "trace": false
+  },
+  "host": {
+    "entrypoint": "software/host/nocpu_jtag.py",
+    "backend": "mpsse",
+    "ftdi_url": "ftdi://ftdi:232h/1",
+    "tck_khz": 1000,
+    "fast": false,
+    "rice": false,
+    "package_abi": "0x00050000"
+  },
+  "comparison": {
+    "same_bitstream": true,
+    "case": "residual_add",
+    "fixture_seed": 7,
+    "dse_budget": 24,
+    "default_id": "c000",
+    "selected_id": "c008",
+    "input_bytes": 80,
+    "output_bytes": 640
+  },
+  "status": {
+    "config": "frozen",
+    "rtl": "pass",
+    "vivado": "pending",
+    "bitstream_sha256": null,
+    "board": "TODO"
+  },
+  "source_sha256": {
+    "hardware/fpga/scripts/build_ego1.tcl": "e4e582c38ac96f157718053722a38cbe60030a247904e3b98ffedccb6b74d0c0",
+    "hardware/soc/sim/filelists/chipdesign_nocpu.f": "fb156c76054bba81d5f11f2fb71ec4d198d145a843ca9903e224b3ab582850ab",
+    "software/host/nocpu_jtag.py": "551941fe7937cf622f4fab7d428d3078ac94c094b3ea86faba37adedc5d495c4",
+    "software/host/npu_program.py": "55d0dc4c22b7e97279536dec63fd72b56918e606d8afd6e26aeff4318d2cbf66",
+    "software/host/npu_dse.py": "c456969c4ff6e05300c0a0421b7f9f4085bf1d5fd82919bc84e3d442a9aabe3c",
+    "hardware/npu/scripts/run_program_regression.py": "64956e46af5918cc596379177659ba710474c2977d4e867c237872b2197bb55e"
+  },
+  "artifact_sha256": {
+    "default/manifest.json": "05ec5c3a2f5f8b476f30f815696f419c84bb2db8efb80f9653cc94c3edb800ca",
+    "default/model.bin": "f8e49d71c746b78f07a5970eadb1bd39420b085a8c6e9015bb08f01831a9d574",
+    "dse_report.json": "502d71a579e447e5f2c492385a4fcda36d78697e425cc89c7833b88c453bfb20",
+    "frame.json": "03c7e7c6fead65f64b77e8e5a0e1ed296c5c07a7cbb1fb086c68d6e596fc636d",
+    "golden.bin": "8c00ea194eaddfdff98100695aa3c3ecacd8b9fc13caa165cf8f2dce5e4389df",
+    "input.bin": "23047c9ccf021ed4adac08f96a1f4e44141cf6fe909142c85da170cb837fca21",
+    "model.json": "370dd68c0af4a5172821f9fe47b7cb971cfb60d5e43fd54d328162a884d0004b",
+    "rtl_reference.json": "e058fbf2cad8f9a3105ab745c054d80003edfeb60168ec038a5677ad2d3772c9",
+    "selected/manifest.json": "d4bd102345a22de2e2cf881e2ce8d45624035db87030bbfc514f2b2c18074730",
+    "selected/model.bin": "585012ac3b20b63bf66265777d287e8eaf02f4e938afa0a734f9e098a342b534"
+  }
+}
