@@ -1,0 +1,527 @@
+{
+  "status": "pass",
+  "features": [
+    {
+      "status": "pass",
+      "feature": "slot_reuse",
+      "memory": "ra1shd",
+      "source_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_memories.sv": "886e6cbc6d1329643e87de943032676efef248bb25c4285f95201c6c31296d84",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/ra1shd_functional_model.sv": "cb86556a2dc7456b72d2b742afef5f8ddd80e45ea47f44446b71a9749ffe499f",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_shared_stress.sv": "d65643cb2d39859baa1d2ad419d6abd3e2adda6e6bf7d87178daa7848a45a85a",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_forward_priority.sv": "b5f0b6d30816762c615fd3a5efa92aaf7830a1f5b9b5bfea7acac9d81266a867",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_activation_pressure.sv": "f03fe37fe48d8a9e46f472d2fc727028fac45cc8615ca7fb9f41c51d52c44636"
+      },
+      "commands": [
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_memories",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/memories.vvp",
+            "hardware/npu/rtl/npu_model_store.sv",
+            "hardware/npu/rtl/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_memories.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/memories_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/memories.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/memories.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_shared_stress",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "hardware/npu/rtl/npu_model_store.sv",
+            "hardware/npu/rtl/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_shared_stress.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "+SEED=11",
+            "+MODEL_BYTES=8192",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_8192.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "+SEED=12",
+            "+MODEL_BYTES=4096",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_4096.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "+SEED=13",
+            "+MODEL_BYTES=64",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_64.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "+SEED=21",
+            "+MODEL_BYTES=1024",
+            "+N=4000",
+            "+PHASES=3",
+            "+WLO=16384",
+            "+AW=20",
+            "+MR=50"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_hot1024.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "+SEED=32",
+            "+MODEL_BYTES=64",
+            "+N=4000",
+            "+PHASES=3",
+            "+OVERLAP=1"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_overlap64.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress.vvp",
+            "+SEED=31",
+            "+MODEL_BYTES=4096",
+            "+N=4000",
+            "+PHASES=3",
+            "+OVERLAP=1"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/shared_stress_overlap4096.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_forward_priority",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/forward_priority.vvp",
+            "hardware/npu/rtl/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_forward_priority.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/forward_priority_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/forward_priority.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/forward_priority.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_activation_pressure",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/activation_pressure.vvp",
+            "hardware/npu/rtl/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_activation_pressure.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/activation_pressure_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/activation_pressure.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/slot_reuse/activation_pressure.log"
+        }
+      ]
+    },
+    {
+      "status": "pass",
+      "feature": "cache_128",
+      "memory": "ra1shd",
+      "source_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_128/npu_activation_store.sv": "d206cab72573e29fa2dc278efc82ad4a1726fbacc5b732401d5e9e791bd9d82e",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_memories.sv": "886e6cbc6d1329643e87de943032676efef248bb25c4285f95201c6c31296d84",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/ra1shd_functional_model.sv": "cb86556a2dc7456b72d2b742afef5f8ddd80e45ea47f44446b71a9749ffe499f",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_shared_stress.sv": "d65643cb2d39859baa1d2ad419d6abd3e2adda6e6bf7d87178daa7848a45a85a",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_forward_priority.sv": "b5f0b6d30816762c615fd3a5efa92aaf7830a1f5b9b5bfea7acac9d81266a867",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_activation_pressure.sv": "f03fe37fe48d8a9e46f472d2fc727028fac45cc8615ca7fb9f41c51d52c44636"
+      },
+      "commands": [
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_memories",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/memories.vvp",
+            "hardware/npu/rtl/npu_model_store.sv",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_128/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_memories.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/memories_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/memories.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/memories.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_shared_stress",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "hardware/npu/rtl/npu_model_store.sv",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_128/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_shared_stress.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "+SEED=11",
+            "+MODEL_BYTES=8192",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_8192.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "+SEED=12",
+            "+MODEL_BYTES=4096",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_4096.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "+SEED=13",
+            "+MODEL_BYTES=64",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_64.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "+SEED=21",
+            "+MODEL_BYTES=1024",
+            "+N=4000",
+            "+PHASES=3",
+            "+WLO=16384",
+            "+AW=20",
+            "+MR=50"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_hot1024.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "+SEED=32",
+            "+MODEL_BYTES=64",
+            "+N=4000",
+            "+PHASES=3",
+            "+OVERLAP=1"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_overlap64.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress.vvp",
+            "+SEED=31",
+            "+MODEL_BYTES=4096",
+            "+N=4000",
+            "+PHASES=3",
+            "+OVERLAP=1"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/shared_stress_overlap4096.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_forward_priority",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/forward_priority.vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_128/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_forward_priority.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/forward_priority_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/forward_priority.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/forward_priority.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_activation_pressure",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/activation_pressure.vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_128/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_activation_pressure.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/activation_pressure_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/activation_pressure.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_128/activation_pressure.log"
+        }
+      ]
+    },
+    {
+      "status": "pass",
+      "feature": "cache_256",
+      "memory": "ra1shd",
+      "source_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_256/npu_activation_store.sv": "dfb445a545d2ff074ae2c9e2c4a9a73d431956281772a3a95e53570faa4e06d2",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_memories.sv": "886e6cbc6d1329643e87de943032676efef248bb25c4285f95201c6c31296d84",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/ra1shd_functional_model.sv": "cb86556a2dc7456b72d2b742afef5f8ddd80e45ea47f44446b71a9749ffe499f",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_shared_stress.sv": "d65643cb2d39859baa1d2ad419d6abd3e2adda6e6bf7d87178daa7848a45a85a",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_forward_priority.sv": "b5f0b6d30816762c615fd3a5efa92aaf7830a1f5b9b5bfea7acac9d81266a867",
+        "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_activation_pressure.sv": "f03fe37fe48d8a9e46f472d2fc727028fac45cc8615ca7fb9f41c51d52c44636"
+      },
+      "commands": [
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_memories",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/memories.vvp",
+            "hardware/npu/rtl/npu_model_store.sv",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_256/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_memories.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/memories_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/memories.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/memories.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_shared_stress",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "hardware/npu/rtl/npu_model_store.sv",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_256/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_shared_stress.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "+SEED=11",
+            "+MODEL_BYTES=8192",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_8192.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "+SEED=12",
+            "+MODEL_BYTES=4096",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_4096.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "+SEED=13",
+            "+MODEL_BYTES=64",
+            "+N=4000",
+            "+PHASES=3"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_64.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "+SEED=21",
+            "+MODEL_BYTES=1024",
+            "+N=4000",
+            "+PHASES=3",
+            "+WLO=16384",
+            "+AW=20",
+            "+MR=50"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_hot1024.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "+SEED=32",
+            "+MODEL_BYTES=64",
+            "+N=4000",
+            "+PHASES=3",
+            "+OVERLAP=1"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_overlap64.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress.vvp",
+            "+SEED=31",
+            "+MODEL_BYTES=4096",
+            "+N=4000",
+            "+PHASES=3",
+            "+OVERLAP=1"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/shared_stress_overlap4096.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_forward_priority",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/forward_priority.vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_256/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_forward_priority.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/forward_priority_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/forward_priority.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/forward_priority.log"
+        },
+        {
+          "command": [
+            "iverilog",
+            "-DNPU_USE_RA1SHD_MODEL",
+            "-DNPU_USE_RA1SHD_ACTIVATION",
+            "-g2012",
+            "-s",
+            "tb_npu_activation_pressure",
+            "-o",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/activation_pressure.vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/cache_256/npu_activation_store.sv",
+            "hardware/npu/tb/tb_npu_activation_pressure.sv",
+            "hardware/npu/tb/ra1shd_functional_model.sv"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/activation_pressure_compile.log"
+        },
+        {
+          "command": [
+            "vvp",
+            "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/activation_pressure.vvp"
+          ],
+          "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_asic_memory_stress_v2/cache_256/activation_pressure.log"
+        }
+      ]
+    }
+  ]
+}

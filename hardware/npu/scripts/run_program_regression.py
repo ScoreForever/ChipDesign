@@ -198,7 +198,7 @@ class Recorder:
                 if self.started:
                     self.rows.append('f0 0 0 0 0 0');value=10;mask=0x49;self.completed=True
                 else:value=2;mask=0
-            elif 0x20000<=addr<0x22000:
+            elif 0x20000<=addr<0x24000:
                 at=addr-0x20000-self.pkg.manifest['output_base']
                 chunk=self.output[at:at+4];value=int.from_bytes(chunk.ljust(4,b'\0'),'little');mask=(1<<(8*len(chunk)))-1
             else:value=self.regs.get(addr,0)
@@ -396,11 +396,13 @@ def unit_tests(out,defines,macro_model=None):
         run(['vvp',simage,f'+DATA={case.relative_to(ROOT).as_posix()}'],case/'rtl.log')
     print('PASS 20000 quant vectors, dual-SRAM memory semantics, trace, random read/write stalls and drain',flush=True)
 
-def simulate(out,image,name,model,frame,cols,fuse,jtag,wave_disabled=False):
+def simulate(out,image,name,model,frame,cols,fuse,jtag,wave_disabled=False,*,package=None,simulator='vvp'):
     """Run one compiled model through the real host API on an RTL image; check every tensor write."""
+    if simulator not in ('vvp','native'):raise ValueError('unsupported RTL simulator launcher')
     tag=int(fuse) if isinstance(fuse,bool) else 's'  # 's': a list of fusion switches
     case=out/f'{name}_c{cols}_f{tag}_j{int(jtag)}';case.mkdir(exist_ok=True)
-    pkg=compile_model(model,cols=cols,fuse=fuse);pkg.save(case)
+    pkg=package if package is not None else compile_model(model,cols=cols,fuse=fuse)
+    pkg.save(case)
     logical=reference(model,frame);expected=logical[model['nodes'][-1]['output']]
     output=encoded(expected,pkg.manifest['output_dtype']);rec=Recorder(pkg,output)
     rec.check_live_perf=not jtag
@@ -440,7 +442,8 @@ def simulate(out,image,name,model,frame,cols,fuse,jtag,wave_disabled=False):
                     if len(values)%2 and index+count-1==len(values)-1:mask=(mask<<1)|1
                     events.append((address<<48)|(mask<<32)|value)
     events*=2;event_file=case/'writes.hex';event_file.write_text(''.join(f'{v:016x}\n' for v in events))
-    log=run(['vvp',image,f'+TRACE={trace.relative_to(ROOT).as_posix()}',
+    launcher=['vvp',image] if simulator=='vvp' else [image]
+    log=run([*launcher,f'+TRACE={trace.relative_to(ROOT).as_posix()}',
              f'+EVENTS={event_file.relative_to(ROOT).as_posix()}',f'+EVENT_COUNT={len(events)}'],case/'rtl.log')
     if 'PASS program' not in log:raise RuntimeError(log)
     metrics=re.findall(r'METRIC reg=([0-9a-f]+) value=(\d+)',log)

@@ -1,0 +1,501 @@
+{
+  "feature": "cache_128",
+  "status": "RTL-pilot-pass",
+  "memory": "fpga_mem",
+  "candidate": {
+    "sha256": "a14488c99da059fe19fa3d15dfb84286ff5a1e7f594bce67687e0b3bf31abd55",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "2c1e02126ccfc460bb6ddf9434d4fd0b12222550b35b6687d6e1e2ff549d085f",
+      "memory.py": "083c94c0915c26ce535c79cbe8c48290d6a000701ac9c52a5aee9a9251afc581"
+    }
+  },
+  "normalized": [
+    {
+      "case": "cnn",
+      "rtl_cycles": 571,
+      "model_cycles": 571,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 100,
+          "cache_misses": 18
+        },
+        "model": {
+          "cache_hits": 100,
+          "cache_misses": 18
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "strided",
+      "rtl_cycles": 652,
+      "model_cycles": 652,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 96,
+          "cache_misses": 24
+        },
+        "model": {
+          "cache_hits": 96,
+          "cache_misses": 24
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "dwconv",
+      "rtl_cycles": 1798,
+      "model_cycles": 1798,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 448,
+          "cache_misses": 288
+        },
+        "model": {
+          "cache_hits": 448,
+          "cache_misses": 288
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "residual_add",
+      "rtl_cycles": 912,
+      "model_cycles": 912,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 150,
+          "cache_misses": 60
+        },
+        "model": {
+          "cache_hits": 150,
+          "cache_misses": 60
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_ecg",
+      "rtl_cycles": 13571,
+      "model_cycles": 13571,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 1639,
+          "cache_misses": 3477
+        },
+        "model": {
+          "cache_hits": 1639,
+          "cache_misses": 3477
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_fashion_cnn",
+      "rtl_cycles": 36225,
+      "model_cycles": 36225,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 10045,
+          "cache_misses": 13327
+        },
+        "model": {
+          "cache_hits": 10045,
+          "cache_misses": 13327
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_gtsrb_l",
+      "rtl_cycles": 70083,
+      "model_cycles": 70083,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 22416,
+          "cache_misses": 18028
+        },
+        "model": {
+          "cache_hits": 22416,
+          "cache_misses": 18028
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_har",
+      "rtl_cycles": 15084,
+      "model_cycles": 15084,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 3065,
+          "cache_misses": 4039
+        },
+        "model": {
+          "cache_hits": 3065,
+          "cache_misses": 4039
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_kws_l",
+      "rtl_cycles": 61961,
+      "model_cycles": 61961,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 16970,
+          "cache_misses": 19384
+        },
+        "model": {
+          "cache_hits": 16970,
+          "cache_misses": 19384
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_kws_m",
+      "rtl_cycles": 63485,
+      "model_cycles": 63485,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 20241,
+          "cache_misses": 16049
+        },
+        "model": {
+          "cache_hits": 20241,
+          "cache_misses": 16049
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_mnist_l",
+      "rtl_cycles": 28078,
+      "model_cycles": 28078,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "cache_hits": 6911,
+          "cache_misses": 8489
+        },
+        "model": {
+          "cache_hits": 6911,
+          "cache_misses": 8489
+        }
+      },
+      "exact": true
+    }
+  ],
+  "host_sequence": {
+    "count": 18,
+    "geomean_ratio": 1.0000915598521545,
+    "median_error": 0.0,
+    "p95_error": 0.0004339100721375495,
+    "max_error": 0.0004339100721375495,
+    "complete_counter_runs": 18,
+    "cycle_exact_runs": 10,
+    "cycle_exact_certified": false
+  },
+  "debug_counter_scope": "internal experimental registers observed by TB; no host ABI extension; unconnected observers optimized away in PPA",
+  "next_gate": "full regression and physical comparison before production integration"
+}

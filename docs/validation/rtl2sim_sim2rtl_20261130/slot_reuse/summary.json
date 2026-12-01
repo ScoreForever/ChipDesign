@@ -1,0 +1,479 @@
+{
+  "feature": "slot_reuse",
+  "status": "RTL-pilot-pass",
+  "memory": "fpga_mem",
+  "candidate": {
+    "sha256": "cf118c048e4fa62f9a018b7da1e810fc1623d0d8eb399c536122d751d90b6da7",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "ea45525a58c1e233cb2b9e347aea218c6d8474cb9cd5677503ac5346d7b88b77",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "normalized": [
+    {
+      "case": "cnn",
+      "rtl_cycles": 571,
+      "model_cycles": 571,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 0
+        },
+        "model": {
+          "slot_reuse": 0
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "strided",
+      "rtl_cycles": 646,
+      "model_cycles": 646,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 18
+        },
+        "model": {
+          "slot_reuse": 18
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "dwconv",
+      "rtl_cycles": 1794,
+      "model_cycles": 1794,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 10
+        },
+        "model": {
+          "slot_reuse": 10
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "residual_add",
+      "rtl_cycles": 931,
+      "model_cycles": 931,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 0
+        },
+        "model": {
+          "slot_reuse": 0
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_ecg",
+      "rtl_cycles": 13879,
+      "model_cycles": 13879,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 824
+        },
+        "model": {
+          "slot_reuse": 824
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_fashion_cnn",
+      "rtl_cycles": 36189,
+      "model_cycles": 36189,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 144
+        },
+        "model": {
+          "slot_reuse": 144
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_gtsrb_l",
+      "rtl_cycles": 76191,
+      "model_cycles": 76191,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 510
+        },
+        "model": {
+          "slot_reuse": 510
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_har",
+      "rtl_cycles": 15692,
+      "model_cycles": 15692,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 604
+        },
+        "model": {
+          "slot_reuse": 604
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_kws_l",
+      "rtl_cycles": 61925,
+      "model_cycles": 61925,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 2136
+        },
+        "model": {
+          "slot_reuse": 2136
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_kws_m",
+      "rtl_cycles": 63450,
+      "model_cycles": 63450,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 2405
+        },
+        "model": {
+          "slot_reuse": 2405
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "packaged_mnist_l",
+      "rtl_cycles": 28278,
+      "model_cycles": 28278,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "extra_counters": {
+        "rtl": {
+          "slot_reuse": 798
+        },
+        "model": {
+          "slot_reuse": 798
+        }
+      },
+      "exact": true
+    }
+  ],
+  "host_sequence": {
+    "count": 18,
+    "geomean_ratio": 1.0000899944196022,
+    "median_error": 0.0,
+    "p95_error": 0.0004339100721375495,
+    "max_error": 0.0004339100721375495,
+    "complete_counter_runs": 18,
+    "cycle_exact_runs": 10,
+    "cycle_exact_certified": false
+  },
+  "debug_counter_scope": "internal experimental registers observed by TB; no host ABI extension; unconnected observers optimized away in PPA",
+  "next_gate": "full regression and physical comparison before production integration"
+}

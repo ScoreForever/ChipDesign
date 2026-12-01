@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "candidate": {
+    "sha256": "da84c4fd4e1abd671c32605eaf600777f90a2d6afa19237038b4877fab9cf199",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "36b5b2cfce76e9b560a8d1e5cfe595be6a565d7134fbb9ead16cbb60641263d2",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "frozen_at": 1796098462.5562198,
+  "seed_commitment": "5cc784e488bfb653a09dd114f26d3a37f70e75026205bb51011fbfb3eb6d687b",
+  "contract": {
+    "validation_families": 6,
+    "fresh_holdout_families": 7,
+    "min_physical_ops": 3,
+    "max_physical_ops": 24,
+    "max_tensor_elements": 6000,
+    "min_service_work": 500,
+    "max_service_work": 20000,
+    "max_attempts": 3000,
+    "service_work": "Iteration-0 arithmetic issue/post bound; no timing/cache model",
+    "family_policy": "exclude every topology family in the earlier public suite; unique fresh families across splits"
+  },
+  "counts": {
+    "train": 22,
+    "validation": 6,
+    "holdout": 16
+  },
+  "validation": {
+    "count": 12,
+    "geomean_ratio": 1.0000679725326869,
+    "search_geomean_ratio": 1.0,
+    "search_max_error": 0,
+    "median_error": 0.0,
+    "p95_error": 0.000445632798573975,
+    "max_error": 0.000445632798573975,
+    "complete_counter_runs": 12,
+    "cycle_exact_runs": 9,
+    "cycle_exact_certified": false
+  },
+  "holdout": {
+    "fresh_synthetic": {
+      "count": 14,
+      "geomean_ratio": 1.0001647258805482,
+      "search_geomean_ratio": 1.0,
+      "search_max_error": 0,
+      "median_error": 0.0,
+      "p95_error": 0.00181422351233672,
+      "max_error": 0.00181422351233672,
+      "complete_counter_runs": 14,
+      "cycle_exact_runs": 10,
+      "cycle_exact_certified": false
+    },
+    "public_real_and_tinycnn": {
+      "count": 18,
+      "geomean_ratio": 1.0000897328797664,
+      "search_geomean_ratio": 1.0,
+      "search_max_error": 0,
+      "median_error": 0.0,
+      "p95_error": 0.0004339100721375495,
+      "max_error": 0.0004339100721375495,
+      "complete_counter_runs": 18,
+      "cycle_exact_runs": 10,
+      "cycle_exact_certified": false
+    }
+  },
+  "seal_id": "261412f4a7b0d96f85e40dd90d7f5e694b95f1d48cd439d424108a376f274308",
+  "generator_attempts": 42,
+  "used_error_feedback_for_generation": false,
+  "proposal_rounds_after_freeze": 0,
+  "visibility": "new synthetic topology/seed contents not exported; published real networks are not secret",
+  "limitation": "same trusted controller owns generator and evaluator; not an independent external benchmark"
+}

@@ -1,0 +1,1255 @@
+{
+  "scope": "Existing RTL reference-collection smoke check only; no high-level simulator implemented or measured",
+  "head": "8e935d014bd72e8e88dfc2fe2151e31855f8e035",
+  "tests": [
+    {
+      "case": "cnn_c8_f1_j0",
+      "commands": 306,
+      "bytes": 512,
+      "peak": 51,
+      "groups": [
+        [
+          "Conv",
+          "Requant",
+          "ReLU",
+          "MaxPool"
+        ],
+        [
+          "FC",
+          "Requant",
+          "ReLU"
+        ]
+      ],
+      "cycles": [
+        571,
+        570
+      ],
+      "writes": [
+        24,
+        24
+      ],
+      "checked_write_events": 48,
+      "performance": [
+        [
+          571,
+          162,
+          0,
+          0,
+          162,
+          70,
+          118,
+          0,
+          0,
+          118,
+          1,
+          24,
+          104,
+          68,
+          72,
+          0,
+          88,
+          4,
+          2,
+          15,
+          24,
+          58,
+          30,
+          16
+        ],
+        [
+          570,
+          162,
+          0,
+          0,
+          162,
+          70,
+          118,
+          0,
+          0,
+          118,
+          0,
+          24,
+          104,
+          67,
+          72,
+          0,
+          88,
+          4,
+          2,
+          15,
+          24,
+          58,
+          30,
+          16
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            332,
+            1793,
+            11,
+            68,
+            2,
+            0,
+            96
+          ],
+          [
+            332,
+            571,
+            770,
+            11,
+            0,
+            70,
+            0,
+            8
+          ]
+        ],
+        [
+          [
+            0,
+            331,
+            1793,
+            11,
+            67,
+            2,
+            0,
+            96
+          ],
+          [
+            331,
+            570,
+            770,
+            11,
+            0,
+            70,
+            0,
+            8
+          ]
+        ]
+      ],
+      "memory": "fpga_mem",
+      "fuse": true
+    },
+    {
+      "case": "cnn_c8_f0_j0",
+      "commands": 482,
+      "bytes": 896,
+      "peak": 576,
+      "groups": [
+        [
+          "Conv"
+        ],
+        [
+          "Requant"
+        ],
+        [
+          "ReLU"
+        ],
+        [
+          "MaxPool"
+        ],
+        [
+          "FC"
+        ],
+        [
+          "Requant"
+        ],
+        [
+          "ReLU"
+        ]
+      ],
+      "cycles": [
+        1656,
+        1656
+      ],
+      "writes": [
+        305,
+        305
+      ],
+      "checked_write_events": 610,
+      "performance": [
+        [
+          1656,
+          266,
+          0,
+          0,
+          266,
+          168,
+          299,
+          0,
+          0,
+          299,
+          0,
+          305,
+          104,
+          67,
+          72,
+          25,
+          97,
+          4,
+          2,
+          15,
+          305,
+          58,
+          30,
+          16
+        ],
+        [
+          1656,
+          266,
+          0,
+          0,
+          266,
+          168,
+          299,
+          0,
+          0,
+          299,
+          0,
+          305,
+          104,
+          67,
+          72,
+          25,
+          97,
+          4,
+          2,
+          15,
+          305,
+          58,
+          30,
+          16
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            363,
+            4097,
+            11,
+            67,
+            2,
+            25,
+            96
+          ],
+          [
+            363,
+            849,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            849,
+            1032,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1032,
+            1179,
+            3,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1179,
+            1415,
+            4098,
+            11,
+            0,
+            70,
+            0,
+            8
+          ],
+          [
+            1415,
+            1565,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1565,
+            1656,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            363,
+            4097,
+            11,
+            67,
+            2,
+            25,
+            96
+          ],
+          [
+            363,
+            849,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            849,
+            1032,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1032,
+            1179,
+            3,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1179,
+            1415,
+            4098,
+            11,
+            0,
+            70,
+            0,
+            8
+          ],
+          [
+            1415,
+            1565,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1565,
+            1656,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "memory": "fpga_mem",
+      "fuse": false
+    },
+    {
+      "case": "slot_pressure_c8_f1_j0",
+      "commands": 316,
+      "bytes": 128,
+      "peak": 288,
+      "groups": [
+        [
+          "Conv",
+          "Requant"
+        ]
+      ],
+      "cycles": [
+        446,
+        446
+      ],
+      "writes": [
+        256,
+        256
+      ],
+      "checked_write_events": 512,
+      "performance": [
+        [
+          446,
+          28,
+          0,
+          0,
+          28,
+          28,
+          64,
+          0,
+          0,
+          64,
+          0,
+          256,
+          64,
+          3,
+          2,
+          240,
+          36,
+          4,
+          2,
+          4,
+          256,
+          64,
+          0,
+          0
+        ],
+        [
+          446,
+          28,
+          0,
+          0,
+          28,
+          28,
+          64,
+          0,
+          0,
+          64,
+          0,
+          256,
+          64,
+          3,
+          2,
+          240,
+          36,
+          4,
+          2,
+          4,
+          256,
+          64,
+          0,
+          0
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            446,
+            257,
+            11,
+            3,
+            2,
+            240,
+            64
+          ]
+        ],
+        [
+          [
+            0,
+            446,
+            257,
+            11,
+            3,
+            2,
+            240,
+            64
+          ]
+        ]
+      ],
+      "memory": "fpga_mem",
+      "fuse": true
+    },
+    {
+      "case": "slot_pressure_c8_f0_j0",
+      "commands": 356,
+      "bytes": 224,
+      "peak": 2336,
+      "groups": [
+        [
+          "Conv"
+        ],
+        [
+          "Requant"
+        ]
+      ],
+      "cycles": [
+        2373,
+        2373
+      ],
+      "writes": [
+        768,
+        768
+      ],
+      "checked_write_events": 1536,
+      "performance": [
+        [
+          2373,
+          52,
+          0,
+          0,
+          52,
+          52,
+          576,
+          0,
+          0,
+          576,
+          0,
+          768,
+          64,
+          3,
+          2,
+          405,
+          36,
+          4,
+          2,
+          4,
+          768,
+          64,
+          0,
+          0
+        ],
+        [
+          2373,
+          52,
+          0,
+          0,
+          52,
+          52,
+          576,
+          0,
+          0,
+          576,
+          0,
+          768,
+          64,
+          3,
+          2,
+          405,
+          36,
+          4,
+          2,
+          4,
+          768,
+          64,
+          0,
+          0
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            624,
+            4097,
+            11,
+            3,
+            2,
+            405,
+            64
+          ],
+          [
+            624,
+            2373,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            624,
+            4097,
+            11,
+            3,
+            2,
+            405,
+            64
+          ],
+          [
+            624,
+            2373,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "memory": "fpga_mem",
+      "fuse": false
+    },
+    {
+      "case": "cnn_c8_f1_j0",
+      "commands": 306,
+      "bytes": 512,
+      "peak": 51,
+      "groups": [
+        [
+          "Conv",
+          "Requant",
+          "ReLU",
+          "MaxPool"
+        ],
+        [
+          "FC",
+          "Requant",
+          "ReLU"
+        ]
+      ],
+      "cycles": [
+        518,
+        517
+      ],
+      "writes": [
+        24,
+        24
+      ],
+      "checked_write_events": 48,
+      "performance": [
+        [
+          518,
+          162,
+          0,
+          0,
+          162,
+          0,
+          118,
+          0,
+          0,
+          118,
+          1,
+          24,
+          104,
+          68,
+          67,
+          0,
+          88,
+          4,
+          2,
+          15,
+          24,
+          58,
+          30,
+          16
+        ],
+        [
+          517,
+          162,
+          0,
+          0,
+          162,
+          0,
+          118,
+          0,
+          0,
+          118,
+          0,
+          24,
+          104,
+          67,
+          67,
+          0,
+          88,
+          4,
+          2,
+          15,
+          24,
+          58,
+          30,
+          16
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            310,
+            1793,
+            11,
+            68,
+            1,
+            0,
+            96
+          ],
+          [
+            310,
+            518,
+            770,
+            11,
+            0,
+            66,
+            0,
+            8
+          ]
+        ],
+        [
+          [
+            0,
+            309,
+            1793,
+            11,
+            67,
+            1,
+            0,
+            96
+          ],
+          [
+            309,
+            517,
+            770,
+            11,
+            0,
+            66,
+            0,
+            8
+          ]
+        ]
+      ],
+      "memory": "ra1shd",
+      "fuse": true
+    },
+    {
+      "case": "cnn_c8_f0_j0",
+      "commands": 482,
+      "bytes": 896,
+      "peak": 576,
+      "groups": [
+        [
+          "Conv"
+        ],
+        [
+          "Requant"
+        ],
+        [
+          "ReLU"
+        ],
+        [
+          "MaxPool"
+        ],
+        [
+          "FC"
+        ],
+        [
+          "Requant"
+        ],
+        [
+          "ReLU"
+        ]
+      ],
+      "cycles": [
+        1507,
+        1507
+      ],
+      "writes": [
+        305,
+        305
+      ],
+      "checked_write_events": 610,
+      "performance": [
+        [
+          1507,
+          266,
+          0,
+          0,
+          266,
+          0,
+          299,
+          0,
+          0,
+          299,
+          0,
+          305,
+          104,
+          67,
+          67,
+          25,
+          97,
+          4,
+          2,
+          15,
+          305,
+          58,
+          30,
+          16
+        ],
+        [
+          1507,
+          266,
+          0,
+          0,
+          266,
+          0,
+          299,
+          0,
+          0,
+          299,
+          0,
+          305,
+          104,
+          67,
+          67,
+          25,
+          97,
+          4,
+          2,
+          15,
+          305,
+          58,
+          30,
+          16
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            341,
+            4097,
+            11,
+            67,
+            1,
+            25,
+            96
+          ],
+          [
+            341,
+            806,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            806,
+            973,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            973,
+            1104,
+            3,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1104,
+            1309,
+            4098,
+            11,
+            0,
+            66,
+            0,
+            8
+          ],
+          [
+            1309,
+            1432,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1432,
+            1507,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            341,
+            4097,
+            11,
+            67,
+            1,
+            25,
+            96
+          ],
+          [
+            341,
+            806,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            806,
+            973,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            973,
+            1104,
+            3,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1104,
+            1309,
+            4098,
+            11,
+            0,
+            66,
+            0,
+            8
+          ],
+          [
+            1309,
+            1432,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1432,
+            1507,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "memory": "ra1shd",
+      "fuse": false
+    },
+    {
+      "case": "slot_pressure_c8_f1_j0",
+      "commands": 316,
+      "bytes": 128,
+      "peak": 288,
+      "groups": [
+        [
+          "Conv",
+          "Requant"
+        ]
+      ],
+      "cycles": [
+        421,
+        421
+      ],
+      "writes": [
+        256,
+        256
+      ],
+      "checked_write_events": 512,
+      "performance": [
+        [
+          421,
+          28,
+          0,
+          0,
+          28,
+          0,
+          64,
+          0,
+          0,
+          64,
+          0,
+          256,
+          64,
+          3,
+          1,
+          240,
+          36,
+          4,
+          2,
+          4,
+          256,
+          64,
+          0,
+          0
+        ],
+        [
+          421,
+          28,
+          0,
+          0,
+          28,
+          0,
+          64,
+          0,
+          0,
+          64,
+          1,
+          256,
+          64,
+          4,
+          1,
+          239,
+          36,
+          4,
+          2,
+          4,
+          256,
+          64,
+          0,
+          0
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            421,
+            257,
+            11,
+            3,
+            1,
+            240,
+            64
+          ]
+        ],
+        [
+          [
+            0,
+            421,
+            257,
+            11,
+            4,
+            1,
+            239,
+            64
+          ]
+        ]
+      ],
+      "memory": "ra1shd",
+      "fuse": true
+    },
+    {
+      "case": "slot_pressure_c8_f0_j0",
+      "commands": 356,
+      "bytes": 224,
+      "peak": 2336,
+      "groups": [
+        [
+          "Conv"
+        ],
+        [
+          "Requant"
+        ]
+      ],
+      "cycles": [
+        2324,
+        2324
+      ],
+      "writes": [
+        768,
+        768
+      ],
+      "checked_write_events": 1536,
+      "performance": [
+        [
+          2324,
+          52,
+          0,
+          0,
+          52,
+          0,
+          576,
+          0,
+          0,
+          576,
+          0,
+          768,
+          64,
+          3,
+          1,
+          405,
+          36,
+          4,
+          2,
+          4,
+          768,
+          64,
+          0,
+          0
+        ],
+        [
+          2324,
+          52,
+          0,
+          0,
+          52,
+          0,
+          576,
+          0,
+          0,
+          576,
+          1,
+          768,
+          64,
+          4,
+          1,
+          404,
+          36,
+          4,
+          2,
+          4,
+          768,
+          64,
+          0,
+          0
+        ]
+      ],
+      "operator_trace": [
+        [
+          [
+            0,
+            599,
+            4097,
+            11,
+            3,
+            1,
+            405,
+            64
+          ],
+          [
+            599,
+            2324,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            599,
+            4097,
+            11,
+            4,
+            1,
+            404,
+            64
+          ],
+          [
+            599,
+            2324,
+            2053,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "memory": "ra1shd",
+      "fuse": false
+    }
+  ],
+  "date": "2026-11-30",
+  "config": {
+    "tile": 16,
+    "cols": 8,
+    "profile_defines": [
+      "SYNTHESIS",
+      "NPU_ARRAY_COLS=8",
+      "NPU_ENABLE_WAVE_TRACE=0",
+      "NPU_ENABLE_OP_TRACE=1"
+    ],
+    "schedule": "auto (existing compiler default)",
+    "jtag": false,
+    "unit_tests_run": false,
+    "negative_tests_run": false
+  },
+  "tools": {
+    "python": "Python 3.12.14",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+  },
+  "sources_sha256": {
+    "fpga_mem": {
+      "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+      "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+      "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+      "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+      "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+      "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+      "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv": "f4113e79baee81c14c90d6d953c0bd23c58b997d7b867106490fbe8af228f736",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+      "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+      "hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29"
+    },
+    "ra1shd": {
+      "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+      "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+      "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+      "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+      "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+      "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+      "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv": "f4113e79baee81c14c90d6d953c0bd23c58b997d7b867106490fbe8af228f736",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+      "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+      "hardware/npu/tb/ra1shd_functional_model.sv": "cb86556a2dc7456b72d2b742afef5f8ddd80e45ea47f44446b71a9749ffe499f",
+      "hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29"
+    }
+  },
+  "harness_sha256": {
+    "hardware/npu/scripts/sim_build.py": "c1fef7df45eb413b5fdc90c1d6f68d25cd9135ca99d96b58fbfa330ee6315d6d",
+    "hardware/npu/scripts/run_program_regression.py": "6ffd8bbde33f5ca337c23500142af63b5ca565076a7c09f5170b15c533103392",
+    "software/host/npu_program.py": "52d5a557e99da7cef06837035b385096c68c43dcaa61422c2b34f4454fdea55f"
+  }
+}

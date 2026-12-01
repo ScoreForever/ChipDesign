@@ -1,0 +1,26 @@
+{
+  "candidate": {
+    "sha256": "da84c4fd4e1abd671c32605eaf600777f90a2d6afa19237038b4877fab9cf199",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "36b5b2cfce76e9b560a8d1e5cfe595be6a565d7134fbb9ead16cbb60641263d2",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "frozen_at": 1796098462.5562198,
+  "contract": {
+    "validation_families": 6,
+    "fresh_holdout_families": 7,
+    "min_physical_ops": 3,
+    "max_physical_ops": 24,
+    "max_tensor_elements": 6000,
+    "min_service_work": 500,
+    "max_service_work": 20000,
+    "max_attempts": 3000,
+    "service_work": "Iteration-0 arithmetic issue/post bound; no timing/cache model",
+    "family_policy": "exclude every topology family in the earlier public suite; unique fresh families across splits"
+  },
+  "generator_sha256": "7cfcf4279634033312cc5f404dc960578010cfca01c05edfc1579b44db1c3b4e",
+  "driver_sha256": "cdec0586be02d334168ebe31921a59c625aacc88b61d0f19515cb16c2bfe6b2c"
+}

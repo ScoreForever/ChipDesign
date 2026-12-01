@@ -1,0 +1,415 @@
+{
+  "status": "pass",
+  "cases": [
+    {
+      "id": "mlp_f1",
+      "split": "train",
+      "cycles": [
+        442,
+        442
+      ],
+      "seconds": 0.483559125001193,
+      "previous_icarus_collection_seconds": 0.19120700000348734,
+      "checked_write_events": 46
+    },
+    {
+      "id": "edges_f1",
+      "split": "train",
+      "cycles": [
+        186,
+        186
+      ],
+      "seconds": 0.005834166004206054,
+      "previous_icarus_collection_seconds": 0.12680533399543492,
+      "checked_write_events": 10
+    },
+    {
+      "id": "long_k_f1",
+      "split": "train",
+      "cycles": [
+        928,
+        928
+      ],
+      "seconds": 0.008936582999012899,
+      "previous_icarus_collection_seconds": 0.38900520800234517,
+      "checked_write_events": 18
+    },
+    {
+      "id": "max_k_int4_f1",
+      "split": "train",
+      "cycles": [
+        1615,
+        1615
+      ],
+      "seconds": 0.011415541004680563,
+      "previous_icarus_collection_seconds": 0.6210452090017498,
+      "checked_write_events": 2
+    },
+    {
+      "id": "odd_packed_relu_f1",
+      "split": "train",
+      "cycles": [
+        114,
+        114
+      ],
+      "seconds": 0.0052357499953359365,
+      "previous_icarus_collection_seconds": 0.1082941659988137,
+      "checked_write_events": 18
+    },
+    {
+      "id": "host_i32_quant_f1",
+      "split": "train",
+      "cycles": [
+        465,
+        465
+      ],
+      "seconds": 0.006610666998312809,
+      "previous_icarus_collection_seconds": 0.21361062499636319,
+      "checked_write_events": 128
+    },
+    {
+      "id": "host_i32_pool_f1",
+      "split": "train",
+      "cycles": [
+        166,
+        166
+      ],
+      "seconds": 0.005704999995941762,
+      "previous_icarus_collection_seconds": 0.1365297499942244,
+      "checked_write_events": 16
+    },
+    {
+      "id": "tiny_padded_f1",
+      "split": "train",
+      "cycles": [
+        122,
+        122
+      ],
+      "seconds": 0.005364457996620331,
+      "previous_icarus_collection_seconds": 0.11480074999417411,
+      "checked_write_events": 2
+    },
+    {
+      "id": "tiny_strided_asymmetric_f1",
+      "split": "train",
+      "cycles": [
+        119,
+        119
+      ],
+      "seconds": 0.005625375000818167,
+      "previous_icarus_collection_seconds": 0.11142987499624724,
+      "checked_write_events": 4
+    },
+    {
+      "id": "one_mac_f1",
+      "split": "train",
+      "cycles": [
+        92,
+        92
+      ],
+      "seconds": 0.0051781250003841706,
+      "previous_icarus_collection_seconds": 0.1041994160041213,
+      "checked_write_events": 2
+    },
+    {
+      "id": "negative_pool_f1",
+      "split": "train",
+      "cycles": [
+        75,
+        75
+      ],
+      "seconds": 0.005270333000225946,
+      "previous_icarus_collection_seconds": 0.10072454100009054,
+      "checked_write_events": 2
+    },
+    {
+      "id": "slot_pressure_f1",
+      "split": "train",
+      "cycles": [
+        446,
+        446
+      ],
+      "seconds": 0.006899042004079092,
+      "previous_icarus_collection_seconds": 0.23953883400099585,
+      "checked_write_events": 512
+    },
+    {
+      "id": "dwconv_f1",
+      "split": "train",
+      "cycles": [
+        1798,
+        1798
+      ],
+      "seconds": 0.009722000002511777,
+      "previous_icarus_collection_seconds": 0.8650153749986202,
+      "checked_write_events": 816
+    },
+    {
+      "id": "dw_rect_pool_f1",
+      "split": "train",
+      "cycles": [
+        693,
+        693
+      ],
+      "seconds": 0.006836541993834544,
+      "previous_icarus_collection_seconds": 0.4340488749949145,
+      "checked_write_events": 64
+    },
+    {
+      "id": "conv1d_f1",
+      "split": "train",
+      "cycles": [
+        476,
+        476
+      ],
+      "seconds": 0.0066738330060616136,
+      "previous_icarus_collection_seconds": 0.25692700000217883,
+      "checked_write_events": 240
+    },
+    {
+      "id": "rect_kernels_f1",
+      "split": "train",
+      "cycles": [
+        1578,
+        1578
+      ],
+      "seconds": 0.00871812499826774,
+      "previous_icarus_collection_seconds": 0.7131772499997169,
+      "checked_write_events": 396
+    },
+    {
+      "id": "pool_general_f1",
+      "split": "train",
+      "cycles": [
+        721,
+        721
+      ],
+      "seconds": 0.006748541993147228,
+      "previous_icarus_collection_seconds": 0.24012149999907706,
+      "checked_write_events": 88
+    },
+    {
+      "id": "gap_head_f1",
+      "split": "train",
+      "cycles": [
+        808,
+        808
+      ],
+      "seconds": 0.007648165999853518,
+      "previous_icarus_collection_seconds": 0.4094921669966425,
+      "checked_write_events": 258
+    },
+    {
+      "id": "rowpad_kernels_f1",
+      "split": "train",
+      "cycles": [
+        1150,
+        1151
+      ],
+      "seconds": 0.009539708000374958,
+      "previous_icarus_collection_seconds": 0.5112643339962233,
+      "checked_write_events": 712
+    },
+    {
+      "id": "rowpad_4x2_f1",
+      "split": "train",
+      "cycles": [
+        444,
+        444
+      ],
+      "seconds": 0.009396292000019457,
+      "previous_icarus_collection_seconds": 0.40164895800262457,
+      "checked_write_events": 480
+    },
+    {
+      "id": "strided_f1",
+      "split": "train",
+      "cycles": [
+        650,
+        646
+      ],
+      "seconds": 0.0071835419948911294,
+      "previous_icarus_collection_seconds": 0.2870212499983609,
+      "checked_write_events": 140
+    },
+    {
+      "id": "full_activation_12k_f1",
+      "split": "train",
+      "cycles": [
+        122941,
+        122941
+      ],
+      "seconds": 0.23619550000148593,
+      "previous_icarus_collection_seconds": 21.446227791995625,
+      "checked_write_events": 49152
+    },
+    {
+      "id": "cnn_f0",
+      "split": "validation",
+      "cycles": [
+        1656,
+        1656
+      ],
+      "seconds": 0.00959020799928112,
+      "previous_icarus_collection_seconds": 0.4916780830026255,
+      "checked_write_events": 610
+    },
+    {
+      "id": "cnn_f1",
+      "split": "validation",
+      "cycles": [
+        571,
+        570
+      ],
+      "seconds": 0.00678979200165486,
+      "previous_icarus_collection_seconds": 0.26422195800114423,
+      "checked_write_events": 48
+    },
+    {
+      "id": "residual_add_f0",
+      "split": "validation",
+      "cycles": [
+        2329,
+        2329
+      ],
+      "seconds": 0.013095041002088692,
+      "previous_icarus_collection_seconds": 0.7435982079987298,
+      "checked_write_events": 1440
+    },
+    {
+      "id": "residual_add_f1",
+      "split": "validation",
+      "cycles": [
+        931,
+        931
+      ],
+      "seconds": 0.01021141700039152,
+      "previous_icarus_collection_seconds": 0.47757508299400797,
+      "checked_write_events": 640
+    },
+    {
+      "id": "spill_residual_f0",
+      "split": "validation",
+      "cycles": [
+        14731,
+        14731
+      ],
+      "seconds": 0.06466720799653558,
+      "previous_icarus_collection_seconds": 4.311466499995731,
+      "checked_write_events": 12800
+    },
+    {
+      "id": "spill_residual_f1",
+      "split": "validation",
+      "cycles": [
+        14731,
+        14731
+      ],
+      "seconds": 0.06394045799970627,
+      "previous_icarus_collection_seconds": 4.275537124995026,
+      "checked_write_events": 12800
+    },
+    {
+      "id": "tinycnn_f0",
+      "split": "holdout",
+      "cycles": [
+        18437,
+        18439
+      ],
+      "seconds": 0.037289542000507936,
+      "previous_icarus_collection_seconds": 4.042506999998295,
+      "checked_write_events": 13616
+    },
+    {
+      "id": "tinycnn_f1",
+      "split": "holdout",
+      "cycles": [
+        2604,
+        2604
+      ],
+      "seconds": 0.011563500003830995,
+      "previous_icarus_collection_seconds": 1.2783807079977123,
+      "checked_write_events": 816
+    },
+    {
+      "id": "packaged_ecg_f1",
+      "split": "holdout",
+      "cycles": [
+        13939,
+        13939
+      ],
+      "seconds": 0.03584850000333972,
+      "previous_icarus_collection_seconds": 4.7948298749979585,
+      "checked_write_events": 10794
+    },
+    {
+      "id": "packaged_fashion_cnn_f1",
+      "split": "holdout",
+      "cycles": [
+        36225,
+        36225
+      ],
+      "seconds": 0.06890949999797158,
+      "previous_icarus_collection_seconds": 17.750797958004114,
+      "checked_write_events": 6324
+    },
+    {
+      "id": "packaged_gtsrb_l_f1",
+      "split": "holdout",
+      "cycles": [
+        76203,
+        76203
+      ],
+      "seconds": 0.13815337499545421,
+      "previous_icarus_collection_seconds": 33.25837862500339,
+      "checked_write_events": 28686
+    },
+    {
+      "id": "packaged_har_f1",
+      "split": "holdout",
+      "cycles": [
+        15790,
+        15791
+      ],
+      "seconds": 0.037962084003083874,
+      "previous_icarus_collection_seconds": 6.3007647919948795,
+      "checked_write_events": 7244
+    },
+    {
+      "id": "packaged_kws_l_f1",
+      "split": "holdout",
+      "cycles": [
+        61959,
+        61958
+      ],
+      "seconds": 0.11943474999861792,
+      "previous_icarus_collection_seconds": 28.81566404199839,
+      "checked_write_events": 42072
+    },
+    {
+      "id": "packaged_kws_m_f1",
+      "split": "holdout",
+      "cycles": [
+        63483,
+        63482
+      ],
+      "seconds": 0.12152050000440795,
+      "previous_icarus_collection_seconds": 28.153412167004717,
+      "checked_write_events": 45064
+    },
+    {
+      "id": "packaged_mnist_l_f1",
+      "split": "holdout",
+      "cycles": [
+        28284,
+        28284
+      ],
+      "seconds": 0.059141291996638756,
+      "previous_icarus_collection_seconds": 11.611548500004574,
+      "checked_write_events": 17332
+    }
+  ],
+  "verilator_replay_seconds": 1.6624135819947696,
+  "prior_icarus_collect_seconds": 174.59249583296332,
+  "note": "same 74 numerical inferences/counters; historical Icarus time also includes Python trace setup, so not yet a fair pure-kernel speedup"
+}

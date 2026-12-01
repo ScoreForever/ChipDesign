@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "count": 12,
+    "geomean_ratio": 1.0001460814044671,
+    "median_error": 0.0,
+    "p95_error": 0.0017543859649122807,
+    "max_error": 0.0017543859649122807,
+    "complete_counter_runs": 12,
+    "cycle_exact_runs": 11,
+    "cycle_exact_certified": false
+  },
+  "wall_seconds": 0.5568836249949527,
+  "reference_seal_id": "c39c0607fef4d61b114cbb8a000a37b85cd96927f6bd0270a4f06a1199950d40",
+  "memory": "fpga_mem",
+  "engine": "cycle",
+  "candidate": {
+    "sha256": "442d1d0e9508c36e6b1434fd7cdc8fde87ae28e3c8c2fc3486844dd81a4a407d",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "2ecb6fecdf9e1bed0b298d22b37bbee26e24c803393598e615dcb54d4c063954",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "evaluator_sha256": {
+    "rtl2sim_compare.py": "e6899bbb5a2511da08e3d36c12d671f917bd3b035dbeed1e509c42537f589986",
+    "rtl2sim_sandbox.py": "c68975545642e9c8222b1bf704da5c9fb0ab9e6a6f9d630e2e0eb6f3a83b6f18"
+  },
+  "initial_state_comparison": "normalized model versus host-sequence reference; approximation only",
+  "isolation": "macOS deny-default sandbox, read-only staged package/candidate; controller outside sandbox"
+}

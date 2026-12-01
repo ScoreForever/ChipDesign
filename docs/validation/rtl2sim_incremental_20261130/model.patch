@@ -1,0 +1,11 @@
+--- old/core.py
++++ new/core.py
+@@ -148,7 +148,7 @@
+                     reqzero=not d.depthwise and (self.req_row>=d.kw if d.rowpad else lg*8+self.req_row>=d.kh*d.kw*d.ic)
+                     loadzero=not d.depthwise and (self.load_row>=d.kw if d.rowpad else lg*8+self.load_row>=d.kh*d.kw*d.ic)
+                     hold=d.depthwise and self.load_row!=0
+-                    load_req=self.lstate==1 and self.req_row<8 and not reqzero and self.lout+self.lqueue<3
++                    load_req=self.lstate==1 and self.req_row<8 and not reqzero and self.lout+self.lqueue<1
+                     load_rsp=mresp and self.lout!=0
+                     weight_we=self.lstate==1 and (loadzero or hold or self.lqueue!=0 or load_rsp) and self.inflight[self.lseq%2]==0
+                     lpop=weight_we and not loadzero and not hold and self.lqueue!=0

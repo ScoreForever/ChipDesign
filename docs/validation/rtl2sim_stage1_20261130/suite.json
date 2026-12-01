@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "visibility": "public-repo-derived; not a secret holdout",
+  "split_policy": "same logical topology stays in one split; first assignment wins",
+  "cases": [
+    {
+      "id": "mlp_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "dc974c47df2f31dd2d2d6a7b62403fb887a4306313dd422d16e22f2ca71a0eea",
+      "directory": "mlp_f1"
+    },
+    {
+      "id": "edges_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "ce7b28b68c878b0cd7b38a00004a3c4d8647db95078cab1a9bb7b039db5fbb59",
+      "directory": "edges_f1"
+    },
+    {
+      "id": "long_k_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "f62f5b483397aa7fdd92739c684a898104c3f32edd356b1d791a3556c3a9bab9",
+      "directory": "long_k_f1"
+    },
+    {
+      "id": "max_k_int4_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "f62f5b483397aa7fdd92739c684a898104c3f32edd356b1d791a3556c3a9bab9",
+      "directory": "max_k_int4_f1"
+    },
+    {
+      "id": "odd_packed_relu_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "f6ffa343c9c3d4a41e59cac93aabce64f683c850d5c4366af099bc229fbc26dd",
+      "directory": "odd_packed_relu_f1"
+    },
+    {
+      "id": "host_i32_quant_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "bd7369d099938dd16d5b66941ac8d8c9dbec845988153097dfd05ffda35c65d3",
+      "directory": "host_i32_quant_f1"
+    },
+    {
+      "id": "host_i32_pool_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "91b872f7a30fbe0b843d88396cb5cfe79c11f5ee2bfb115b09c18c903d606fad",
+      "directory": "host_i32_pool_f1"
+    },
+    {
+      "id": "tiny_padded_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "9029410ae4e971cf563e24835f88b0b6e079a97be709f2020cc100da10227dba",
+      "directory": "tiny_padded_f1"
+    },
+    {
+      "id": "tiny_strided_asymmetric_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "f1f055b014ee87e90682e1430933ff4a790e342794a1a94c41c1acfb43f7400e",
+      "directory": "tiny_strided_asymmetric_f1"
+    },
+    {
+      "id": "one_mac_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "f62f5b483397aa7fdd92739c684a898104c3f32edd356b1d791a3556c3a9bab9",
+      "directory": "one_mac_f1"
+    },
+    {
+      "id": "negative_pool_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "0afb0c0c5b5be49b4b018e4fa142de915fdf84f9c8baabd24c769f2edb792b9a",
+      "directory": "negative_pool_f1"
+    },
+    {
+      "id": "slot_pressure_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "7ae2e894d6a3d961d59083312684b00e649068c1626b2156a081c5de1129d7fd",
+      "directory": "slot_pressure_f1"
+    },
+    {
+      "id": "dwconv_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "401807aed4c65bdb711a295a8ab095af594fd0cf2a0ad11c5cdcf50def845849",
+      "directory": "dwconv_f1"
+    },
+    {
+      "id": "dw_rect_pool_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "dd9d0c528cbc8711bec07da2db9d1740e0a2f07d708598cd39ee20fb01829abc",
+      "directory": "dw_rect_pool_f1"
+    },
+    {
+      "id": "conv1d_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "3bff2788956b985acc664b8122d9cf30e84f0f46c271668d266ab5a2cebc8d62",
+      "directory": "conv1d_f1"
+    },
+    {
+      "id": "rect_kernels_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "68159450c0c8ac20fd24a250770c9d9e6ba6f011940d02ffbbf012586dd9de61",
+      "directory": "rect_kernels_f1"
+    },
+    {
+      "id": "pool_general_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "6c7c42d6f5997db7956dcd3d91c5c2c0c1f2108181e7caf6d95b1785c0cb1679",
+      "directory": "pool_general_f1"
+    },
+    {
+      "id": "gap_head_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "675834a8ac811c4b834b3ca927877f50a8991c8681152535fb38a3021dae62d5",
+      "directory": "gap_head_f1"
+    },
+    {
+      "id": "rowpad_kernels_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "3ed5ccd3b2f97b7264809a1bca219aa166a9ef79094c15310b7edf5da882190d",
+      "directory": "rowpad_kernels_f1"
+    },
+    {
+      "id": "rowpad_4x2_f1",
+      "split": "train",
+      "proposed_split": "train",
+      "family": "f1f055b014ee87e90682e1430933ff4a790e342794a1a94c41c1acfb43f7400e",
+      "directory": "rowpad_4x2_f1"
+    },
+    {
+      "id": "cnn_f0",
+      "split": "validation",
+      "proposed_split": "validation",
+      "family": "1ab8203ea7cfff9d502827b7c071b9061c140daf5ad8db9365faa8e158f4ad61",
+      "directory": "cnn_f0"
+    },
+    {
+      "id": "cnn_f1",
+      "split": "validation",
+      "proposed_split": "validation",
+      "family": "1ab8203ea7cfff9d502827b7c071b9061c140daf5ad8db9365faa8e158f4ad61",
+      "directory": "cnn_f1"
+    },
+    {
+      "id": "strided_f1",
+      "split": "train",
+      "proposed_split": "validation",
+      "family": "68159450c0c8ac20fd24a250770c9d9e6ba6f011940d02ffbbf012586dd9de61",
+      "directory": "strided_f1"
+    },
+    {
+      "id": "residual_add_f0",
+      "split": "validation",
+      "proposed_split": "validation",
+      "family": "0bc53c9ccf193ef3ce54536e6226c3758ce886207e4201ea651d4c6f8ceabb6e",
+      "directory": "residual_add_f0"
+    },
+    {
+      "id": "residual_add_f1",
+      "split": "validation",
+      "proposed_split": "validation",
+      "family": "0bc53c9ccf193ef3ce54536e6226c3758ce886207e4201ea651d4c6f8ceabb6e",
+      "directory": "residual_add_f1"
+    },
+    {
+      "id": "spill_residual_f0",
+      "split": "validation",
+      "proposed_split": "validation",
+      "family": "c368b28dfaa1030e1bd7a635a468f785e84a032e2a49b7ba7b49c50f182463bf",
+      "directory": "spill_residual_f0"
+    },
+    {
+      "id": "spill_residual_f1",
+      "split": "validation",
+      "proposed_split": "validation",
+      "family": "c368b28dfaa1030e1bd7a635a468f785e84a032e2a49b7ba7b49c50f182463bf",
+      "directory": "spill_residual_f1"
+    },
+    {
+      "id": "full_activation_12k_f1",
+      "split": "train",
+      "proposed_split": "validation",
+      "family": "f6ffa343c9c3d4a41e59cac93aabce64f683c850d5c4366af099bc229fbc26dd",
+      "directory": "full_activation_12k_f1"
+    },
+    {
+      "id": "tinycnn_f0",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "70e447f972ea67b37b06c2862e7aa9422b676c8d0b6384297bc5e69170f6af06",
+      "directory": "tinycnn_f0"
+    },
+    {
+      "id": "tinycnn_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "70e447f972ea67b37b06c2862e7aa9422b676c8d0b6384297bc5e69170f6af06",
+      "directory": "tinycnn_f1"
+    },
+    {
+      "id": "packaged_ecg_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "aa77d9cd84ed5e8c6b8f6a88a8ca9d73a900c2ef0e19d80d754de045dec53996",
+      "directory": "packaged_ecg_f1"
+    },
+    {
+      "id": "packaged_fashion_cnn_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "b102d746e18b1f9f6ccb05dea7c838965e12d16c989d41abd85efa71d4648bb5",
+      "directory": "packaged_fashion_cnn_f1"
+    },
+    {
+      "id": "packaged_gtsrb_l_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "36b7375a27f81257ce0c0f98a21dc9181d5e4e5157d4a404f37d6440d9d6ad8b",
+      "directory": "packaged_gtsrb_l_f1"
+    },
+    {
+      "id": "packaged_har_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "0306041c0efb09e100d911b406da8b30f6d62e188811e1f31c2aaec87ae3ca87",
+      "directory": "packaged_har_f1"
+    },
+    {
+      "id": "packaged_kws_l_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "361ae20a770489b051431f3138203fe20701addad6438c643cc6fd68364aa999",
+      "directory": "packaged_kws_l_f1"
+    },
+    {
+      "id": "packaged_kws_m_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "9594aa84339a74573d1d3ddbd5998a670c580c3e355faeb069230aa75f31be5b",
+      "directory": "packaged_kws_m_f1"
+    },
+    {
+      "id": "packaged_mnist_l_f1",
+      "split": "holdout",
+      "proposed_split": "holdout",
+      "family": "afd30f9bb81dcbafc0b44fc37b18ef6e5372617ee39a956baa3d981b3f05d117",
+      "directory": "packaged_mnist_l_f1"
+    }
+  ]
+}

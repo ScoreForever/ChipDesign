@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "tests": 22,
+  "commands": [
+    "python3 -m unittest discover -s software/tests -p 'test_rtl2sim*.py' -v",
+    "python3 -m unittest discover -s software/tests -p 'test_npu_cycles*.py' -v",
+    "python3 -m unittest discover -s software/tests -p 'test_npu_dse.py' -v",
+    "python3 -m unittest discover -s software/tests -p 'test_program_recorder.py' -v"
+  ],
+  "normalized_cases": 44,
+  "normalized_cycles": 611785,
+  "sandbox_probes": [
+    "reference-read denied",
+    "file-write denied",
+    "network denied",
+    "subprocess denied",
+    "environment stripped"
+  ]
+}

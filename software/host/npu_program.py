@@ -672,8 +672,19 @@ def main():
     ap.add_argument('--no-fuse',action='store_true');ap.add_argument('--cols',type=int,default=8)
     ap.add_argument('--fuse',help='comma-separated fusion switches, e.g. requant,relu,conv.maxpool (default: all)')
     ap.add_argument('--act-bytes',type=int,default=8192)
+    ap.add_argument('--dse-budget',type=int,help='opt-in RTL2Sim search budget; searches fusion, skew and SRAM placement')
+    ap.add_argument('--dse-memory',choices=('fpga_mem','behavioral','ra1shd'),default='fpga_mem')
     args=ap.parse_args();model=from_tinycnn_npz(args.model) if args.model.suffix=='.npz' else json.loads(args.model.read_text(encoding='utf-8'))
     fuse=False if args.no_fuse else (args.fuse.split(',') if args.fuse else True)
-    pkg=compile_model(model,fuse=fuse,cols=args.cols,act_bytes=args.act_bytes);pkg.save(args.output)
+    if args.dse_budget is not None:
+        if args.dse_budget<1:ap.error('--dse-budget must be positive')
+        if args.cols!=8 or args.act_bytes!=8192 or args.no_fuse or args.fuse:
+            ap.error('DSE requires the 8x8/dual-8KiB target and selects fusion itself')
+        from npu_dse import search
+        result=search(model,budget=args.dse_budget,memory=args.dse_memory);pkg=result['best'];pkg.save(args.output)
+        result['report']['validation']='model-selected package; numerical RTL verification required before use'
+        (args.output/'dse_report.json').write_text(json.dumps(result['report'],indent=2)+'\n')
+    else:
+        pkg=compile_model(model,fuse=fuse,cols=args.cols,act_bytes=args.act_bytes);pkg.save(args.output)
     print(json.dumps(pkg.manifest,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

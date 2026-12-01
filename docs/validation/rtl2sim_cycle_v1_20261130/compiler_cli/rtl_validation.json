@@ -1,0 +1,187 @@
+{
+  "status": "pass",
+  "build": {
+    "seconds": 2.90322416699928,
+    "command": [
+      "verilator",
+      "--binary",
+      "--timing",
+      "--assert",
+      "--top-module",
+      "tb_npu_program",
+      "-Wno-fatal",
+      "-j",
+      "4",
+      "--Mdir",
+      "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_compiler_cli/simulator/obj",
+      "-o",
+      "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_compiler_cli/simulator/program_sim",
+      "-DSYNTHESIS",
+      "-DNPU_ARRAY_COLS=8",
+      "-DNPU_ENABLE_WAVE_TRACE=0",
+      "-DNPU_ENABLE_OP_TRACE=1",
+      "-DNPU_TILE=16",
+      "-DCHIPDESIGN_FPGA_MEM",
+      "hardware/npu/rtl/npu_mac_array.sv",
+      "hardware/npu/rtl/requant_lane.sv",
+      "hardware/npu/rtl/npu_model_store.sv",
+      "hardware/npu/rtl/npu_activation_store.sv",
+      "hardware/npu/rtl/npu_program_core.sv",
+      "hardware/npu/rtl/npu_trace_capture.sv",
+      "hardware/soc/rtl/control/npu_command_controller.sv",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv",
+      "hardware/soc/rtl/my_soc_top.sv",
+      "hardware/soc/sim/tb/tb_npu_program.sv"
+    ]
+  },
+  "result": {
+    "case": "selected_c8_f1_j0",
+    "commands": 669,
+    "bytes": 544,
+    "peak": 848,
+    "groups": [
+      [
+        "Conv",
+        "Requant"
+      ],
+      [
+        "Add",
+        "Requant",
+        "ReLU"
+      ],
+      [
+        "Add"
+      ]
+    ],
+    "cycles": [
+      919,
+      919
+    ],
+    "writes": [
+      320,
+      320
+    ],
+    "checked_write_events": 640,
+    "performance": [
+      [
+        919,
+        224,
+        0,
+        0,
+        224,
+        102,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      [
+        919,
+        224,
+        0,
+        0,
+        224,
+        102,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ]
+    ],
+    "operator_trace": [
+      [
+        [
+          0,
+          420,
+          257,
+          11,
+          0,
+          99,
+          0,
+          180
+        ],
+        [
+          420,
+          665,
+          775,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          665,
+          919,
+          4103,
+          11,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          420,
+          257,
+          11,
+          0,
+          99,
+          0,
+          180
+        ],
+        [
+          420,
+          665,
+          775,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          665,
+          919,
+          4103,
+          11,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ]
+  }
+}
