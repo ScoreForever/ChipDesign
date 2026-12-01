@@ -33,9 +33,12 @@
   "status": {
     "config": "frozen",
     "rtl": "pass",
-    "vivado": "pending",
+    "vivado": "failed_setup_timing",
     "bitstream_sha256": null,
-    "board": "TODO"
+    "board": "TODO",
+    "evidence": "vivado_57mhz/receipt.json",
+    "system_clock_actual_mhz": 57.142857142857146,
+    "rejected_bitstream_sha256": "f2fa8a56c910f9b3e9462fde72e5a37896d0011be77115f9c66393c2864bd336"
   },
   "source_sha256": {
     "hardware/fpga/scripts/build_ego1.tcl": "e4e582c38ac96f157718053722a38cbe60030a247904e3b98ffedccb6b74d0c0",
