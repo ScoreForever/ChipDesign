@@ -33,7 +33,7 @@ class ChainRecorder:
     def __init__(self):
         self.rows = []
         self.regs = {0: ABI, 0x50: 16384, 0x54: 8192, 0x58: (8 << 16) | 8, 0x5c: 1024, 0x60: 128,
-                     0x6c: 0x0f200404, 0x78: 0, 0x7c: 0, 0x80: 1}
+                     0x6c: 0x0f200404, 0x78: 0, 0x7c: 0, 0x80: 3}
         self.memory = {}
         self.started = False
         self.burst_addr = 0

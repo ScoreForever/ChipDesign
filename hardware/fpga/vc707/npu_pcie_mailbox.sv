@@ -39,8 +39,11 @@ module npu_pcie_mailbox #(parameter ENABLE_DMA = 0) (
     wire [31:0] bulk_end = command_address + (command_data << 2);
     wire bulk_activation = command_address >= 'h20000 && command_address < 'h24000
                            && bulk_end <= 'h24000;
-    wire bulk_model = command_address >= 'h10000 && command_address < 'h12000
-                      && bulk_end <= 'h12000;
+    // Plain model image, or the Rice-coded image stream (feature bit 1).
+    wire bulk_model = (command_address >= 'h10000 && command_address < 'h12000
+                       && bulk_end <= 'h12000)
+                   || (command_address >= 'h30000 && command_address < 'h34000
+                       && bulk_end <= 'h34000);
 
     assign copy_we = bulk_active && command_op == 1 && awaiting_response
                      && response_valid && response_error == 0;

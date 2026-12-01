@@ -70,9 +70,11 @@ IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型
 | 0x6c | 数值格式=0x0f200404：高到低四 byte 为 Q15 接口小数位数15（硬件保留 8 位有效位，见参数字）、raw位宽32、权重位宽4、激活位宽4 |
 | 0x78 | SCRATCH_BASE：MODEL_COMMIT 来源记录区起点（byte，4 对齐），记录区为 `[base, base+4*(op_count+1))`；与其他模型配置一起写，MODEL_BEGIN 复位为 0 |
 | 0x7c | HOST_SPAN：`{enable[31], bytes[30:16], offset[15:0]}`，INPUT 事务只写输入区 `[input_base+offset, +bytes)`；空闲且不在输入事务时可写，MODEL_BEGIN 复位为 0 |
-| 0x80 | 扩展特性位：bit0=驻留激活（SCRATCH_BASE、HOST_SPAN） |
+| 0x80 | 扩展特性位：bit0=驻留激活（SCRATCH_BASE、HOST_SPAN），bit1=Rice 编码模型装载 |
+| 0x84 | RICE_STATUS：`{error[31], finished[30], active[29], 13'd0, stream_bytes[15:0]}`，MODEL_BEGIN/RESET 清零 |
 | 0x10000 + offset | 模型写窗口 |
 | 0x20000 + offset | 激活读/输入写窗口 |
+| 0x30000 + 4·i | Rice 编码模型流写窗口（特性位 bit1），i 从 0 顺序递增，与 0x10000 窗口在一次装载中互斥 |
 
 MODEL_BEGIN 后先写完 0x10..0x24 六个配置及 0x64 输入 dtype，再从模型 offset=0 顺序写完整模型。
 开始模型数据传输后配置不可再改；MODEL_COMMIT 会等待全部描述符/参数检查结束才应答。
@@ -126,6 +128,23 @@ ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`�
 （`software/host/npu_program.py`）；ResNet 第 2 阶段驻留调度与按字节模拟 SRAM 的 mock 在 `software/compiler/resident.py`。
 验证：`hardware/npu/scripts/test_resident_activations.py`（RTL 原生/JTAG 链式驻留与 CSR 规则），
 `software/host/run_resident_resnet.py`（ResNet-20 逐位对比 golden，`--rtl` 在 RTL 上回放第 2 阶段驻留链）。
+
+## Rice 编码模型装载（特性位 0x80 bit1）
+
+MODEL_BEGIN 和配置之后，主机可以把整个模型镜像的 Rice 码流顺序写入 `0x30000+4·i`，代替写 `0x10000` 的原始镜像。
+片上解码器（`npu_rice_decoder`，在 `npu_command_controller.sv` 内）每拍还原一个 nibble，按顺序写入模型区。
+码流格式见 `software/host/rice_codec.py`：每段 20-bit 段头 `mode[3:0] | (count-1)[15:0]`，
+mode 0 为原样 4 bit，mode 1..4 为 k=0..3 的 zigzag Rice 码。
+
+- 第一个码流字写入后配置冻结（错误 5）；之后写 `0x10000`、地址不连续、解码完成后再写，均返回错误 6。
+  先写过 `0x10000` 的装载不能再改用码流窗口（错误 6）。
+- 非法 mode、段长超出镜像、Rice 商超范围、末字填充位非 0 都会置 RICE_STATUS.error；之后的码流字返回错误 6。
+- MODEL_COMMIT 先等解码器把已缓冲的位全部写完；镜像不完整或解码器报错时返回错误 7，且不会启动验证。
+- 权重读取路径和 SRAM 占用不变，执行周期不变。PCIe 邮箱的 BULK_WRITE 也接受 `[0x30000, 0x34000)`。
+
+主机：`Npu.load_model(package, rice='auto'|True|False)`，`auto` 在特性位存在且码流更短时使用。
+验证：`hardware/npu/scripts/test_rice_codec.py`（软件往返、原生/JTAG/PCIe-XDMA 压缩装载 + 推理、错误规则）。
+设计与后续训练侧计划见 [权重流压缩规划](RICE_WEIGHT_COMPRESSION_PLAN.md)。
 
 ## 64-byte 物理执行描述符
 

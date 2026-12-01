@@ -9,6 +9,7 @@ import socket
 import time
 
 from npu_program import ABI, NUMERIC_FORMAT, encode_tensor, decode_tensor
+import rice_codec
 
 
 class Op(IntEnum):
@@ -1140,7 +1141,19 @@ class Npu:
         if self.read(0x2c)!=job or self.read(4)!=status:
             raise RuntimeError('job changed during trace read; discard capture')
         return dict(version=4,job=job,status=status,header=header,operators=operators,samples=samples)
-    def load_model(self,package):
+    def _model_stream(self,package,rice):
+        """(window address, words) of the image load: the Rice-coded stream (feature bit 1)
+        when rice is True, or 'auto' and it is shorter; otherwise the plain image."""
+        plain=(0x10000,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
+        if rice is False or rice is None:return plain
+        if not self.features()&2:
+            if rice is True:raise RuntimeError('hardware lacks the Rice model-load extension')
+            return plain
+        words,stats=rice_codec.encode_image(package.image,package.manifest['op_count'])
+        self.rice_stats=stats
+        if rice!=True and len(words)>=len(plain[1]):return plain
+        return 0x30000,words
+    def load_model(self,package,rice='auto'):
         m=package.manifest
         # All host checks happen before MODEL_BEGIN invalidates the old model.
         pipeline=getattr(self.transport,'supports_pipeline_rpc',False)
@@ -1156,7 +1169,12 @@ class Npu:
             pairs.append((0x64,int(m['input_dtype']=='i32')))
             if m.get('scratch_base',0):pairs.append((0x78,m['scratch_base']))
             try:
-                self.transport.pipeline_load_model(pairs,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
+                if getattr(self.transport,'supports_image_addr',False):
+                    addr,words=self._model_stream(package,rice)
+                    self.transport.pipeline_load_model(pairs,words,image_addr=addr)
+                else:
+                    _,words=self._model_stream(package,False)
+                    self.transport.pipeline_load_model(pairs,words)
             except Exception:
                 self.__dict__.pop('manifest',None)
                 raise
@@ -1167,7 +1185,7 @@ class Npu:
             self.write(reg,m[key])
         self.write(0x64,int(m['input_dtype']=='i32'))
         if m.get('scratch_base',0):self.write(0x78,m['scratch_base'])
-        self.write_block(0x10000,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
+        self.write_block(*self._model_stream(package,rice))
         self.command(Op.MODEL_COMMIT)
         self.manifest=dict(m)
     def infer_values(self,values,timeout=10):
@@ -1211,7 +1229,7 @@ class Npu:
 
     # ---------------------------------------------------------------- resident activations
     def features(self):
-        """Feature bits at 0x80 (bit0: resident activations);
+        """Feature bits at 0x80 (bit0: resident activations, bit1: Rice model load);
         0 on hardware without the register. Read once per Npu."""
         if not hasattr(self,'_features'):
             try:self._features=self.read(0x80)

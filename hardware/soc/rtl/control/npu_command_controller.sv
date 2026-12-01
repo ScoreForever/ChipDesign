@@ -9,6 +9,11 @@
 //       rest of the span keeps data left by earlier jobs (SRAM is never cleared).
 //       bytes=0 makes INPUT_BEGIN/INPUT_COMMIT a pure "inputs already resident"
 //       marker. Writable whenever idle and not loading input; 0 = legacy.
+// Rice-coded model load (feature bit 1): after MODEL_BEGIN and configuration the
+// host may write the coded image stream to 0x30000+4*i (i = 0,1,...) instead of
+// the plain image to 0x10000; the two windows cannot be mixed in one load.
+// npu_rice_decoder expands it into the model store; MODEL_COMMIT is unchanged.
+//  0x84 RICE_STATUS {error[31], finished[30], active[29], 13'd0, stream_bytes[15:0]}
 module npu_command_controller #(
  parameter ACT_BYTES=16384,MODEL_BYTES=8192,COLS=8,MAX_OPS=128,MAX_K=1024,DEFAULT_TIMEOUT=10000000
 )(
@@ -41,8 +46,11 @@ module npu_command_controller #(
  reg [31:0] timeout_limit,elapsed,command_elapsed,job_id,completed_id;
  reg [15:0] model_count,input_count; reg [6:0] config_written;
  reg [31:0] host_span;
- // Configuration is frozen once any image data has arrived.
- wire cfg_frozen=model_count!=0;
+ reg codec_active,codec_clear; reg [15:0] codec_bytes;
+ wire codec_in_ready,codec_out_valid,codec_finished,codec_busy,codec_error; wire [31:0] codec_out_data;
+ // Configuration is frozen once any image data (plain or coded) has arrived.
+ wire cfg_frozen=model_count!=0 || codec_active;
+ wire rice_window=addr>=32'h30000 && addr<32'h30000+2*MODEL_BYTES;
  wire host_en=host_span[31];
  wire [15:0] host_off=host_en ? host_span[15:0] : 16'd0;
  wire [15:0] host_len=host_en ? {1'b0,host_span[30:16]} : input_bytes_o;
@@ -64,12 +72,17 @@ module npu_command_controller #(
   else config_ok<=config_fields_ok;
  end
  wire model_write=state==EXEC && op==2 && !locked && model_loading && config_ok &&
-  addr==32'h10000+model_count && model_count<model_bytes_o;
+  addr==32'h10000+model_count && model_count<model_bytes_o && !codec_active;
+ wire rice_write=state==EXEC && op==2 && !locked && model_loading && config_ok &&
+  addr==32'h30000+codec_bytes && (codec_active || model_count==0) && !codec_error && !codec_finished;
+ // Decoded words go to the store only for the load that produced them.
+ wire codec_write=codec_out_valid && codec_active && model_loading && !locked && !codec_clear;
  wire input_write=state==EXEC && op==2 && !locked && input_loading &&
   addr==32'h20000+input_base_o+host_off+input_count && input_count<host_len;
  wire inspect=addr>=32'h20000 && addr<32'h20000+ACT_BYTES;
  wire commit_ok=state==EXEC && op==4 && addr==0 && data==0 && !locked &&
-  model_loading && config_ok && model_count==model_bytes_o && core_ready_i;
+  model_loading && config_ok && model_count==model_bytes_o && core_ready_i &&
+  !(codec_active && (codec_busy || codec_error)); // must match the op 4 reply order
  wire start_ok=state==EXEC && op==7 && addr==0 && data==0 && !locked && model_valid && input_valid && core_ready_i;
  assign cmd_ready_o=state==IDLE && !rsp_valid_o && !core_reset_o;
  assign irq_o=done || faulted; assign validate_o=commit_ok; assign run_o=start_ok;
@@ -77,7 +90,12 @@ module npu_command_controller #(
  // The core owns the activation port while running and while validation keeps
  // provenance records there; the host cannot issue commands in VWAIT.
  assign act_owner_o=job_active || state==VWAIT;
- assign model_we_o=model_write; assign model_addr_o=model_count; assign model_data_o=data;
+ assign model_we_o=model_write || codec_write; assign model_addr_o=model_count;
+ assign model_data_o=codec_active ? codec_out_data : data;
+ npu_rice_decoder i_rice(.clk(clk_i),.rst(!rst_ni || codec_clear),.model_bytes(model_bytes_o),
+  .in_valid(rice_write),.in_ready(codec_in_ready),.in_data(data),
+  .out_valid(codec_out_valid),.out_ready(codec_write && model_ready_i),.out_data(codec_out_data),
+  .finished(codec_finished),.busy(codec_busy),.error(codec_error));
  assign act_we_o=input_write; assign act_addr_o=input_base_o+host_off+input_count; assign act_data_o=data;
  assign act_flush_o=state==IFLUSH;
  assign act_mask_o={input_count+3<host_len,input_count+2<host_len,input_count+1<host_len,1'b1};
@@ -92,7 +110,8 @@ module npu_command_controller #(
  if(code!=0) error_code<=code; end endtask
  task automatic invalidate;
  begin model_valid<=0; input_valid<=0; model_loading<=0; input_loading<=0;
- model_count<=0; input_count<=0; config_written<=0; scratch_base_o<=0; host_span<=0; end endtask
+ model_count<=0; input_count<=0; config_written<=0; scratch_base_o<=0; host_span<=0;
+ codec_active<=0; codec_bytes<=0; codec_clear<=1; end endtask
  // Synchronous payload/control reset prevents asynchronous paths into BRAM pins.
  always @(posedge clk_i) begin
   if(!rst_ni) begin
@@ -102,7 +121,8 @@ module npu_command_controller #(
    error_code<=0; error_op<=0; timeout_limit<=DEFAULT_TIMEOUT; elapsed<=0; command_elapsed<=0; job_id<=0; completed_id<=0;
    trace_control_o<=1;trace_offset_o<=0;
   end else begin
-   core_reset_o<=0; if(rsp_valid_o && rsp_ready_i) rsp_valid_o<=0;
+   core_reset_o<=0; codec_clear<=0; if(rsp_valid_o && rsp_ready_i) rsp_valid_o<=0;
+   if(codec_write && model_ready_i) model_count<=model_count+4;
    if(job_active) begin
     elapsed<=elapsed+1'b1;
     if(done_i) begin job_active<=0; completed_id<=job_id;
@@ -139,7 +159,8 @@ module npu_command_controller #(
        'h70:reply(0,exit_status_i); // ABI 6.0: {exit_taken, 7'd0, exit_id, exit_pc, top1_idx}
        'h74:reply(0,exit_margin_i); // ABI 6.0: signed 32-bit (max1 - max2) margin
        'h78:reply(0,scratch_base_o); 'h7c:reply(0,host_span);
-       'h80:reply(0,32'h00000001); // feature bits: 0 = resident activations (SCRATCH_BASE, HOST_SPAN)
+       'h80:reply(0,32'h00000003); // feature bits: 0 = resident activations (SCRATCH_BASE, HOST_SPAN), 1 = Rice model load
+       'h84:reply(0,{codec_error,codec_finished,codec_active,13'd0,codec_bytes});
        default:reply(2,0);
       endcase
       2:if(locked) reply(owned ? 4 : done ? 9 : 5,0);
@@ -172,12 +193,19 @@ module npu_command_controller #(
       end else if(addr>='h10000 && addr<'h10000+MODEL_BYTES) begin
        if(!model_loading) reply(5,0); else if(!model_write) reply(6,0);
        else if(model_ready_i) begin model_count<=model_count+4; reply(0,0); end
+      end else if(rice_window) begin
+       if(!model_loading) reply(5,0); else if(!rice_write) reply(6,0);
+       else if(codec_in_ready) begin codec_active<=1; codec_bytes<=codec_bytes+4; reply(0,0); end
       end else if(inspect) begin
        if(!input_loading) reply(5,0); else if(!input_write) reply(6,0);
        else if(act_write_ready_i) begin input_count<=input_count+4; reply(0,0); end
       end else reply(2,0);
       3:if(locked) reply(owned ? 4 : done ? 9 : 5,0); else begin invalidate; model_loading<=1; reply(0,0); end
       4:if(locked) reply(owned ? 4 : 9,0); else if(!model_loading) reply(5,0);
+       // A coded load may still be expanding buffered bits: wait for them.
+       else if(codec_active && codec_busy) ;
+       // A complete image from a malformed stream (e.g. nonzero tail) is refused.
+       else if(codec_active && codec_error) reply(7,0);
        else if(!config_ok || model_count!=model_bytes_o) reply(7,0);
        else if(!core_ready_i) reply(4,0); else state<=VWAIT;
       5:if(locked) reply(owned ? 4 : 9,0); else if(!model_valid) reply(5,0);
@@ -206,6 +234,73 @@ module npu_command_controller #(
    endcase
    if(state!=IDLE && command_elapsed>=timeout_limit-1 && op!=9) begin
     core_reset_o<=1; job_active<=0; faulted<=1; invalidate; reply(10,0);
+   end
+  end
+ end
+endmodule
+
+// Rice-coded model image decoder (feature bit 1, host window 0x30000).
+// Stream format: see software/host/rice_codec.py. One output nibble per cycle;
+// eight nibbles form one model-store word. A code is decoded only once all of
+// its bits are buffered, so the stream needs no padding beyond its last word.
+module npu_rice_decoder(
+ input wire clk,rst,
+ input wire [15:0] model_bytes,
+ input wire in_valid,output wire in_ready,input wire [31:0] in_data,
+ output reg out_valid,input wire out_ready,output reg [31:0] out_data,
+ output wire finished,busy,output reg error
+);
+ reg [63:0] bits; reg [6:0] count;
+ reg in_seg; reg [3:0] mode; reg [16:0] seg_left,produced;
+ reg [31:0] word; reg [2:0] nib_idx;
+ wire [16:0] total={model_bytes,1'b0};
+ assign finished=produced==total && !in_seg;
+ assign in_ready=!rst && !error && !finished && count<=32;
+ wire in_fire=in_valid && in_ready;
+ // First zero in the low 16 bits (bits past count are zero, so a quotient
+ // whose terminator has not arrived yet shows up as t==count).
+ reg [4:0] t; integer i;
+ always @* begin t=16; for(i=15;i>=0;i=i-1) if(!bits[i]) t=i[4:0]; end
+ wire [1:0] k=mode[1:0]-2'd1;
+ wire [4:0] qmax=5'd15>>k;
+ wire [4:0] rice_len=t+5'd1+{3'd0,k};
+ wire [3:0] rem=(bits>>(t+5'd1)) & ((4'd1<<k)-4'd1);
+ wire [3:0] u=(t[3:0]<<k)|rem;
+ wire [3:0] rice_val=u[0] ? ~{1'b0,u[3:1]} : {1'b0,u[3:1]};
+ wire can_emit=!out_valid || out_ready;
+ wire hdr_ok=!in_seg && !finished && count>=20;
+ wire [3:0] hdr_mode=bits[3:0];
+ wire [16:0] hdr_count={1'b0,bits[19:4]}+17'd1;
+ wire hdr_bad=hdr_mode>4 || produced+hdr_count>total;
+ wire rice_bad=in_seg && mode!=0 && t>qmax && count>{2'd0,qmax};
+ wire sym_ok=in_seg && can_emit && (mode==0 ? count>=4 : (t<=qmax && count>={2'd0,rice_len}));
+ wire [3:0] sym_val=mode==0 ? bits[3:0] : rice_val;
+ wire [4:0] consumed=error ? 5'd0 : hdr_ok ? (hdr_bad ? 5'd0 : 5'd20) :
+  rice_bad ? 5'd0 : sym_ok ? (mode==0 ? 5'd4 : rice_len) : 5'd0;
+ wire [6:0] kept=count-{2'd0,consumed};
+ // Work in hand: buffered bits still decode, or a word awaits the store.
+ assign busy=!error && (out_valid || hdr_ok || rice_bad || (in_seg && (mode==0 ? count>=4 : (t<=qmax ? count>={2'd0,rice_len} : count>{2'd0,qmax}))));
+ always @(posedge clk) begin
+  if(rst) begin
+   bits<=0; count<=0; in_seg<=0; mode<=0; seg_left<=0; produced<=0;
+   word<=0; nib_idx<=0; out_valid<=0; out_data<=0; error<=0;
+  end else begin
+   if(out_valid && out_ready) out_valid<=0;
+   bits<=(bits>>consumed) | (in_fire ? ({32'd0,in_data}<<kept) : 64'd0);
+   count<=kept+(in_fire ? 7'd32 : 7'd0);
+   if(!error) begin
+    if(hdr_ok) begin
+     if(hdr_bad) error<=1;
+     else begin in_seg<=1; mode<=hdr_mode; seg_left<=hdr_count; end
+    end else if(rice_bad) error<=1;
+    else if(sym_ok) begin
+     word[nib_idx*4+:4]<=sym_val; nib_idx<=nib_idx+3'd1;
+     if(nib_idx==7) begin out_valid<=1; out_data<={sym_val,word[27:0]}; end
+     produced<=produced+17'd1; seg_left<=seg_left-17'd1;
+     if(seg_left==1) in_seg<=0;
+    end
+    // After the last nibble only zero padding of the final word may remain.
+    else if(finished && (count>=32 || bits!=0)) error<=1;
    end
   end
  end
