@@ -221,6 +221,7 @@ def open_transport(args, tck_mhz):
     kwargs = dict(host=args.host, port=args.port, ftdi_url=args.ftdi_url, sys_clk_mhz=args.sys_clk_mhz)
     if args.backend == 'mpsse':
         kwargs['tck_khz'] = int(round(tck_mhz * 1000))
+        kwargs['fast'] = getattr(args, 'fast_jtag', False)
     return create_transport(args.backend, **kwargs)
 
 
@@ -601,6 +602,8 @@ def build_parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--backend', choices=['mpsse', 'openocd', 'mock', 'rtl'], default='mock')
     p.add_argument('--tck-mhz-list', default='1,2,3,5,8,10,15')
+    p.add_argument('--fast-jtag', action='store_true',
+                   help='mpsse: merged submit/poll round trips, batched commands, IR 15h/16h streams')
     p.add_argument('--sys-clk-mhz', type=float, default=57.143)
     p.add_argument('--out-dir', type=Path, required=True)
     p.add_argument('--suite', choices=['all', 'models', 'scenes', 'resnet'], default='all')

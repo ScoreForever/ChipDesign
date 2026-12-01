@@ -207,7 +207,8 @@ class NpuBackend(_Counters):
             raise
         self._count(len(payload), len(raw_out))
         if self.read_cycles:
-            self.npu_cycles += int(self.npu.read(0x38))
+            cycles = getattr(self.npu.transport, 'last_cycles', None)  # fast MPSSE path reads it in-batch
+            self.npu_cycles += int(cycles if cycles is not None else self.npu.read(0x38))
         return decode_tensor_np(raw_out, m['output_dtype'], m['output_elements']).reshape(m['output_shape'])
 
 
