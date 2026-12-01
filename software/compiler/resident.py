@@ -41,6 +41,7 @@ for _p in (_ROOT / 'software/host',):
 
 import npu_program as abi  # noqa: E402
 from nocpu_jtag import Op  # noqa: E402
+from rice_codec import decode_stream  # noqa: E402
 from .ir import GraphIR  # noqa: E402
 from .runtime import (NpuBackend, TiledRuntime, decode_tensor_np, encode_tensor_np,  # noqa: E402
                       _TELEMETRY)
@@ -61,17 +62,19 @@ class SramMock:
     supports_pipeline_rpc = False
     is_mock = True
 
-    def __init__(self):
+    def __init__(self, *, rice=False):
         self.mem = bytearray(SRAM)
         self.regs = {0: abi.ABI, 0x50: SRAM, 0x54: 8192, 0x58: (8 << 16) | 8, 0x5c: 1024, 0x60: 128,
-                     0x6c: abi.NUMERIC_FORMAT, 0x78: 0, 0x7c: 0, 0x80: 1}
+                     0x6c: abi.NUMERIC_FORMAT, 0x78: 0, 0x7c: 0, 0x80: 3 if rice else 1}
         self.registry: dict[str, dict] = {}
         self.active = None
         self.model_words = []
+        self.model_window = None
         self.model_valid = self.done = False
         self.input_cursor = None
         self.burst_addr = 0
-        self.stats = dict(model_loads=0, model_bytes=0, host_write_bytes=0, host_read_bytes=0, starts=0, commands=0)
+        self.stats = dict(model_loads=0, model_bytes=0, model_image_bytes=0, rice_model_loads=0,
+                          host_write_bytes=0, host_read_bytes=0, starts=0, commands=0)
 
     def register(self, model: dict, package: abi.Package) -> None:
         self.registry[hashlib.sha256(package.image).hexdigest()] = model
@@ -88,8 +91,13 @@ class SramMock:
             self._write(addr, data); return 0
         if op == Op.MODEL_BEGIN:
             self.model_valid = False; self.model_words = []; self.regs[0x78] = 0; self.regs[0x7c] = 0
+            self.model_window = None
         elif op == Op.MODEL_COMMIT:
-            image = b''.join(w.to_bytes(4, 'little') for w in self.model_words)
+            coded = self.model_window == 0x30000
+            if coded:
+                image = decode_stream(self.model_words, self.regs[0x10])
+            else:
+                image = b''.join(w.to_bytes(4, 'little') for w in self.model_words)
             if len(image) != self.regs[0x10]:
                 raise RuntimeError('mock: incomplete model')
             key = hashlib.sha256(image).hexdigest()
@@ -102,7 +110,10 @@ class SramMock:
             self.mem[sb:sb + n] = b'\xa5' * n             # provenance records clobber the scratch
             self.mem[SRAM - len(image):] = image             # shared tail
             self.model_valid = True
-            self.stats['model_loads'] += 1; self.stats['model_bytes'] += len(image)
+            self.stats['model_loads'] += 1
+            self.stats['model_bytes'] += 4 * len(self.model_words)
+            self.stats['model_image_bytes'] += len(image)
+            self.stats['rice_model_loads'] += int(coded)
         elif op == Op.INPUT_BEGIN:
             span = self.regs.get(0x7c, 0)
             off, length = (span & 0xffff, (span >> 16) & 0x7fff) if span >> 31 else (0, self.regs[0x1c])
@@ -142,7 +153,13 @@ class SramMock:
 
     def _write(self, addr, data):
         data &= 0xffffffff
-        if 0x10000 <= addr < 0x12000:
+        if 0x10000 <= addr < 0x12000 or 0x30000 <= addr < 0x34000:
+            window = addr & 0xf0000
+            if window == 0x30000 and not self.regs[0x80] & 2:
+                raise RuntimeError('mock: Rice model load is disabled')
+            if self.model_window not in (None, window) or addr != window + 4 * len(self.model_words):
+                raise RuntimeError('mock: non-sequential model write')
+            self.model_window = window
             self.model_words.append(data)
         elif 0x20000 <= addr < 0x20000 + SRAM:
             cur = self.input_cursor
@@ -166,6 +183,11 @@ class SramMock:
             t = tensors[name]
             return list(abi.decode_tensor(bytes(self.mem[t['base']:t['base'] + t['bytes']]), t['dtype'],
                                           int(np.prod(t['shape']))))
+        if 'input2' in model:
+            # The compiler packs both host inputs into SRAM. The scalar ABI
+            # reference accepts the second seed through its resident argument.
+            model = dict(model)
+            model['resident'] = [*model.get('resident', ()), model.pop('input2')]
         resident = {r['name']: load(r['name']) for r in model.get('resident', [])}
         values = abi.reference(model, load(model['input']['name']), resident=resident)
         seed = {model['input']['name']} | set(resident)
@@ -290,9 +312,9 @@ def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input
 class HybridRuntime:
     """TiledPlan execution with one stage replaced by a resident job chain."""
 
-    def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None):
+    def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None, *, rice='auto'):
         self.npu = npu; self.plan = plan; self.stage = stage
-        self.backend = NpuBackend(npu, read_cycles=not getattr(npu.transport, 'is_mock', False))
+        self.backend = NpuBackend(npu, read_cycles=not getattr(npu.transport, 'is_mock', False), rice=rice)
         self.tiled = TiledRuntime(self.backend)
         names = [n.output for n in plan.graph.nodes]
         self.blocks = sorted({o.rsplit('_', 1)[0] for o in names if o.startswith(stage + '_b') and o.endswith('_out')})
@@ -337,7 +359,7 @@ class HybridRuntime:
     def _run_stage(self, buffers):
         td = self.plan.tensor_descs
         for job in self.jobs:
-            self.npu.load_model(job.package)
+            self.npu.load_model(job.package, rice=self.backend.rice)
             writes = [self._payload(job, t, src, buffers) for t, src in job.writes]
             reads = []
             for t, dst in job.reads:

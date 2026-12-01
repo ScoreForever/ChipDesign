@@ -13,7 +13,9 @@ Usage: python hardware/npu/scripts/test_resident_activations.py [--output build/
 from __future__ import annotations
 
 import argparse
+import json
 import random
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -141,24 +143,26 @@ def residual_block_chain(seed=11, h=8, w=8, c=8):
 
 # ----------------------------------------------------------------------------- tests
 
-def chain_trace(full, frame, jobs, out: Path):
+def chain_trace(full, frame, jobs, out: Path, *, rice='auto', resident=True, check_intermediates=True):
     logical = reference(full, frame)
-    tensors_dtype = {}
     rec = ChainRecorder()
     npu = Npu(rec)
     assert npu.features() & 1
     summary = []
+    host_values = {'x': frame}
     for i, job in enumerate(jobs):
         pkg = compile_model(job['model'], placement=job['placement'], persist=job.get('persist', ()))
         pkg.save(out / f'job{i}')
         m = pkg.manifest
-        npu.load_model(pkg)
+        load = npu.load_model(pkg, rice=rice)
         writes = []
-        for name in job['writes']:
-            payload = encode_tensor(frame if name == 'x' else logical[name], m['tensors'][name]['dtype'])
+        inputs = [job['model']['input']['name'], *(t['name'] for t in job['model'].get('resident', []))]
+        for name in (job['writes'] if resident else inputs):
+            payload = encode_tensor(host_values[name], m['tensors'][name]['dtype'])
             writes.append((m['tensors'][name]['base'] - m['input_base'], payload))
         reads = []
-        for name in job['check']:
+        checked = job['check'] if check_intermediates or not resident or i == len(jobs) - 1 else []
+        for name in checked:
             t = m['tensors'][name]
             payload = encode_tensor(logical[name], t['dtype'])
             for k, b in enumerate(payload):
@@ -167,9 +171,16 @@ def chain_trace(full, frame, jobs, out: Path):
         got = npu.run_resident(writes=writes, reads=reads)
         for (base, n), data in zip(reads, got):
             assert data == bytes(rec.memory[base + k] for k in range(n))
-        summary.append(dict(job=i, ops=m['op_count'], model_bytes=m['model_bytes'], input_span=(m['input_base'], m['input_bytes']),
-                            host_bytes=sum(len(p) for _, p in writes), scratch=m['scratch_base'],
-                            resident=m.get('resident', {}), checked=job['check']))
+        for name in checked:
+            # The recorder supplies the golden bytes for trace construction. RTL checks
+            # each actual read before the same bytes are re-uploaded in a later job.
+            host_values[name] = logical[name]
+        rec.raw(Op.READ, 0x38)
+        summary.append(dict(job=i, ops=m['op_count'], model_bytes=m['model_bytes'], **load,
+                            input_span=(m['input_base'], m['input_bytes']),
+                            host_bytes=sum((len(p) + 3) // 4 * 4 for _, p in writes),
+                            read_bytes=sum((n + 3) // 4 * 4 for _, n in reads), scratch=m['scratch_base'],
+                            resident=m.get('resident', {}), checked=checked))
     return rec, summary
 
 
@@ -225,6 +236,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--output', type=Path, default=ROOT / 'build/resident_activations')
     ap.add_argument('--no-jtag', action='store_true')
+    ap.add_argument('--matrix', action='store_true', help='compare Rice and activation residency independently')
     args = ap.parse_args()
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=True)
     sources = (ROOT / 'hardware/soc/sim/filelists/chipdesign_nocpu.f').read_text().splitlines()
@@ -238,6 +250,22 @@ def main():
     rec2, summary2 = chain_trace(full2, frame2, jobs2, out / 'chain16')
     traces['chain16'] = rec2.rows
 
+    matrix = {}
+    if args.matrix:
+        for rice in (False, True):
+            for resident in (False, True):
+                name = f'rice{int(rice)}_resident{int(resident)}'
+                rec, loads = chain_trace(full, frame, jobs, out / name, rice=rice, resident=resident,
+                                         check_intermediates=False)
+                assert all(row['rice_used'] == rice for row in loads)
+                traces[name] = rec.rows
+                matrix[name] = dict(model_image_bytes=sum(row['image_bytes'] for row in loads),
+                                    model_payload_bytes=sum(row['payload_bytes'] for row in loads),
+                                    activation_write_bytes=sum(row['host_bytes'] for row in loads),
+                                    activation_read_bytes=sum(row['read_bytes'] for row in loads),
+                                    # f0 is a testbench barrier, not a mailbox command.
+                                    commands=sum(line.split()[0] != 'f0' for line in rec.rows), rtl={})
+
     variants = [False] if args.no_jtag else [False, True]
     for jtag in variants:
         image = out / f'tb_{int(jtag)}.vvp'
@@ -248,7 +276,14 @@ def main():
             log = run(['vvp', image, f'+TRACE={trace.relative_to(ROOT).as_posix()}'], out / f'{name}_j{int(jtag)}.log')
             if 'PASS program' not in log:
                 raise RuntimeError(f'{name} jtag={jtag}: no PASS line')
+            if name in matrix:
+                cycles = [int(value) for value in re.findall(r'METRIC reg=00000038 value=(\d+)', log)]
+                if len(cycles) != len(jobs) or not all(cycles):
+                    raise RuntimeError(f'{name} jtag={jtag}: missing job cycle counters')
+                matrix[name]['rtl']['jtag' if jtag else 'native'] = dict(bit_exact=True, npu_cycles=sum(cycles))
             print(f'PASS resident {name} jtag={int(jtag)} ({len(rows)} commands)')
+    if matrix:
+        (out / 'matrix.json').write_text(json.dumps(matrix, indent=2) + '\n')
     for s in summary + summary2:
         print('  job', s)
     # compile-time protection: the scratch may not land on resident data

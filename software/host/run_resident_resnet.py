@@ -6,7 +6,8 @@ Both flows run through the real host API (nocpu_jtag.Npu) on SramMock, an NPU mo
 intermediate), so a residency overlap corrupts the logits. Reports the measured
 host<->chip traffic of both flows.
 
-Usage: python software/host/run_resident_resnet.py [--plan DIR] [--frames N] [--output build/resident_resnet]
+Usage: python software/host/run_resident_resnet.py [--plan DIR] [--samples NPZ]
+       [--golden JSON] [--rice-matrix] [--rtl] [--frames N] [--output build/resident_resnet]
 """
 from __future__ import annotations
 
@@ -30,11 +31,12 @@ DEFAULT = ROOT / 'build/resnet20_public_vc707'
 def traffic(stats):
     return dict(model_bytes=stats['model_bytes'], host_write_bytes=stats['host_write_bytes'],
                 host_read_bytes=stats['host_read_bytes'], model_loads=stats['model_loads'], starts=stats['starts'],
+                model_image_bytes=stats['model_image_bytes'], rice_model_loads=stats['rice_model_loads'],
                 total_bytes=stats['model_bytes'] + stats['host_write_bytes'] + stats['host_read_bytes'],
                 commands=stats['commands'])
 
 
-def rtl_stage2(plan, frame, out: Path, jtag: bool):
+def rtl_stage2(plan, frame, out: Path, jtag: bool, rice='auto'):
     """Replay the stage-2 resident jobs on tb_npu_program; expected reads come from the
     full-graph oracle, never from the mock."""
     import subprocess
@@ -45,7 +47,7 @@ def rtl_stage2(plan, frame, out: Path, jtag: bool):
     ref = oracle_reference(plan.graph, frame)
     rec = ChainRecorder()
     npu = Npu(rec)
-    hy = HybridRuntime(npu, plan, stage='s2')
+    hy = HybridRuntime(npu, plan, stage='s2', rice=rice)
     jobs = iter(hy.jobs)
     orig = npu.run_resident
 
@@ -60,6 +62,7 @@ def rtl_stage2(plan, frame, out: Path, jtag: bool):
     npu.run_resident = run_resident
     buffers = {k: v for k, v in ref.items()}      # host-side inputs (stage input, spilled skip)
     hy._run_stage(buffers)
+    out.mkdir(parents=True, exist_ok=True)
     trace = out / 'stage2_rtl.txt'; trace.write_text('\n'.join(rec.rows) + '\n')
     sources = (ROOT / 'hardware/soc/sim/filelists/chipdesign_nocpu.f').read_text().splitlines()
     image = out / f'tb_{int(jtag)}.vvp'
@@ -80,29 +83,43 @@ def main():
     ap.add_argument('--golden', type=Path, default=DEFAULT / 'golden_frames.json')
     ap.add_argument('--frames', type=int, default=10)
     ap.add_argument('--output', type=Path, default=ROOT / 'build/resident_resnet')
+    ap.add_argument('--rice-matrix', action='store_true', help='compare plain and Rice-auto loads in both SRAM-mock flows')
     ap.add_argument('--rtl', action='store_true', help='also replay the stage-2 resident chain of frame 0 on the RTL')
     ap.add_argument('--jtag', action='store_true', help='with --rtl: drive the physical JTAG pins')
     args = ap.parse_args()
-    args.output = args.output.resolve(); args.output.mkdir(parents=True, exist_ok=True)
-    if args.rtl:
-        rtl_stage2(TiledPlan.load(args.plan), np.load(args.samples)['inputs'][0], args.output, args.jtag)
-
+    if args.frames < 1:
+        ap.error('--frames must be positive')
+    for path in (args.plan, args.samples, args.golden):
+        if not path.exists():
+            ap.error(f'missing ResNet-20 artifact: {path}')
     plan = TiledPlan.load(args.plan)
-    frames = np.load(args.samples)['inputs'][:args.frames]
-    golden = json.loads(args.golden.read_text())[:args.frames]
+    with np.load(args.samples) as samples:
+        frames = samples['inputs'][:args.frames]
+    golden = json.loads(args.golden.read_text(encoding='utf-8'))[:args.frames]
+    if len(golden) != len(frames) or len(frames) == 0:
+        ap.error('sample and golden counts must match and contain at least one frame')
+
+    args.output = args.output.resolve(); args.output.mkdir(parents=True, exist_ok=True)
+    rice_modes = (False, 'auto') if args.rice_matrix else (False,)
 
     rows = []
-    for mode in ('baseline', 'resident'):
-        mock = SramMock()
+    if args.rtl:
+        if args.rice_matrix:
+            rtl_stage2(plan, frames[0], args.output / 'rice_off', args.jtag, False)
+            rtl_stage2(plan, frames[0], args.output / 'rice_auto', args.jtag)
+        else:
+            rtl_stage2(plan, frames[0], args.output, args.jtag)
+    for rice, mode in ((rice, mode) for rice in rice_modes for mode in ('baseline', 'resident')):
+        mock = SramMock(rice=bool(rice))
         npu = Npu(mock)
         if mode == 'baseline':
             for s in plan.steps:
                 if isinstance(s, ProgramGroup):
                     mock.register_package(s.sub_model, s.package)
-            rt = TiledRuntime(NpuBackend(npu, read_cycles=False))
+            rt = TiledRuntime(NpuBackend(npu, read_cycles=False, rice=rice))
             run = lambda f: rt.run(plan, f)[0]
         else:
-            hy = HybridRuntime(npu, plan, stage='s2', mock=mock)
+            hy = HybridRuntime(npu, plan, stage='s2', mock=mock, rice=rice)
             run = lambda f: hy.run(f)[0]
         per_frame = []
         exact = 0
@@ -117,8 +134,8 @@ def main():
                 print(f'{mode} frame {g["index"]}: got {out.tolist()} expected {g["logits"]}')
         # first frame includes nothing special (no cross-frame caching across modes); report frame 0
         t = traffic(per_frame[0])
-        rows.append(dict(mode=mode, frames=len(golden), bit_exact=exact, **t))
-        print(f'{mode:9s} bit-exact {exact}/{len(golden)}  per-frame: model {t["model_bytes"]:,} B, '
+        rows.append(dict(mode=mode, rice='auto' if rice else 'off', frames=len(golden), bit_exact=exact, **t))
+        print(f'{mode:9s} rice={"auto" if rice else "off"} bit-exact {exact}/{len(golden)}  per-frame: model {t["model_bytes"]:,} B, '
               f'host write {t["host_write_bytes"]:,} B, host read {t["host_read_bytes"]:,} B, '
               f'total {t["total_bytes"]:,} B, loads {t["model_loads"]}, starts {t["starts"]}')
         if mode == 'resident':
@@ -127,14 +144,14 @@ def main():
                          scratch=j.package.manifest['scratch_base'],
                          tensors={k: [v['base'], v['bytes']] for k, v in j.package.manifest['tensors'].items()})
                     for j in hy.jobs]
-    base, res = rows
+    base, res = rows[:2]
     summary = dict(rows=rows, stage2_jobs=jobs,
                    traffic_reduction=base['total_bytes'] / res['total_bytes'],
                    bytes_saved=base['total_bytes'] - res['total_bytes'])
     (args.output / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n')
     print(f'traffic {base["total_bytes"]:,} -> {res["total_bytes"]:,} B per frame '
           f'({summary["traffic_reduction"]:.3f}x, saved {summary["bytes_saved"]:,} B)')
-    if base['bit_exact'] != len(golden) or res['bit_exact'] != len(golden):
+    if any(row['bit_exact'] != len(golden) for row in rows):
         sys.exit('FAIL: not bit-exact')
     print('PASS resident ResNet-20 bit-exact')
 

@@ -128,6 +128,10 @@ ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`�
 （`software/host/npu_program.py`）；ResNet 第 2 阶段驻留调度与按字节模拟 SRAM 的 mock 在 `software/compiler/resident.py`。
 验证：`hardware/npu/scripts/test_resident_activations.py`（RTL 原生/JTAG 链式驻留与 CSR 规则），
 `software/host/run_resident_resnet.py`（ResNet-20 逐位对比 golden，`--rtl` 在 RTL 上回放第 2 阶段驻留链）。
+前者加 `--matrix` 会用同一套四程序镜像比较 Rice 和激活驻留各自开关的四组 RTL，输出 `matrix.json`。
+关闭驻留的对照组在程序间回读并重写中间张量，统计按 32 位传输字对齐。
+后者可用 `--plan`、`--samples`、`--golden` 指定已有产物并加 `--rice-matrix` 运行四组全帧 SRAM 模拟；
+同时指定 `--rtl` 时额外回放第一帧的两组（原始装载、Rice 自动选择）第 2 阶段驻留 RTL。
 
 ## Rice 编码模型装载（特性位 0x80 bit1）
 
@@ -142,7 +146,11 @@ mode 0 为原样 4 bit，mode 1..4 为 k=0..3 的 zigzag Rice 码。
 - MODEL_COMMIT 先等解码器把已缓冲的位全部写完；镜像不完整或解码器报错时返回错误 7，且不会启动验证。
 - 权重读取路径和 SRAM 占用不变，执行周期不变。PCIe 邮箱的 BULK_WRITE 也接受 `[0x30000, 0x34000)`。
 
-主机：`Npu.load_model(package, rice='auto'|True|False)`，`auto` 在特性位存在且码流更短时使用。
+主机：`Npu.load_model(package, rice='auto'|True|False)`。`auto` 在传输后端和硬件均支持且码流更短时使用，
+显式 `True` 在不支持时于 MODEL_BEGIN 前报错。OpenOCD 批处理可选择压缩窗口。
+主机按镜像内容和描述符数量缓存最多 128 个码流。装载成功后返回镜像字节数、发送载荷字节数、是否走压缩窗口及码流准备时间。
+`TiledRuntime` 的 `model_image_bytes` 为原始镜像字节，`jtag_model_bytes` 按实际选用的窗口计模型载荷，
+`rice_model_loads` 和 `rice_encode_ms` 分别记录压缩装载次数和编码或缓存查询的耗时。载荷统计不含协议帧开销。
 验证：`hardware/npu/scripts/test_rice_codec.py`（软件往返、原生/JTAG/PCIe-XDMA 压缩装载 + 推理、错误规则）。
 设计与后续训练侧计划见 [权重流压缩规划](RICE_WEIGHT_COMPRESSION_PLAN.md)。
 
