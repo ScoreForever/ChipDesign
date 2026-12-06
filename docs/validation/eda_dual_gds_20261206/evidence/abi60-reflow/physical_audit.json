@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "checks": {
+    "placement": true,
+    "drc": true,
+    "pg_drc": true,
+    "connectivity": true,
+    "pg_connectivity": true,
+    "antenna": true,
+    "drv": true,
+    "ports": true,
+    "pad_geometry": true,
+    "cdc": true,
+    "macro_pins": true,
+    "final_export_hashes": true,
+    "active_die_limit": true,
+    "mmmc": true,
+    "rc_sensitivity": true,
+    "cdc_4corners": true,
+    "sram_4corners": true
+  },
+  "outputs": {
+    "physical.v": true,
+    "simulation.v": true,
+    "mapped.sdc": true,
+    "routed.spef.gz": true,
+    "routed.sdf.gz": true,
+    "routed.def": true,
+    "chip.lef": true,
+    "chip.gds.gz": true
+  },
+  "electrical_limits": {
+    "max_transition": {
+      "violating_report_rows": 0,
+      "worst_slack": null
+    },
+    "max_capacitance": {
+      "violating_report_rows": 0,
+      "worst_slack": null
+    },
+    "max_fanout": {
+      "violating_report_rows": 0,
+      "worst_slack": null
+    }
+  },
+  "metrics": {
+    "die_area_mm2": 3.801096051,
+    "core_area_mm2": 2.71524288,
+    "setup_wns_ns": 7.403,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.175,
+    "hold_tns_ns": 0.0,
+    "active_standard_instances": 63593,
+    "active_standard_area_um2": 1347130.579200088,
+    "macro_count": 2,
+    "macro_area_um2": 802887.1815,
+    "cts_and_repair_area_change_um2": 112141.792000163,
+    "routed_regular_wire_length_um": 4791102.925,
+    "active_die_um": [
+      1949.36,
+      1949.92
+    ],
+    "utilization_active_and_macros_over_core_percent": 79.18325747345622
+  }
+}
