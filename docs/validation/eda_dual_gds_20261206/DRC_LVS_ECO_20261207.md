@@ -23,6 +23,20 @@ LVS 报出的四组网络合并均能定位到 Innovus 的实际金属短路。�
 
 纯自动试跑涵盖成组重布和逐条重布，均未选出合格改进。另一次局部间距调整把已改善的 8 处违规回退为 10 处，因此保留前一个联合检查点。
 
+## 重新布局候选
+
+从电源网络和物理单元已就绪的检查点出发，在原短路集中区域限制标准单元放置密度，然后重做放置、时钟树和布线。裸 die 尺寸及核心 50 MHz、TCK 1 MHz 约束沿用本轮基线。填充前出现 6 处信号短路，经一次 DRC 驱动重布降到 2 处。第二次重布及单网修复均复现剩余两处短路。
+
+| 封环后的复验 | 实测结果 |
+| --- | --- |
+| Innovus 信号 DRC | 2 处，均为短路 |
+| Innovus 常规连通性、过程天线 | 通过，0 处天线违规 |
+| Calibre DRC | 523 项规则已执行，0 处阻塞违规 |
+| Calibre LVS | `INCORRECT`，归约后版图 253,941 条网，对应源网表 253,943 条网 |
+| Innovus 最差 setup / hold WNS | +0.309 / −0.017 ns |
+
+两处短路在 M4、M5 上涉及同一根 `n_4750` 网络。邻近 M4 与 M6 的可绕行轨道已被占用，单独移动过孔缺少同网 M4 落点。课程版图保留该诊断候选，完整交付仍需关闭 LVS 和 hold。该候选尚未进行独立等价检查及 SDF 后仿。[Lab 5 诊断](evidence/abi61-regional-eco/lab5_diagnostics.json) · [指标与版本记录](evidence/abi61-regional-eco/metrics.json)
+
 ## 版图复核
 
 实际裸 die 为 1,949.36 × 1,949.92 µm，封环后为 1,980 × 1,980 µm。完整 GDSII 和授权工艺视图保存在课程 EDA 服务器。[原交付及归档规则](HANDOFF.md)
@@ -31,3 +45,4 @@ LVS 报出的四组网络合并均能定位到 Innovus 的实际金属短路。�
 | --- | --- |
 | `repair_20261207/lvs3_validation/lab5/work/postDummy.gds` | `fe37958f294f870bcf728977a6ff69895c83bee9f14200ab214748d2aedb0d38` |
 | `repair_20261207/lvs3_spacing1_validation/lab5/work/postDummy.gds` | `58746d95c1860f8139420e04eb0cbec231160cf1d2a836ba72424b541fadc596` |
+| `repair_20261207/regional_validation/lab5/work/postDummy.gds` | `afe004c1abf7409331be850b181d1b0a252e1128e655cacb90fb49a973faf558` |
