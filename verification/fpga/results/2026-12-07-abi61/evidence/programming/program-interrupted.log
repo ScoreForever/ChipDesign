@@ -1,0 +1,39 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Dec  7 15:20:53 2026
+# Process ID         : 26176
+# Current directory  : C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_program
+# Command line       : vivado.exe -mode batch -source program_board.tcl -log program.log -journal program.jou -tclargs fpga_top.bit 1234-tulA .
+# Log file           : C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_program/program.log
+# Journal file       : C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_program\program.jou
+# Running On         : DESKTOP-11V3H9E
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 33891 MB
+# Swap memory        : 7516 MB
+# Total Virtual      : 41407 MB
+# Available Virtual  : 22641 MB
+#-----------------------------------------------------------
+INFO: [Common 17-1239] XILINX_LOCAL_USER_DATA is set to 'no'.
+source program_board.tcl
+# set bitstream [file normalize [lindex $argv 0]]
+# set cable [lindex $argv 1]
+# set out [file normalize [lindex $argv 2]]
+# if {![file isfile $bitstream]} { error "Bitstream missing: $bitstream" }
+# if {$cable eq ""} { error "An explicit programming cable serial is required" }
+# set summary_file [open [file join $out summary.md] r]
+# set acceptance [read $summary_file]
+# close $summary_file
+# if {![regexp -line {^Result: PASS\s*$} $acceptance]} { error "Build acceptance is not PASS" }
+# open_hw_manager
+open_hw_manager: Time (s): cpu = 00:00:16 ; elapsed = 00:00:11 . Memory (MB): peak = 530.766 ; gain = 221.129
+# connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...

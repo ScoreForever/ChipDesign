@@ -81,7 +81,7 @@ class Int4Tests(unittest.TestCase):
         bad=model();bad['input']['dtype']='i8'
         with self.assertRaisesRegex(ValueError, 'dtype'):compile_model(bad)
         bad=model();bad['nodes'][0]['weights'][0]=-9
-        with self.assertRaisesRegex(ValueError, 'signed i4'):compile_model(bad)
+        with self.assertRaisesRegex(ValueError, r'^weights outside signed INT4$'):compile_model(bad)
         for multiplier, shift in ((32768, 0), (-1, 0), (1, -32), (1, 32)):
             bad=model();bad['nodes'][1].update(multiplier=[multiplier], shift=[shift])
             with self.assertRaises(ValueError):compile_model(bad)

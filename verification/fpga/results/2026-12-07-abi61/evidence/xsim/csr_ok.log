@@ -1,0 +1,66 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Dec  7 14:17:21 2026
+# Process ID         : 11432
+# Current directory  : C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_xsim
+# Command line       : xsim.exe -log csr_ok.log -mode tcl -source {xsim.dir/abi61_jtag/xsim_script.tcl}
+# Log file           : C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_xsim/csr_ok.log
+# Journal file       : C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_xsim\xsim.jou
+# Running On         : DESKTOP-11V3H9E
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 33891 MB
+# Swap memory        : 7516 MB
+# Total Virtual      : 41407 MB
+# Available Virtual  : 27038 MB
+#-----------------------------------------------------------
+source xsim.dir/abi61_jtag/xsim_script.tcl
+# xsim {abi61_jtag} -testplusarg TRACE=csr.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+JTAG ticks=13416 tck_ns=16.0 bursts=0 sim_ns=214756000
+COVER max_model_outstanding 1
+POWER run_cycles=0 array_active=0 array_issue=0 pe_clocks=0 pe_clocks_ungated=0
+COVER model_outstanding_2 0
+COVER model_outstanding_3 0
+COVER weight_queue_full 0
+COVER weight_queue_push_pop 0
+COVER dw_row_from_hold 0
+COVER zero_pad_row 0
+COVER row_from_queue 0
+COVER both_macros_busy 0
+COVER side_port_blocked 0
+COVER side_port_claim 0
+COVER model_read_while_dirty 0
+COVER store_queue_full 0
+COVER store_queue_urgent 0
+COVER store_held_response 0
+COVER store_rmw 0
+COVER store_two_word_read 0
+COVER core_fifo_full 0
+COVER result_slots_full 0
+COVER act_read_backpressure 0
+COVER act_write_backpressure 0
+COVER op_conv 0
+COVER op_depthwise 0
+COVER op_conv_rowpad 0
+COVER op_fc 0
+COVER op_maxpool 0
+COVER op_relu 0
+COVER op_requant 0
+COVER op_avgpool 0
+COVER op_add 0
+COVER fused_pool 0
+COVER narrow_tile 0
+COVER descriptor_failed 0
+PASS program commands=58
+$finish called at time : 214756 ns : File "C:/Users/13601/AppData/Local/Temp/chipdesign_abi61_20261207_xsim/tb_npu_program.sv" Line 185
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec  7 14:17:24 2026...
