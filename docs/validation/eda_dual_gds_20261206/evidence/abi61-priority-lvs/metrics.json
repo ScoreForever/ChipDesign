@@ -1,0 +1,23 @@
+{
+  "source_commit": "e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06",
+  "implementation": "Reserve n_4750 during whole-chip detailed routing from the regional CTS checkpoint, then repair the remaining M2 short",
+  "innovus_signal_drc": 0,
+  "innovus_antenna_markers": 4,
+  "calibre_blocking_drc_markers": 0,
+  "calibre_antenna_hierarchical_markers": 5,
+  "calibre_wirebond_markers": 0,
+  "calibre_lvs": {
+    "io_pr_tolerance_percent": 3.48,
+    "status": "CORRECT",
+    "reduced_layout_nets": 253174,
+    "reduced_source_nets": 253174,
+    "layout_ports": 12,
+    "source_ports": 12,
+    "sram_blackboxed": false
+  },
+  "setup_ss125_nominal_rc": {"wns_ns": -0.772, "tns_ns": -23.942, "violating_endpoints": 122},
+  "setup_ss125_plus15_rc": {"wns_ns": -2.282, "tns_ns": -602.033, "violating_endpoints": 835},
+  "worst_hold_ffm40_minus20_rc": {"wns_ns": 0.038, "tns_ns": 0.0, "violating_endpoints": 0},
+  "gds_sha256": "4d6f37fe2a6be140caee14e6ccfdc104a20459434ddec56194f99e7d41ba7dc2",
+  "formal_tapeout_signoff": false
+}

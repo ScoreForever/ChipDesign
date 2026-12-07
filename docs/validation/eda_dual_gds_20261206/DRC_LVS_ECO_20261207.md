@@ -46,3 +46,26 @@ LVS 报出的四组网络合并均能定位到 Innovus 的实际金属短路。�
 | `repair_20261207/lvs3_validation/lab5/work/postDummy.gds` | `fe37958f294f870bcf728977a6ff69895c83bee9f14200ab214748d2aedb0d38` |
 | `repair_20261207/lvs3_spacing1_validation/lab5/work/postDummy.gds` | `58746d95c1860f8139420e04eb0cbec231160cf1d2a836ba72424b541fadc596` |
 | `repair_20261207/regional_validation/lab5/work/postDummy.gds` | `afe004c1abf7409331be850b181d1b0a252e1128e655cacb90fb49a973faf558` |
+
+## `n_4750` 后续修复
+
+进一步的过孔修改将 `n_4750` 的 VIA45 从 (429.24, 1335.32) µm 移至 (429.24, 1335.88) µm，沿原 M4 轨道延到新落点，删去和 `n_15428` 相交的 M5 竖段。全芯片只剩与 `results[1][168]` 的 M4 短路。封环后的 LVS 版图网数由 253,941 增至 253,942，对应源网表 253,943 条网。[过孔改动后的 Calibre 报告](evidence/abi61-n4750-partial/lab5_diagnostics.json)
+
+从同一布局的 CTS 检查点重新布线，先为 `n_4750` 选路，在其余网络布线时保留该路线。全芯片布完后只报告一处新的 M2 短路，定点重布后归零。恢复常规布线属性后再生成填充、导出和封环。裸 die 尺寸为 1,949.36 × 1,949.92 µm，核心与 TCK 约束仍为 50 MHz 与 1 MHz。[优先布线版 Calibre 报告](evidence/abi61-priority-lvs/lab5_diagnostics.json)
+
+| 检查 | 重新布局版 | 过孔后续修改 | 优先布线版 |
+| --- | ---: | ---: | ---: |
+| Innovus 信号 DRC | 2 | 1 | **0** |
+| Calibre 阻塞性 DRC | 0 | 0 | **0** |
+| Calibre LVS 网数差 | 2 | 1 | **0** |
+| Calibre LVS（3.48% IO 电阻容差） | `INCORRECT` | `INCORRECT` | **`CORRECT`** |
+| Innovus / Calibre 天线标记 | 0 / 0 | 0 / 0 | 4 / 5 |
+
+优先布线版 Calibre 归约后，版图与源网表均有 253,174 条网，12 个端口均匹配，SRAM 纳入比对。0% 容差档仍有已知 IO 电阻参数差异。Calibre DRC 的 523 项规则已执行，WireBond 违例为 0。Lab 5 的总体状态仍因天线违例失败。[Calibre 复验摘要](evidence/abi61-priority-lvs/lab5_diagnostics.json)
+
+原时钟约束下，优先布线版的 setup WNS 在 ss125 标称 RC 为 −0.772 ns，在 RC +15% 为 −2.282 ns。该压力条件下有 835 个 setup 违规端点。最差 hold WNS 为 +0.038 ns。二极管试验消除了两处 Innovus 天线违规，但新增一处布局合法性标记。优先布线版仍是诊断候选，独立等价与 SDF 门级后仿尚未执行。[布线与时序指标](evidence/abi61-priority-lvs/metrics.json)
+
+| 课程 EDA 实验根目录下的文件 | SHA-256 |
+| --- | --- |
+| `repair_20261207/close_n4750_20261207/partial_validation/lab5/work/postDummy.gds` | `9d09169296a71377c169319225bfdeed102aba3674bbf3df96d625b5cc19b957` |
+| `repair_20261207/close_n4750_20261207/priority_validation/lab5/work/postDummy.gds` | `4d6f37fe2a6be140caee14e6ccfdc104a20459434ddec56194f99e7d41ba7dc2` |
