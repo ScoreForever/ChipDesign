@@ -1,0 +1,6172 @@
+{
+  "status": "pass",
+  "memory": "fpga_mem",
+  "build_seconds": 0.07270050000079209,
+  "hashes": {
+    "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+    "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+    "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+    "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+    "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+    "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+    "hardware/soc/rtl/control/npu_control_subsystem.sv": "f4113e79baee81c14c90d6d953c0bd23c58b997d7b867106490fbe8af228f736",
+    "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+    "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29",
+    "hardware/npu/scripts/rtl2sim_dse.py": "54886dc8af508251c4932ffedb4d8b4af54ac357a5c6843daa98aac09d5678e8",
+    "hardware/npu/scripts/run_program_regression.py": "64956e46af5918cc596379177659ba710474c2977d4e867c237872b2197bb55e",
+    "software/host/npu_dse.py": "c456969c4ff6e05300c0a0421b7f9f4085bf1d5fd82919bc84e3d442a9aabe3c",
+    "software/host/npu_program.py": "52d5a557e99da7cef06837035b385096c68c43dcaa61422c2b34f4454fdea55f",
+    "software/host/npu_cycles/memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d",
+    "software/host/npu_cycles/__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+    "software/host/npu_cycles/core.py": "2ecb6fecdf9e1bed0b298d22b37bbee26e24c803393598e615dcb54d4c063954",
+    "software/host/npu_cycles/__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1"
+  },
+  "candidate": {
+    "sha256": "442d1d0e9508c36e6b1434fd7cdc8fde87ae28e3c8c2fc3486844dd81a4a407d",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "2ecb6fecdf9e1bed0b298d22b37bbee26e24c803393598e615dcb54d4c063954",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "cases": [
+    {
+      "memory": "fpga_mem",
+      "initial_state": "normalized-empty-cache",
+      "budget": 24,
+      "baseline": "c000",
+      "selected": "c000",
+      "candidates": [
+        {
+          "id": "c000",
+          "label": "compiler-default",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto"
+          },
+          "image_hash": "26d448f81fc468349f21c48b9bdf834ee4344829b947cd3681c342bd26b0b558",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5695628749963362,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c001",
+          "label": "fusion=True,schedule=on",
+          "spec": {
+            "fuse": true,
+            "schedule": "on"
+          },
+          "image_hash": "71ecf40d7503a9251abe520f496fe3e57cf868df8a8e36568127e98f99bc2b07",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5876190420021885,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c002",
+          "label": "pc=4,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "image_hash": "c130767b8dabeb1e53aa9763301f20eac17b0084065b6053ec4da8fcdb1ef7e7",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5748165000040899,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c003",
+          "label": "pc=4,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "47a0c53680fcfc2162f00aaacc134161f4957d997b54e4fa495a7381e185958c",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5778956670037587,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c004",
+          "label": "tensor=q8,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q8": 32
+            }
+          },
+          "image_hash": "c1f5fd0abbe9cf8fbf6d251b81c9a40b9fef6de5dce5658b4b417f6eb50588f5",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5859924999967916,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c005",
+          "label": "tensor=q8,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q8": 64
+            }
+          },
+          "image_hash": "afde40417767679d09a3642b603d8ea0cd835472931ee760b3cb0528c4e04049",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5778880419966299,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c006",
+          "label": "tensor=q8,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q8": 128
+            }
+          },
+          "image_hash": "4e0eed796b9a982cf4b96b52173d382895d4d5b02bc78d65ab0e93e4e680f29b",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5845693330047652,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c007",
+          "label": "tensor=q10,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q10": 8192
+            }
+          },
+          "image_hash": "d18b879769f370c1a46ad152c95609d454502ea75533aca0c90e8d5e02ceb5c6",
+          "cycles": 36227,
+          "performance": [
+            36227,
+            13244,
+            4,
+            1,
+            13244,
+            3417,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4340,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5732277080023778,
+          "model_bytes": 8104,
+          "activation_peak": 8208
+        },
+        {
+          "id": "c008",
+          "label": "tensor=fc11,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "fc11": 32
+            }
+          },
+          "image_hash": "b465223fbb9afd818fed6b5c2cb1c3b3978c19b2ef0b4cc637b2215b0c7f9f91",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.586913209001068,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c009",
+          "label": "tensor=fc11,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "fc11": 64
+            }
+          },
+          "image_hash": "b574da65f3c52c149136f7b427dd19114fdd7e8fc0993d69bf89e37cc1d0ca2a",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5942267089994857,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c010",
+          "label": "tensor=fc11,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "fc11": 128
+            }
+          },
+          "image_hash": "1c78d467fa56da9eab9a42f234d29629be1e23213dd443dde859964823ac0fe6",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5930252090038266,
+          "model_bytes": 8104,
+          "activation_peak": 2744
+        },
+        {
+          "id": "c011",
+          "label": "tensor=fc11,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "fc11": 8192
+            }
+          },
+          "image_hash": "0cef7a168a4d9ed73ee49fa2495d94f53d47f4580d1a98e645295ad0871740f8",
+          "cycles": 36225,
+          "performance": [
+            36225,
+            13244,
+            0,
+            0,
+            13244,
+            3414,
+            23372,
+            0,
+            0,
+            23372,
+            2,
+            3162,
+            25880,
+            24,
+            4338,
+            720,
+            3628,
+            4,
+            2,
+            15,
+            3162,
+            23176,
+            0,
+            2704
+          ],
+          "model_seconds": 0.5929530840003281,
+          "model_bytes": 8104,
+          "activation_peak": 8232
+        }
+      ],
+      "rejected": [
+        {
+          "label": "fusion=['requant', 'relu'],schedule=auto",
+          "reason": "model needs 8232 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=['requant', 'relu'],schedule=off",
+          "reason": "model needs 8232 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=['requant', 'relu'],schedule=on",
+          "reason": "model needs 8232 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=['requant'],schedule=auto",
+          "reason": "model needs 8232 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=['requant'],schedule=off",
+          "reason": "model needs 8232 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=['requant'],schedule=on",
+          "reason": "model needs 8232 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=auto",
+          "reason": "model needs 8808 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=off",
+          "reason": "model needs 8808 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=on",
+          "reason": "model needs 8808 bytes, capacity 8192"
+        },
+        {
+          "label": "tensor=pool3,base=32",
+          "reason": "pinned pool3 at [32,1600) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=64",
+          "reason": "pinned pool3 at [64,1632) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=128",
+          "reason": "pinned pool3 at [128,1696) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=8192",
+          "reason": "placement of pool3 at 8192 is unaligned or outside usable SRAM [0,8280)"
+        },
+        {
+          "label": "tensor=pool6,base=32",
+          "reason": "pinned pool6 at [32,816) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=pool6,base=64",
+          "reason": "pinned pool6 at [64,848) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=pool6,base=128",
+          "reason": "pinned pool6 at [128,912) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=pool6,base=8192",
+          "reason": "placement of pool6 at 8192 is unaligned or outside usable SRAM [0,8280)"
+        },
+        {
+          "label": "tensor=q8,base=8192",
+          "reason": "placement of q8 at 8192 is unaligned or outside usable SRAM [0,8280)"
+        },
+        {
+          "label": "tensor=q10,base=32",
+          "reason": "pinned q10 at [32,48) overlaps live ['q8']"
+        },
+        {
+          "label": "tensor=q10,base=64",
+          "reason": "pinned q10 at [64,80) overlaps live ['q8']"
+        },
+        {
+          "label": "tensor=q10,base=128",
+          "reason": "pinned q10 at [128,144) overlaps live ['q8']"
+        }
+      ],
+      "predicted_speedup": 1.0,
+      "wall_seconds": 7.14879437500349,
+      "selection": "bounded greedy search; no claim of global optimality",
+      "case": "fashion_cnn",
+      "rtl": {
+        "c000": {
+          "cycles": [
+            36225,
+            36225
+          ],
+          "performance": [
+            [
+              36225,
+              13244,
+              0,
+              0,
+              13244,
+              3414,
+              23372,
+              0,
+              0,
+              23372,
+              1,
+              3162,
+              25880,
+              23,
+              4339,
+              720,
+              3628,
+              4,
+              2,
+              15,
+              3162,
+              23176,
+              0,
+              2704
+            ],
+            [
+              36225,
+              13244,
+              0,
+              0,
+              13244,
+              3414,
+              23372,
+              0,
+              0,
+              23372,
+              1,
+              3162,
+              25880,
+              23,
+              4339,
+              720,
+              3628,
+              4,
+              2,
+              15,
+              3162,
+              23176,
+              0,
+              2704
+            ]
+          ],
+          "checked_write_events": 6324,
+          "wall_seconds": 20.174109290994238,
+          "max_prediction_error": 0.0
+        },
+        "c001": {
+          "cycles": [
+            36225,
+            36225
+          ],
+          "performance": [
+            [
+              36225,
+              13244,
+              0,
+              0,
+              13244,
+              3414,
+              23372,
+              0,
+              0,
+              23372,
+              1,
+              3162,
+              25880,
+              23,
+              4339,
+              720,
+              3628,
+              4,
+              2,
+              15,
+              3162,
+              23176,
+              0,
+              2704
+            ],
+            [
+              36225,
+              13244,
+              0,
+              0,
+              13244,
+              3414,
+              23372,
+              0,
+              0,
+              23372,
+              1,
+              3162,
+              25880,
+              23,
+              4339,
+              720,
+              3628,
+              4,
+              2,
+              15,
+              3162,
+              23176,
+              0,
+              2704
+            ]
+          ],
+          "checked_write_events": 6324,
+          "wall_seconds": 23.586856208996323,
+          "max_prediction_error": 0.0
+        }
+      },
+      "rtl_speedup": [
+        1.0,
+        1.0
+      ],
+      "verified_subset_regret": [
+        0.0,
+        0.0
+      ],
+      "note": "regret is only against RTL-verified finalists; FPGA not measured"
+    },
+    {
+      "memory": "fpga_mem",
+      "initial_state": "normalized-empty-cache",
+      "budget": 24,
+      "baseline": "c000",
+      "selected": "c000",
+      "candidates": [
+        {
+          "id": "c000",
+          "label": "compiler-default",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto"
+          },
+          "image_hash": "6b1f91fb1d2c4fbddbe7340d4d95c6cd6960dddfd80c3b1eeb91bac2c06b64fb",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.6163759590053814,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c001",
+          "label": "fusion=True,schedule=off",
+          "spec": {
+            "fuse": true,
+            "schedule": "off"
+          },
+          "image_hash": "58e5f60d7db7603dac886eb0a7aeb70294703272f45f72476b03136f5a4afe32",
+          "cycles": 80919,
+          "performance": [
+            80919,
+            13515,
+            0,
+            0,
+            13515,
+            4603,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13414,
+            2526,
+            7716,
+            11652,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.5360289160016691,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c002",
+          "label": "fusion=True,schedule=on",
+          "spec": {
+            "fuse": true,
+            "schedule": "on"
+          },
+          "image_hash": "2a64ef0f688b2fd8866e7502d3cc1664ee7a04d9a915732e2b4a389f98bdd2ee",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.9384041669982253,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c003",
+          "label": "pc=1,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "488dc9a59df3e4871b249f2eaf23666393c6d85f56f37718f5352d1b80d36164",
+          "cycles": 77433,
+          "performance": [
+            77433,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13342,
+            3636,
+            2856,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.9638657920004334,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c004",
+          "label": "pc=1,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "f08722fff3745b3e54aa33a018996b2d5de8ac9e569b6fd1396778c7b54e8f15",
+          "cycles": 77433,
+          "performance": [
+            77433,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13351,
+            3627,
+            2856,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.4174750419988413,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c005",
+          "label": "pc=3,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "e5c88b4d94afe60f8bac5eaaa6303516b9233ab408b207631372196345dc14f2",
+          "cycles": 76827,
+          "performance": [
+            76827,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13318,
+            3687,
+            2232,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3716717499992228,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c006",
+          "label": "pc=3,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "e7132086b8227f536656290479fda40508ca77e86ff8d64a350c850686c6717a",
+          "cycles": 76827,
+          "performance": [
+            76827,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13336,
+            3669,
+            2232,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3860485830009566,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c007",
+          "label": "pc=4,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "image_hash": "22fe4e79f746f8f773ce8f4a2d3502ccfd64c9993087709bde2845c40ab746c8",
+          "cycles": 76383,
+          "performance": [
+            76383,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13318,
+            3873,
+            1584,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3737190419997205,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c008",
+          "label": "pc=4,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "edc6d7a64510fca638ba795343a023f766bbda375c6566bc6ff291c69c7022c6",
+          "cycles": 76395,
+          "performance": [
+            76395,
+            13875,
+            0,
+            0,
+            13875,
+            4771,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13336,
+            3825,
+            1626,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3682232920036768,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c009",
+          "label": "pc=6,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "3b0c9e12d09c1ea2e1aa329dc8d1e4a1105252f29cb63ab3bd830332eb6f9e14",
+          "cycles": 76827,
+          "performance": [
+            76827,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13318,
+            3687,
+            2232,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3542266669974197,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c010",
+          "label": "pc=6,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "4eedbd046dede0f37ff188fc6de0934bd6dc9e5d3c1e196a850776b93f99e53f",
+          "cycles": 76827,
+          "performance": [
+            76827,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13336,
+            3669,
+            2232,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3537878330025706,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c011",
+          "label": "pc=9,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "9": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "image_hash": "2c01da1fa37af85001ec6eb1c0391958145ac79334b85a6bea94ef31d106d862",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3701189589992282,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c012",
+          "label": "pc=9,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "9": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "ca730ea806d5063f3b6eda3741020822ee844c7c79c15245b4535481f2efe4b7",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.4976723329964443,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c013",
+          "label": "tensor=pool8,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 32
+            }
+          },
+          "image_hash": "32f12800abe155a528862f0d31c40230ae418f55649465cb94098e4bb07fd795",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.4211018339992734,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c014",
+          "label": "tensor=pool8,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 64
+            }
+          },
+          "image_hash": "e8f88f00de647a52a825722df1876b791cc24647c281b1d56bf13fd97013dead",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3942637910004123,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c015",
+          "label": "tensor=pool8,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 128
+            }
+          },
+          "image_hash": "5ba3e9e34e561861ace0b2eb660c454485f5fa0d7ce352b58e8f65496514a6a0",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.385500750002393,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c016",
+          "label": "tensor=q16,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q16": 32
+            }
+          },
+          "image_hash": "75dee8900245f63a88da887650ec698b58b87b45e71c591653f7bfd2ad782e5b",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.4175467919994844,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c017",
+          "label": "tensor=q16,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q16": 64
+            }
+          },
+          "image_hash": "c5eac43b07c3187d3373baca1cb097a0b18860483a1ba25c27eba053c3b490c5",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.4735389170018607,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c018",
+          "label": "tensor=q16,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q16": 128
+            }
+          },
+          "image_hash": "8011e277ac6660ae7ed44e96d7206d5bb72b7d30e597130282505aaab5a292bd",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3774576249998063,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c019",
+          "label": "tensor=pool19,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool19": 8192
+            }
+          },
+          "image_hash": "998cfb0eff672a8932a42f9be9345455455fe746cf476d63ed8d38182083e69f",
+          "cycles": 76245,
+          "performance": [
+            76245,
+            13875,
+            84,
+            1,
+            13875,
+            4867,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3735,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3744171669968637,
+          "model_bytes": 7736,
+          "activation_peak": 8640
+        },
+        {
+          "id": "c020",
+          "label": "tensor=q21,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q21": 32
+            }
+          },
+          "image_hash": "96c12abdfee60a452a5451a4ca4cc598a65db38d333f38019a7af85bde7701c3",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3867324590028147,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c021",
+          "label": "tensor=q21,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q21": 64
+            }
+          },
+          "image_hash": "188dcd895a6cc6a31656b7d9090c86799186cea704a76dab3e0bc136d46fe740",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.4083775420003803,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c022",
+          "label": "tensor=q21,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q21": 128
+            }
+          },
+          "image_hash": "b2b0c33f80585f5fb035510ffe3ab97090165b10c1410c669b157b4ab4e43359",
+          "cycles": 76203,
+          "performance": [
+            76203,
+            13875,
+            0,
+            0,
+            13875,
+            4783,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3693,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.3835171660030028,
+          "model_bytes": 7736,
+          "activation_peak": 8192
+        },
+        {
+          "id": "c023",
+          "label": "tensor=q21,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q21": 8192
+            }
+          },
+          "image_hash": "50b83281a947b7eeb8624df9fad7a487ee58143e7599c3731d03ba78be86e2b4",
+          "cycles": 76204,
+          "performance": [
+            76204,
+            13875,
+            7,
+            1,
+            13875,
+            4787,
+            40444,
+            0,
+            0,
+            40444,
+            6660,
+            14343,
+            38826,
+            13294,
+            3694,
+            1608,
+            11952,
+            4,
+            2,
+            15,
+            14343,
+            33984,
+            2790,
+            2052
+          ],
+          "model_seconds": 1.413264832997811,
+          "model_bytes": 7736,
+          "activation_peak": 8220
+        }
+      ],
+      "rejected": [
+        {
+          "label": "fusion=['requant', 'relu'],schedule=auto",
+          "reason": "activation capacity exceeded: q2 needs [16384,28672), usable 8456 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=['requant', 'relu'],schedule=off",
+          "reason": "activation capacity exceeded: q2 needs [16384,28672), usable 8456 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=['requant', 'relu'],schedule=on",
+          "reason": "activation capacity exceeded: q2 needs [16384,28672), usable 8456 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=['requant'],schedule=auto",
+          "reason": "activation capacity exceeded: q2 needs [16384,28672), usable 8456 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=['requant'],schedule=off",
+          "reason": "activation capacity exceeded: q2 needs [16384,28672), usable 8456 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=['requant'],schedule=on",
+          "reason": "activation capacity exceeded: q2 needs [16384,28672), usable 8456 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=False,schedule=auto",
+          "reason": "model needs 9688 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=off",
+          "reason": "model needs 9688 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=on",
+          "reason": "model needs 9688 bytes, capacity 8192"
+        },
+        {
+          "label": "tensor=pool3,base=32",
+          "reason": "pinned pool3 at [32,3104) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=64",
+          "reason": "pinned pool3 at [64,3136) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=128",
+          "reason": "pinned pool3 at [128,3200) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=8192",
+          "reason": "placement of pool3 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=q5,base=32",
+          "reason": "pinned q5 at [32,3104) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=q5,base=64",
+          "reason": "pinned q5 at [64,3136) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=q5,base=128",
+          "reason": "pinned q5 at [128,3200) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=q5,base=8192",
+          "reason": "placement of q5 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=pool8,base=8192",
+          "reason": "placement of pool8 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=q10,base=32",
+          "reason": "pinned q10 at [32,1568) overlaps live ['pool8']"
+        },
+        {
+          "label": "tensor=q10,base=64",
+          "reason": "pinned q10 at [64,1600) overlaps live ['pool8']"
+        },
+        {
+          "label": "tensor=q10,base=128",
+          "reason": "pinned q10 at [128,1664) overlaps live ['pool8']"
+        },
+        {
+          "label": "tensor=q10,base=8192",
+          "reason": "placement of q10 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=q12,base=32",
+          "reason": "pinned q12 at [32,1568) overlaps live ['pool8', 'q10']"
+        },
+        {
+          "label": "tensor=q12,base=64",
+          "reason": "pinned q12 at [64,1600) overlaps live ['pool8', 'q10']"
+        },
+        {
+          "label": "tensor=q12,base=128",
+          "reason": "pinned q12 at [128,1664) overlaps live ['pool8', 'q10']"
+        },
+        {
+          "label": "tensor=q12,base=8192",
+          "reason": "placement of q12 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=q14,base=32",
+          "reason": "pinned q14 at [32,1568) overlaps live ['pool8']"
+        },
+        {
+          "label": "tensor=q14,base=64",
+          "reason": "pinned q14 at [64,1600) overlaps live ['pool8']"
+        },
+        {
+          "label": "tensor=q14,base=128",
+          "reason": "pinned q14 at [128,1664) overlaps live ['pool8']"
+        },
+        {
+          "label": "tensor=q14,base=8192",
+          "reason": "placement of q14 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=q16,base=8192",
+          "reason": "placement of q16 at 8192 is unaligned or outside usable SRAM [0,8648)"
+        },
+        {
+          "label": "tensor=pool19,base=32",
+          "reason": "pinned pool19 at [32,480) overlaps live ['q16']"
+        },
+        {
+          "label": "tensor=pool19,base=64",
+          "reason": "pinned pool19 at [64,512) overlaps live ['q16']"
+        },
+        {
+          "label": "tensor=pool19,base=128",
+          "reason": "pinned pool19 at [128,576) overlaps live ['q16']"
+        }
+      ],
+      "predicted_speedup": 1.0,
+      "wall_seconds": 35.25509766599862,
+      "selection": "bounded greedy search; no claim of global optimality",
+      "case": "gtsrb_l",
+      "rtl": {
+        "c000": {
+          "cycles": [
+            76203,
+            76203
+          ],
+          "performance": [
+            [
+              76203,
+              13875,
+              0,
+              0,
+              13875,
+              4783,
+              40444,
+              0,
+              0,
+              40444,
+              6660,
+              14343,
+              38826,
+              13294,
+              3693,
+              1608,
+              11952,
+              4,
+              2,
+              15,
+              14343,
+              33984,
+              2790,
+              2052
+            ],
+            [
+              76203,
+              13875,
+              0,
+              0,
+              13875,
+              4783,
+              40444,
+              0,
+              0,
+              40444,
+              6660,
+              14343,
+              38826,
+              13294,
+              3693,
+              1608,
+              11952,
+              4,
+              2,
+              15,
+              14343,
+              33984,
+              2790,
+              2052
+            ]
+          ],
+          "checked_write_events": 28686,
+          "wall_seconds": 35.49249758399674,
+          "max_prediction_error": 0.0
+        },
+        "c002": {
+          "cycles": [
+            76203,
+            76203
+          ],
+          "performance": [
+            [
+              76203,
+              13875,
+              0,
+              0,
+              13875,
+              4783,
+              40444,
+              0,
+              0,
+              40444,
+              6660,
+              14343,
+              38826,
+              13294,
+              3693,
+              1608,
+              11952,
+              4,
+              2,
+              15,
+              14343,
+              33984,
+              2790,
+              2052
+            ],
+            [
+              76203,
+              13875,
+              0,
+              0,
+              13875,
+              4783,
+              40444,
+              0,
+              0,
+              40444,
+              6660,
+              14343,
+              38826,
+              13294,
+              3693,
+              1608,
+              11952,
+              4,
+              2,
+              15,
+              14343,
+              33984,
+              2790,
+              2052
+            ]
+          ],
+          "checked_write_events": 28686,
+          "wall_seconds": 35.78490929200052,
+          "max_prediction_error": 0.0
+        }
+      },
+      "rtl_speedup": [
+        1.0,
+        1.0
+      ],
+      "verified_subset_regret": [
+        0.0,
+        0.0
+      ],
+      "note": "regret is only against RTL-verified finalists; FPGA not measured"
+    },
+    {
+      "memory": "fpga_mem",
+      "initial_state": "normalized-empty-cache",
+      "budget": 24,
+      "baseline": "c000",
+      "selected": "c000",
+      "candidates": [
+        {
+          "id": "c000",
+          "label": "compiler-default",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto"
+          },
+          "image_hash": "37cce51d05a4bed484c1c6c79a5f8ac3753b7dba964512ac5b3f0a0cd022e8a8",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9148472500019125,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c001",
+          "label": "fusion=True,schedule=off",
+          "spec": {
+            "fuse": true,
+            "schedule": "off"
+          },
+          "image_hash": "a7d868252de13203557f68edee64ef026c50622b31b721a3b587c0ec4c922901",
+          "cycles": 73709,
+          "performance": [
+            73709,
+            9852,
+            0,
+            0,
+            9852,
+            3880,
+            36354,
+            0,
+            0,
+            36354,
+            48,
+            21036,
+            39012,
+            390,
+            4150,
+            19782,
+            5016,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 1.0553318329984904,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c002",
+          "label": "fusion=True,schedule=on",
+          "spec": {
+            "fuse": true,
+            "schedule": "on"
+          },
+          "image_hash": "288409dae39c1624b1dbfa58ed71698cc94ede871c4c96b74b4f240095ed8d25",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9362249170007999,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c003",
+          "label": "pc=0,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "0": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "image_hash": "bf7471a1c55c5e30723a6bcaa192636569a13f7e38e904c8716bf2eed028793b",
+          "cycles": 63719,
+          "performance": [
+            63719,
+            10662,
+            0,
+            0,
+            10662,
+            4186,
+            36354,
+            0,
+            0,
+            36354,
+            108,
+            21036,
+            39012,
+            192,
+            5032,
+            8568,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9487398749988643,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c004",
+          "label": "pc=0,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "0": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "33067d20c4838f15730d42ef7740977207113f242a343fa44dab0e0ae0bd1df9",
+          "cycles": 63533,
+          "performance": [
+            63533,
+            10608,
+            0,
+            0,
+            10608,
+            4168,
+            36354,
+            0,
+            0,
+            36354,
+            72,
+            21036,
+            39012,
+            144,
+            4846,
+            8652,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9475986249963171,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c005",
+          "label": "pc=1,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "bb3252915aa8c4471d0c9b675c3bcbc00f7093a0b6afc6be96d44f7212522551",
+          "cycles": 63215,
+          "performance": [
+            63215,
+            10650,
+            0,
+            0,
+            10650,
+            4186,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            168,
+            4990,
+            8112,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9508918330029701,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c006",
+          "label": "pc=1,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "51f57acfae01bdc898462fb60df1679f2bb458d6f79eef8522f8faf3a6adbafa",
+          "cycles": 63059,
+          "performance": [
+            63059,
+            10632,
+            0,
+            0,
+            10632,
+            4168,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            180,
+            4798,
+            8172,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9534026659966912,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c007",
+          "label": "pc=2,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "2": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "image_hash": "110d277b2ea814cb68333cbc4e56cf927237afe308ba4d5d2f02741b61604417",
+          "cycles": 62159,
+          "performance": [
+            62159,
+            10692,
+            0,
+            0,
+            10692,
+            4192,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            168,
+            5296,
+            6774,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9198207919980632,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c008",
+          "label": "pc=2,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "2": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "103dac3c6b201ee6f6925cdb1ddc27f0eb63987b6fa43349134ac18c1342735e",
+          "cycles": 62045,
+          "performance": [
+            62045,
+            10548,
+            0,
+            0,
+            10548,
+            4156,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            186,
+            5080,
+            6894,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9368515410023974,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c009",
+          "label": "pc=3,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "0ffed27c65d7b88ef461fe99b8fdb974f53e9989b7040725368f0ea5a364af12",
+          "cycles": 63215,
+          "performance": [
+            63215,
+            10650,
+            0,
+            0,
+            10650,
+            4186,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            168,
+            4990,
+            8112,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9530121249990771,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c010",
+          "label": "pc=3,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "da75ce1c91c341f04f62d59b4e8a6445d415dc8a041ede2250ab60cd0e0676d0",
+          "cycles": 63059,
+          "performance": [
+            63059,
+            10632,
+            0,
+            0,
+            10632,
+            4168,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            180,
+            4798,
+            8172,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9543687499972293,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c011",
+          "label": "pc=4,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "image_hash": "5de80a62c59aac0d91d5edaf7367d62c5046bfca4e18f061973578fd138c180c",
+          "cycles": 62159,
+          "performance": [
+            62159,
+            10692,
+            0,
+            0,
+            10692,
+            4192,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            168,
+            5296,
+            6774,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9369157910041395,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c012",
+          "label": "pc=4,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "2032bef4369303fb145adf51ef44bd83a54ab6ae3165dd86a94f1cdae0e0160a",
+          "cycles": 62045,
+          "performance": [
+            62045,
+            10548,
+            0,
+            0,
+            10548,
+            4156,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            186,
+            5080,
+            6894,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9463420840038452,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c013",
+          "label": "pc=5,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "5": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "8328da520218786b2ed6dc5c53da0af0c426fc3f0723adc027b8d4c8c7bd09e1",
+          "cycles": 63215,
+          "performance": [
+            63215,
+            10650,
+            0,
+            0,
+            10650,
+            4186,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            168,
+            4990,
+            8112,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9599559580019559,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c014",
+          "label": "pc=5,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "5": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "404c5994453cbd57bf0615e94b5b16562a59cef5bc5f61c9313b8127be76458a",
+          "cycles": 63059,
+          "performance": [
+            63059,
+            10632,
+            0,
+            0,
+            10632,
+            4168,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            180,
+            4798,
+            8172,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9277854590036441,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c015",
+          "label": "pc=6,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "image_hash": "af9cfa645c29950b6966744e2578f95a4f9d84756437daefb1e63bef498bcbef",
+          "cycles": 62159,
+          "performance": [
+            62159,
+            10692,
+            0,
+            0,
+            10692,
+            4192,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            168,
+            5296,
+            6774,
+            5484,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9146444170037284,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c016",
+          "label": "pc=6,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "10d0b89006a7aa69b969f6c06c81aa9f2e714541441456e8d78d98f17a33c200",
+          "cycles": 62045,
+          "performance": [
+            62045,
+            10548,
+            0,
+            0,
+            10548,
+            4156,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            186,
+            5080,
+            6894,
+            5448,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9262922499983688,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c017",
+          "label": "pc=8,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "8": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "image_hash": "81409e8709d41c4149cf2e27776b4b04518dbff3e1476976f461b986ea14c28d",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9207429169982788,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c018",
+          "label": "pc=8,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "8": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "9bb760c9c63ffa59758e46005a5166b4a42a70e0d261b396156ec4cc5d4d68fe",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9431710420030868,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c019",
+          "label": "tensor=q6,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q6": 32
+            }
+          },
+          "image_hash": "b64c054a49cfd37afd0856fd12c80fad0bc2abcd6d6f634c35a18302a4f4cf62",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9366892079997342,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c020",
+          "label": "tensor=q6,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q6": 64
+            }
+          },
+          "image_hash": "3bebbbaec963439e7a21e5feae52f117b5fe1ad53892aaeb3baab2a330e61ffa",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9202717910011415,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c021",
+          "label": "tensor=q6,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q6": 128
+            }
+          },
+          "image_hash": "157b9ebcc6b2d57de1bcccac3142d788face5bcfe42558facee0f7a3ee2b6f53",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9144574169986299,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        },
+        {
+          "id": "c022",
+          "label": "tensor=q16,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q16": 8192
+            }
+          },
+          "image_hash": "1a0e30fc5d2b26c8907d21cecbaaa213c2cc5368c7be49774116e8ff64a3c6cf",
+          "cycles": 61963,
+          "performance": [
+            61963,
+            10644,
+            6,
+            1,
+            10644,
+            4184,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4974,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9223594159993809,
+          "model_bytes": 7896,
+          "activation_peak": 8216
+        },
+        {
+          "id": "c023",
+          "label": "tensor=fc17,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "fc17": 32
+            }
+          },
+          "image_hash": "3215fadef921e3c195b4c75a48ebbc7649e45aaf20a525b858100822252e2ddc",
+          "cycles": 61961,
+          "performance": [
+            61961,
+            10644,
+            0,
+            0,
+            10644,
+            4180,
+            36354,
+            0,
+            0,
+            36354,
+            90,
+            21036,
+            39012,
+            120,
+            4972,
+            6936,
+            5472,
+            4,
+            2,
+            15,
+            21036,
+            35604,
+            0,
+            3408
+          ],
+          "model_seconds": 0.9277433749957709,
+          "model_bytes": 7896,
+          "activation_peak": 6248
+        }
+      ],
+      "rejected": [
+        {
+          "label": "fusion=False,schedule=auto",
+          "reason": "model needs 9752 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=off",
+          "reason": "model needs 9752 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=on",
+          "reason": "model needs 9752 bytes, capacity 8192"
+        },
+        {
+          "label": "tensor=q2,base=32",
+          "reason": "pinned q2 at [32,3032) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q2,base=64",
+          "reason": "pinned q2 at [64,3064) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q2,base=128",
+          "reason": "pinned q2 at [128,3128) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q2,base=8192",
+          "reason": "placement of q2 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q4,base=32",
+          "reason": "pinned q4 at [32,3032) overlaps live ['q2']"
+        },
+        {
+          "label": "tensor=q4,base=64",
+          "reason": "pinned q4 at [64,3064) overlaps live ['q2']"
+        },
+        {
+          "label": "tensor=q4,base=128",
+          "reason": "pinned q4 at [128,3128) overlaps live ['q2']"
+        },
+        {
+          "label": "tensor=q4,base=8192",
+          "reason": "placement of q4 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q6,base=8192",
+          "reason": "placement of q6 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q8,base=32",
+          "reason": "pinned q8 at [32,3032) overlaps live ['q6']"
+        },
+        {
+          "label": "tensor=q8,base=64",
+          "reason": "pinned q8 at [64,3064) overlaps live ['q6']"
+        },
+        {
+          "label": "tensor=q8,base=128",
+          "reason": "pinned q8 at [128,3128) overlaps live ['q6']"
+        },
+        {
+          "label": "tensor=q8,base=8192",
+          "reason": "placement of q8 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q10,base=32",
+          "reason": "pinned q10 at [32,3032) overlaps live ['q8']"
+        },
+        {
+          "label": "tensor=q10,base=64",
+          "reason": "pinned q10 at [64,3064) overlaps live ['q8']"
+        },
+        {
+          "label": "tensor=q10,base=128",
+          "reason": "pinned q10 at [128,3128) overlaps live ['q8']"
+        },
+        {
+          "label": "tensor=q10,base=8192",
+          "reason": "placement of q10 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q12,base=32",
+          "reason": "pinned q12 at [32,3032) overlaps live ['q10']"
+        },
+        {
+          "label": "tensor=q12,base=64",
+          "reason": "pinned q12 at [64,3064) overlaps live ['q10']"
+        },
+        {
+          "label": "tensor=q12,base=128",
+          "reason": "pinned q12 at [128,3128) overlaps live ['q10']"
+        },
+        {
+          "label": "tensor=q12,base=8192",
+          "reason": "placement of q12 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q14,base=32",
+          "reason": "pinned q14 at [32,3032) overlaps live ['q12']"
+        },
+        {
+          "label": "tensor=q14,base=64",
+          "reason": "pinned q14 at [64,3064) overlaps live ['q12']"
+        },
+        {
+          "label": "tensor=q14,base=128",
+          "reason": "pinned q14 at [128,3128) overlaps live ['q12']"
+        },
+        {
+          "label": "tensor=q14,base=8192",
+          "reason": "placement of q14 at 8192 is unaligned or outside usable SRAM [0,8488)"
+        },
+        {
+          "label": "tensor=q16,base=32",
+          "reason": "pinned q16 at [32,56) overlaps live ['q14']"
+        },
+        {
+          "label": "tensor=q16,base=64",
+          "reason": "pinned q16 at [64,88) overlaps live ['q14']"
+        },
+        {
+          "label": "tensor=q16,base=128",
+          "reason": "pinned q16 at [128,152) overlaps live ['q14']"
+        }
+      ],
+      "predicted_speedup": 1.0,
+      "wall_seconds": 22.764338458000566,
+      "selection": "bounded greedy search; no claim of global optimality",
+      "case": "kws_l",
+      "rtl": {
+        "c000": {
+          "cycles": [
+            61959,
+            61958
+          ],
+          "performance": [
+            [
+              61959,
+              10644,
+              0,
+              0,
+              10644,
+              4180,
+              36354,
+              0,
+              0,
+              36354,
+              88,
+              21036,
+              39012,
+              118,
+              4972,
+              6936,
+              5472,
+              4,
+              2,
+              15,
+              21036,
+              35604,
+              0,
+              3408
+            ],
+            [
+              61958,
+              10644,
+              0,
+              0,
+              10644,
+              4180,
+              36354,
+              0,
+              0,
+              36354,
+              87,
+              21036,
+              39012,
+              117,
+              4972,
+              6936,
+              5472,
+              4,
+              2,
+              15,
+              21036,
+              35604,
+              0,
+              3408
+            ]
+          ],
+          "checked_write_events": 42072,
+          "wall_seconds": 29.918332791006833,
+          "max_prediction_error": 4.841989734981762e-05
+        },
+        "c002": {
+          "cycles": [
+            61959,
+            61958
+          ],
+          "performance": [
+            [
+              61959,
+              10644,
+              0,
+              0,
+              10644,
+              4180,
+              36354,
+              0,
+              0,
+              36354,
+              88,
+              21036,
+              39012,
+              118,
+              4972,
+              6936,
+              5472,
+              4,
+              2,
+              15,
+              21036,
+              35604,
+              0,
+              3408
+            ],
+            [
+              61958,
+              10644,
+              0,
+              0,
+              10644,
+              4180,
+              36354,
+              0,
+              0,
+              36354,
+              87,
+              21036,
+              39012,
+              117,
+              4972,
+              6936,
+              5472,
+              4,
+              2,
+              15,
+              21036,
+              35604,
+              0,
+              3408
+            ]
+          ],
+          "checked_write_events": 42072,
+          "wall_seconds": 30.217639041999064,
+          "max_prediction_error": 4.841989734981762e-05
+        }
+      },
+      "rtl_speedup": [
+        1.0,
+        1.0
+      ],
+      "verified_subset_regret": [
+        0.0,
+        0.0
+      ],
+      "note": "regret is only against RTL-verified finalists; FPGA not measured"
+    },
+    {
+      "memory": "fpga_mem",
+      "initial_state": "normalized-empty-cache",
+      "budget": 24,
+      "baseline": "c000",
+      "selected": "c000",
+      "candidates": [
+        {
+          "id": "c000",
+          "label": "compiler-default",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto"
+          },
+          "image_hash": "2d972809efcdd02b63d80b84d634245a69dc7d19f4134b343b599e7fc39c8593",
+          "cycles": 63485,
+          "performance": [
+            63485,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            140,
+            5105,
+            8090,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9268235409981571,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c001",
+          "label": "fusion=True,schedule=off",
+          "spec": {
+            "fuse": true,
+            "schedule": "off"
+          },
+          "image_hash": "b0042d67da6c962dfdaaba1e4b7721b859b741a6ed2e4e7c32feaa8bfd323eb9",
+          "cycles": 75325,
+          "performance": [
+            75325,
+            9348,
+            0,
+            0,
+            9348,
+            3882,
+            36290,
+            0,
+            0,
+            36290,
+            40,
+            22532,
+            39385,
+            405,
+            4080,
+            21195,
+            5060,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.019845750000968,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c002",
+          "label": "fusion=True,schedule=on",
+          "spec": {
+            "fuse": true,
+            "schedule": "on"
+          },
+          "image_hash": "135bc1aae6e28e46bb29f72a62246263a9923a23a4e34cdbe9ecc0381df04abe",
+          "cycles": 63485,
+          "performance": [
+            63485,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            140,
+            5105,
+            8090,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9313218750030501,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c003",
+          "label": "pc=0,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "0": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "image_hash": "c1b15373cb73aae34820ab8351f0c7e5faeedb978838afa522ac9485a843d868",
+          "cycles": 64950,
+          "performance": [
+            64950,
+            10218,
+            0,
+            0,
+            10218,
+            4212,
+            36290,
+            0,
+            0,
+            36290,
+            90,
+            22532,
+            39385,
+            200,
+            5155,
+            9450,
+            5560,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9383640829983051,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c004",
+          "label": "pc=0,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "0": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "07fb5ff83bd5fcd3eff22adcc82243d76add1136e40ed21ca63c9a28234c407f",
+          "cycles": 64795,
+          "performance": [
+            64795,
+            10173,
+            0,
+            0,
+            10173,
+            4197,
+            36290,
+            0,
+            0,
+            36290,
+            60,
+            22532,
+            39385,
+            160,
+            5000,
+            9520,
+            5530,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9482262919991626,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c005",
+          "label": "pc=1,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "73888cf9be9851e78ec07888942acdc9a03f40e91ac66d2a00118c24b716aeb0",
+          "cycles": 64530,
+          "performance": [
+            64530,
+            10208,
+            0,
+            0,
+            10208,
+            4212,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            180,
+            5120,
+            9070,
+            5560,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.959656332997838,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c006",
+          "label": "pc=1,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "84f7bc1174775ca88134bf8b826ac9dfc9b4120712e0ede5ce5e2ffb71f1d121",
+          "cycles": 64400,
+          "performance": [
+            64400,
+            10193,
+            0,
+            0,
+            10193,
+            4197,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            190,
+            4960,
+            9120,
+            5530,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9662338749985793,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c007",
+          "label": "pc=2,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "2": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "image_hash": "07b778efc1e4deccbe3470cd9fabc35010386028db5c1347c66e202731f3b872",
+          "cycles": 63645,
+          "performance": [
+            63645,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            165,
+            5345,
+            7985,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9565214169997489,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c008",
+          "label": "pc=2,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "2": [
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "6845f7d87d0e82d6c9f1cb57804cecb45398ce069e62ac63cc4e860571af4c15",
+          "cycles": 63505,
+          "performance": [
+            63505,
+            10083,
+            0,
+            0,
+            10083,
+            4177,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            170,
+            5155,
+            8060,
+            5520,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9667492500011576,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c009",
+          "label": "pc=3,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "5055297ae40938e839f1ced627f5b49e2c1526ab96d9a67bb719b87400601e78",
+          "cycles": 64530,
+          "performance": [
+            64530,
+            10208,
+            0,
+            0,
+            10208,
+            4212,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            180,
+            5120,
+            9070,
+            5560,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9598880839985213,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c010",
+          "label": "pc=3,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "52786025061226658cde2cc8b0d65b66d443ebdcbe1b2a20dd91b5e6c977d24c",
+          "cycles": 64400,
+          "performance": [
+            64400,
+            10193,
+            0,
+            0,
+            10193,
+            4197,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            190,
+            4960,
+            9120,
+            5530,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.941628791995754,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c011",
+          "label": "pc=4,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "image_hash": "df31290786615d6bf0c896361f5ccf6e83d6c9a751ab0fbc6e078b713b2ae192",
+          "cycles": 63645,
+          "performance": [
+            63645,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            165,
+            5345,
+            7985,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9407204579983954,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c012",
+          "label": "pc=4,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "b02b646f258dce8436e0a5311e7680c71642478231858bf547fc0aabee7168c5",
+          "cycles": 63505,
+          "performance": [
+            63505,
+            10083,
+            0,
+            0,
+            10083,
+            4177,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            170,
+            5155,
+            8060,
+            5520,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9266064170005848,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c013",
+          "label": "pc=5,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "5": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "3099c21914ee67ed8a91e2b5c3938a8f394f56944005a42a344d7631db247686",
+          "cycles": 64530,
+          "performance": [
+            64530,
+            10208,
+            0,
+            0,
+            10208,
+            4212,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            180,
+            5120,
+            9070,
+            5560,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9682217500012484,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c014",
+          "label": "pc=5,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "5": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "4e60efbfd0bc9f578d4649f9a00501b3a453f42aa30edf719e4af5f82ae16d28",
+          "cycles": 64400,
+          "performance": [
+            64400,
+            10193,
+            0,
+            0,
+            10193,
+            4197,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            190,
+            4960,
+            9120,
+            5530,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9628308749961434,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c015",
+          "label": "pc=6,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "image_hash": "9ac7147c5ea6ada17f0f13f6314587a1941470b0e69f14f0ec0c814e35f53db5",
+          "cycles": 63645,
+          "performance": [
+            63645,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            165,
+            5345,
+            7985,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 0.9636147499986691,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c016",
+          "label": "pc=6,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "48911d38aadfbd6423a7e1843645d6de5b380a5919f292a250fdb72d8a8deb3e",
+          "cycles": 63505,
+          "performance": [
+            63505,
+            10083,
+            0,
+            0,
+            10083,
+            4177,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            170,
+            5155,
+            8060,
+            5520,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0294509590021335,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c017",
+          "label": "pc=7,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "7": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "ce30a9ba3380f6dd1997ba825955a11ea7aa0248067d76a8790b74d02644bb80",
+          "cycles": 64530,
+          "performance": [
+            64530,
+            10208,
+            0,
+            0,
+            10208,
+            4212,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            180,
+            5120,
+            9070,
+            5560,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0302138330007438,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c018",
+          "label": "pc=7,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "7": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "b5b68325f6ade2fea341454dc77032d538e2068c5bd1733b63430cc50a3f88e4",
+          "cycles": 64400,
+          "performance": [
+            64400,
+            10193,
+            0,
+            0,
+            10193,
+            4197,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            190,
+            4960,
+            9120,
+            5530,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0301602920008008,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c019",
+          "label": "pc=8,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "8": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "image_hash": "020b94bbc054609d3e06303c4759b56511b752f62d34bcdde62ec943d9f4bee8",
+          "cycles": 63645,
+          "performance": [
+            63645,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            165,
+            5345,
+            7985,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0320369580003899,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c020",
+          "label": "pc=8,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "8": [
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "412d25be7a63dce9b0663ed63bf53e040bcf60f8967852aa116f68fc5b7d80e0",
+          "cycles": 63505,
+          "performance": [
+            63505,
+            10083,
+            0,
+            0,
+            10083,
+            4177,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            170,
+            5155,
+            8060,
+            5520,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0684790830055135,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c021",
+          "label": "pc=10,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "10": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "image_hash": "1e3ef75e3057c9640ba28d68125e6e4a2ed4c560b583f9d3abe62f14a4f78a59",
+          "cycles": 63485,
+          "performance": [
+            63485,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            140,
+            5105,
+            8090,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0389470419977442,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c022",
+          "label": "pc=10,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "10": [
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "89b387d5d396a28e822e40682c0f39f7a52e8a41a8b30b82cf44d8b1732222bf",
+          "cycles": 63485,
+          "performance": [
+            63485,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            140,
+            5105,
+            8090,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.043003332997614,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        },
+        {
+          "id": "c023",
+          "label": "tensor=q6,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q6": 32
+            }
+          },
+          "image_hash": "bfc3685d7cd1d8a55ceae7d47d95ff6099fc921d85e92e439d44d402a13c9181",
+          "cycles": 63485,
+          "performance": [
+            63485,
+            10203,
+            0,
+            0,
+            10203,
+            4207,
+            36290,
+            0,
+            0,
+            36290,
+            75,
+            22532,
+            39385,
+            140,
+            5105,
+            8090,
+            5550,
+            4,
+            2,
+            15,
+            22532,
+            35665,
+            0,
+            3720
+          ],
+          "model_seconds": 1.0514352079990203,
+          "model_bytes": 7632,
+          "activation_peak": 5248
+        }
+      ],
+      "rejected": [
+        {
+          "label": "fusion=False,schedule=auto",
+          "reason": "model needs 9712 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=off",
+          "reason": "model needs 9712 bytes, capacity 8192"
+        },
+        {
+          "label": "fusion=False,schedule=on",
+          "reason": "model needs 9712 bytes, capacity 8192"
+        },
+        {
+          "label": "tensor=q2,base=32",
+          "reason": "pinned q2 at [32,2532) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q2,base=64",
+          "reason": "pinned q2 at [64,2564) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q2,base=128",
+          "reason": "pinned q2 at [128,2628) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q2,base=8192",
+          "reason": "placement of q2 at 8192 is unaligned or outside usable SRAM [0,8752)"
+        },
+        {
+          "label": "tensor=q4,base=32",
+          "reason": "pinned q4 at [32,2532) overlaps live ['q2']"
+        },
+        {
+          "label": "tensor=q4,base=64",
+          "reason": "pinned q4 at [64,2564) overlaps live ['q2']"
+        },
+        {
+          "label": "tensor=q4,base=128",
+          "reason": "pinned q4 at [128,2628) overlaps live ['q2']"
+        },
+        {
+          "label": "tensor=q4,base=8192",
+          "reason": "placement of q4 at 8192 is unaligned or outside usable SRAM [0,8752)"
+        }
+      ],
+      "predicted_speedup": 1.0,
+      "wall_seconds": 23.73353337500157,
+      "selection": "bounded greedy search; no claim of global optimality",
+      "case": "kws_m",
+      "rtl": {
+        "c000": {
+          "cycles": [
+            63483,
+            63482
+          ],
+          "performance": [
+            [
+              63483,
+              10203,
+              0,
+              0,
+              10203,
+              4207,
+              36290,
+              0,
+              0,
+              36290,
+              73,
+              22532,
+              39385,
+              138,
+              5105,
+              8090,
+              5550,
+              4,
+              2,
+              15,
+              22532,
+              35665,
+              0,
+              3720
+            ],
+            [
+              63482,
+              10203,
+              0,
+              0,
+              10203,
+              4207,
+              36290,
+              0,
+              0,
+              36290,
+              72,
+              22532,
+              39385,
+              137,
+              5105,
+              8090,
+              5550,
+              4,
+              2,
+              15,
+              22532,
+              35665,
+              0,
+              3720
+            ]
+          ],
+          "checked_write_events": 45064,
+          "wall_seconds": 30.594572250003694,
+          "max_prediction_error": 4.7257490312214486e-05
+        },
+        "c002": {
+          "cycles": [
+            63483,
+            63482
+          ],
+          "performance": [
+            [
+              63483,
+              10203,
+              0,
+              0,
+              10203,
+              4207,
+              36290,
+              0,
+              0,
+              36290,
+              73,
+              22532,
+              39385,
+              138,
+              5105,
+              8090,
+              5550,
+              4,
+              2,
+              15,
+              22532,
+              35665,
+              0,
+              3720
+            ],
+            [
+              63482,
+              10203,
+              0,
+              0,
+              10203,
+              4207,
+              36290,
+              0,
+              0,
+              36290,
+              72,
+              22532,
+              39385,
+              137,
+              5105,
+              8090,
+              5550,
+              4,
+              2,
+              15,
+              22532,
+              35665,
+              0,
+              3720
+            ]
+          ],
+          "checked_write_events": 45064,
+          "wall_seconds": 31.4290688330002,
+          "max_prediction_error": 4.7257490312214486e-05
+        }
+      },
+      "rtl_speedup": [
+        1.0,
+        1.0
+      ],
+      "verified_subset_regret": [
+        0.0,
+        0.0
+      ],
+      "note": "regret is only against RTL-verified finalists; FPGA not measured"
+    },
+    {
+      "memory": "fpga_mem",
+      "initial_state": "normalized-empty-cache",
+      "budget": 24,
+      "baseline": "c000",
+      "selected": "c000",
+      "candidates": [
+        {
+          "id": "c000",
+          "label": "compiler-default",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto"
+          },
+          "image_hash": "b30e498deaa37d3e4bb532d663ec8f68524264917c91d57264de3105c2c18959",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46868375000485685,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c001",
+          "label": "fusion=True,schedule=off",
+          "spec": {
+            "fuse": true,
+            "schedule": "off"
+          },
+          "image_hash": "eb033840228a1b86a5e2e7ea2c3e487c9b5af402e2f02b3dbf7caf1e26510df2",
+          "cycles": 31782,
+          "performance": [
+            31782,
+            4390,
+            0,
+            0,
+            4390,
+            1876,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            158,
+            2878,
+            5424,
+            2256,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.5090222080034437,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c002",
+          "label": "fusion=True,schedule=on",
+          "spec": {
+            "fuse": true,
+            "schedule": "on"
+          },
+          "image_hash": "1fa9989101c7732d0b9429905e44c34ad1d7e338709efab9778a5ee0538b4aaf",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.47066179199464386,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c003",
+          "label": "fusion=['requant', 'relu'],schedule=auto",
+          "spec": {
+            "fuse": [
+              "requant",
+              "relu"
+            ],
+            "schedule": "auto"
+          },
+          "image_hash": "1878d31f975f7071f16aae91acf0251d4b3be769cd34e7130729a5aca3c79935",
+          "cycles": 44236,
+          "performance": [
+            44236,
+            4438,
+            0,
+            0,
+            4438,
+            1928,
+            17752,
+            0,
+            0,
+            17752,
+            2,
+            18074,
+            15696,
+            458,
+            1780,
+            10242,
+            2272,
+            4,
+            2,
+            15,
+            18074,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.6788172499946086,
+          "model_bytes": 4816,
+          "activation_peak": 8232
+        },
+        {
+          "id": "c004",
+          "label": "fusion=['requant', 'relu'],schedule=off",
+          "spec": {
+            "fuse": [
+              "requant",
+              "relu"
+            ],
+            "schedule": "off"
+          },
+          "image_hash": "9e7e8fea501373852abe6b86be2d09c3cb92ef249111dc9e349b36f61138e435",
+          "cycles": 48584,
+          "performance": [
+            48584,
+            4422,
+            2,
+            1,
+            4422,
+            1908,
+            17752,
+            2,
+            1,
+            17752,
+            2,
+            18074,
+            15696,
+            258,
+            2732,
+            13800,
+            2256,
+            4,
+            2,
+            15,
+            18074,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.734690707999107,
+          "model_bytes": 4816,
+          "activation_peak": 8232
+        },
+        {
+          "id": "c005",
+          "label": "fusion=['requant', 'relu'],schedule=on",
+          "spec": {
+            "fuse": [
+              "requant",
+              "relu"
+            ],
+            "schedule": "on"
+          },
+          "image_hash": "184cf86c0de617c4f56ccfc0a90ce62e288da22285258804891eb479fe111b0d",
+          "cycles": 44236,
+          "performance": [
+            44236,
+            4438,
+            0,
+            0,
+            4438,
+            1928,
+            17752,
+            0,
+            0,
+            17752,
+            2,
+            18074,
+            15696,
+            458,
+            1780,
+            10242,
+            2272,
+            4,
+            2,
+            15,
+            18074,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.682354167001904,
+          "model_bytes": 4816,
+          "activation_peak": 8232
+        },
+        {
+          "id": "c006",
+          "label": "pc=1,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "811ca683b41aaf696976aa9e271d0d7f7235f635ef5c863781d0d54ae9a74ee7",
+          "cycles": 28850,
+          "performance": [
+            28850,
+            4396,
+            0,
+            0,
+            4396,
+            1894,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            116,
+            2378,
+            3040,
+            2268,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4680430830048863,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c007",
+          "label": "pc=1,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "1": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "833ea326c8b5db573c0b51d780fe1f82390b1b46550e9dd17c6690649f120172",
+          "cycles": 28794,
+          "performance": [
+            28794,
+            4390,
+            0,
+            0,
+            4390,
+            1888,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            122,
+            2314,
+            3048,
+            2256,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.47094254099647515,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c008",
+          "label": "pc=3,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "b4428bd3b273d3cd7aaee451348690e53fdab4a1dcd4b0518e930a9992322488",
+          "cycles": 28528,
+          "performance": [
+            28528,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            110,
+            2356,
+            2750,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.47840045900375117,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c009",
+          "label": "pc=3,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "3": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "6eda3dc98dee1dacee985639fb2b0fe6056d50a0c966ca46285adb613f79635f",
+          "cycles": 28536,
+          "performance": [
+            28536,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            130,
+            2372,
+            2722,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.47907287500129314,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c010",
+          "label": "pc=4,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "image_hash": "017a72bcd47f3e7333889afbe81273eef448cf92ff151d9ddc553a8f7b1d2626",
+          "cycles": 28404,
+          "performance": [
+            28404,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            142,
+            2444,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4713532910027425,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c011",
+          "label": "pc=4,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "4": [
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "18e7405cdfbb4c301f64daca459c5da1a560522f4ed52618ff3fafbcd04ca732",
+          "cycles": 28436,
+          "performance": [
+            28436,
+            4394,
+            0,
+            0,
+            4394,
+            1888,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            146,
+            2472,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4626681669979007,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c012",
+          "label": "pc=6,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "image_hash": "adf703bccd864049051d6a0d186d475083b72e13937867330cd4b6d184a4758d",
+          "cycles": 28528,
+          "performance": [
+            28528,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            110,
+            2356,
+            2750,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4651312920032069,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c013",
+          "label": "pc=6,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "6": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "b7a450a5c1cd50af345b4854bee585b2303327ba632dc2f1dd4dcaafdf1589bd",
+          "cycles": 28536,
+          "performance": [
+            28536,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            130,
+            2372,
+            2722,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46286274999874877,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c014",
+          "label": "pc=7,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "7": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "image_hash": "1cea197afab36b7d94c7cab666d1bee7419b7b5d556aa65c10404c3949f22b35",
+          "cycles": 28524,
+          "performance": [
+            28524,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            158,
+            2548,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46470962499734014,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c015",
+          "label": "pc=7,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "7": [
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "5ed477a51a7d40184a2133454161e49b90d70f78504193adbf1552c8516ba9f7",
+          "cycles": 28588,
+          "performance": [
+            28588,
+            4394,
+            0,
+            0,
+            4394,
+            1884,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            166,
+            2604,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46791795900207944,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c016",
+          "label": "pc=9,skew=early",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "9": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "image_hash": "9605fcde55cb018480f3dd6e66f6b288c145d441c97353df952520b0f08ff709",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46702966599696083,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c017",
+          "label": "pc=9,skew=late",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "skew": {
+              "9": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "image_hash": "e793e57c0173553f61e06bfe4daf0b980751cf7ac25506ab80a60cea7b143098",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46448229200177593,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c018",
+          "label": "tensor=pool3,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool3": 8192
+            }
+          },
+          "image_hash": "77e0aac87f65e4e214b2a6e11355d96e4efbf685dec2fc1c13917e77b9254f5a",
+          "cycles": 28394,
+          "performance": [
+            28394,
+            4394,
+            230,
+            1,
+            4394,
+            1986,
+            15400,
+            118,
+            1,
+            15400,
+            2,
+            8666,
+            15696,
+            284,
+            2240,
+            2558,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4686298749948037,
+          "model_bytes": 4688,
+          "activation_peak": 9760
+        },
+        {
+          "id": "c019",
+          "label": "tensor=q5,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "q5": 8192
+            }
+          },
+          "image_hash": "5d02030ee6a4b701691da319a7096c5228be47b5fb5b2c748692ecae1bd6a77a",
+          "cycles": 28756,
+          "performance": [
+            28756,
+            4394,
+            580,
+            1,
+            4394,
+            2356,
+            15400,
+            480,
+            1,
+            15400,
+            2,
+            8666,
+            15696,
+            572,
+            2282,
+            2590,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.47729158400034066,
+          "model_bytes": 4688,
+          "activation_peak": 9760
+        },
+        {
+          "id": "c020",
+          "label": "tensor=pool8,base=32",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 32
+            }
+          },
+          "image_hash": "bdbb54a078ca8983eb5d8d1d6ae64afa75681515762c84a7613b619486a3e9c3",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4631749170002877,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c021",
+          "label": "tensor=pool8,base=64",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 64
+            }
+          },
+          "image_hash": "49b08473ef41b3e70e1d07fa850f5da63ebe0abe5cfdbbf8564b4d2342d5f191",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.46350283400533954,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c022",
+          "label": "tensor=pool8,base=128",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 128
+            }
+          },
+          "image_hash": "cba459d6f53b0d961576f8e531dadf2303ee1d78605a57c4bbcd5d7f0892082f",
+          "cycles": 28284,
+          "performance": [
+            28284,
+            4394,
+            0,
+            0,
+            4394,
+            1892,
+            15400,
+            0,
+            0,
+            15400,
+            2,
+            8666,
+            15696,
+            126,
+            2340,
+            2506,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4654732499984675,
+          "model_bytes": 4688,
+          "activation_peak": 3528
+        },
+        {
+          "id": "c023",
+          "label": "tensor=pool8,base=8192",
+          "spec": {
+            "fuse": true,
+            "schedule": "auto",
+            "placement": {
+              "input": 0,
+              "pool8": 8192
+            }
+          },
+          "image_hash": "5352092d27a61b12695f1595ea672b145f393fd8ab4d56f79e1da1b1c429f7ef",
+          "cycles": 28376,
+          "performance": [
+            28376,
+            4394,
+            148,
+            1,
+            4394,
+            1940,
+            15400,
+            96,
+            1,
+            15400,
+            2,
+            8666,
+            15696,
+            218,
+            2360,
+            2486,
+            2264,
+            4,
+            2,
+            15,
+            8666,
+            14616,
+            0,
+            1080
+          ],
+          "model_seconds": 0.4678472919986234,
+          "model_bytes": 4688,
+          "activation_peak": 8976
+        }
+      ],
+      "rejected": [
+        {
+          "label": "fusion=False,schedule=auto",
+          "reason": "activation capacity exceeded: conv1 needs [16384,66560), usable 10096 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=False,schedule=off",
+          "reason": "activation capacity exceeded: conv1 needs [16384,66560), usable 10096 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "fusion=False,schedule=on",
+          "reason": "activation capacity exceeded: conv1 needs [16384,66560), usable 10096 bytes after model reservation; consider fusion or a smaller live tensor set"
+        },
+        {
+          "label": "tensor=pool3,base=32",
+          "reason": "pinned pool3 at [32,1600) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=64",
+          "reason": "pinned pool3 at [64,1632) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=pool3,base=128",
+          "reason": "pinned pool3 at [128,1696) overlaps live ['input']"
+        },
+        {
+          "label": "tensor=q5,base=32",
+          "reason": "pinned q5 at [32,1600) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=q5,base=64",
+          "reason": "pinned q5 at [64,1632) overlaps live ['pool3']"
+        },
+        {
+          "label": "tensor=q5,base=128",
+          "reason": "pinned q5 at [128,1696) overlaps live ['pool3']"
+        }
+      ],
+      "predicted_speedup": 1.0,
+      "wall_seconds": 12.048153124997043,
+      "selection": "bounded greedy search; no claim of global optimality",
+      "case": "mnist_l",
+      "rtl": {
+        "c000": {
+          "cycles": [
+            28284,
+            28284
+          ],
+          "performance": [
+            [
+              28284,
+              4394,
+              0,
+              0,
+              4394,
+              1892,
+              15400,
+              0,
+              0,
+              15400,
+              1,
+              8666,
+              15696,
+              125,
+              2341,
+              2506,
+              2264,
+              4,
+              2,
+              15,
+              8666,
+              14616,
+              0,
+              1080
+            ],
+            [
+              28284,
+              4394,
+              0,
+              0,
+              4394,
+              1892,
+              15400,
+              0,
+              0,
+              15400,
+              1,
+              8666,
+              15696,
+              125,
+              2341,
+              2506,
+              2264,
+              4,
+              2,
+              15,
+              8666,
+              14616,
+              0,
+              1080
+            ]
+          ],
+          "checked_write_events": 17332,
+          "wall_seconds": 14.618581124996126,
+          "max_prediction_error": 0.0
+        },
+        "c002": {
+          "cycles": [
+            28284,
+            28284
+          ],
+          "performance": [
+            [
+              28284,
+              4394,
+              0,
+              0,
+              4394,
+              1892,
+              15400,
+              0,
+              0,
+              15400,
+              1,
+              8666,
+              15696,
+              125,
+              2341,
+              2506,
+              2264,
+              4,
+              2,
+              15,
+              8666,
+              14616,
+              0,
+              1080
+            ],
+            [
+              28284,
+              4394,
+              0,
+              0,
+              4394,
+              1892,
+              15400,
+              0,
+              0,
+              15400,
+              1,
+              8666,
+              15696,
+              125,
+              2341,
+              2506,
+              2264,
+              4,
+              2,
+              15,
+              8666,
+              14616,
+              0,
+              1080
+            ]
+          ],
+          "checked_write_events": 17332,
+          "wall_seconds": 15.591725790996861,
+          "max_prediction_error": 0.0
+        }
+      },
+      "rtl_speedup": [
+        1.0,
+        1.0
+      ],
+      "verified_subset_regret": [
+        0.0,
+        0.0
+      ],
+      "note": "regret is only against RTL-verified finalists; FPGA not measured"
+    }
+  ]
+}

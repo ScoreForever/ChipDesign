@@ -1,0 +1,2421 @@
+{
+  "status": "pass",
+  "error": null,
+  "memory": "fpga_mem",
+  "backend": "verilator",
+  "seconds": 48.783508959000756,
+  "overrides": {
+    "hardware/npu/rtl/npu_program_core.sv": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv"
+  },
+  "sources_sha256": {
+    "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv": "8c6a7ffeb721dafc16406631ffc5d0ae67ee040af0a65cfb5d923ebd95939b22",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/deploy_envelope.py": "025e8d1297875cdfe4b3f478eeac9552867fa6ece47778afe7c545d0faf5ce41",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/eval_change.py": "eee49e1d737edcba0a83431ed09c8bf5dab80d4d596ed300037e9e560c618ad1",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/mutation_test.py": "da7d938e526ab6a41e92f230329b0c52adbecb9b1fb4c30d34a9a89d23674cb8",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/profile_bottlenecks.py": "e149ed3ac657593c4be203b307ec24b59a5ea8f96a2c1f16546eeca568820b17",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/profile_fuzz.py": "7cfcf4279634033312cc5f404dc960578010cfca01c05edfc1579b44db1c3b4e",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/profile_limits.py": "e01c98989f3fb30327102c95c29648af9edb2921629ffd29e4b5696473f56391",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/profile_schedule.py": "a880553afb5d4d9499c10071f2fb5c71b74fbacf2d09f3e2ec7b399a6a787869",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_cells.py": "0c82babc13edfa8138f6764f356fd7a923ea22ac8e9f0b3b81ace1b13c3adb3e",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_collect.py": "9664462083219b79ef9e84bc376dbbcc23c0f1df5091dee693142580a22477ee",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_compare.py": "e6899bbb5a2511da08e3d36c12d671f917bd3b035dbeed1e509c42537f589986",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_core_check.py": "6ce5d2924d5323aa0746b5717ea1e7947331413e7c3adfeb7b91cbcea1a71f46",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_dse.py": "54886dc8af508251c4932ffedb4d8b4af54ac357a5c6843daa98aac09d5678e8",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_features.py": "4652c48f3fc9c5dbe7879bb5b2cc2fc0ef19b13f94c7351c900c875d216e76f5",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_incremental.py": "eb280d16c62617ea0d19f7802d5e14e35b1b2586c471e349ca9eb31749105f94",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_loop.py": "16f80c8a63910a8d3d327c6edddc851944dbb2cc62119af322c3d53a997c08f0",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_ppa.py": "fb0bec022d84cf1daa2db152429f50ac49c9e92a0c7af71b848e07d0bc4587a2",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_ppa_report.py": "80661e23db1ff162e5e0f8d14e1c0aa58e1013bf66023033f9933701aa5677da",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_regression.py": "ff5a81231fffc2ae784df132a226f0a8495a65d829e2eda343fe5026936311eb",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_sandbox.py": "c68975545642e9c8222b1bf704da5c9fb0ab9e6a6f9d630e2e0eb6f3a83b6f18",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_sim2rtl.py": "aa45db58682c6aa717046c91875cffc6a8f1937cdbf83fec1c74da60011d9aea",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/rtl2sim_verilator.py": "f1ba3913f19c425fb06589d2a6313be1ee1e3c7db80cac15caf651cec8907413",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/run_course_benchmarks.py": "91bd2c9e8582e138dd85fc01fe07eaa5fcda77cf58098480d3ab1c32728c16f1",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/run_gather_regression.py": "1a01b7e721c69bd29f4d1a02de7f7d35671db02473376a7b5165a3dc7df8130f",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/run_program_regression.py": "64956e46af5918cc596379177659ba710474c2977d4e867c237872b2197bb55e",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/run_trace_configuration.py": "edfb7fdd59b4c923cd3fa8e34ac3311d10ec5e754e1b0d7fc430bc5034d63aff",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/sim_build.py": "c1fef7df45eb413b5fdc90c1d6f68d25cd9135ca99d96b58fbfa330ee6315d6d",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/test_abi6_early_exit.py": "a6686393e3a7526885cf8c2229d46281b61e629b11f5a77e3d31b3ac6e925938",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/test_abi6_w2_bitnet.py": "9e80b18d3e7af3d18b35957f3cff81f38f797bd9f514f1298e70d0a5bf5eaada",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/test_jtag_fast_cosim.py": "7eea937e80b3aa9e1bef1818cb4dabf692687ae3d62f9c863f31adabef9021c3",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/test_resident_activations.py": "a4adb811db0b4fef0ec4714317b03e4ff40fd3013462444d17733f929887e298",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/test_rice_codec.py": "3abd56d70a9d397c859f298763b7ca7aaff5e6fc0959ff13f12fdb0f6c1ab8d2",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/scripts/test_tooling.py": "f3ff994eba9f086a896cbc43ddd0c7a9ab87e3dfb6a1934977d11a79807dc8cb",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/ra1shd_functional_model.sv": "cb86556a2dc7456b72d2b742afef5f8ddd80e45ea47f44446b71a9749ffe499f",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_jtag_stream.sv": "62d50d005cd28d875bd54fd8dd00c9f049de74c25b2923d5f65d6818f2e57d41",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_activation_pressure.sv": "f03fe37fe48d8a9e46f472d2fc727028fac45cc8615ca7fb9f41c51d52c44636",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_forward_priority.sv": "b5f0b6d30816762c615fd3a5efa92aaf7830a1f5b9b5bfea7acac9d81266a867",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_mac_int4.sv": "9b2b73063d66b9ec73f138f340d1126e8dfecbce4057c77a0fe0955ed29822bb",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_memories.sv": "886e6cbc6d1329643e87de943032676efef248bb25c4285f95201c6c31296d84",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_shared_stress.sv": "d65643cb2d39859baa1d2ad419d6abd3e2adda6e6bf7d87178daa7848a45a85a",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_stalls.sv": "a58dd5219163999b550b6e16011c788cf541eb8b6395553d0bbc7a3a0cfa7948",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_tensor_lookup.sv": "f87bdbb5b74bb3bc13ea4d00fbdfe0ac8f287fcf8468451c127ab75d025f1838",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_trace.sv": "867bfd03ab3674dea6c777d810e0b32abadd481cb2f89cde1933385bcb68e4b1",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_npu_trace_configuration.sv": "7aa654b107b4bc1fa0f556aa6c9d7907daea76f7996069c7993f7b8bca609f3d",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_requant_lane.sv": "388c82f21bc79d7450cecb183082812f17dfe1f01c0d5ba44235b9d0c34dab27",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_rtl2sim_core.sv": "e4db765ad3c902b0ab81a81223a7f322a4f182a7abb98b341173bf8afc5e5088",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_rtl2sim_memory.sv": "bb8c1d8e752992782cf4393db68443059b61b3785facd8bf9fbf16eacb638b20",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tb_rtl2sim_shared.sv": "a62966d7bff1b0718afc10543c3b583c7b1308568e13ddba570f37998cd09f67",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/tb/tensor_lookup_reference.sv": "159c5d7e5045fb71e1d528fbf9b4680a62030b1fbb3ce03be9054acdc219379a",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/sim/tb/tb_npu_pin_cosim.sv": "36c7aab0929d308fcdd8f5c7647f5f968beee037c2347218cfa5056d9a09b40e",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/course_benchmarks.py": "0a7d87224acd4ff4044e1b22c3b561c4e8560a6f5d89e9419b5f4cf67f177025",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demo.py": "1c13e4b39a0be6c157d35be907b07ac1d9456753ca0b76280ad118d4de29ce5b",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/camera.py": "b2d09364a716b4285dbde09401bbcd3ac6a19682cb6bdd0567b6ddac77aa3533",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/ecg.py": "b2c1408af8abf458eddea37918224dd00e79282deb40e07215557a6d09264d00",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/emotion.py": "7eefdace6210bd37a99963c2bcd0ce66e4a185401f7fb40e6b1aa57a4c237c22",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/face.py": "a26f7a62506c66a7e512bca8e4b1f3ddabf0a960868da390b14d05a68c9b3c32",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/fetch_assets.py": "ad8240efd766ab811fc0594f26510713da51d900bed8afe234a2a313791984f3",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/har.py": "33335898d593ccefb55620ef2e79ffea64e226b1fba7291f11d77888e97ebedc",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/inference.py": "87f0af39a646ad14b11427cf1bfe7093b9e7e5e231a4af996e966af578fddfd7",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/kws.py": "8849fb9c8bfe80ec5346f2226f1c298fd205a7b962e3e157ff5223aef20ec7f3",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/kws_audio.py": "5be9b306e0ee5c0b78b287141ad4604f30389236edede3b69f14b90a99db4ad7",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/mnist.py": "85d32d6ed58e01af45e468a3d79023f2dcd62e5a45bd86f6010714227c73d60c",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/mnist_input.py": "66694f93140f815dd8cdf51480cea308f00319d564272dfcd517708bac3295e4",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/phone_capture.py": "628591c7f7c721defdec225e8b1b407daa602307dff185c562e61625e2e8861f",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/prepare_signals.py": "3a8dbda9e761d9323f958d70f4a775037ee7c9632e0ad8153bc152c38dc73355",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/replay.py": "738ffa512083a41ef09b64069f10be75dd64ef0019ee7ab45e8b857ee957dcfe",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/runner.py": "f03df6d67dd9b446e16b8a9d385cf20735973f1c58f1ba58625cbdcd6be757fb",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/signals.py": "3b5e479bd36d4eacb847bd2127e03dcd62e73dcd32ff7e8d6aadb18aec2ee482",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/vision.py": "e413fd54f3809507093c5cbf05bd4ffa14ef7b958b8ed51225b8ff9a37410fb9",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/demos/window.py": "05ec06686b05e214d953ccbbe15febf9bef5c6729e3ffaf04c75bda3e444df22",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/explore_conv_streaming.py": "d1e9b1158365a8b60548c307c80436c8575243822fe400a5f77e80f0f07ffc53",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/make_demo.py": "332df252fcbe42329618d8d9107a1c698bcfb6fad77696d0611d91adc1d7c04e",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/mpsse_sim.py": "5c4a41ff938eada90cde200d1982ecf82e21096780de2941d9c4e7e51ef82a81",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/nocpu_jtag.py": "551941fe7937cf622f4fab7d428d3078ac94c094b3ea86faba37adedc5d495c4",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/nocpu_pcie.py": "28eae55d73c0aa664526ea3e16b883301ca517725cd68024c9bcb1524c1c64a6",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_cycles/__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_cycles/__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_cycles/core.py": "2ecb6fecdf9e1bed0b298d22b37bbee26e24c803393598e615dcb54d4c063954",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_cycles/memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_dse.py": "c456969c4ff6e05300c0a0421b7f9f4085bf1d5fd82919bc84e3d442a9aabe3c",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_e2e.py": "9fe79833a9927ac98006b7e88e192ad238b8b1473ac54d8bf8e232c6ecdb09b2",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_fastref.py": "6e91b50e7b89792d1d59feaf97b15d536042bc4974c10337dbb8e4ce507c606f",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_program.py": "52d5a557e99da7cef06837035b385096c68c43dcaa61422c2b34f4454fdea55f",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/npu_trace.py": "3c04d4b761db0dbc07e6c52f277cdae08905838a9cc72e7dae39a96c1f317ea2",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/rice_codec.py": "26a452878ed95cdf9201be719789972c8729fcef4e6601565b3b9f809989cbc9",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/run_fpga_final_bench.py": "923de9f49dae611e1eb81a98c74cd15ce512f81caff27d32df3672d60d581178",
+    "/Users/mac/Documents/demos/ChipDesign/software/host/run_resident_resnet.py": "ba49862192ad1b942f151ac399987a9a605ac8152262f2ba0b0a12dc61db23b9",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/ecg/golden.json": "7167a6e11e69388ac00eb5fd5304177b83f3b69b74c681f23e260cd12ec86385",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/ecg/model.json": "c6be041304531dfd7766c69dc056f6acaa16d6ed98c1564b11df65c6dce491c9",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/ecg/training_result.json": "b1e6914b85511d1f5d41f6ed91e846d3483e2330b2939605c7410f69f96e452f",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/fashion_cnn/golden.json": "0d2a894082c42ec2b0ba64452ea7aeec638956638e83c3a4144a88d5bc9f3ca1",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/fashion_cnn/model.json": "4cb1dae56c904cc3562e97146f4394cf29a3510ff3042feecd3f86521f0da25f",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/fashion_cnn/training_result.json": "4e1b78dbf3d3694260f8f02c34c8692564253f18dd8664d58977a511f2e63675",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/gtsrb_l/golden.json": "9e929bc65150fc2e41efca4e4720141f933f930e422fdad06aa2d532b7f93c6e",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/gtsrb_l/model.json": "bc74029c2f4190cd78fc578ee7d074d6a0e24a26c93a548c950eba67a4279730",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/gtsrb_l/training_result.json": "69f82fa7cad503554c21b24abef0897ee0df6ecacd50c3dd56158f0bcbe77174",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/har/golden.json": "e2d38bb6b9cdf179fe5ed47851ddf9352a8443381311f8f1890dc8dda060be39",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/har/model.json": "4eac4b9e1bac4774ff553656903a4ef63b6cc5d0385de7eac01cea23b066a98d",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/har/training_result.json": "0ceb3c2c91aa2c987eb58ab479a87558183e05903d9d3b0fdf43c7e2af0dd377",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/kws_l/golden.json": "fe219f43dfaa9ac6a3f2d207b648f903cff28bd49cea490724d25c40aaa08b55",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/kws_l/model.json": "bce9984d702bdbbde49f4c335e9132c28b958c3f57480fae97777f972b07781d",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/kws_l/training_result.json": "339b8bd3cf151d46714ba8ed723b222ca7dee62577c062c048599f36ce2da4f0",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/kws_m/golden.json": "f616f1f41635e113edecabb75c264fec9222275f7f27756b2e3eca72ce36d7a2",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/kws_m/model.json": "ae9a2eafdfaef6cc7d79fd7bbdff0c356df9459c88778a41b00d40b255cba032",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/kws_m/training_result.json": "21fd6f69a6c4536a51ecc275feeabeda9e9997afc51b5cdd53916f5327ec9d90",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/mnist_l/golden.json": "0a45732488e5e5e90df647c0a9a9e785c3e0df3bca1c4c04db8647e8c51dcd1b",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/mnist_l/model.json": "3d7fffe0909f4db27918dbe490e02d34e19abcbbbf3d1efe82aa16af65fb4f7c",
+    "/Users/mac/Documents/demos/ChipDesign/software/zoo/pretrained/mnist_l/training_result.json": "35957da156cada2c26987a1a0a4cc1b4bda02a7f8277a28f4d5410b0b35ccaf2",
+    "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+    "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+    "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+    "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+    "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+    "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+    "hardware/soc/rtl/control/npu_control_subsystem.sv": "f4113e79baee81c14c90d6d953c0bd23c58b997d7b867106490fbe8af228f736",
+    "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+    "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29"
+  },
+  "commands": [
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCOLS4",
+        "-s",
+        "tb_npu_mac_int4",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_4.vvp",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/tb/tb_npu_mac_int4.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_4_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_4.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_4.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_npu_mac_int4",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_8.vvp",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/tb/tb_npu_mac_int4.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_8_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_8.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mac_int4_8.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_requant_lane",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/quant.vvp",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/tb/tb_requant_lane.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/quant_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/quant.vvp",
+        "+VECTORS=build/rtl2sim_full_slot_reuse/quant.hex"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/quant.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_memories",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/memories.vvp",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_memories.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/memories_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/memories.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/memories.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_tensor_lookup",
+        "-Ptb_npu_tensor_lookup.MAX_OPS=1",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup1.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv",
+        "hardware/npu/tb/tensor_lookup_reference.sv",
+        "hardware/npu/tb/tb_npu_tensor_lookup.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup1_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup1.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup1.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_tensor_lookup",
+        "-Ptb_npu_tensor_lookup.MAX_OPS=16",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup16.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv",
+        "hardware/npu/tb/tensor_lookup_reference.sv",
+        "hardware/npu/tb/tb_npu_tensor_lookup.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup16_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup16.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup16.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_tensor_lookup",
+        "-Ptb_npu_tensor_lookup.MAX_OPS=128",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup128.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv",
+        "hardware/npu/tb/tensor_lookup_reference.sv",
+        "hardware/npu/tb/tb_npu_tensor_lookup.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup128_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup128.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lookup128.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_shared_stress",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_shared_stress.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "+SEED=11",
+        "+MODEL_BYTES=8192",
+        "+N=4000",
+        "+PHASES=3"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_8192.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "+SEED=12",
+        "+MODEL_BYTES=4096",
+        "+N=4000",
+        "+PHASES=3"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_4096.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "+SEED=13",
+        "+MODEL_BYTES=64",
+        "+N=4000",
+        "+PHASES=3"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_64.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "+SEED=21",
+        "+MODEL_BYTES=1024",
+        "+N=4000",
+        "+PHASES=3",
+        "+WLO=16384",
+        "+AW=20",
+        "+MR=50"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_hot1024.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "+SEED=32",
+        "+MODEL_BYTES=64",
+        "+N=4000",
+        "+PHASES=3",
+        "+OVERLAP=1"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_overlap64.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress.vvp",
+        "+SEED=31",
+        "+MODEL_BYTES=4096",
+        "+N=4000",
+        "+PHASES=3",
+        "+OVERLAP=1"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/shared_stress_overlap4096.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_forward_priority",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/forward_priority.vvp",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_forward_priority.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/forward_priority_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/forward_priority.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/forward_priority.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-s",
+        "tb_npu_activation_pressure",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/activation_pressure.vvp",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_activation_pressure.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/activation_pressure_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/activation_pressure.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/activation_pressure.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_npu_trace",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/trace.vvp",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/npu/tb/tb_npu_trace.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/trace_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/trace.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/trace.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_npu_stalls",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls.vvp",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv",
+        "hardware/npu/tb/tb_npu_stalls.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls.vvp",
+        "+DATA=build/rtl2sim_full_slot_reuse/stalls_cnn_True"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls_cnn_True/rtl.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls.vvp",
+        "+DATA=build/rtl2sim_full_slot_reuse/stalls_cnn_False"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls_cnn_False/rtl.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls.vvp",
+        "+DATA=build/rtl2sim_full_slot_reuse/stalls_upper_activation_True"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls_upper_activation_True/rtl.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls.vvp",
+        "+DATA=build/rtl2sim_full_slot_reuse/stalls_slot_pressure_True"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/stalls_slot_pressure_True/rtl.log"
+    },
+    {
+      "command": [
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "--top-module",
+        "tb_npu_program",
+        "-Wno-fatal",
+        "-j",
+        "4",
+        "--Mdir",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.obj",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/soc/rtl/control/npu_command_controller.sv",
+        "hardware/soc/rtl/control/npu_control_subsystem.sv",
+        "hardware/soc/rtl/control/npu_jtag_transport.sv",
+        "hardware/soc/rtl/my_soc_top.sv",
+        "hardware/soc/sim/tb/tb_npu_program.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/compile_8_False.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/cnn_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/cnn_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=610"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/cnn_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/cnn_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/cnn_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=48"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/cnn_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/pool_first_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/pool_first_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=228"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/pool_first_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/pool_first_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/pool_first_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=360"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/pool_first_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/mlp_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/mlp_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=46"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mlp_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/mlp_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/mlp_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=72"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/mlp_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/i32_pool_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/i32_pool_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=40"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/i32_pool_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/i32_pool_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/i32_pool_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=160"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/i32_pool_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/strided_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/strided_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=140"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/strided_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/strided_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/strided_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=400"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/strided_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/edges_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/edges_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/edges_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/edges_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/edges_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=28"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/edges_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/long_k_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/long_k_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=18"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/long_k_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/long_k_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/long_k_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=18"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/long_k_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/tinycnn_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/tinycnn_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=816"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/tinycnn_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/tinycnn_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/tinycnn_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=13616"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/tinycnn_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/max_k_int4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/max_k_int4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/max_k_int4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/max_k_int4_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/max_k_int4_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/max_k_int4_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/odd_packed_relu_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/odd_packed_relu_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=18"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/odd_packed_relu_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/odd_packed_relu_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/odd_packed_relu_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=18"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/odd_packed_relu_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/host_i32_quant_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/host_i32_quant_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=128"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/host_i32_quant_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/host_i32_quant_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/host_i32_quant_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=128"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/host_i32_quant_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/host_i32_pool_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/host_i32_pool_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=16"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/host_i32_pool_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/host_i32_pool_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/host_i32_pool_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=32"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/host_i32_pool_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/tiny_padded_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/tiny_padded_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/tiny_padded_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/tiny_padded_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/tiny_padded_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=20"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/tiny_padded_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/tiny_strided_asymmetric_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/tiny_strided_asymmetric_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=4"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/tiny_strided_asymmetric_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/tiny_strided_asymmetric_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/tiny_strided_asymmetric_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=4"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/tiny_strided_asymmetric_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/one_mac_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/one_mac_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/one_mac_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/one_mac_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/one_mac_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/one_mac_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_pool_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/negative_pool_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_pool_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_pool_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/negative_pool_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=2"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_pool_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/full_activation_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/full_activation_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=16384"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/full_activation_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/full_activation_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/full_activation_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=16384"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/full_activation_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/full_activation_8k_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/full_activation_8k_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=32768"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/full_activation_8k_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/full_activation_8k_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/full_activation_8k_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=32768"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/full_activation_8k_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/upper_activation_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/upper_activation_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=4096"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/upper_activation_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/upper_activation_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/upper_activation_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=4096"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/upper_activation_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/slot_pressure_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/slot_pressure_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=512"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/slot_pressure_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/slot_pressure_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/slot_pressure_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1536"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/slot_pressure_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/descriptors_17_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/descriptors_17_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=306"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/descriptors_17_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/descriptors_17_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/descriptors_17_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=306"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/descriptors_17_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/descriptors_64_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/descriptors_64_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=1152"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/descriptors_64_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/descriptors_64_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/descriptors_64_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1152"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/descriptors_64_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/descriptors_128_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/descriptors_128_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=2304"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/descriptors_128_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/descriptors_128_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/descriptors_128_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=2304"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/descriptors_128_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/spill_residual_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/spill_residual_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=12800"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/spill_residual_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/spill_residual_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/spill_residual_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=12800"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/spill_residual_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/full_activation_12k_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/full_activation_12k_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=49152"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/full_activation_12k_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/full_activation_12k_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/full_activation_12k_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=49152"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/full_activation_12k_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/dwconv_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/dwconv_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=816"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/dwconv_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/dwconv_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/dwconv_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=3120"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/dwconv_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/dw_rect_pool_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/dw_rect_pool_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=64"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/dw_rect_pool_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/dw_rect_pool_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/dw_rect_pool_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1504"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/dw_rect_pool_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/conv1d_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/conv1d_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=240"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/conv1d_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/conv1d_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/conv1d_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1680"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/conv1d_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/rect_kernels_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/rect_kernels_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=396"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/rect_kernels_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/rect_kernels_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/rect_kernels_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1140"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/rect_kernels_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/pool_general_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/pool_general_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=88"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/pool_general_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/pool_general_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/pool_general_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=160"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/pool_general_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/gap_head_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/gap_head_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=258"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/gap_head_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/gap_head_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/gap_head_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=994"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/gap_head_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/residual_add_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/residual_add_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=640"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/residual_add_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/residual_add_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/residual_add_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1440"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/residual_add_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/u4_chain_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/u4_chain_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=344"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/u4_chain_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/u4_chain_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/u4_chain_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1848"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/u4_chain_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/add_inplace_src2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/add_inplace_src2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=1200"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/add_inplace_src2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/add_inplace_src2_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/add_inplace_src2_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=2640"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/add_inplace_src2_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/rowpad_kernels_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/rowpad_kernels_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=712"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/rowpad_kernels_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/rowpad_kernels_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/rowpad_kernels_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=1656"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/rowpad_kernels_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/rowpad_4x2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/rowpad_4x2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=480"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/rowpad_4x2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/rowpad_4x2_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/rowpad_4x2_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=480"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/rowpad_4x2_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/pool_i32_window_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/pool_i32_window_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=12"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/pool_i32_window_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/pool_i32_window_c8_f0_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/pool_i32_window_c8_f0_j0/writes.hex",
+        "+EVENT_COUNT=24"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/pool_i32_window_c8_f0_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_opcode.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_opcode.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_reserved.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_reserved.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_old_abi.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_old_abi.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_wrong_cols.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_wrong_cols.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_stride.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_stride.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_shape.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_shape.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_model_overlap.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_model_overlap.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_destination.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_destination.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_source.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_source.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_shift.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_shift.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_dw_channels.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_dw_channels.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_pool_window.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_pool_window.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_add_src2_overlap.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_add_src2_overlap.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_add_fused_pool.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_add_fused_pool.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_u4_int32.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_u4_int32.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_dw_on_fc.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_dw_on_fc.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_pool1d_unfused.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_pool1d_unfused.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_skew_on_add.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_skew_on_add.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_skew_reserved.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_skew_reserved.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_skew_table.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_skew_table.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_skew_fused_pool.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_skew_fused_pool.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_skew_one_group.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_skew_one_group.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/negative_last_descriptor.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/negative_last_descriptor.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/lifecycle.txt"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/lifecycle.log"
+    },
+    {
+      "command": [
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "--top-module",
+        "tb_npu_program",
+        "-Wno-fatal",
+        "-j",
+        "4",
+        "--Mdir",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_True.vvp.obj",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_True.vvp.native",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "-DJTAG_TEST",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_sim2rtl_pilots_v1/slot_reuse/npu_program_core.sv",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/soc/rtl/control/npu_command_controller.sv",
+        "hardware/soc/rtl/control/npu_control_subsystem.sv",
+        "hardware/soc/rtl/control/npu_jtag_transport.sv",
+        "hardware/soc/rtl/my_soc_top.sv",
+        "hardware/soc/sim/tb/tb_npu_program.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/compile_8_True.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_True.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/cnn_c8_f1_j1/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/cnn_c8_f1_j1/writes.hex",
+        "+EVENT_COUNT=48"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/cnn_c8_f1_j1/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_True.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/cnn_c8_f0_j1/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/cnn_c8_f0_j1/writes.hex",
+        "+EVENT_COUNT=610"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/cnn_c8_f0_j1/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_True.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/residual_add_c8_f1_j1/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/residual_add_c8_f1_j1/writes.hex",
+        "+EVENT_COUNT=640"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/residual_add_c8_f1_j1/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_True.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/residual_add_c8_f0_j1/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/residual_add_c8_f0_j1/writes.hex",
+        "+EVENT_COUNT=1440"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/residual_add_c8_f0_j1/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_ecg_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_ecg_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=10794"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_ecg_frame15_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=6324"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_fashion_cnn_frame15_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=28686"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_gtsrb_l_frame15_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_har_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_har_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=7244"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_har_frame15_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_l_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=42072"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_l_frame15_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_kws_m_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=45064"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_kws_m_frame15_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame1_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame1_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame1_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame2_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame2_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame2_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame3_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame3_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame3_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame4_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame4_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame4_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame5_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame5_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame5_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame6_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame6_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame6_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame7_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame7_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame7_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame8_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame8_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame8_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame9_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame9_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame9_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame10_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame10_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame10_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame11_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame11_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame11_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame12_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame12_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame12_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame13_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame13_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame13_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame14_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame14_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame14_c8_f1_j0/rtl.log"
+    },
+    {
+      "command": [
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/program_8_False.vvp.native",
+        "+TRACE=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame15_c8_f1_j0/commands.txt",
+        "+EVENTS=build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame15_c8_f1_j0/writes.hex",
+        "+EVENT_COUNT=17332"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_full_slot_reuse/packaged_mnist_l_frame15_c8_f1_j0/rtl.log"
+    }
+  ]
+}

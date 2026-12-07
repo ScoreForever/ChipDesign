@@ -1,0 +1,54 @@
+
+****** Vivado v2018.2 (64-bit)
+  **** SW Build 2258646 on Thu Jun 14 20:02:38 MDT 2018
+  **** IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source hardware/fpga/vc707/program.tcl
+# if {$argc != 2} {error "Expected bitstream path and Digilent cable serial"}
+# set bitstream [file normalize [lindex $argv 0]]
+# set serial [lindex $argv 1]
+# if {![file isfile $bitstream] || ![regexp {^[[:alnum:]]+$} $serial]} {error "Invalid image path or cable serial"}
+# open_hw
+# connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2018.2
+  **** Build date : Jun 14 2018-20:18:37
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+# set targets [get_hw_targets -quiet */Digilent/$serial]
+# if {[llength $targets] != 1} {error "Expected exactly one Digilent target with serial $serial"}
+# open_hw_target [lindex $targets 0]
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210203AF59A1A
+# set devices [get_hw_devices -quiet xc7vx485t*]
+# if {[llength $devices] != 1} {error "Expected exactly one XC7VX485T"}
+# set device [lindex $devices 0]
+# set_property PROGRAM.FILE $bitstream $device
+# program_hw_devices $device
+INFO: [Labtools 27-3164] End of startup status: HIGH
+program_hw_devices: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1217.215 ; gain = 0.000 ; free physical = 120778 ; free virtual = 164064
+# refresh_hw_device $device
+INFO: [Labtools 27-1434] Device xc7vx485t (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
+WARNING: [Labtools 27-3361] The debug hub core was not detected.
+Resolution: 
+1. Make sure the clock connected to the debug hub (dbg_hub) core is a free running clock and is active.
+2. Make sure the BSCAN_SWITCH_USER_MASK device property in Vivado Hardware Manager reflects the user scan chain setting in the design and refresh the device.  To determine the user scan chain setting in the design, open the implemented design and use 'get_property C_USER_SCAN_CHAIN [get_debug_cores dbg_hub]'.
+For more details on setting the scan chain property, consult the Vivado Debug and Programming User Guide (UG908).
+# set done [get_property REGISTER.CONFIG_STATUS.BIT14_DONE_PIN $device]
+# set crc_error [get_property REGISTER.CONFIG_STATUS.BIT00_CRC_ERROR $device]
+# puts "DONE=$done CRC_ERROR=$crc_error"
+DONE=1 CRC_ERROR=0
+# if {$done ne "1" || $crc_error ne "0"} {error "FPGA configuration status failed"}
+# close_hw
+****** Webtalk v2018.2 (64-bit)
+  **** SW Build 2258646 on Thu Jun 14 20:02:38 MDT 2018
+  **** IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source /data0/workspace_zgy/Chipdesign/.Xil/Vivado-153850-bn-ws/webtalk/labtool_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Sun Nov 22 15:00:23 2026...
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 22 15:00:23 2026...

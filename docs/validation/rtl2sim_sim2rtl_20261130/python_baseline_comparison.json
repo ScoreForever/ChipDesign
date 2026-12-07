@@ -1,0 +1,31 @@
+{
+  "current": [
+    "test_hardware_add_rtl_bit_exact (test_compiler_coopt.HardwareAddAndFusionTests.test_hardware_add_rtl_bit_exact)",
+    "test_compiler_tiling (unittest.loader._FailedTest.test_compiler_tiling)",
+    "test_dataset_contract (unittest.loader._FailedTest.test_dataset_contract)",
+    "test_phone_follow_resumes_after_gap_and_ignores_partial_tail (test_demos.Frontends.test_phone_follow_resumes_after_gap_and_ignores_partial_tail)",
+    "test_phone_window_size_units_and_rejections (test_demos.Frontends.test_phone_window_size_units_and_rejections)",
+    "test_wav_frontend_shape_resampling_and_finite_silence (test_demos.Frontends.test_wav_frontend_shape_resampling_and_finite_silence)",
+    "test_wrong_golden_fails_and_existing_report_is_preserved (test_demos.Headless.test_wrong_golden_fails_and_existing_report_is_preserved)",
+    "test_integer_golden_and_no_fabricated_cycles (test_demos.Sessions.test_integer_golden_and_no_fabricated_cycles)",
+    "test_compiled_package_and_timing (test_mpsse_transport.TapTests.test_compiled_package_and_timing)",
+    "test_native_input_and_weights_reject_int8_range (test_npu_int4.Int4Tests.test_native_input_and_weights_reject_int8_range)"
+  ],
+  "head": [
+    "test_hardware_add_rtl_bit_exact (test_compiler_coopt.HardwareAddAndFusionTests.test_hardware_add_rtl_bit_exact)",
+    "test_compiler_tiling (unittest.loader._FailedTest.test_compiler_tiling)",
+    "test_dataset_contract (unittest.loader._FailedTest.test_dataset_contract)",
+    "test_phone_follow_resumes_after_gap_and_ignores_partial_tail (test_demos.Frontends.test_phone_follow_resumes_after_gap_and_ignores_partial_tail)",
+    "test_phone_window_size_units_and_rejections (test_demos.Frontends.test_phone_window_size_units_and_rejections)",
+    "test_wav_frontend_shape_resampling_and_finite_silence (test_demos.Frontends.test_wav_frontend_shape_resampling_and_finite_silence)",
+    "test_wrong_golden_fails_and_existing_report_is_preserved (test_demos.Headless.test_wrong_golden_fails_and_existing_report_is_preserved)",
+    "test_integer_golden_and_no_fabricated_cycles (test_demos.Sessions.test_integer_golden_and_no_fabricated_cycles)",
+    "test_compiled_package_and_timing (test_mpsse_transport.TapTests.test_compiled_package_and_timing)",
+    "test_npu_e2e (unittest.loader._FailedTest.test_npu_e2e)",
+    "test_native_input_and_weights_reject_int8_range (test_npu_int4.Int4Tests.test_native_input_and_weights_reject_int8_range)"
+  ],
+  "head_commit": "8e935d014bd72e8e88dfc2fe2151e31855f8e035",
+  "new_failures": [],
+  "note": "HEAD snapshot initially lacked verification/; isolated test_npu_e2e rerun separately. Missing scipy/torch/onnx are environment errors; other identical baseline failures remain out of scope.",
+  "head_e2e_rerun": "5 tests passed after adding the tracked verification/ subtree to the HEAD snapshot"
+}

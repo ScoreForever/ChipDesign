@@ -221,6 +221,7 @@ def open_transport(args, tck_mhz):
     kwargs = dict(host=args.host, port=args.port, ftdi_url=args.ftdi_url, sys_clk_mhz=args.sys_clk_mhz)
     if args.backend == 'mpsse':
         kwargs['tck_khz'] = int(round(tck_mhz * 1000))
+        kwargs['fast'] = getattr(args, 'fast_jtag', False)
     return create_transport(args.backend, **kwargs)
 
 
@@ -449,7 +450,7 @@ def bench_resnet(args, transport, npu, name, plan_dir, samples_path):
         cycles = int(tel['npu_cycles']) if real else None
         compute_ms = cycles / (args.sys_clk_mhz * 1000.0) if cycles is not None else None
         # Without real cycles the remainder is mock reference time, not JTAG.
-        jtag_ms = tel['wall_ms'] - tel['host_ms'] - compute_ms if compute_ms is not None else None
+        jtag_ms = tel['wall_ms'] - tel['host_ms'] - tel['rice_encode_ms'] - compute_ms if compute_ms is not None else None
         rows.append(dict(
             index=i, label=int(labels[i]) if labels is not None else None,
             predicted=int(np.argmax(out.reshape(-1))), bit_exact=exact,
@@ -458,7 +459,8 @@ def bench_resnet(args, transport, npu, name, plan_dir, samples_path):
             npu_cycles=cycles, wall_ms=tel['wall_ms'], host_ms=tel['host_ms'],
             npu_compute_ms=compute_ms, jtag_transfer_ms=jtag_ms,
             telemetry={k: tel[k] for k in ('model_loads', 'tile_infers', 'jtag_model_bytes',
-                                           'jtag_input_bytes', 'jtag_output_bytes')}))
+                                           'jtag_input_bytes', 'jtag_output_bytes', 'model_image_bytes',
+                                           'rice_model_loads', 'rice_encode_ms')}))
         print(f'[resnet] {name} sample {i}: bit_exact={exact} wall={tel["wall_ms"]:.0f} ms', flush=True)
 
     def med(key):
@@ -601,6 +603,8 @@ def build_parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--backend', choices=['mpsse', 'openocd', 'mock', 'rtl'], default='mock')
     p.add_argument('--tck-mhz-list', default='1,2,3,5,8,10,15')
+    p.add_argument('--fast-jtag', action='store_true',
+                   help='mpsse: merged submit/poll round trips, batched commands, IR 15h/16h streams')
     p.add_argument('--sys-clk-mhz', type=float, default=57.143)
     p.add_argument('--out-dir', type=Path, required=True)
     p.add_argument('--suite', choices=['all', 'models', 'scenes', 'resnet'], default='all')

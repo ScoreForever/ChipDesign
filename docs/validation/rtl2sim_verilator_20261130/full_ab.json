@@ -1,0 +1,905 @@
+{
+  "status": "pass",
+  "builds": {
+    "verilator": {
+      "seconds": 3.9963065839983756,
+      "command": [
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "--top-module",
+        "tb_npu_program",
+        "-Wno-fatal",
+        "-j",
+        "4",
+        "--Mdir",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_verilator_full_ab/verilator/obj",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_verilator_full_ab/verilator/program_sim",
+        "-DSYNTHESIS",
+        "-DNPU_ARRAY_COLS=8",
+        "-DNPU_ENABLE_WAVE_TRACE=0",
+        "-DNPU_ENABLE_OP_TRACE=1",
+        "-DNPU_TILE=16",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/rtl/npu_program_core.sv",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/soc/rtl/control/npu_command_controller.sv",
+        "hardware/soc/rtl/control/npu_control_subsystem.sv",
+        "hardware/soc/rtl/control/npu_jtag_transport.sv",
+        "hardware/soc/rtl/my_soc_top.sv",
+        "hardware/soc/sim/tb/tb_npu_program.sv"
+      ]
+    },
+    "icarus": {
+      "seconds": 0.12407845800044015,
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_npu_program",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_verilator_full_ab/icarus/program.vvp",
+        "-DSYNTHESIS",
+        "-DNPU_ARRAY_COLS=8",
+        "-DNPU_ENABLE_WAVE_TRACE=0",
+        "-DNPU_ENABLE_OP_TRACE=1",
+        "-DNPU_TILE=16",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/rtl/npu_program_core.sv",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/soc/rtl/control/npu_command_controller.sv",
+        "hardware/soc/rtl/control/npu_control_subsystem.sv",
+        "hardware/soc/rtl/control/npu_jtag_transport.sv",
+        "hardware/soc/rtl/my_soc_top.sv",
+        "hardware/soc/sim/tb/tb_npu_program.sv"
+      ]
+    }
+  },
+  "simulation_seconds": {
+    "verilator": 1.6139577059948351,
+    "icarus": 181.60400900001696
+  },
+  "cases": [
+    {
+      "id": "mlp_f1",
+      "split": "train",
+      "cycles": [
+        442,
+        442
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/mlp_f1_c8_f1_j0/commands.txt": "027ed67289ada21e6c407c77f056613fd4be122a84b11f83a8df23ee4497b8c4",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/mlp_f1_c8_f1_j0/writes.hex": "247c74153e3e2119cf50c011cfc92833c0d35c2052fe23c057733c4cd792390e"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.363142667003558,
+          "checked_write_events": 46
+        },
+        "icarus": {
+          "seconds": 0.23846025000239024,
+          "checked_write_events": 46
+        }
+      }
+    },
+    {
+      "id": "edges_f1",
+      "split": "train",
+      "cycles": [
+        186,
+        186
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/edges_f1_c8_f1_j0/commands.txt": "57d5f842a3586e2bfa89451b6e420c6ff84a3ef130a2e2240b3a746320007e0f",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/edges_f1_c8_f1_j0/writes.hex": "32abbd45d13d8160a5dba065242b0775865b1eebc52ea4afb4f426d167cd4d82"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.0067738329962594435,
+          "checked_write_events": 10
+        },
+        "icarus": {
+          "seconds": 0.15206720800051698,
+          "checked_write_events": 10
+        }
+      }
+    },
+    {
+      "id": "long_k_f1",
+      "split": "train",
+      "cycles": [
+        928,
+        928
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/long_k_f1_c8_f1_j0/commands.txt": "16816eedc03a5af617a337408aff309f59bc9ca4aa752984e1bb96cfbbbbb1bc",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/long_k_f1_c8_f1_j0/writes.hex": "3e715bbdd0217db891e1d088262c07af410c826d482ff7856af23d7009be06b7"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.009963374999642838,
+          "checked_write_events": 18
+        },
+        "icarus": {
+          "seconds": 0.46080500000243774,
+          "checked_write_events": 18
+        }
+      }
+    },
+    {
+      "id": "max_k_int4_f1",
+      "split": "train",
+      "cycles": [
+        1615,
+        1615
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/max_k_int4_f1_c8_f1_j0/commands.txt": "a76e0074302749c2916ba7ffdd31985e8b07b81f5eac978fdb6805085a544d16",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/max_k_int4_f1_c8_f1_j0/writes.hex": "2129457292e8fee69e5a872290017c5b053e96cd5870913ed651885354e32ca9"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.013541290994908195,
+          "checked_write_events": 2
+        },
+        "icarus": {
+          "seconds": 0.7248682919962448,
+          "checked_write_events": 2
+        }
+      }
+    },
+    {
+      "id": "odd_packed_relu_f1",
+      "split": "train",
+      "cycles": [
+        114,
+        114
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/odd_packed_relu_f1_c8_f1_j0/commands.txt": "9d806c3e8feb90f76a9be66352bbcb0f076702bd14bcd7051ace8a60f6403195",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/odd_packed_relu_f1_c8_f1_j0/writes.hex": "2d7fa82751e05db3ede7201d6831c93be5d9de43cc5ea6e8e984297c68c0c031"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.006971792005060706,
+          "checked_write_events": 18
+        },
+        "icarus": {
+          "seconds": 0.12330899999506073,
+          "checked_write_events": 18
+        }
+      }
+    },
+    {
+      "id": "host_i32_quant_f1",
+      "split": "train",
+      "cycles": [
+        465,
+        465
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/host_i32_quant_f1_c8_f1_j0/commands.txt": "db6c2f96571ad4fac7d3cc7a0ae405d1eefcaecfc79b1bffd262d31285f23833",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/host_i32_quant_f1_c8_f1_j0/writes.hex": "1dad0ad2f642cf27c223bcc5135f37fec548cd1720bab095361e8e2ceb843dd4"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.00795420800568536,
+          "checked_write_events": 128
+        },
+        "icarus": {
+          "seconds": 0.23671770800137892,
+          "checked_write_events": 128
+        }
+      }
+    },
+    {
+      "id": "host_i32_pool_f1",
+      "split": "train",
+      "cycles": [
+        166,
+        166
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/host_i32_pool_f1_c8_f1_j0/commands.txt": "a32c77bced8f6286b49b98d6849975bb05c6f84bb64950f07872f9e2459a960b",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/host_i32_pool_f1_c8_f1_j0/writes.hex": "b8d53b877e4c01bb781753f59fff2a1be3c7fb2be7951bb1572c6e003ed6d4d2"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.007189083000412211,
+          "checked_write_events": 16
+        },
+        "icarus": {
+          "seconds": 0.1645397079992108,
+          "checked_write_events": 16
+        }
+      }
+    },
+    {
+      "id": "tiny_padded_f1",
+      "split": "train",
+      "cycles": [
+        122,
+        122
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/tiny_padded_f1_c8_f1_j0/commands.txt": "1083af2c66d437ed138a06e3609c07d138bccf7b897feedd4fa595cfe746fcbb",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/tiny_padded_f1_c8_f1_j0/writes.hex": "fb15e29b48c8f1203acca995ead6191f0f155537e2fc7a35e7e7f3313ac0a49d"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.006597250001505017,
+          "checked_write_events": 2
+        },
+        "icarus": {
+          "seconds": 0.1371965829966939,
+          "checked_write_events": 2
+        }
+      }
+    },
+    {
+      "id": "tiny_strided_asymmetric_f1",
+      "split": "train",
+      "cycles": [
+        119,
+        119
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/tiny_strided_asymmetric_f1_c8_f1_j0/commands.txt": "39e2c0d2d7d834a8fa1086b9d6da904add9e9f766882bf676d2a5c855853cbf9",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/tiny_strided_asymmetric_f1_c8_f1_j0/writes.hex": "8ec2553d6982dcd3cb3bdf078e41e2a773c9081e2e4f8d7a983f05fbcfa79f24"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.006768665996787604,
+          "checked_write_events": 4
+        },
+        "icarus": {
+          "seconds": 0.1286334579999675,
+          "checked_write_events": 4
+        }
+      }
+    },
+    {
+      "id": "one_mac_f1",
+      "split": "train",
+      "cycles": [
+        92,
+        92
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/one_mac_f1_c8_f1_j0/commands.txt": "d3f17c9c86bcaa470a2df21701f4906d83b3be98b0bb8292f85d55fbe716bdcf",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/one_mac_f1_c8_f1_j0/writes.hex": "e506e0501de6f3c2b0000b6d4bda9283888bec0417e3587b73f66495b2bdd13e"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.005810667003970593,
+          "checked_write_events": 2
+        },
+        "icarus": {
+          "seconds": 0.11374366599920904,
+          "checked_write_events": 2
+        }
+      }
+    },
+    {
+      "id": "negative_pool_f1",
+      "split": "train",
+      "cycles": [
+        75,
+        75
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/negative_pool_f1_c8_f1_j0/commands.txt": "4bc8584a1244dcd570293f444a82b0b92ec367ddcbb754b00c0cd0e4c7a880ae",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/negative_pool_f1_c8_f1_j0/writes.hex": "2d6a30b8187844ab7fea6fa2445d80d5f4414e55399ec92b251d4096765aae38"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.00578329199925065,
+          "checked_write_events": 2
+        },
+        "icarus": {
+          "seconds": 0.11565625000366708,
+          "checked_write_events": 2
+        }
+      }
+    },
+    {
+      "id": "slot_pressure_f1",
+      "split": "train",
+      "cycles": [
+        446,
+        446
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/slot_pressure_f1_c8_f1_j0/commands.txt": "83e17d5eeebd7135a6b34cba39939c0655403bba81797909d6ca0aa714a4176c",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/slot_pressure_f1_c8_f1_j0/writes.hex": "ed78fc726be9ee27690376856fbefc6f87a9c2d95fd3959c4a90daec65f85d16"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.007904499994765501,
+          "checked_write_events": 512
+        },
+        "icarus": {
+          "seconds": 0.25209529199491953,
+          "checked_write_events": 512
+        }
+      }
+    },
+    {
+      "id": "dwconv_f1",
+      "split": "train",
+      "cycles": [
+        1798,
+        1798
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/dwconv_f1_c8_f1_j0/commands.txt": "e9711ca93d77f9d87291a5a4f692c0236e409ad85023496d061ffcb29633037a",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/dwconv_f1_c8_f1_j0/writes.hex": "7c6b815aae04872c70231013ed3e180f2ff989b9b748a06d2fda2cfbf8d0b08a"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.011383875003957655,
+          "checked_write_events": 816
+        },
+        "icarus": {
+          "seconds": 0.9219703749986365,
+          "checked_write_events": 816
+        }
+      }
+    },
+    {
+      "id": "dw_rect_pool_f1",
+      "split": "train",
+      "cycles": [
+        693,
+        693
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/dw_rect_pool_f1_c8_f1_j0/commands.txt": "96c01d1bfc7ba5a24a3bb1b5bd36dda5eb411488a2848914d1464fc80a17938b",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/dw_rect_pool_f1_c8_f1_j0/writes.hex": "1f15c365aebb0d6efe1d50288eb7dab65dc7bb574ad981d0cee2c336836858f3"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.00720920800085878,
+          "checked_write_events": 64
+        },
+        "icarus": {
+          "seconds": 0.44858224999916274,
+          "checked_write_events": 64
+        }
+      }
+    },
+    {
+      "id": "conv1d_f1",
+      "split": "train",
+      "cycles": [
+        476,
+        476
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/conv1d_f1_c8_f1_j0/commands.txt": "ffd5cdfacd415dcddb2285f7448715efd888db47d8f1ec416eea24d0965156bb",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/conv1d_f1_c8_f1_j0/writes.hex": "965b8514e0a0db06da4a201576bc9a4f1ed95a7b4bb93aaab39919d846a0d895"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.007022999998298474,
+          "checked_write_events": 240
+        },
+        "icarus": {
+          "seconds": 0.2647896250055055,
+          "checked_write_events": 240
+        }
+      }
+    },
+    {
+      "id": "rect_kernels_f1",
+      "split": "train",
+      "cycles": [
+        1578,
+        1578
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/rect_kernels_f1_c8_f1_j0/commands.txt": "94a4831872d4e9c19d833920c0c980995ed8c0130061549e6c4ad303ac5ab8ee",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/rect_kernels_f1_c8_f1_j0/writes.hex": "5d3d2f9cf1a675c4d3946a8ff36df7ad56ae969864b923735ce19fa09c5fa60d"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.009948166996764485,
+          "checked_write_events": 396
+        },
+        "icarus": {
+          "seconds": 0.8239049590047216,
+          "checked_write_events": 396
+        }
+      }
+    },
+    {
+      "id": "pool_general_f1",
+      "split": "train",
+      "cycles": [
+        721,
+        721
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/pool_general_f1_c8_f1_j0/commands.txt": "85b2087e5ecc069d037221982cc5edb1795ef0c593f7a00ea0db5895119b6434",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/pool_general_f1_c8_f1_j0/writes.hex": "9f5b33ad312a6ad1f7c899bd6a8539fe482ae8e57dd0c6f3b688cb4e1191c105"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.007031333996565081,
+          "checked_write_events": 88
+        },
+        "icarus": {
+          "seconds": 0.24745004199940013,
+          "checked_write_events": 88
+        }
+      }
+    },
+    {
+      "id": "gap_head_f1",
+      "split": "train",
+      "cycles": [
+        808,
+        808
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/gap_head_f1_c8_f1_j0/commands.txt": "e331149cc533bb87e0053c9813af6e18dc90173d36786b1b2843985212f358a4",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/gap_head_f1_c8_f1_j0/writes.hex": "60419ebce0ed9d47293b501d0e86dc383237257bee4339e356acd9dd15524b04"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.00834454199502943,
+          "checked_write_events": 258
+        },
+        "icarus": {
+          "seconds": 0.4267703330042423,
+          "checked_write_events": 258
+        }
+      }
+    },
+    {
+      "id": "rowpad_kernels_f1",
+      "split": "train",
+      "cycles": [
+        1150,
+        1151
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/rowpad_kernels_f1_c8_f1_j0/commands.txt": "1d5f8028436ea95cc2fc5892d9c6b1ea54c90f911c252f186bdaf2a59f40c610",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/rowpad_kernels_f1_c8_f1_j0/writes.hex": "680a8cd5ba665cd822e64c0cc1caf65f7d66a3f7e9e0194e70f57047abdfb66d"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.010579458001302555,
+          "checked_write_events": 712
+        },
+        "icarus": {
+          "seconds": 0.5401490829972317,
+          "checked_write_events": 712
+        }
+      }
+    },
+    {
+      "id": "rowpad_4x2_f1",
+      "split": "train",
+      "cycles": [
+        444,
+        444
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/rowpad_4x2_f1_c8_f1_j0/commands.txt": "cb0b41da4f6444730f7e5007dab80cf9a2d6891bb3a3a86c41f4bdcaba66fbae",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/rowpad_4x2_f1_c8_f1_j0/writes.hex": "df3aea94a5d81b3b040fcd2ea17f0321a76b1c0ffdaf343b0f75ee1fa4e13176"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.010184375001699664,
+          "checked_write_events": 480
+        },
+        "icarus": {
+          "seconds": 0.4247909589976189,
+          "checked_write_events": 480
+        }
+      }
+    },
+    {
+      "id": "strided_f1",
+      "split": "train",
+      "cycles": [
+        650,
+        646
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/strided_f1_c8_f1_j0/commands.txt": "1b5b85c27557fbb99fc581f62d4aeb1aec4175cc31e1ae4c7c1a5c2eb8740235",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/strided_f1_c8_f1_j0/writes.hex": "05d887fac811d1e9b2b1fab86caf6328eb705a1f6b01202ea45830d2bc592827"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.007749541000521276,
+          "checked_write_events": 140
+        },
+        "icarus": {
+          "seconds": 0.30635895900195464,
+          "checked_write_events": 140
+        }
+      }
+    },
+    {
+      "id": "full_activation_12k_f1",
+      "split": "train",
+      "cycles": [
+        122941,
+        122941
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/full_activation_12k_f1_c8_f1_j0/commands.txt": "9f2b2661c851980fac498329896bd60d5d4f4b7eb621b13ca34529ff1c59fe76",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/full_activation_12k_f1_c8_f1_j0/writes.hex": "819ee5bfc32e581f5b3fa232e88d9debb43820e88896fd9479db620ec4a16893"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.24694220800301991,
+          "checked_write_events": 49152
+        },
+        "icarus": {
+          "seconds": 23.523388624998915,
+          "checked_write_events": 49152
+        }
+      }
+    },
+    {
+      "id": "cnn_f0",
+      "split": "validation",
+      "cycles": [
+        1656,
+        1656
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/cnn_f0_c8_f0_j0/commands.txt": "9cb9f15d58684519f5a6a65756d606d1f71366cb70dabfc15d095b18de367de2",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/cnn_f0_c8_f0_j0/writes.hex": "95786b7b16208bb0835e4e6b8e4e034f2413d8470e79b4d1d93edd5c31ac76cb"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.010639207997883204,
+          "checked_write_events": 610
+        },
+        "icarus": {
+          "seconds": 0.5271908340000664,
+          "checked_write_events": 610
+        }
+      }
+    },
+    {
+      "id": "cnn_f1",
+      "split": "validation",
+      "cycles": [
+        571,
+        570
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/cnn_f1_c8_f1_j0/commands.txt": "12080b2aad7647278d08ea8407d178e0e3370816bccbb0fd377e1ebf3419fd4d",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/cnn_f1_c8_f1_j0/writes.hex": "a6ffd715bf688bd3fe0e56e61263a92757905f193e0d96512b9911257a4e4aef"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.00723529199603945,
+          "checked_write_events": 48
+        },
+        "icarus": {
+          "seconds": 0.29833325000072364,
+          "checked_write_events": 48
+        }
+      }
+    },
+    {
+      "id": "residual_add_f0",
+      "split": "validation",
+      "cycles": [
+        2329,
+        2329
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/residual_add_f0_c8_f0_j0/commands.txt": "caa6e30510444f16c64e33097c09de1199fc2b8aeba6631e6db19d2a0764866f",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/residual_add_f0_c8_f0_j0/writes.hex": "886b02658874c807efb03c4450e3b51a91068f55a2d13c5f728403fc37506bd5"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.013853208998625632,
+          "checked_write_events": 1440
+        },
+        "icarus": {
+          "seconds": 0.7976897920016199,
+          "checked_write_events": 1440
+        }
+      }
+    },
+    {
+      "id": "residual_add_f1",
+      "split": "validation",
+      "cycles": [
+        931,
+        931
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/residual_add_f1_c8_f1_j0/commands.txt": "e5fb8b122d3140a59224f8919424a63e14b92b957409095a1c63a3c4e18ca5ca",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/residual_add_f1_c8_f1_j0/writes.hex": "5d67605c29691f4e7d129b56157d38a2e33f06faeb361f7ca7ffe566638f2a36"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.010216959002718795,
+          "checked_write_events": 640
+        },
+        "icarus": {
+          "seconds": 0.5093326670030365,
+          "checked_write_events": 640
+        }
+      }
+    },
+    {
+      "id": "spill_residual_f0",
+      "split": "validation",
+      "cycles": [
+        14731,
+        14731
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/spill_residual_f0_c8_f0_j0/commands.txt": "fd95361d6d36a42e3a2b8f0690b35cd544aff4b249616268716654ec89bd9088",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/spill_residual_f0_c8_f0_j0/writes.hex": "4ff11070f9eb89d8a7e896072fe0b097c44913ce23a39278e79fdff3f28e3ec7"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.06651237500045681,
+          "checked_write_events": 12800
+        },
+        "icarus": {
+          "seconds": 4.750125958002172,
+          "checked_write_events": 12800
+        }
+      }
+    },
+    {
+      "id": "spill_residual_f1",
+      "split": "validation",
+      "cycles": [
+        14731,
+        14731
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/spill_residual_f1_c8_f1_j0/commands.txt": "fd95361d6d36a42e3a2b8f0690b35cd544aff4b249616268716654ec89bd9088",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/validation/spill_residual_f1_c8_f1_j0/writes.hex": "4ff11070f9eb89d8a7e896072fe0b097c44913ce23a39278e79fdff3f28e3ec7"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.06931362499744864,
+          "checked_write_events": 12800
+        },
+        "icarus": {
+          "seconds": 4.672235459001968,
+          "checked_write_events": 12800
+        }
+      }
+    },
+    {
+      "id": "tinycnn_f0",
+      "split": "holdout",
+      "cycles": [
+        18437,
+        18439
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/tinycnn_f0_c8_f0_j0/commands.txt": "afb39203785ef4f392707b63ee22b7c223c909a8c3d7736673c62b7d41a52cb6",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/tinycnn_f0_c8_f0_j0/writes.hex": "4ae87a6fa9db1b7ff2aef1219557463335cbf80cd53194f288634e6fe90723ef"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.04069533399888314,
+          "checked_write_events": 13616
+        },
+        "icarus": {
+          "seconds": 4.392162083000585,
+          "checked_write_events": 13616
+        }
+      }
+    },
+    {
+      "id": "tinycnn_f1",
+      "split": "holdout",
+      "cycles": [
+        2604,
+        2604
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/tinycnn_f1_c8_f1_j0/commands.txt": "f16c35ab59b43a25ec87a281ca93b7f4e2aac816ebf8b2bd6ad8a8cb4d40c60f",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/tinycnn_f1_c8_f1_j0/writes.hex": "a84535ceaec66e0b6ba147a5dd5353e21a095cd6d0d66459013ee99eec40f76f"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.012326500000199303,
+          "checked_write_events": 816
+        },
+        "icarus": {
+          "seconds": 1.3886885409956449,
+          "checked_write_events": 816
+        }
+      }
+    },
+    {
+      "id": "packaged_ecg_f1",
+      "split": "holdout",
+      "cycles": [
+        13939,
+        13939
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_ecg_f1_c8_f1_j0/commands.txt": "15715874fa77868fd4f731f9c716d203eca4b4e41c82c6997cf522cf1707dded",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_ecg_f1_c8_f1_j0/writes.hex": "5e4a8d95da2c2ffc5327027150b1f99e811440b8962ec189de51466f5ff21a6f"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.03689579099591356,
+          "checked_write_events": 10794
+        },
+        "icarus": {
+          "seconds": 5.222436000003654,
+          "checked_write_events": 10794
+        }
+      }
+    },
+    {
+      "id": "packaged_fashion_cnn_f1",
+      "split": "holdout",
+      "cycles": [
+        36225,
+        36225
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_fashion_cnn_f1_c8_f1_j0/commands.txt": "6d38d90322ed48c467effd524ec296fcbebc0e6933f384ec2da8b55beb770080",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_fashion_cnn_f1_c8_f1_j0/writes.hex": "cca9449fc932c95c0d661797da15cf1d8210d33366b6b2377d45c5d52786981d"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.0780822500018985,
+          "checked_write_events": 6324
+        },
+        "icarus": {
+          "seconds": 18.800585750002938,
+          "checked_write_events": 6324
+        }
+      }
+    },
+    {
+      "id": "packaged_gtsrb_l_f1",
+      "split": "holdout",
+      "cycles": [
+        76203,
+        76203
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_gtsrb_l_f1_c8_f1_j0/commands.txt": "823cbd6576f0a71264a3e5ecd7486be6230920f04e72b23b10aa65b856eaee47",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_gtsrb_l_f1_c8_f1_j0/writes.hex": "11fd72b38a4239567219f0a6250ca11646cb5deae9b76bd3e25a177fe9f7275b"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.14614512499974808,
+          "checked_write_events": 28686
+        },
+        "icarus": {
+          "seconds": 34.658490458001324,
+          "checked_write_events": 28686
+        }
+      }
+    },
+    {
+      "id": "packaged_har_f1",
+      "split": "holdout",
+      "cycles": [
+        15790,
+        15791
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_har_f1_c8_f1_j0/commands.txt": "faf79f13b506ebd43f4e85b4586d2a08fc0a98c98f35ce7d8e55143d89b7317f",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_har_f1_c8_f1_j0/writes.hex": "e1bee8b7c9d78a0150f93b56a10d3ede01ed2578dceb69eb83d2b8bbda659bf7"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.042351791002147365,
+          "checked_write_events": 7244
+        },
+        "icarus": {
+          "seconds": 6.8030065830025706,
+          "checked_write_events": 7244
+        }
+      }
+    },
+    {
+      "id": "packaged_kws_l_f1",
+      "split": "holdout",
+      "cycles": [
+        61959,
+        61958
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_kws_l_f1_c8_f1_j0/commands.txt": "439d817f25f6bbc4cb1b414a0fc9b0c76a048668fdd524c8a2859da40b85c279",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_kws_l_f1_c8_f1_j0/writes.hex": "e8bee5ab69a3a3fde0f9a4764f60ba0a578e340045c16c1f717a02d54fe76c29"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.12450308300321922,
+          "checked_write_events": 42072
+        },
+        "icarus": {
+          "seconds": 29.061784583995177,
+          "checked_write_events": 42072
+        }
+      }
+    },
+    {
+      "id": "packaged_kws_m_f1",
+      "split": "holdout",
+      "cycles": [
+        63483,
+        63482
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_kws_m_f1_c8_f1_j0/commands.txt": "5cf7346ca90072f91c1ee4bfc149c45c184dc09c4fc7366843212800dcbfdaa2",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_kws_m_f1_c8_f1_j0/writes.hex": "75f151de5ca20b681cfc437bfadd23d18b4818384c61679af305a5ead15737d0"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.12091504099953454,
+          "checked_write_events": 45064
+        },
+        "icarus": {
+          "seconds": 27.515901333004877,
+          "checked_write_events": 45064
+        }
+      }
+    },
+    {
+      "id": "packaged_mnist_l_f1",
+      "split": "holdout",
+      "cycles": [
+        28284,
+        28284
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_mnist_l_f1_c8_f1_j0/commands.txt": "2a8e6162609ef93354e5d0ed40ad24cd57e5874b830b5615ced2a78ae3bc8142",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_mnist_l_f1_c8_f1_j0/writes.hex": "932398a71929725837e1cfb826317ae1287947adfc5e97c822b7439b0d127a68"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.05947579100029543,
+          "checked_write_events": 17332
+        },
+        "icarus": {
+          "seconds": 11.429798083001515,
+          "checked_write_events": 17332
+        }
+      }
+    }
+  ],
+  "sources_sha256": {
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/control/npu_control_subsystem.sv": "f4113e79baee81c14c90d6d953c0bd23c58b997d7b867106490fbe8af228f736",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29"
+  },
+  "reference_seal_id": "c39c0607fef4d61b114cbb8a000a37b85cd96927f6bd0270a4f06a1199950d40",
+  "memory": "fpga_mem",
+  "simulation_speedup": 112.52092190859314,
+  "build_plus_simulation_speedup": 32.39207247012553
+}

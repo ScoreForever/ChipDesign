@@ -11,7 +11,7 @@ module npu_control_subsystem #(
  // Only synchronously changing registers may drive inferred RAM controls.
  reg rst;
  always @(posedge clk_i) rst<=!rst_ni || core_reset;
- wire [4:0] error; wire [7:0] error_op,op_count;wire input_i32;
+ wire [4:0] error; wire [7:0] error_op,op_count;wire input_i32;wire [15:0] scratch_base;
  wire [15:0] model_bytes,input_base,input_bytes,output_base,output_bytes;
  wire [31:0] cycles,issues,model_reads,act_reads,act_writes,exit_status,exit_margin;
  wire [24*32-1:0] perf_counters;
@@ -42,7 +42,7 @@ module npu_control_subsystem #(
   .trace_control_o(trace_control),.trace_offset_o(trace_offset),
   .trace_read_o(trace_read),.trace_addr_o(trace_addr),.trace_valid_i(trace_valid),.trace_data_i(trace_data),.trace_error_i(trace_error),
   .model_bytes_o(model_bytes),.input_base_o(input_base),.input_bytes_o(input_bytes),
-  .output_base_o(output_base),.output_bytes_o(output_bytes),.op_count_o(op_count),.input_i32_o(input_i32),
+  .output_base_o(output_base),.output_bytes_o(output_bytes),.op_count_o(op_count),.input_i32_o(input_i32),.scratch_base_o(scratch_base),
   .model_we_o(mw),.model_addr_o(mwa),.model_data_o(mwd),.model_ready_i(mready),
   .act_we_o(host_aw),.act_addr_o(host_wa),.act_data_o(host_wd),.act_mask_o(host_wm),
   .act_write_ready_i(act_write_ready && !act_owner),.act_idle_i(act_idle),.act_flush_o(host_flush),
@@ -60,7 +60,7 @@ module npu_control_subsystem #(
  npu_program_core #(.ACT_BYTES(ACT_BYTES),.MODEL_BYTES(MODEL_BYTES),.COLS(COLS),.MAX_OPS(MAX_OPS),.MAX_K(MAX_K),.SHARED_MODEL(1)) i_npu (
   .clk(clk_i),.rst(rst),.validate(validate),.run(run),.ready(ready),.busy(busy),
   .model_bytes(model_bytes),.input_base(input_base),.input_bytes(input_bytes),
-  .output_base(output_base),.output_bytes(output_bytes),.op_count(op_count),.input_i32(input_i32),
+  .output_base(output_base),.output_bytes(output_bytes),.op_count(op_count),.input_i32(input_i32),.scratch_base(scratch_base),
   .validation_done(vdone),.validation_ok(vok),.done(done),.error(error),.error_op(error_op),
   .cycles(cycles),.issues(issues),.model_reads(model_reads),.act_reads(act_reads),.act_writes(act_writes),
   .exit_status(exit_status),.exit_margin(exit_margin),

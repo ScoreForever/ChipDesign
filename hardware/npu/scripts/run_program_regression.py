@@ -178,10 +178,14 @@ def fixtures_v4(r,mac,q):
         dict(op='MaxPool',input='x',output='a',kernel=[2,4],stride=[1,3]),relu('a','y')]),\
         [r.randrange(-2**31,2**31) for _ in range(54)]
 
+# Model-load path for every host load: 'off' = plain image window (baseline),
+# 'auto' = Rice-coded stream (feature bit 1) whenever it is shorter.
+RICE=False
+
 class Recorder:
     """Records the real host API. Expected data comes only from logical oracle."""
     def __init__(self,pkg,output):
-        self.rows=[];self.regs={0:ABI,0x50:16384,0x54:8192,0x58:(8<<16)|pkg.manifest['cols'],0x5c:1024,0x60:128,0x6c:0x0f200404}
+        self.rows=[];self.regs={0:ABI,0x50:16384,0x54:8192,0x58:(8<<16)|pkg.manifest['cols'],0x5c:1024,0x60:128,0x6c:0x0f200404,0x80:3}
         self.output=output;self.started=False;self.completed=False;self.pkg=pkg;self.burst_addr=0
         self.check_live_perf=False
     def exchange(self,op,addr=0,data=0):
@@ -194,7 +198,7 @@ class Recorder:
                 if self.started:
                     self.rows.append('f0 0 0 0 0 0');value=10;mask=0x49;self.completed=True
                 else:value=2;mask=0
-            elif 0x20000<=addr<0x22000:
+            elif 0x20000<=addr<0x24000:
                 at=addr-0x20000-self.pkg.manifest['output_base']
                 chunk=self.output[at:at+4];value=int.from_bytes(chunk.ljust(4,b'\0'),'little');mask=(1<<(8*len(chunk)))-1
             else:value=self.regs.get(addr,0)
@@ -247,7 +251,13 @@ def negative_tests(out,image):
         ('add_fused_pool','residual_add',1,0,lambda w:w|(1<<10),18),          # MaxPool fusion on Add
         ('u4_int32','host_i32_pool',0,0,lambda w:w|(1<<15),18),               # u4 source declared INT32
         ('dw_on_fc','mlp',0,0,lambda w:w|(1<<13),18),                         # depthwise flag on FC
-        ('pool1d_unfused','cnn',0,0,lambda w:(w&~(1<<10))|(1<<14),18)]                 # 1x2 flag without fused pool
+        ('pool1d_unfused','cnn',0,0,lambda w:(w&~(1<<10))|(1<<14),18),                 # 1x2 flag without fused pool
+        # Skewed K-group schedule (words 13/14).
+        ('skew_on_add','residual_add',1,14,lambda w:1<<31,18),                # schedule on a non-MAC op
+        ('skew_reserved','rect_kernels',0,14,lambda w:w|(1<<28),18),          # reserved word-14 bits
+        ('skew_table','rect_kernels',0,13,lambda w:0,19),                     # e(0)=0: table not increasing from 1
+        ('skew_fused_pool','cnn',0,14,lambda w:1<<31,19),                     # skew with fused MaxPool
+        ('skew_one_group','slot_pressure',0,14,lambda w:1<<31,19)]            # a single K group
     results=[]
     targets=[(n,base,o,v,e) for n,o,v,e in mutations]
     for n,fixture,op,word,f,error in v4:
@@ -259,7 +269,7 @@ def negative_tests(out,image):
     targets.append(('last_descriptor',deep,127*64,99,18))
     for name,base_pkg,offset,value,error in targets:
         data=bytearray(base_pkg.image);struct.pack_into('<I',data,offset,value)
-        pkg=Package(bytes(data),base_pkg.manifest);rec=Recorder(pkg,b'');host=Npu(rec);host.load_model(pkg)
+        pkg=Package(bytes(data),base_pkg.manifest);rec=Recorder(pkg,b'');host=Npu(rec);host.load_model(pkg,rice=RICE)
         parts=rec.rows[-1].split();parts[3]=f'{error:x}';rec.rows[-1]=' '.join(parts)
         if name=='last_descriptor':rec.rows.append('01 34 0 0 ffffffff 7f')
         rec.rows.extend(['01 40 0 0 ffffffff 0','07 0 0 5 0 0','09 0 0 0 0 0'])
@@ -269,7 +279,7 @@ def negative_tests(out,image):
     # Exercise lifecycle, transfer completeness, result protection, abort, and
     # timeout with a real valid program, not a behavioral controller stub.
     expected=reference(model,frame)[model['nodes'][-1]['output']]
-    rec=Recorder(base,encoded(expected,base.manifest['output_dtype']));host=Npu(rec);host.load_model(base)
+    rec=Recorder(base,encoded(expected,base.manifest['output_dtype']));host=Npu(rec);host.load_model(base,rice=RICE)
     def c(op,addr=0,data=0,error=0,mask=0,value=0):rec.rows.append(f'{op:x} {addr:x} {data:x} {error:x} {mask:x} {value:x}')
     c(7,error=5);c(6,error=5);c(2,0x20000,error=5)
     c(5);c(6,error=7);c(2,0x20004,error=6)
@@ -284,13 +294,13 @@ def negative_tests(out,image):
     start=next(i for i in range(old,len(rec.rows)) if rec.rows[i].startswith('07 '))
     rec.rows=rec.rows[:start+1]
     c(9);c(0xf1,data=100);c(1,4,mask=0x7f,value=0);c(7,error=5)
-    host.load_model(base)
+    host.load_model(base,rice=RICE)
     old=len(rec.rows);host.infer(pack_i4(frame))
     start=next(i for i in range(old,len(rec.rows)) if rec.rows[i].startswith('07 '))
     rec.rows=rec.rows[:start]+['02 28 2 0 0 0']+rec.rows[start:start+1]
     c(0xf0);c(1,8,mask=0xffffffff,value=10);c(1,4,mask=0x49,value=0x40);c(9);c(2,0x28,10000000)
     # Model upload count is transactional: one missing word cannot commit.
-    rec2=Recorder(base,b'');h2=Npu(rec2);h2.load_model(base)
+    rec2=Recorder(base,b'');h2=Npu(rec2);h2.load_model(base,rice=RICE)
     rec.rows.extend(rec2.rows[:-2]);c(4,error=7);c(9)
     trace=out/'lifecycle.txt';trace.write_text('\n'.join(rec.rows)+'\n')
     run(['vvp',image,f'+TRACE={trace.relative_to(ROOT).as_posix()}'],out/'lifecycle.log')
@@ -386,16 +396,18 @@ def unit_tests(out,defines,macro_model=None):
         run(['vvp',simage,f'+DATA={case.relative_to(ROOT).as_posix()}'],case/'rtl.log')
     print('PASS 20000 quant vectors, dual-SRAM memory semantics, trace, random read/write stalls and drain',flush=True)
 
-def simulate(out,image,name,model,frame,cols,fuse,jtag,wave_disabled=False):
+def simulate(out,image,name,model,frame,cols,fuse,jtag,wave_disabled=False,*,package=None,simulator='vvp'):
     """Run one compiled model through the real host API on an RTL image; check every tensor write."""
+    if simulator not in ('vvp','native'):raise ValueError('unsupported RTL simulator launcher')
     tag=int(fuse) if isinstance(fuse,bool) else 's'  # 's': a list of fusion switches
     case=out/f'{name}_c{cols}_f{tag}_j{int(jtag)}';case.mkdir(exist_ok=True)
-    pkg=compile_model(model,cols=cols,fuse=fuse);pkg.save(case)
+    pkg=package if package is not None else compile_model(model,cols=cols,fuse=fuse)
+    pkg.save(case)
     logical=reference(model,frame);expected=logical[model['nodes'][-1]['output']]
     output=encoded(expected,pkg.manifest['output_dtype']);rec=Recorder(pkg,output)
     rec.check_live_perf=not jtag
     host=Npu(rec)
-    host.load_model(pkg)
+    host.load_model(pkg,rice=RICE)
     for _ in range(2):
         got=host.infer(encoded(frame,model['input'].get('dtype','i4')))
         assert got==output
@@ -430,7 +442,8 @@ def simulate(out,image,name,model,frame,cols,fuse,jtag,wave_disabled=False):
                     if len(values)%2 and index+count-1==len(values)-1:mask=(mask<<1)|1
                     events.append((address<<48)|(mask<<32)|value)
     events*=2;event_file=case/'writes.hex';event_file.write_text(''.join(f'{v:016x}\n' for v in events))
-    log=run(['vvp',image,f'+TRACE={trace.relative_to(ROOT).as_posix()}',
+    launcher=['vvp',image] if simulator=='vvp' else [image]
+    log=run([*launcher,f'+TRACE={trace.relative_to(ROOT).as_posix()}',
              f'+EVENTS={event_file.relative_to(ROOT).as_posix()}',f'+EVENT_COUNT={len(events)}'],case/'rtl.log')
     if 'PASS program' not in log:raise RuntimeError(log)
     metrics=re.findall(r'METRIC reg=([0-9a-f]+) value=(\d+)',log)
@@ -482,8 +495,10 @@ def main():
     ap.add_argument('--jobs',type=int,default=1,help='parallel simulations per build')
     ap.add_argument('--only',help='comma-separated fixture names (debug)')
     ap.add_argument('--skip-unit',action='store_true',help='skip block-level unit benches (debug)')
+    ap.add_argument('--rice',choices=('off','auto'),default='off',help='model-load path: plain image (default) or Rice-coded stream')
     ap.add_argument('--unit-after-program',action='store_true',help='run protocol-checked programs before block benches (mutation tests)')
     args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
+    global RICE;RICE={'off':False,'auto':'auto'}[args.rice]
     sources=(ROOT/'hardware/soc/sim/filelists/chipdesign_nocpu.f').read_text().splitlines()
     defines=['-D'+d for d in args.define]
     if args.wave_disabled:defines.append('-DNPU_ENABLE_WAVE_TRACE=0')

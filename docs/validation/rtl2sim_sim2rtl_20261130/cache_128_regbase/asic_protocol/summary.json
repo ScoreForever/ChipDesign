@@ -1,0 +1,199 @@
+{
+  "status": "pass",
+  "memory": "ra1shd",
+  "negative_tests": [
+    "opcode",
+    "reserved",
+    "old_abi",
+    "wrong_cols",
+    "stride",
+    "shape",
+    "model_overlap",
+    "destination",
+    "source",
+    "shift",
+    "dw_channels",
+    "pool_window",
+    "add_src2_overlap",
+    "add_fused_pool",
+    "u4_int32",
+    "dw_on_fc",
+    "pool1d_unfused",
+    "skew_on_add",
+    "skew_reserved",
+    "skew_table",
+    "skew_fused_pool",
+    "skew_one_group",
+    "last_descriptor",
+    "lifecycle"
+  ],
+  "commands": [
+    {
+      "command": [
+        "iverilog",
+        "-DNPU_USE_RA1SHD_MODEL",
+        "-DNPU_USE_RA1SHD_ACTIVATION",
+        "-g2012",
+        "-s",
+        "tb_npu_memories",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/memories.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_model_store.sv",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_memories.sv",
+        "hardware/npu/tb/ra1shd_functional_model.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/memories_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/memories.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/memories.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-DNPU_USE_RA1SHD_MODEL",
+        "-DNPU_USE_RA1SHD_ACTIVATION",
+        "-g2012",
+        "-s",
+        "tb_npu_shared_stress",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_model_store.sv",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_shared_stress.sv",
+        "hardware/npu/tb/ra1shd_functional_model.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "+SEED=11",
+        "+MODEL_BYTES=8192",
+        "+N=4000",
+        "+PHASES=3"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_8192.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "+SEED=12",
+        "+MODEL_BYTES=4096",
+        "+N=4000",
+        "+PHASES=3"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_4096.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "+SEED=13",
+        "+MODEL_BYTES=64",
+        "+N=4000",
+        "+PHASES=3"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_64.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "+SEED=21",
+        "+MODEL_BYTES=1024",
+        "+N=4000",
+        "+PHASES=3",
+        "+WLO=16384",
+        "+AW=20",
+        "+MR=50"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_hot1024.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "+SEED=32",
+        "+MODEL_BYTES=64",
+        "+N=4000",
+        "+PHASES=3",
+        "+OVERLAP=1"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_overlap64.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress.vvp",
+        "+SEED=31",
+        "+MODEL_BYTES=4096",
+        "+N=4000",
+        "+PHASES=3",
+        "+OVERLAP=1"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/shared_stress_overlap4096.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-DNPU_USE_RA1SHD_MODEL",
+        "-DNPU_USE_RA1SHD_ACTIVATION",
+        "-g2012",
+        "-s",
+        "tb_npu_forward_priority",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/forward_priority.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_forward_priority.sv",
+        "hardware/npu/tb/ra1shd_functional_model.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/forward_priority_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/forward_priority.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/forward_priority.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-DNPU_USE_RA1SHD_MODEL",
+        "-DNPU_USE_RA1SHD_ACTIVATION",
+        "-g2012",
+        "-s",
+        "tb_npu_activation_pressure",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/activation_pressure.vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_activation_store.sv",
+        "hardware/npu/tb/tb_npu_activation_pressure.sv",
+        "hardware/npu/tb/ra1shd_functional_model.sv"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/activation_pressure_compile.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/activation_pressure.vvp"
+      ],
+      "log": "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime_protocol/activation_pressure.log"
+    }
+  ],
+  "sources_sha256": {
+    "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_model_store.sv": "0519a499cbf26ef5f4d3acdb2d999982ed6c91703d1f9a28ac18dc1235b4d7e5",
+    "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_retime/cache_128_regbase/npu_activation_store.sv": "d206cab72573e29fa2dc278efc82ad4a1726fbacc5b732401d5e9e791bd9d82e",
+    "hardware/npu/tb/tb_npu_memories.sv": "886e6cbc6d1329643e87de943032676efef248bb25c4285f95201c6c31296d84",
+    "hardware/npu/tb/ra1shd_functional_model.sv": "cb86556a2dc7456b72d2b742afef5f8ddd80e45ea47f44446b71a9749ffe499f",
+    "hardware/npu/tb/tb_npu_shared_stress.sv": "d65643cb2d39859baa1d2ad419d6abd3e2adda6e6bf7d87178daa7848a45a85a",
+    "hardware/npu/tb/tb_npu_forward_priority.sv": "b5f0b6d30816762c615fd3a5efa92aaf7830a1f5b9b5bfea7acac9d81266a867",
+    "hardware/npu/tb/tb_npu_activation_pressure.sv": "f03fe37fe48d8a9e46f472d2fc727028fac45cc8615ca7fb9f41c51d52c44636"
+  }
+}

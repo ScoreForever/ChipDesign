@@ -3,12 +3,20 @@
 from __future__ import annotations
 import argparse
 from enum import IntEnum
+from functools import lru_cache
 import json
 from pathlib import Path
 import socket
 import time
 
 from npu_program import ABI, NUMERIC_FORMAT, encode_tensor, decode_tensor
+import rice_codec
+
+
+@lru_cache(maxsize=128)
+def _encode_rice_image(image, op_count):
+    words, stats = rice_codec.encode_image(image, op_count)
+    return tuple(words), {**stats, 'modes': tuple(stats['modes'])}
 
 
 class Op(IntEnum):
@@ -153,11 +161,11 @@ proc chipdesign_rblock_v5 {tap timeout_ms burst addr count} {
     }
     return $vals
 }
-proc chipdesign_load_v5 {tap timeout_ms burst regs_flat image_words} {
+proc chipdesign_load_v5 {tap timeout_ms burst regs_flat image_words {image_addr 0x10000}} {
     if {[catch {
     chipdesign_checked_v5 $tap $timeout_ms 0x03 0 0
     foreach {addr data} $regs_flat { chipdesign_checked_v5 $tap $timeout_ms 0x02 $addr $data }
-    chipdesign_wblock_v5 $tap $timeout_ms $burst 0x10000 $image_words
+    chipdesign_wblock_v5 $tap $timeout_ms $burst $image_addr $image_words
     chipdesign_checked_v5 $tap $timeout_ms 0x04 0 0
     return OK
     } err]} { return $err }
@@ -257,8 +265,10 @@ class JtagTransport:
     def read_words_batch(self, addrs):
         return self._words(self._pipeline(f'chipdesign_reads_v5 {self.tap} {max(1,int(self.timeout*1000))} {self._hexlist(addrs)}'))
 
-    def pipeline_load_model(self, reg_pairs, image_words, burst=True):
-        self._pipeline(f'chipdesign_load_v5 {self.tap} {max(1,int(self.timeout*1000))} {int(burst)} {self._hexlist(v for pair in reg_pairs for v in pair)} {self._hexlist(image_words)}', max(self.timeout*2,10.0))
+    supports_image_addr = True
+
+    def pipeline_load_model(self, reg_pairs, image_words, burst=True, image_addr=0x10000):
+        self._pipeline(f'chipdesign_load_v5 {self.tap} {max(1,int(self.timeout*1000))} {int(burst)} {self._hexlist(v for pair in reg_pairs for v in pair)} {self._hexlist(image_words)} 0x{image_addr:x}', max(self.timeout*2,10.0))
 
     def pipeline_infer(self, frame_words, expected_in_bytes, timeout=10, burst=True):
         fields=self._pipeline(f'chipdesign_infer_v5 {self.tap} {max(1,int(self.timeout*1000))} {max(1,int(timeout*1000))} {int(burst)} {expected_in_bytes} {self._hexlist(frame_words)}', max(self.timeout,timeout)+max(2.0,self.timeout))
@@ -401,6 +411,7 @@ def _ensure_libusb_backend():
 
 
 _IO_GEOMETRY_REGS = (0x18, 0x1c, 0x20, 0x24)
+RX72 = 10   # RX bytes of one 72-bit MPSSE read scan
 _TIGHT_POLL_S = 0.003
 _POLL_SLEEP_S = 0.0005
 
@@ -411,7 +422,9 @@ class FtdiMpsseTransport(JtagTransport):
 
     # FT232H has a 1024 B hardware RX FIFO; burst_read queues 5 RX bytes per
     # 32-bit word before draining via _read(), so 128 words = 640 B fits safely.
-    def __init__(self, url='ftdi://ftdi:232h/1', frequency=1_000_000, timeout=5.0, *, sys_clk_hz=50_000_000, burst_read_sys_cycles=24, expected_idcode=1, ftdi_dev=None, write_chunk_words=512, read_chunk_words=128):
+    def __init__(self, url='ftdi://ftdi:232h/1', frequency=1_000_000, timeout=5.0, *, sys_clk_hz=50_000_000, burst_read_sys_cycles=24, expected_idcode=1, ftdi_dev=None, write_chunk_words=512, read_chunk_words=128, fast=False):
+        """fast=True selects the low-round-trip protocol (see the "fast path" section):
+        merged submit/poll scans, batched register commands and IR 15h/16h streams."""
         import math
         if min(frequency, sys_clk_hz, burst_read_sys_cycles, timeout, write_chunk_words, read_chunk_words) <= 0:
             raise ValueError('frequencies, latency bound, timeout and chunk sizes must be positive')
@@ -434,6 +447,9 @@ class FtdiMpsseTransport(JtagTransport):
         # + up to 16 activation-store queue drain + 3 SRAM/reply = 24 cycles) plus 4 TCKs
         # so ack_toggle crosses the 2-flop ack_sync chain and latches reply_data before next CDR.
         self.idle_tcks = max(4, math.ceil(self.burst_read_sys_cycles * frequency / sys_clk_hz) + 4)
+        self.fast = bool(fast); self.frequency, self.sys_clk_hz = frequency, sys_clk_hz
+        self._mailbox_idle = False      # proven idle by our own last completed command
+        self._expected_job_cycles = {}  # committed image key -> last measured NPU cycles
         try:
             self.ftdi.write_data(bytes([0x80, 0x18, 0x1b, 0x4b, 5, 0x1f]))
             actual = self.read_idcode()
@@ -447,12 +463,183 @@ class FtdiMpsseTransport(JtagTransport):
     def _invalidate_residency(self):
         self._cur_ir = None
         self._cached_io_geometry = None
+        self._mailbox_idle = False
 
     def exchange(self, op, addr=0, data=0):
         try:
             if op in (Op.RESET, Op.MODEL_BEGIN):
                 self._cached_io_geometry = None
+            if getattr(self, 'fast', False):
+                return self._fast_exchange(op, addr, data)
             return super().exchange(op, addr, data)
+        except Exception:
+            self._invalidate_residency()
+            raise
+
+    # ------------------------------------------------------------------ fast path
+    # One USB round trip per command (or per batch of short commands): the submit scan,
+    # enough Run-Test/Idle TCKs for the mailbox to finish (idle_tcks covers the worst-case
+    # sys-domain latency plus the reply synchronizer) and the poll scan travel in a single
+    # write. A poll that is not yet complete falls back to ordinary polling. Bulk data use
+    # IR 15h/16h: one Shift-DR state for the whole block, 32 TCKs per word, no TAP moves.
+    _SLOW_OPS = (Op.MODEL_COMMIT, Op.INPUT_COMMIT)
+    # (a 72-bit read scan returns 8 whole bytes + 7 bits + the TMS bit = 10 RX bytes)
+
+    def _idle(self, n):
+        """n TCKs in Run-Test/Idle (TMS low) without data: 0x8F (bytes) + 0x8E (bits)."""
+        out = bytearray()
+        full, rem = divmod(int(n), 8)
+        while full:
+            k = min(full, 65536); out.extend((0x8f, (k-1)&255, (k-1)>>8)); full -= k
+        if rem:
+            out.extend((0x8e, rem-1))
+        return bytes(out)
+
+    def _cmd_bytes(self, op, addr, data, idle=None):
+        packet = (int(op)<<64)|(addr<<32)|(int(data)&0xffffffff)
+        return (self._encode_scan(72, packet, False) + self._idle(self.idle_tcks if idle is None else idle)
+                + self._encode_scan(72, 0, True))
+
+    def _check(self, response, op, addr, *, pending_ok=False):
+        status = response >> 64
+        if status & 0x20:
+            raise RuntimeError('JTAG mailbox overrun; the original operation may have executed')
+        if not status & 0x80 or status & 0x40:
+            if pending_ok: return None
+            raise RuntimeError(f'JTAG command not complete within the idle window (op={int(op)}); state uncertain')
+        if (response>>32)&0xffffffff != addr:
+            raise RuntimeError('JTAG response address mismatch')
+        code = status & 31
+        if code:
+            raise RuntimeError(f'NPU error {code}: {ERRORS.get(code,"unknown")} (op={int(op)}, address=0x{addr:x})')
+        return response & 0xffffffff
+
+    def _ensure_idle(self):
+        if not self._mailbox_idle:
+            self.irscan(0x12)
+            if (self.scan(0)>>70)&1:
+                raise RuntimeError('JTAG mailbox is occupied; poll/recover the previous operation first')
+            self._mailbox_idle = True
+
+    def _poll_until(self, op, addr):
+        deadline = time.monotonic()+self.timeout
+        while time.monotonic() < deadline:
+            value = self._check(self.scan(0), op, addr, pending_ok=True)
+            if value is not None: return value
+        raise TimeoutError('JTAG response timed out; operation may have executed; inspect status before retrying')
+
+    def _fast_exchange(self, op, addr=0, data=0):
+        if not 0<int(op)<256 or not 0<=addr<2**32 or not -(2**31)<=data<2**32:
+            raise ValueError('command field outside packet range')
+        self._ensure_idle(); self.irscan(0x12)
+        self._mailbox_idle = False
+        self.ftdi.write_data(self._cmd_bytes(op, addr, data) + b'\x87')
+        value = self._check(self._decode(self._read(RX72), 72), op, addr, pending_ok=True)
+        if value is None: value = self._poll_until(op, addr)
+        self._mailbox_idle = True
+        return value
+
+    def exchange_batch(self, commands, tail=b'', tail_read=0):
+        """Run short commands [(op, addr, data), ...] in one USB round trip; every one must
+        complete inside its idle window (they are register/SRAM accesses, not COMMIT/START).
+        tail: extra MPSSE bytes appended in the same write (e.g. a stream), returning
+        tail_read bytes. Returns ([values], tail_bytes)."""
+        commands = list(commands)
+        if any(op in self._SLOW_OPS or op == Op.START for op, _, _ in commands):
+            raise ValueError('exchange_batch is for short commands only')
+        try:
+            self._ensure_idle(); self.irscan(0x12)
+            self._mailbox_idle = False
+            self.ftdi.write_data(b''.join(self._cmd_bytes(*c) for c in commands) + tail + b'\x87')
+            raw = self._read(RX72*len(commands) + tail_read)
+            values = [self._check(self._decode(raw[RX72*i:RX72*i+RX72], 72), op, addr) for i, (op, addr, _) in enumerate(commands)]
+            self._mailbox_idle = True
+            return values, raw[RX72*len(commands):]
+        except Exception:
+            self._invalidate_residency()
+            raise
+
+    def _stream_scan(self, nbits, value, read):
+        """One Shift-DR from RTI back to RTI, split into <=64 KiB MPSSE byte commands."""
+        out = bytearray(self._tms(1, 3))
+        full, rem = divmod(nbits-1, 8)
+        payload = (value & ((1 << (8*full))-1)).to_bytes(full, 'little') if full else b''
+        for i in range(0, full, 65536):
+            chunk = payload[i:i+65536]
+            out.extend((0x39 if read else 0x19, (len(chunk)-1)&255, (len(chunk)-1)>>8)); out.extend(chunk)
+        if rem:
+            out.extend((0x3b if read else 0x1b, rem-1, (value >> (8*full)) & ((1 << rem)-1)))
+        out.extend((0x6b if read else 0x4b, 0, ((value >> (nbits-1)) << 7) | 1))
+        out.extend(self._tms(1, 2))
+        return bytes(out)
+
+    def _stream_write_bytes(self, words):
+        value = 0
+        for i, w in enumerate(words): value |= (int(w)&0xffffffff) << (32*i)
+        return bytes(self._encode_ir(0x15)) + self._stream_scan(32*len(words), value, False) + bytes(self._encode_ir(0x12))
+
+    def _encode_ir(self, ir_val):
+        self._cur_ir = ir_val
+        return self._encode_scan(5, ir_val, False, True)
+
+    def stream_write(self, words):
+        """IR 15h: words continue at the address after the last IR 12h command."""
+        words = list(words)
+        if not words: return
+        try:
+            self.ftdi.write_data(self._stream_write_bytes(words))
+            self.burst_check()
+        except Exception:
+            self._invalidate_residency()
+            raise
+
+    def _stream_read_scan(self, n):
+        """RTI -> Shift-DR (IR 16h capture issues the next read) -> n*32 bits in -> RTI."""
+        out = bytearray(self._tms(1, 3))
+        nb = 4*n-1
+        out.extend((0x39, (nb-1)&255, (nb-1)>>8)); out.extend(b'\x00'*nb)
+        out.extend((0x3b, 6, 0)); out.extend((0x6b, 0, 1)); out.extend(self._tms(1, 2))
+        return bytes(out)
+
+    @staticmethod
+    def _stream_read_decode(raw, n):
+        body = bytes(raw[:4*n-1]) + bytes([(raw[4*n-1] >> 1) | ((raw[4*n] >> 7) << 7)])
+        return [int.from_bytes(body[j:j+4], 'little') for j in range(0, 4*n, 4)]
+
+    def stream_read(self, count):
+        """IR 16h after an IR 12h READ of the first word: returns the count words that follow
+        it. The scan stays in Shift-DR across USB chunks (the clock just pauses), so the
+        1 KiB RX FIFO is drained between chunks without leaving the stream."""
+        if count <= 0: return []
+        try:
+            self.ftdi.write_data(self._encode_ir(0x16))
+            values = []
+            total_bits = 32*count             # word0 again + count-1 new words; the last via IR 12h
+            n_out = count                     # words shifted out in the stream (word0..word[count-1] of the block)
+            chunk = self.read_chunk_words   # stay within the RX FIFO bound of PR #31
+            done = 0
+            first = True
+            while done < n_out:
+                k = min(chunk, n_out-done)
+                last = done+k == n_out
+                cmd = bytearray(self._tms(1, 3) if first else b'')
+                nbits = 32*k
+                if last:
+                    cmd.extend((0x39, (4*k-2)&255, (4*k-2)>>8)) if 4*k-1 > 0 else None
+                    cmd.extend(b'\x00'*(4*k-1))
+                    cmd.extend((0x3b, 6, 0)); cmd.extend((0x6b, 0, 1)); cmd.extend(self._tms(1, 2))
+                else:
+                    cmd.extend((0x39, (4*k-1)&255, (4*k-1)>>8)); cmd.extend(b'\x00'*(4*k))
+                self.ftdi.write_data(bytes(cmd) + b'\x87')
+                raw = self._read(4*k + (1 if last else 0) if not last else 4*k-1 + 2)
+                if last:
+                    body = raw[:4*k-1]; bits7 = raw[4*k-1] >> 1; top = raw[4*k] >> 7
+                    raw = body + bytes([bits7 | (top << 7)])
+                values.extend(int.from_bytes(raw[j:j+4], 'little') for j in range(0, 4*k, 4))
+                done += k; first = False
+            self._cur_ir = 0x16
+            tail = self.burst_check() & 0xffffffff
+            return values[1:] + [tail]
         except Exception:
             self._invalidate_residency()
             raise
@@ -527,6 +714,7 @@ class FtdiMpsseTransport(JtagTransport):
     def burst_write(self, words):
         words = list(words)
         if not words: return
+        if getattr(self, 'fast', False): return self.stream_write(words)
         try:
             scans = [self._encode_scan(32, int(w)&0xffffffff, False) for w in words]
             self.irscan(0x13)
@@ -541,6 +729,7 @@ class FtdiMpsseTransport(JtagTransport):
 
     def burst_read(self, count):
         if count <= 0: return []
+        if getattr(self, 'fast', False): return self.stream_read(count)
         try:
             self.irscan(0x14)
             values = []
@@ -575,8 +764,6 @@ class FtdiMpsseTransport(JtagTransport):
             self._invalidate_residency()
             raise
 
-    def read_words_batch(self, addrs):
-        return [self.exchange(Op.READ, addr) for addr in addrs]
 
     def _block(self, addr, words, burst):
         words = list(words)
@@ -586,12 +773,13 @@ class FtdiMpsseTransport(JtagTransport):
         else:
             for i, word in enumerate(words[1:], 1): self.exchange(Op.WRITE, addr+4*i, word)
 
-    def pipeline_load_model(self, reg_pairs, image_words, burst=True):
+    def pipeline_load_model(self, reg_pairs, image_words, burst=True, image_addr=0x10000):
         self._cached_io_geometry = None
+        if getattr(self, 'fast', False): return self._fast_load_model(reg_pairs, list(image_words), image_addr)
         try:
             self.exchange(Op.MODEL_BEGIN)
             for addr, data in reg_pairs: self.exchange(Op.WRITE, addr, data)
-            self._block(0x10000, image_words, burst)
+            self._block(image_addr, image_words, burst)
             self.exchange(Op.MODEL_COMMIT)
             # Read back what the hardware committed, once per model load.
             self._cached_io_geometry = tuple(self.read_words_batch(_IO_GEOMETRY_REGS))
@@ -600,6 +788,7 @@ class FtdiMpsseTransport(JtagTransport):
             raise
 
     def pipeline_infer(self, frame_words, expected_in_bytes, timeout=10, burst=True):
+        if getattr(self, 'fast', False): return self._fast_infer(list(frame_words), expected_in_bytes, timeout)
         try:
             geometry = getattr(self, '_cached_io_geometry', None)
             if geometry is None:
@@ -635,14 +824,233 @@ class FtdiMpsseTransport(JtagTransport):
             self._invalidate_residency()
             raise
 
+    # ------------------------------------------------------------------ fast load / infer
+    # RX budget: unread bytes in the FT232H RX FIFO never exceed RX_BUDGET (< 1024 B,
+    # the bound PR #31 established), including writes issued ahead of earlier reads.
+    RX_BUDGET = 1000
+    OUT_CHUNK = 110          # output words per stream chunk; two chunks in flight fit the budget
+    _CONST_REGS = (0x50, 0x54, 0x58, 0x5c, 0x60, 0x6c)
+
+    def _commit_idle(self, n_words, op_count):
+        # MODEL_COMMIT validation: descriptor/parameter fetch plus the provenance scans.
+        cycles = 400 + 8*n_words + 64*op_count*op_count
+        return int(cycles*self.frequency/self.sys_clk_hz) + self.idle_tcks
+
+    # Batch short uploads. For larger images, drain replies between transactions
+    # so the FT232H can complete each bounded stream before accepting more data.
+    def _fast_load_model(self, reg_pairs, image_words, image_addr=0x10000):
+        try:
+            regs = dict(reg_pairs)
+            cmds = [(Op.MODEL_BEGIN, 0, 0)] + [(Op.WRITE, a, d) for a, d in reg_pairs]
+            if image_words: cmds.append((Op.WRITE, image_addr, image_words[0]))
+            if len(image_words) > 2 * self.write_chunk_words:
+                # Drain the register replies before a large upload. Bound each
+                # IR 15h transaction and check it before continuing the window.
+                self.exchange_batch(cmds)
+                for start in range(1, len(image_words), self.write_chunk_words):
+                    self.stream_write(image_words[start:start + self.write_chunk_words])
+                self.exchange(Op.MODEL_COMMIT)
+            else:
+                self._ensure_idle(); self.irscan(0x12); self._mailbox_idle = False
+                out = bytearray(b''.join(self._cmd_bytes(*c) for c in cmds)); n_rx = RX72*len(cmds)
+                if len(image_words) > 1:
+                    out += self._stream_write_bytes(image_words[1:]) + self._encode_scan(72, 0, True); n_rx += RX72
+                out += self._cmd_bytes(Op.MODEL_COMMIT, 0, 0, self._commit_idle(regs.get(0x10, 4*len(image_words))//4, regs.get(0x14, 1)))
+                n_rx += RX72
+                self.ftdi.write_data(bytes(out) + b'\x87')
+                raw = self._read(n_rx); at = 0
+                for op, addr, _ in cmds:
+                    self._check(self._decode(raw[at:at+RX72], 72), op, addr); at += RX72
+                if len(image_words) > 1:
+                    last = image_addr+4*(len(image_words)-1)
+                    if self._check(self._decode(raw[at:at+RX72], 72), Op.WRITE, last, pending_ok=True) is None:
+                        raise RuntimeError('model stream write not complete before MODEL_COMMIT; state uncertain')
+                    at += RX72
+                if self._check(self._decode(raw[at:at+RX72], 72), Op.MODEL_COMMIT, 0, pending_ok=True) is None:
+                    self.commit_misses = getattr(self, 'commit_misses', 0) + 1
+                    self._poll_until(Op.MODEL_COMMIT, 0)
+            self._mailbox_idle = True
+            self._cached_io_geometry = tuple(regs[r] for r in _IO_GEOMETRY_REGS)
+            self._image_key = hash(tuple(image_words))
+        except Exception:
+            self._invalidate_residency()
+            raise
+
+    def read_words_batch(self, addrs):
+        addrs = list(addrs)
+        if not getattr(self, 'fast', False): return [self.exchange(Op.READ, a) for a in addrs]
+        cache = self.__dict__.setdefault('_const_cache', {})
+        missing = [a for a in addrs if not (a in self._CONST_REGS and a in cache)]
+        if missing:
+            for a, v in zip(missing, self.exchange_batch([(Op.READ, a, 0) for a in missing])[0]):
+                if a in self._CONST_REGS: cache[a] = v
+                else: cache.setdefault('_tmp', {})[a] = v
+        tmp = cache.pop('_tmp', {})
+        return [cache[a] if a in self._CONST_REGS else tmp[a] for a in addrs]
+
+    def _out_chunk_bytes(self, n, enter, leave):
+        """IR 16h stream piece of n words: optionally enter (IR select + RTI->Shift-DR) and
+        leave (last bit with TMS=1, back to RTI, IR 12h). Returns (bytes, rx_count)."""
+        out = bytearray()
+        if enter: out += self._encode_ir(0x16) + self._tms(1, 3)
+        if leave:
+            nb = 4*n-1
+            if nb: out += bytes((0x39, (nb-1)&255, (nb-1)>>8)) + b'\x00'*nb
+            out += bytes((0x3b, 6, 0, 0x6b, 0, 1)) + self._tms(1, 2) + self._encode_ir(0x12)
+            return bytes(out), 4*n+1
+        out += bytes((0x39, (4*n-1)&255, (4*n-1)>>8)) + b'\x00'*(4*n)
+        return bytes(out), 4*n
+
+    @staticmethod
+    def _out_chunk_decode(raw, n, leave):
+        if leave: raw = bytes(raw[:4*n-1]) + bytes([(raw[4*n-1] >> 1) | ((raw[4*n] >> 7) << 7)])
+        return [int.from_bytes(raw[j:j+4], 'little') for j in range(0, 4*n, 4)]
+
+    def _output_plan(self, out_base, count):
+        """Chunks of the output read: [READ word0] + IR 16h stream of count-1 words + final
+        poll + READ cycles + ACK. Returns a list of (bytes, rx, parser) pieces."""
+        pieces = []
+        first = self._cmd_bytes(Op.READ, 0x20000+out_base, 0)
+        n = count-1
+        if n == 0:
+            tail = self._cmd_bytes(Op.READ, 0x38, 0) + self._cmd_bytes(Op.ACK, 0, 0)
+            return [(first + tail, 3*RX72, ('word0+tail', 0))]
+        sizes = []
+        while n > 0:
+            k = min(self.OUT_CHUNK, n); sizes.append(k); n -= k
+        for i, k in enumerate(sizes):
+            leave = i == len(sizes)-1
+            body, rx = self._out_chunk_bytes(k, i == 0, leave)
+            pre = first if i == 0 else b''
+            post = (self._encode_scan(72, 0, True) + self._cmd_bytes(Op.READ, 0x38, 0) + self._cmd_bytes(Op.ACK, 0, 0)) if leave else b''
+            pieces.append((pre + body + post, (RX72 if i == 0 else 0) + rx + (3*RX72 if leave else 0), (i, k, leave)))
+        return pieces
+
+    def _parse_output(self, raws, pieces, out_base, count):
+        words = []; cycles = None
+        at_words = []
+        for raw, (_, _, meta) in zip(raws, pieces):
+            at = 0
+            if meta[0] == 'word0+tail':
+                words.append(self._check(self._decode(raw[:RX72], 72), Op.READ, 0x20000+out_base))
+                cycles = self._check(self._decode(raw[RX72:2*RX72], 72), Op.READ, 0x38)
+                self._check(self._decode(raw[2*RX72:], 72), Op.ACK, 0)
+                return words, cycles
+            i, k, leave = meta
+            if i == 0:
+                words.append(self._check(self._decode(raw[:RX72], 72), Op.READ, 0x20000+out_base)); at = RX72
+            n_rx = 4*k+1 if leave else 4*k
+            at_words += self._out_chunk_decode(raw[at:at+n_rx], k, leave); at += n_rx
+            if leave:
+                tail = self._decode(raw[at:at+RX72], 72); at += RX72
+                last = 0x20000+out_base+4*(count-1)
+                if self._check(tail, Op.READ, last, pending_ok=True) is None:
+                    raise RuntimeError('JTAG stream read: last word not complete; state uncertain')
+                cycles = self._check(self._decode(raw[at:at+RX72], 72), Op.READ, 0x38); at += RX72
+                self._check(self._decode(raw[at:at+RX72], 72), Op.ACK, 0)
+                words += at_words[1:] + [tail & 0xffffffff]
+        return words, cycles
+
+    def _run_pieces(self, head, head_rx, pieces):
+        """Write head+pieces[0], keep writing further pieces while the unread RX stays
+        within budget, read in order. Returns (head_raw, [piece_raw...])."""
+        writes = [(head + pieces[0][0], head_rx + pieces[0][1])] + [(b, r) for b, r, _ in pieces[1:]]
+        raws = []; inflight = []; nxt = 0; outstanding = 0
+        while nxt < len(writes) or inflight:
+            while nxt < len(writes) and (not inflight or outstanding + writes[nxt][1] <= self.RX_BUDGET):
+                b, r = writes[nxt]
+                self.ftdi.write_data(b + b'\x87'); inflight.append(r); outstanding += r; nxt += 1
+            r = inflight.pop(0); raws.append(self._read(r)); outstanding -= r
+        head_raw = raws[0][:head_rx]
+        return head_raw, [raws[0][head_rx:]] + raws[1:]
+
+    # One write for a warm inference: input (INPUT_BEGIN, first word, IR 15h stream, poll),
+    # INPUT_COMMIT, START, an idle wait sized from the model's last cycle count, a status
+    # poll, then -- speculatively -- the output read, cycle counter and ACK, with later
+    # output chunks pipelined behind it. The output is used only if that status poll shows
+    # the job done; otherwise it is discarded (refused accesses only set the sticky
+    # overrun, which the next command clears) and the output is read after polling.
+    def _fast_infer(self, frame_words, expected_in_bytes, timeout):
+        try:
+            geometry = self._cached_io_geometry or tuple(self.read_words_batch(_IO_GEOMETRY_REGS))
+            self._cached_io_geometry = geometry
+            in_base, in_len, out_base, out_len = geometry
+            if in_len != expected_in_bytes: raise ValueError(f'expected {in_len} input bytes')
+            key = getattr(self, '_image_key', None)
+            expected = self._expected_job_cycles.get(key)
+            count = (out_len+3)//4
+            commit_idle = max(self.idle_tcks, int(128 * self.frequency / self.sys_clk_hz) + 4)
+            self._ensure_idle(); self.irscan(0x12); self._mailbox_idle = False
+            cmds = [(Op.INPUT_BEGIN, 0, 0)]
+            if frame_words: cmds.append((Op.WRITE, 0x20000+in_base, frame_words[0]))
+            head = bytearray(b''.join(self._cmd_bytes(*c) for c in cmds)); head_rx = RX72*len(cmds)
+            if len(frame_words) > 1:
+                head += self._stream_write_bytes(frame_words[1:]) + self._encode_scan(72, 0, True); head_rx += RX72
+            wait = int((expected or 0) * 1.05 * self.frequency / self.sys_clk_hz) + 32 if expected else 0
+            head += (self._cmd_bytes(Op.INPUT_COMMIT, 0, 0, commit_idle) + self._cmd_bytes(Op.START, 0, 0)
+                     + self._idle(min(wait, 2_000_000)) + self._cmd_bytes(Op.READ, 4, 0))
+            head_rx += 3*RX72
+            started = time.monotonic()
+            pieces = self._output_plan(out_base, count) if (expected and count) else []
+            if pieces:
+                head_raw, praws = self._run_pieces(bytes(head), head_rx, pieces)
+            else:
+                self.ftdi.write_data(bytes(head) + b'\x87'); head_raw = self._read(head_rx); praws = []
+            at = 0
+            for op, addr, _ in cmds:
+                self._check(self._decode(head_raw[at:at+RX72], 72), op, addr); at += RX72
+            if len(frame_words) > 1:
+                last = 0x20000+in_base+4*(len(frame_words)-1)
+                if self._check(self._decode(head_raw[at:at+RX72], 72), Op.WRITE, last, pending_ok=True) is None:
+                    raise RuntimeError('input stream write not complete before INPUT_COMMIT; state uncertain')
+                at += RX72
+            self._check(self._decode(head_raw[at:at+RX72], 72), Op.INPUT_COMMIT, 0); at += RX72
+            self._check(self._decode(head_raw[at:at+RX72], 72), Op.START, 0); at += RX72
+            status = self._decode(head_raw[at:at+RX72], 72)
+            st = status >> 64
+            done = (st & 0x80) and not (st & 0x40) and not (st & 0x3f) and ((status>>32)&0xffffffff) == 4 \
+                and (status & 8) and not (status & 64)
+            words = None; cycles = None
+            if done and pieces:
+                try:
+                    words, cycles = self._parse_output(praws, pieces, out_base, count)
+                except RuntimeError:
+                    words = None
+            if words is None:
+                self.speculation_misses = getattr(self, 'speculation_misses', 0) + 1
+                self._mailbox_idle = False
+                status = self.exchange(Op.READ, 4)     # a fresh submit also clears a sticky overrun
+                while True:
+                    if status & 64: raise RuntimeError(f'NPU fault {self.exchange(Op.READ, 8)}, operator {self.exchange(Op.READ, 0x34)}')
+                    if status & 8: break
+                    if time.monotonic()-started >= timeout: raise TimeoutError('inference still active')
+                    status = self.exchange(Op.READ, 4)
+                if count:
+                    pieces = self._output_plan(out_base, count)
+                    _, praws = self._run_pieces(b'', 0, pieces)
+                    words, cycles = self._parse_output(praws, pieces, out_base, count)
+                else:
+                    cycles = self.exchange(Op.READ, 0x38); self.exchange(Op.ACK)
+                    words = []
+            self._mailbox_idle = True
+            self.acked = True
+            self.last_cycles = cycles
+            if key is not None and cycles: self._expected_job_cycles[key] = cycles
+            wait_ms = int((time.monotonic()-started)*1000)
+            return b''.join(w.to_bytes(4,'little') for w in words)[:out_len], wait_ms
+        except Exception:
+            self._invalidate_residency()
+            raise
+
     def close(self):
         self._invalidate_residency()
         self.ftdi.close()
 
 
-def create_transport(backend='openocd', *, host='127.0.0.1', port=6666, ftdi_url='ftdi://ftdi:232h/1', tck_khz=1000, timeout=5.0, batch_rpc=True, sys_clk_mhz=50.0):
+def create_transport(backend='openocd', *, host='127.0.0.1', port=6666, ftdi_url='ftdi://ftdi:232h/1', tck_khz=1000, timeout=5.0, batch_rpc=True, sys_clk_mhz=50.0, fast=False):
     if backend == 'mpsse':
-        transport = FtdiMpsseTransport(ftdi_url, tck_khz*1000, timeout, sys_clk_hz=int(round(sys_clk_mhz * 1e6)))
+        extra = {'fast': True} if fast else {}
+        transport = FtdiMpsseTransport(ftdi_url, tck_khz*1000, timeout, sys_clk_hz=int(round(sys_clk_mhz * 1e6)), **extra)
         return transport, transport.close
     if backend != 'openocd': raise ValueError('unknown JTAG backend')
     rpc = TclRpc(host, port, timeout)
@@ -669,12 +1077,16 @@ class Npu:
     def write_block(self,addr,words):
         """Write consecutive words; bursts after the first when the transport can."""
         if not words:return
+        if hasattr(self.transport,'write_block'):
+            return self.transport.write_block(addr, words)
         self.write(addr,words[0])
         if len(words)>1 and hasattr(self.transport,'burst_write'):self.transport.burst_write(list(words[1:]))
         else:
             for i,w in enumerate(words[1:],1):self.write(addr+4*i,w)
     def read_block(self,addr,count):
         if count<=0:return []
+        if hasattr(self.transport,'read_block'):
+            return self.transport.read_block(addr, count)
         first=self.read(addr)
         if count>1 and hasattr(self.transport,'burst_read'):return [first]+self.transport.burst_read(count-1)
         return [first]+[self.read(addr+4*i) for i in range(1,count)]
@@ -743,7 +1155,26 @@ class Npu:
         if self.read(0x2c)!=job or self.read(4)!=status:
             raise RuntimeError('job changed during trace read; discard capture')
         return dict(version=4,job=job,status=status,header=header,operators=operators,samples=samples)
-    def load_model(self,package):
+    def _model_stream(self, package, rice, transport_supports_rice):
+        image = package.image
+        stats = None
+        encode_ms = 0.0
+        if rice is not False and rice is not None:
+            if transport_supports_rice and self.features() & 2:
+                start = time.perf_counter()
+                words, stats = _encode_rice_image(image, package.manifest['op_count'])
+                encode_ms = (time.perf_counter() - start) * 1000
+                if rice is True or 4 * len(words) < len(image):
+                    return 0x30000, words, stats, encode_ms
+            elif rice is True:
+                raise RuntimeError('transport or hardware lacks the Rice model-load extension')
+        words = [int.from_bytes(image[o:o+4], 'little') for o in range(0, len(image), 4)]
+        return 0x10000, words, stats, encode_ms
+
+    def load_model(self,package,rice='auto'):
+        """Load a model transactionally and return payload statistics for the successful load."""
+        if rice is not True and rice is not False and rice is not None and rice != 'auto':
+            raise ValueError("rice must be 'auto', True, False or None")
         m=package.manifest
         # All host checks happen before MODEL_BEGIN invalidates the old model.
         pipeline=getattr(self.transport,'supports_pipeline_rpc',False)
@@ -754,23 +1185,29 @@ class Npu:
         if m['abi']!=ABI or m.get('rows')!=(caps[0x58]>>16) or m['cols']!=(caps[0x58]&65535):raise ValueError('ABI/array mismatch; recompile package')
         if len(package.image)!=m['model_bytes'] or len(package.image)%4 or len(package.image)>caps[0x54]:raise ValueError('model capacity/length')
         if not 0<m['op_count']<=caps[0x60] or (m['activation_peak']>caps[0x50] or any(t['base']+t['bytes']>caps[0x50]-len(package.image) for t in m['tensors'].values())):raise ValueError('program/activation capacity')
+        image_addr_supported = getattr(self.transport, 'supports_image_addr', False)
+        addr, words, stats, encode_ms = self._model_stream(package, rice, not pipeline or image_addr_supported)
+        pairs=list(zip(range(0x10,0x28,4),(m[k] for k in ('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes'))))
+        pairs.append((0x64,int(m['input_dtype']=='i32')))
+        if m.get('scratch_base',0):pairs.append((0x78,m['scratch_base']))
+        self.__dict__.pop('manifest', None)
+        self.__dict__.pop('rice_stats', None)
         if pipeline:
-            pairs=list(zip(range(0x10,0x28,4),(m[k] for k in ('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes'))))
-            pairs.append((0x64,int(m['input_dtype']=='i32')))
-            try:
-                self.transport.pipeline_load_model(pairs,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
-            except Exception:
-                self.__dict__.pop('manifest',None)
-                raise
-            self.manifest=dict(m)
-            return
-        self.command(Op.MODEL_BEGIN)
-        for reg,key in zip(range(0x10,0x28,4),('model_bytes','op_count','input_base','input_bytes','output_base','output_bytes')):
-            self.write(reg,m[key])
-        self.write(0x64,int(m['input_dtype']=='i32'))
-        self.write_block(0x10000,[int.from_bytes(package.image[o:o+4],'little') for o in range(0,len(package.image),4)])
-        self.command(Op.MODEL_COMMIT)
+            if image_addr_supported:
+                self.transport.pipeline_load_model(pairs,words,image_addr=addr)
+            else:
+                self.transport.pipeline_load_model(pairs,words)
+        else:
+            self.command(Op.MODEL_BEGIN)
+            for reg, value in pairs:
+                self.write(reg, value)
+            self.write_block(addr, words)
+            self.command(Op.MODEL_COMMIT)
         self.manifest=dict(m)
+        if stats is not None:
+            self.rice_stats = {**stats, 'modes': list(stats['modes'])}
+        return dict(image_bytes=len(package.image), payload_bytes=4 * len(words),
+                    rice_used=addr == 0x30000, rice_encode_ms=encode_ms)
     def infer_values(self,values,timeout=10):
         if not hasattr(self,'manifest'):raise RuntimeError('load a model before typed inference')
         m=self.manifest;values=list(values)
@@ -785,8 +1222,11 @@ class Npu:
             words=[int.from_bytes(frame[o:o+4].ljust(4,b'\0'),'little') for o in range(0,len(frame),4)]
             result,_wait_ms=self.transport.pipeline_infer(words,len(frame),timeout=timeout)
             if m and len(result)!=m['output_bytes']: raise ValueError('output length mismatch')
-            self.command(Op.ACK)
+            if not getattr(self.transport,'acked',False):  # the fast MPSSE path ACKs in its output batch
+                self.command(Op.ACK)
             return result
+        if getattr(self,'_host_span_set',False):
+            self.write(0x7c,0);self._host_span_set=False
         base=self.read(0x18);length=self.read(0x1c)
         if len(frame)!=length:raise ValueError(f'expected {length} input bytes')
         m=getattr(self,'manifest',None)
@@ -807,6 +1247,46 @@ class Npu:
         self.command(Op.ACK)
         return result
 
+    # ---------------------------------------------------------------- resident activations
+    def features(self):
+        """Feature bits at 0x80 (bit0: resident activations, bit1: Rice model load);
+        0 on hardware without the register. Read once per Npu."""
+        if not hasattr(self,'_features'):
+            try:self._features=self.read(0x80)
+            except Exception:self._features=0
+        return self._features
+    def read_activation(self,base,length):
+        """Read bytes from activation SRAM while idle or holding an un-ACKed result."""
+        if length<=0:return b''
+        if base%4:raise ValueError('activation reads must be 4-byte aligned')
+        return b''.join(v.to_bytes(4,'little') for v in self.read_block(0x20000+base,(length+3)//4))[:length]
+    def run_resident(self,writes=(),reads=(),timeout=10):
+        """Run the loaded program on activations left in SRAM by earlier jobs.
+
+        writes: (byte offset inside the validated input span, payload) regions the host
+        supplies; every other byte of the span is used as already resident. An empty list
+        runs purely on resident data. reads: (activation base, length) regions returned
+        after completion (before ACK). Requires feature bit 0."""
+        if not self.features()&1:raise RuntimeError('hardware lacks the resident-activation extension')
+        regions=[(off,bytes(data)) for off,data in writes] or [(0,b'')]
+        for off,data in regions:
+            if off%4 or len(data)>=1<<15:raise ValueError('host region offset must be 4-aligned and < 32 KiB long')
+            self.write(0x7c,(1<<31)|(len(data)<<16)|off);self._host_span_set=True
+            self.command(Op.INPUT_BEGIN)
+            if data:self.write_block(0x20000+self.read(0x18)+off,[int.from_bytes(data[o:o+4].ljust(4,b'\0'),'little') for o in range(0,len(data),4)])
+            self.command(Op.INPUT_COMMIT)
+        self.command(Op.START)
+        deadline=time.monotonic()+timeout
+        while True:
+            s=self.read(4)
+            if s&64:raise RuntimeError(f'NPU fault {self.read(8)}, operator {self.read(0x34)}')
+            if s&8:break
+            if time.monotonic()>deadline:raise TimeoutError('inference still active; inspect status, do not automatically retry START')
+            time.sleep(0.001)
+        out=[self.read_activation(b,n) for b,n in reads]
+        self.command(Op.ACK)
+        return out
+
 def main():
     from npu_program import Package
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=['status','perf','trace','trace-config','reset','infer','infer-many'])
@@ -821,7 +1301,8 @@ def main():
     p.add_argument('--ftdi-url', default='ftdi://ftdi:232h/1')
     p.add_argument('--sys-clk-mhz', type=float, default=50.0)
     p.add_argument('--tck-khz', type=int, default=1000)
-    args=p.parse_args();transport, closer=create_transport(args.backend, host=args.host, port=args.port, ftdi_url=args.ftdi_url, tck_khz=args.tck_khz, batch_rpc=not args.legacy_rpc, sys_clk_mhz=args.sys_clk_mhz)
+    p.add_argument('--fast', action='store_true', help='mpsse: low-round-trip protocol with IR 15h/16h streams')
+    args=p.parse_args();transport, closer=create_transport(args.backend, host=args.host, port=args.port, ftdi_url=args.ftdi_url, tck_khz=args.tck_khz, batch_rpc=not args.legacy_rpc, sys_clk_mhz=args.sys_clk_mhz, fast=args.fast)
     try:
         npu=Npu(transport)
         if args.command=='status':print(json.dumps(npu.status(),indent=2))

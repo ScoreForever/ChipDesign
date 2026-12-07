@@ -1,0 +1,107 @@
+{
+  "status": "failed_acceptance",
+  "source_commit": "169846fb7d20000cc68b5880fb8172b792337f4f",
+  "vivado_exit_code": 1,
+  "timing_met": false,
+  "drc_met": true,
+  "hardware_archive_sha256": "690728fe79679b967dfbdf3e4d91d60c2bfffe086036a292bc1694c12995770c",
+  "vivado_version": "Vivado v2022.2 (64-bit)",
+  "target": {
+    "board": "EGo1",
+    "part": "xc7a35tcsg324-1",
+    "system_clock_requested_mhz": 57.143,
+    "array_rows": 8,
+    "array_cols": 8,
+    "tile": 16,
+    "memory": "CHIPDESIGN_FPGA_MEM",
+    "trace": false
+  },
+  "host": {
+    "entrypoint": "software/host/nocpu_jtag.py",
+    "backend": "mpsse",
+    "ftdi_url": "ftdi://ftdi:232h/1",
+    "tck_khz": 1000,
+    "fast": false,
+    "rice": false,
+    "package_abi": "0x00050000"
+  },
+  "post_route": {
+    "period_ns": 17.5,
+    "actual_mhz": 57.142857142857146,
+    "setup_wns_ns": -2.014,
+    "setup_tns_ns": -169.614,
+    "setup_failing_endpoints": 218,
+    "hold_whs_ns": 0.023,
+    "hold_ths_ns": 0.0,
+    "hold_failing_endpoints": 0,
+    "drc_rules": [
+      {
+        "rule": "DPIP-1",
+        "severity": "Warning",
+        "count": 112
+      },
+      {
+        "rule": "DPOP-1",
+        "severity": "Warning",
+        "count": 18
+      },
+      {
+        "rule": "DPOP-2",
+        "severity": "Warning",
+        "count": 25
+      },
+      {
+        "rule": "DPREG-4",
+        "severity": "Warning",
+        "count": 9
+      },
+      {
+        "rule": "PLBUFGOPT-1",
+        "severity": "Warning",
+        "count": 3
+      }
+    ],
+    "utilization": {
+      "Slice LUTs": {
+        "used": 18380.0,
+        "available": 20800.0
+      },
+      "Slice Registers": {
+        "used": 8332.0,
+        "available": 41600.0
+      },
+      "Block RAM Tile": {
+        "used": 4.0,
+        "available": 50.0
+      },
+      "DSPs": {
+        "used": 85.0,
+        "available": 90.0
+      }
+    }
+  },
+  "bitstream": {
+    "file": "fpga_top.bit",
+    "bytes": 2192116,
+    "sha256": "f2fa8a56c910f9b3e9462fde72e5a37896d0011be77115f9c66393c2864bd336",
+    "release_eligible": false
+  },
+  "evidence_sha256": {
+    "exit_code": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "fpga_top.bit": "f2fa8a56c910f9b3e9462fde72e5a37896d0011be77115f9c66393c2864bd336",
+    "fpga_top.bit.sha256": "e4b7b3256f0145a4a3e73b80241811b7e6f7bd613ab8c4d9a54a23b19ac614d4",
+    "route_bram_guard.rpt": "ce37baad0657e0363ab2a7bfe346a06e59203afbee6420d745cb994ccc5e9240",
+    "route_cdc.rpt": "bd43faf50aa7f93cc91b7cf90bc1d08e920b9880101c94394380137b2c47de2f",
+    "route_drc.rpt": "314936dc3bd7199afa12498cb05f08f379ef602548383098e4108e49e716befb",
+    "route_hold_paths.rpt": "01b528bc7097bc58d11e632203350bdcec9a474efa9f8ee495dd570557579bf0",
+    "route_metrics.tsv": "d4dce87e4ec86742db909d799902701cfbf0b970fcf793a9b99640884c5dd0f2",
+    "route_npu_jtag_cdc.tsv": "2d7ec373afed4e550856bd30ae0e9ca0df7f54210e3173ce93dff867868c4936",
+    "route_setup_paths.rpt": "a5b9ad98f0418e013f8c0c5684a97b35e621f16be9d92fe78a2e29d52fdc8687",
+    "route_timing_summary.rpt": "9e5e68f7c917ac4c08818d9698f141273cc514f43d003506b88e1e6b096f8366",
+    "route_utilization.rpt": "a3c1280f48f87178d671e1e23faffcb1defc2aa231500a5146c8943b15e9fdc8",
+    "summary.md": "7ea70e641e89800b4545a1167729672b3a31c66a5483e1a42f060609eb5aab35",
+    "vivado.log": "27bb81d71eb4bc85b7618998a2c4dc16090dd72a8974f2c35d14f3fbef19bd2e",
+    "vivado_version.txt": "2732221984fc13ef627425227e5a91720f3bbaeae69d71b894586afae85cef43"
+  },
+  "board": "TODO"
+}

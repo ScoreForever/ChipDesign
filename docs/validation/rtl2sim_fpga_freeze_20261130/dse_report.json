@@ -1,0 +1,560 @@
+{
+  "memory": "fpga_mem",
+  "initial_state": "normalized-empty-cache",
+  "budget": 24,
+  "baseline": "c000",
+  "selected": "c008",
+  "candidates": [
+    {
+      "id": "c000",
+      "label": "compiler-default",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto"
+      },
+      "image_hash": "f8e49d71c746b78f07a5970eadb1bd39420b085a8c6e9015bb08f01831a9d574",
+      "cycles": 931,
+      "performance": [
+        931,
+        224,
+        0,
+        0,
+        224,
+        102,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008420666999882087,
+      "model_bytes": 544,
+      "activation_peak": 880
+    },
+    {
+      "id": "c001",
+      "label": "fusion=True,schedule=off",
+      "spec": {
+        "fuse": true,
+        "schedule": "off"
+      },
+      "image_hash": "767047662b24361973b7454b953b07b8d22b7310b60a32d1e48d453d0f2aa616",
+      "cycles": 983,
+      "performance": [
+        983,
+        208,
+        0,
+        0,
+        208,
+        94,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        2,
+        84,
+        60,
+        36,
+        4,
+        2,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008357250000699423,
+      "model_bytes": 544,
+      "activation_peak": 880
+    },
+    {
+      "id": "c002",
+      "label": "fusion=['requant'],schedule=auto",
+      "spec": {
+        "fuse": [
+          "requant"
+        ],
+        "schedule": "auto"
+      },
+      "image_hash": "2409d07560eaeedd5ce429a785886d22b98431324a5a3d29a106b7274d677773",
+      "cycles": 1087,
+      "performance": [
+        1087,
+        240,
+        0,
+        0,
+        240,
+        118,
+        230,
+        0,
+        0,
+        230,
+        0,
+        400,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        400,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.009199833002639934,
+      "model_bytes": 608,
+      "activation_peak": 880
+    },
+    {
+      "id": "c003",
+      "label": "fusion=['requant'],schedule=off",
+      "spec": {
+        "fuse": [
+          "requant"
+        ],
+        "schedule": "off"
+      },
+      "image_hash": "a76d88ee058dea3c390c523328c16424fc50f72d612a9df2f19320a5f9491222",
+      "cycles": 1139,
+      "performance": [
+        1139,
+        224,
+        0,
+        0,
+        224,
+        110,
+        230,
+        0,
+        0,
+        230,
+        0,
+        400,
+        180,
+        2,
+        84,
+        60,
+        36,
+        4,
+        2,
+        15,
+        400,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.009515833000477869,
+      "model_bytes": 608,
+      "activation_peak": 880
+    },
+    {
+      "id": "c004",
+      "label": "fusion=False,schedule=auto",
+      "spec": {
+        "fuse": false,
+        "schedule": "auto"
+      },
+      "image_hash": "9ead5c4e4a5e5f53ec59e7eaf976ce8f711f2f9a3c5e87277f036607e95f1d5a",
+      "cycles": 2329,
+      "performance": [
+        2329,
+        280,
+        0,
+        0,
+        280,
+        158,
+        550,
+        0,
+        0,
+        550,
+        0,
+        720,
+        180,
+        0,
+        98,
+        1,
+        40,
+        4,
+        1,
+        15,
+        720,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.01835387499886565,
+      "model_bytes": 768,
+      "activation_peak": 800
+    },
+    {
+      "id": "c005",
+      "label": "fusion=False,schedule=off",
+      "spec": {
+        "fuse": false,
+        "schedule": "off"
+      },
+      "image_hash": "50f00296e2b6b6487fed8b673d5e4d4809e5d3f170d1e8e3e1c6c8e8c4baf9bc",
+      "cycles": 2428,
+      "performance": [
+        2428,
+        264,
+        0,
+        0,
+        264,
+        150,
+        550,
+        0,
+        0,
+        550,
+        0,
+        720,
+        180,
+        2,
+        84,
+        98,
+        36,
+        4,
+        2,
+        15,
+        720,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.019048416004807223,
+      "model_bytes": 768,
+      "activation_peak": 800
+    },
+    {
+      "id": "c006",
+      "label": "pc=0,skew=early",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto",
+        "skew": {
+          "0": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      },
+      "image_hash": "3c3655004ae34b1df4cb0fbf30798b9e31d169e3e5af9e4f8bb2234b3e0f93b6",
+      "cycles": 973,
+      "performance": [
+        973,
+        232,
+        0,
+        0,
+        232,
+        103,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        1,
+        110,
+        28,
+        42,
+        4,
+        2,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008564791998651344,
+      "model_bytes": 544,
+      "activation_peak": 880
+    },
+    {
+      "id": "c007",
+      "label": "pc=0,skew=late",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto",
+        "skew": {
+          "0": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      },
+      "image_hash": "ead8ee69e2a98b2a925008bfeccf6804e4198f020ad0f9196d94a1db5c33730a",
+      "cycles": 945,
+      "performance": [
+        945,
+        208,
+        0,
+        0,
+        208,
+        98,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        4,
+        78,
+        32,
+        36,
+        4,
+        2,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008343124995008111,
+      "model_bytes": 544,
+      "activation_peak": 880
+    },
+    {
+      "id": "c008",
+      "label": "tensor=b,base=128",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto",
+        "placement": {
+          "x": 0,
+          "b": 128
+        }
+      },
+      "image_hash": "585012ac3b20b63bf66265777d287e8eaf02f4e938afa0a734f9e098a342b534",
+      "cycles": 919,
+      "performance": [
+        919,
+        224,
+        0,
+        0,
+        224,
+        102,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008115459000691772,
+      "model_bytes": 544,
+      "activation_peak": 848
+    },
+    {
+      "id": "c009",
+      "label": "tensor=b,base=8192",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto",
+        "placement": {
+          "x": 0,
+          "b": 8192
+        }
+      },
+      "image_hash": "09d51c1d28b205bda8bd45daed7cb014634c11bd2efd6e66bf9aac5f39f20d84",
+      "cycles": 922,
+      "performance": [
+        922,
+        224,
+        6,
+        1,
+        224,
+        107,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        102,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008362915999896359,
+      "model_bytes": 544,
+      "activation_peak": 8272
+    },
+    {
+      "id": "c010",
+      "label": "tensor=e,base=8192",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto",
+        "placement": {
+          "x": 0,
+          "b": 128,
+          "e": 8192
+        }
+      },
+      "image_hash": "301608d0ed8dc69aa5c17356d10267ad32772501211a3d403e7af7059b495982",
+      "cycles": 931,
+      "performance": [
+        931,
+        224,
+        0,
+        0,
+        224,
+        102,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.008419707999564707,
+      "model_bytes": 544,
+      "activation_peak": 8272
+    },
+    {
+      "id": "c011",
+      "label": "tensor=y,base=8192",
+      "spec": {
+        "fuse": true,
+        "schedule": "auto",
+        "placement": {
+          "x": 0,
+          "b": 128,
+          "y": 8192
+        }
+      },
+      "image_hash": "3af4cb8f30f3f36ccff854f997d3b508f93bb4607c0ddbf4e9efd908bf5f7594",
+      "cycles": 919,
+      "performance": [
+        919,
+        224,
+        0,
+        0,
+        224,
+        102,
+        210,
+        0,
+        0,
+        210,
+        0,
+        320,
+        180,
+        0,
+        99,
+        0,
+        40,
+        4,
+        1,
+        15,
+        320,
+        130,
+        0,
+        50
+      ],
+      "model_seconds": 0.00805466699966928,
+      "model_bytes": 544,
+      "activation_peak": 8832
+    }
+  ],
+  "rejected": [
+    {
+      "label": "tensor=b,base=32",
+      "reason": "pinned b at [32,112) overlaps live ['x']"
+    },
+    {
+      "label": "tensor=b,base=64",
+      "reason": "pinned b at [64,144) overlaps live ['x']"
+    },
+    {
+      "label": "tensor=e,base=32",
+      "reason": "pinned e at [32,112) overlaps live ['x']"
+    },
+    {
+      "label": "tensor=e,base=64",
+      "reason": "pinned e at [64,144) overlaps live ['x', 'b']"
+    },
+    {
+      "label": "tensor=e,base=128",
+      "reason": "pinned e at [128,208) overlaps live ['b']"
+    },
+    {
+      "label": "tensor=y,base=32",
+      "reason": "pinned y at [32,672) overlaps live ['b', 'e']"
+    },
+    {
+      "label": "tensor=y,base=64",
+      "reason": "pinned y at [64,704) overlaps live ['b', 'e']"
+    },
+    {
+      "label": "tensor=y,base=128",
+      "reason": "pinned y at [128,768) overlaps live ['b']"
+    }
+  ],
+  "predicted_speedup": 1.0130576713819368,
+  "wall_seconds": 0.12874508400273044,
+  "selection": "bounded greedy search; no claim of global optimality"
+}

@@ -1,0 +1,167 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Tue Dec  1 17:26:29 2026
+| Host         : bn-ws running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 50 -nworst 1 -input_pins -nets -file /data0/workspace_zgy/rtl2sim_ego1_vivado_frozen_169846f_50mhz/output/route_setup_paths.rpt
+| Design       : fpga_top
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.000ns  (required time - arrival time)
+  Source:                 u_soc/i_control/i_controller/addr_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_soc/i_control/i_controller/i_rice/bits_reg[58]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_out1_clk_wiz_0 rise@20.000ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        19.978ns  (logic 6.268ns (31.374%)  route 13.710ns (68.626%))
+  Logic Levels:           27  (CARRY4=7 LUT2=2 LUT3=1 LUT4=3 LUT5=1 LUT6=13)
+  Clock Path Skew:        0.031ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.295ns = ( 18.705 - 20.000 ) 
+    Source Clock Delay      (SCD):    -0.756ns
+    Clock Pessimism Removal (CPR):    0.570ns
+  Clock Uncertainty:      0.084ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.152ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    P17                                               0.000     0.000 r  fpga_clk_i (IN)
+                         net (fo=0)                   0.000     0.000    u_clk_wiz/inst/clk_in1
+    P17                                                               r  u_clk_wiz/inst/clkin1_ibufg/I
+    P17                  IBUF (Prop_ibuf_I_O)         1.478     1.478 r  u_clk_wiz/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           1.233     2.711    u_clk_wiz/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X0Y0                                                   r  u_clk_wiz/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.965    -4.253 r  u_clk_wiz/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.666    -2.587    u_clk_wiz/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0                                                     r  u_clk_wiz/inst/clkout1_buf/I
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096    -2.491 r  u_clk_wiz/inst/clkout1_buf/O
+                         net (fo=9621, routed)        1.735    -0.756    u_soc/i_control/i_controller/clk_out1
+    SLICE_X15Y113        FDRE                                         r  u_soc/i_control/i_controller/addr_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y113        FDRE (Prop_fdre_C_Q)         0.456    -0.300 f  u_soc/i_control/i_controller/addr_reg[1]/Q
+                         net (fo=19, routed)          1.023     0.724    u_soc/i_control/i_controller/trace_addr[1]
+    SLICE_X12Y113                                                     f  u_soc/i_control/i_controller/i_tensor_lookup_i_536/I1
+    SLICE_X12Y113        LUT4 (Prop_lut4_I1_O)        0.124     0.848 r  u_soc/i_control/i_controller/i_tensor_lookup_i_536/O
+                         net (fo=1, routed)           0.000     0.848    u_soc/i_control/i_controller/i_tensor_lookup_i_536_n_0
+    SLICE_X12Y113                                                     r  u_soc/i_control/i_controller/i_tensor_lookup_i_377/S[0]
+    SLICE_X12Y113        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     1.361 r  u_soc/i_control/i_controller/i_tensor_lookup_i_377/CO[3]
+                         net (fo=1, routed)           0.000     1.361    u_soc/i_control/i_controller/i_tensor_lookup_i_377_n_0
+    SLICE_X12Y114                                                     r  u_soc/i_control/i_controller/i_tensor_lookup_i_260/CI
+    SLICE_X12Y114        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     1.478 r  u_soc/i_control/i_controller/i_tensor_lookup_i_260/CO[3]
+                         net (fo=1, routed)           0.000     1.478    u_soc/i_control/i_controller/i_tensor_lookup_i_260_n_0
+    SLICE_X12Y115                                                     r  u_soc/i_control/i_controller/i_tensor_lookup_i_225/CI
+    SLICE_X12Y115        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     1.707 r  u_soc/i_control/i_controller/i_tensor_lookup_i_225/CO[2]
+                         net (fo=5, routed)           0.761     2.468    u_soc/i_control/i_controller/i_rice/model_dirty_reg[0]
+    SLICE_X22Y117                                                     r  u_soc/i_control/i_controller/i_rice/i_tensor_lookup_i_162/I2
+    SLICE_X22Y117        LUT6 (Prop_lut6_I2_O)        0.310     2.778 r  u_soc/i_control/i_controller/i_rice/i_tensor_lookup_i_162/O
+                         net (fo=92, routed)          0.614     3.392    u_soc/i_control/i_controller/i_rice/config_ok_reg
+    SLICE_X23Y119                                                     r  u_soc/i_control/i_controller/i_rice/q_data[0][27]_i_2/I1
+    SLICE_X23Y119        LUT6 (Prop_lut6_I1_O)        0.124     3.516 r  u_soc/i_control/i_controller/i_rice/q_data[0][27]_i_2/O
+                         net (fo=193, routed)         1.255     4.770    u_soc/i_control/i_npu/head[2]_i_14
+    SLICE_X25Y121                                                     r  u_soc/i_control/i_npu/q_mask[1][0]_i_7/I1
+    SLICE_X25Y121        LUT6 (Prop_lut6_I1_O)        0.124     4.894 f  u_soc/i_control/i_npu/q_mask[1][0]_i_7/O
+                         net (fo=2, routed)           0.843     5.737    u_soc/i_control/i_controller/i_rice/q_mask_reg[3][0]
+    SLICE_X23Y120                                                     f  u_soc/i_control/i_controller/i_rice/tail[0]_i_14/I0
+    SLICE_X23Y120        LUT6 (Prop_lut6_I0_O)        0.124     5.861 r  u_soc/i_control/i_controller/i_rice/tail[0]_i_14/O
+                         net (fo=33, routed)          0.431     6.292    u_soc/i_control/i_controller/i_rice/i_activation/i_store/CI
+    SLICE_X21Y120                                                     r  u_soc/i_control/i_controller/i_rice/cache_tag[0][7]_i_41/I1
+    SLICE_X21Y120        LUT2 (Prop_lut2_I1_O)        0.124     6.416 r  u_soc/i_control/i_controller/i_rice/cache_tag[0][7]_i_41/O
+                         net (fo=1, routed)           0.000     6.416    u_soc/i_control/i_controller/i_rice/cache_tag[0][7]_i_41_n_0
+    SLICE_X21Y120                                                     r  u_soc/i_control/i_controller/i_rice/cache_tag_reg[0][7]_i_21/S[0]
+    SLICE_X21Y120        CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.606     7.022 r  u_soc/i_control/i_controller/i_rice/cache_tag_reg[0][7]_i_21/O[3]
+                         net (fo=128, routed)         0.897     7.919    u_soc/i_control/i_activation/i_store/p_0_in0_in0_in[3]
+    SLICE_X16Y122                                                     r  u_soc/i_control/i_activation/i_store/tail[0]_i_26/I1
+    SLICE_X16Y122        LUT6 (Prop_lut6_I1_O)        0.306     8.225 r  u_soc/i_control/i_activation/i_store/tail[0]_i_26/O
+                         net (fo=1, routed)           0.000     8.225    u_soc/i_control/i_activation/i_store/tail[0]_i_26_n_0
+    SLICE_X16Y122                                                     r  u_soc/i_control/i_activation/i_store/tail_reg[0]_i_12/S[1]
+    SLICE_X16Y122        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.775 r  u_soc/i_control/i_activation/i_store/tail_reg[0]_i_12/CO[3]
+                         net (fo=5, routed)           0.972     9.747    u_soc/i_control/i_activation/i_store/same_tail0
+    SLICE_X15Y119                                                     r  u_soc/i_control/i_activation/i_store/head[2]_i_12/I4
+    SLICE_X15Y119        LUT6 (Prop_lut6_I4_O)        0.124     9.871 r  u_soc/i_control/i_activation/i_store/head[2]_i_12/O
+                         net (fo=3, routed)           0.523    10.395    u_soc/i_control/i_controller/i_rice/head[2]_i_3
+    SLICE_X14Y119                                                     r  u_soc/i_control/i_controller/i_rice/i_tensor_lookup_i_252/I5
+    SLICE_X14Y119        LUT6 (Prop_lut6_I5_O)        0.124    10.519 r  u_soc/i_control/i_controller/i_rice/i_tensor_lookup_i_252/O
+                         net (fo=1, routed)           0.500    11.019    u_soc/i_control/i_activation/i_store/state[2]_i_3_0
+    SLICE_X15Y119                                                     r  u_soc/i_control/i_activation/i_store/i_tensor_lookup_i_173/I4
+    SLICE_X15Y119        LUT6 (Prop_lut6_I4_O)        0.124    11.143 f  u_soc/i_control/i_activation/i_store/i_tensor_lookup_i_173/O
+                         net (fo=5, routed)           0.445    11.587    u_soc/i_control/i_activation/i_store/i_tensor_lookup_i_173_n_0
+    SLICE_X14Y118                                                     f  u_soc/i_control/i_activation/i_store/nib_idx[2]_i_6/I1
+    SLICE_X14Y118        LUT4 (Prop_lut4_I1_O)        0.124    11.711 f  u_soc/i_control/i_activation/i_store/nib_idx[2]_i_6/O
+                         net (fo=1, routed)           0.484    12.196    u_soc/i_control/i_activation/i_store/nib_idx[2]_i_6_n_0
+    SLICE_X15Y116                                                     f  u_soc/i_control/i_activation/i_store/nib_idx[2]_i_3/I5
+    SLICE_X15Y116        LUT6 (Prop_lut6_I5_O)        0.124    12.320 r  u_soc/i_control/i_activation/i_store/nib_idx[2]_i_3/O
+                         net (fo=1, routed)           0.491    12.810    u_soc/i_control/i_controller/i_rice/produced_reg[16]_0
+    SLICE_X9Y114                                                      r  u_soc/i_control/i_controller/i_rice/nib_idx[2]_i_1/I2
+    SLICE_X9Y114         LUT6 (Prop_lut6_I2_O)        0.124    12.934 r  u_soc/i_control/i_controller/i_rice/nib_idx[2]_i_1/O
+                         net (fo=27, routed)          0.437    13.372    u_soc/i_control/i_controller/i_rice/produced
+    SLICE_X9Y114                                                      r  u_soc/i_control/i_controller/i_rice/bits[0]_i_3/I0
+    SLICE_X9Y114         LUT6 (Prop_lut6_I0_O)        0.124    13.496 r  u_soc/i_control/i_controller/i_rice/bits[0]_i_3/O
+                         net (fo=67, routed)          0.903    14.399    u_soc/i_control/i_controller/i_rice/bits[0]_i_3_n_0
+    SLICE_X2Y108                                                      r  u_soc/i_control/i_controller/i_rice/count[3]_i_4__0/I1
+    SLICE_X2Y108         LUT2 (Prop_lut2_I1_O)        0.124    14.523 r  u_soc/i_control/i_controller/i_rice/count[3]_i_4__0/O
+                         net (fo=1, routed)           0.000    14.523    u_soc/i_control/i_controller/i_rice/count[3]_i_4__0_n_0
+    SLICE_X2Y108                                                      r  u_soc/i_control/i_controller/i_rice/count_reg[3]_i_1/S[1]
+    SLICE_X2Y108         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    15.056 r  u_soc/i_control/i_controller/i_rice/count_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.056    u_soc/i_control/i_controller/i_rice/count_reg[3]_i_1_n_0
+    SLICE_X2Y109                                                      r  u_soc/i_control/i_controller/i_rice/count_reg[4]_i_1/CI
+    SLICE_X2Y109         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    15.295 f  u_soc/i_control/i_controller/i_rice/count_reg[4]_i_1/O[2]
+                         net (fo=68, routed)          0.806    16.100    u_soc/i_control/i_controller/i_rice/kept__0[6]
+    SLICE_X3Y105                                                      f  u_soc/i_control/i_controller/i_rice/bits[14]_i_7/I3
+    SLICE_X3Y105         LUT4 (Prop_lut4_I3_O)        0.301    16.401 r  u_soc/i_control/i_controller/i_rice/bits[14]_i_7/O
+                         net (fo=1, routed)           0.439    16.840    u_soc/i_control/i_controller/i_rice/bits[14]_i_7_n_0
+    SLICE_X3Y108                                                      r  u_soc/i_control/i_controller/i_rice/bits[14]_i_5/I5
+    SLICE_X3Y108         LUT6 (Prop_lut6_I5_O)        0.124    16.964 r  u_soc/i_control/i_controller/i_rice/bits[14]_i_5/O
+                         net (fo=4, routed)           0.646    17.610    u_soc/i_control/i_controller/i_rice/bits[14]_i_5_n_0
+    SLICE_X2Y106                                                      r  u_soc/i_control/i_controller/i_rice/bits[10]_i_3/I2
+    SLICE_X2Y106         LUT5 (Prop_lut5_I2_O)        0.124    17.734 r  u_soc/i_control/i_controller/i_rice/bits[10]_i_3/O
+                         net (fo=4, routed)           0.957    18.691    u_soc/i_control/i_controller/i_rice/bits[10]_i_3_n_0
+    SLICE_X3Y112                                                      r  u_soc/i_control/i_controller/i_rice/bits[58]_i_2/I0
+    SLICE_X3Y112         LUT3 (Prop_lut3_I0_O)        0.124    18.815 r  u_soc/i_control/i_controller/i_rice/bits[58]_i_2/O
+                         net (fo=1, routed)           0.284    19.099    u_soc/i_control/i_controller/i_rice/bits[58]_i_2_n_0
+    SLICE_X1Y112                                                      r  u_soc/i_control/i_controller/i_rice/bits[58]_i_1/I2
+    SLICE_X1Y112         LUT6 (Prop_lut6_I2_O)        0.124    19.223 r  u_soc/i_control/i_controller/i_rice/bits[58]_i_1/O
+                         net (fo=1, routed)           0.000    19.223    u_soc/i_control/i_controller/i_rice/bits[58]_i_1_n_0
+    SLICE_X1Y112         FDRE                                         r  u_soc/i_control/i_controller/i_rice/bits_reg[58]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                     20.000    20.000 r  
+    P17                                               0.000    20.000 r  fpga_clk_i (IN)
+                         net (fo=0)                   0.000    20.000    u_clk_wiz/inst/clk_in1
+    P17                                                               r  u_clk_wiz/inst/clkin1_ibufg/I
+    P17                  IBUF (Prop_ibuf_I_O)         1.408    21.408 r  u_clk_wiz/inst/clkin1_ibufg/O
+                         net (fo=1, routed)           1.162    22.570    u_clk_wiz/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X0Y0                                                   r  u_clk_wiz/inst/mmcm_adv_inst/CLKIN1
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.221    15.348 r  u_clk_wiz/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.587    16.935    u_clk_wiz/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0                                                     r  u_clk_wiz/inst/clkout1_buf/I
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    17.026 r  u_clk_wiz/inst/clkout1_buf/O
+                         net (fo=9621, routed)        1.679    18.705    u_soc/i_control/i_controller/i_rice/clk_out1
+    SLICE_X1Y112         FDRE                                         r  u_soc/i_control/i_controller/i_rice/bits_reg[58]/C
+                         clock pessimism              0.570    19.275    
+                         clock uncertainty           -0.084    19.192    
+    SLICE_X1Y112         FDRE (Setup_fdre_C_D)        0.031    19.223    u_soc/i_control/i_controller/i_rice/bits_reg[58]
+  -------------------------------------------------------------------
+                         required time                         19.223    
+                         arrival time                         -19.223    
+  -------------------------------------------------------------------
+                         slack                                  0.000    
+

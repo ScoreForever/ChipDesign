@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "host"))
-from nocpu_jtag import JtagTransport, TclRpc
+from nocpu_jtag import JtagTransport, Npu, Op, TclRpc, _encode_rice_image
+from npu_program import Package
 from unittest.mock import Mock, patch
 
 
@@ -40,8 +41,80 @@ class JtagScanTests(unittest.TestCase):
                     JtagTransport(Rpc(reply)).scan(0)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class ModelLoadTransport:
+    supports_pipeline_rpc = False
+
+    def __init__(self, features=2):
+        self.registers = {0: 0x50000, 0x50: 16384, 0x54: 8192, 0x58: (8 << 16) | 8,
+                          0x5c: 1024, 0x60: 128, 0x6c: 0x0f200404, 0x80: features}
+        self.commands = []
+        self.fail_commit = False
+
+    def exchange(self, op, addr, data):
+        self.commands.append((op, addr, data))
+        if op == Op.READ:
+            return self.registers[addr]
+        if op == Op.MODEL_COMMIT and self.fail_commit:
+            raise RuntimeError('commit failed')
+
+
+class RiceModelLoadTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.package = Package.load(Path(__file__).resolve().parents[1] / 'zoo/pretrained/ecg/c8')
+
+    def test_reuses_content_and_report_matches_selected_window(self):
+        tr = ModelLoadTransport()
+        npu = Npu(tr)
+        _encode_rice_image.cache_clear()
+        self.addCleanup(_encode_rice_image.cache_clear)
+        first = npu.load_model(self.package)
+        other = Package(bytes(64), {**self.package.manifest, 'model_bytes': 64, 'op_count': 1})
+        npu.load_model(other)
+        same = Package(bytes(bytearray(self.package.image)), dict(self.package.manifest))
+        second = npu.load_model(same)
+        self.assertEqual(_encode_rice_image.cache_info().hits, 1)
+        self.assertTrue(first['rice_used'])
+        self.assertEqual(first['payload_bytes'], second['payload_bytes'])
+        self.assertEqual(first['payload_bytes'], npu.rice_stats['stream_bytes'])
+        self.assertLess(first['payload_bytes'], first['image_bytes'])
+        self.assertIn(0x30000, [addr for op, addr, _ in tr.commands if op == Op.WRITE])
+
+    def test_forced_mode_preflights_hardware_and_pipeline(self):
+        for features, pipeline in ((0, False), (2, True)):
+            tr = ModelLoadTransport(features)
+            npu = Npu(tr)
+            npu.load_model(self.package, rice=False)
+            tr.supports_pipeline_rpc = pipeline
+            tr.read_words_batch = lambda regs: [tr.registers[reg] for reg in regs]
+            tr.pipeline_load_model = Mock()
+            tr.commands.clear()
+            with self.assertRaisesRegex(RuntimeError, 'Rice model-load extension'):
+                npu.load_model(self.package, rice=True)
+            self.assertNotIn(Op.MODEL_BEGIN, [op for op, _, _ in tr.commands])
+            tr.pipeline_load_model.assert_not_called()
+            self.assertEqual(npu.manifest, self.package.manifest)
+            self.assertFalse(npu.load_model(self.package)['rice_used'])
+
+    def test_auto_fallback_reports_raw_and_failed_commit_clears_manifest(self):
+        tr = ModelLoadTransport()
+        npu = Npu(tr)
+        small = Package(bytes.fromhex('8e8e8e8e') * 16,
+                        {**self.package.manifest, 'model_bytes': 64, 'op_count': 1})
+        report = npu.load_model(small)
+        self.assertFalse(report['rice_used'])
+        self.assertEqual(report['payload_bytes'], 64)
+        tr.fail_commit = True
+        with self.assertRaisesRegex(RuntimeError, 'commit failed'):
+            npu.load_model(self.package)
+        self.assertFalse(hasattr(npu, 'manifest'))
+        self.assertFalse(hasattr(npu, 'rice_stats'))
+
+    def test_openocd_pipeline_passes_image_address(self):
+        tr = JtagTransport(Rpc(''), batch_rpc=True)
+        with patch.object(tr, '_pipeline') as rpc:
+            tr.pipeline_load_model([], [0xaabb], image_addr=0x30000)
+        self.assertTrue(rpc.call_args.args[0].endswith('{0x0000aabb} 0x30000'))
 
 
 class TclRpcFailures(unittest.TestCase):
@@ -123,6 +196,16 @@ proc chipdesign_exchange_v5 {args} { return {OK %s} }
 puts [catch {chipdesign_checked_v5 tap 10 1 0 0} value]
 puts $value
 """ % reply), '1\nBAD_REPLY OK ' + reply)
+
+    def test_load_uses_selected_window(self):
+        self.assertEqual(self.run_tcl('''
+rename chipdesign_checked_v5 original_checked
+proc chipdesign_checked_v5 {args} {}
+rename chipdesign_wblock_v5 original_wblock
+proc chipdesign_wblock_v5 {tap timeout burst addr words} { puts $addr }
+chipdesign_load_v5 tap 10 1 {} {0}
+chipdesign_load_v5 tap 10 1 {} {0} 0x30000
+'''), '0x10000\n0x30000')
 
     def test_pipeline_errors_are_rpc_results(self):
         for error in ('BUSY', 'OVERRUN', 'TIMEOUT', 'BURST_FAULT',
@@ -249,10 +332,25 @@ class RealTclNpuTests(unittest.TestCase):
     def test_load(self):
         rpc, npu, _ = self.make()
         npu.load_model(self.package())
-        self.assertEqual([c.split()[0] for c in rpc.commands], ['chipdesign_reads_v5', 'chipdesign_load_v5'])
+        self.assertEqual([c.split()[0] for c in rpc.commands],
+                         ['chipdesign_reads_v5', 'chipdesign_exchange_v5', 'chipdesign_load_v5'])
         self.assertIn('ir:19', rpc.events)
         for addr in (65536, 65540, 65544):
             self.assertIn(f'write:{addr}:2147483648', rpc.events)
+
+    def test_rice_load_through_timed_openocd_pipeline(self):
+        for wordwise in (False, True):
+            rpc, npu, _ = self.make(wordwise)
+            rpc.model += '\nset mem(128) 2\n'
+            pkg = self.package()
+            pkg.image = bytes(64)
+            pkg.manifest['model_bytes'] = len(pkg.image)
+            report = npu.load_model(pkg, rice=True)
+            self.assertTrue(report['rice_used'])
+            self.assertLess(report['payload_bytes'], report['image_bytes'])
+            self.assertIn('op:2:196608', rpc.events)
+            self.assertIn('op:4:0', rpc.events)
+            self.assertEqual('ir:19' in rpc.events, not wordwise)
 
     def test_infer_and_timing_and_wordwise(self):
         for wordwise in (False, True):
@@ -316,3 +414,7 @@ class RealTclNpuTests(unittest.TestCase):
         rpc.mode = 'commit'
         with self.assertRaises(RuntimeError): npu.load_model(self.package())
         self.assertFalse(hasattr(npu, 'manifest'))
+
+
+if __name__ == '__main__':
+    unittest.main()

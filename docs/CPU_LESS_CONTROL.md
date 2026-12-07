@@ -68,8 +68,13 @@ IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型
 | 0x5c / 0x60 | MAX_K / MAX_OPS |
 | 0x64 | 输入 dtype：0=INT4、1=INT32，模型装载时必须配置 |
 | 0x6c | 数值格式=0x0f200404：高到低四 byte 为 Q15 接口小数位数15（硬件保留 8 位有效位，见参数字）、raw位宽32、权重位宽4、激活位宽4 |
+| 0x78 | SCRATCH_BASE：MODEL_COMMIT 来源记录区起点（byte，4 对齐），记录区为 `[base, base+4*(op_count+1))`；与其他模型配置一起写，MODEL_BEGIN 复位为 0 |
+| 0x7c | HOST_SPAN：`{enable[31], bytes[30:16], offset[15:0]}`，INPUT 事务只写输入区 `[input_base+offset, +bytes)`；空闲且不在输入事务时可写，MODEL_BEGIN 复位为 0 |
+| 0x80 | 扩展特性位：bit0=驻留激活（SCRATCH_BASE、HOST_SPAN），bit1=Rice 编码模型装载 |
+| 0x84 | RICE_STATUS：`{error[31], finished[30], active[29], 13'd0, stream_bytes[15:0]}`，MODEL_BEGIN/RESET 清零 |
 | 0x10000 + offset | 模型写窗口 |
 | 0x20000 + offset | 激活读/输入写窗口 |
+| 0x30000 + 4·i | Rice 编码模型流写窗口（特性位 bit1），i 从 0 顺序递增，与 0x10000 窗口在一次装载中互斥 |
 
 MODEL_BEGIN 后先写完 0x10..0x24 六个配置及 0x64 输入 dtype，再从模型 offset=0 顺序写完整模型。
 开始模型数据传输后配置不可再改；MODEL_COMMIT 会等待全部描述符/参数检查结束才应答。
@@ -102,6 +107,53 @@ ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`�
 波形窗口迁至 `0x2000..0x5fff`，sample[127:120] 为完整 PC，原 opcode/quantized 位移除；
 算子类型与量化标志从摘要 descriptor 解码。配置 CSR 的 PC 位为 [11:4]，范围 0..127。
 
+## 驻留激活扩展（特性位 0x80 bit0）
+
+激活 SRAM 在 MODEL_BEGIN、MODEL_COMMIT、RESET 和推理之间都不清零。本扩展让一个程序直接使用前一个程序留在 SRAM 里的张量，
+不经主机回传。ABI 版本寄存器 0x00 仍为 0x00050000；两个新 CSR 为 0 时，所有行为与 ABI 5.0 完全相同。
+
+- **校验输入区**：`input_base/input_bytes`（0x18/0x1c）仍是来源校验的种子区间，可同时覆盖主机输入和多个驻留张量。
+  种子区间内的 4-bit 数据（或全部 INT32）都视为已初始化来源。
+- **来源记录区**：MODEL_COMMIT 把记录写到 `SCRATCH_BASE` 起的 `4*(op_count+1)` byte。要求 4 对齐且不超过
+  `16384-model_bytes`，否则后续模型数据写入报错 6、MODEL_COMMIT 报错 7。记录区不得覆盖任何还要用的驻留数据，
+  编译器自动选择（会避开输入、驻留张量和 reserved 区间）。
+- **主机写入范围**：HOST_SPAN 使能时，INPUT_BEGIN 检查 `offset` 4 对齐且 `offset+bytes<=input_bytes`（否则错误 8），
+  随后只接受该子区间的顺序写入，INPUT_COMMIT 按 `bytes` 判断完整性。`bytes=0` 时 INPUT_BEGIN/INPUT_COMMIT 只表示
+  "输入已驻留"。一次 START 前可以做多次 INPUT 事务，每次换一个 HOST_SPAN。
+- **主机读出**：任务完成后、ACK 前，可以从 `0x20000+offset` 读取任意激活区域（例如需要回传的中间张量）。
+- **模型区**：模型镜像仍占 `[16384-model_bytes,16384)`，驻留张量必须放在所有后续程序的模型区以下。
+
+主机：`Npu.features()`、`Npu.run_resident(writes, reads)`、`Npu.read_activation()`（`software/host/nocpu_jtag.py`）。
+编译器：`compile_model(..., placement=, persist=, reserved=, scratch_base=)` 与模型 JSON 的 `resident` 字段
+（`software/host/npu_program.py`）；ResNet 第 2 阶段驻留调度与按字节模拟 SRAM 的 mock 在 `software/compiler/resident.py`。
+验证：`hardware/npu/scripts/test_resident_activations.py`（RTL 原生/JTAG 链式驻留与 CSR 规则），
+`software/host/run_resident_resnet.py`（ResNet-20 逐位对比 golden，`--rtl` 在 RTL 上回放第 2 阶段驻留链）。
+前者加 `--matrix` 会用同一套四程序镜像比较 Rice 和激活驻留各自开关的四组 RTL，输出 `matrix.json`。
+关闭驻留的对照组在程序间回读并重写中间张量，统计按 32 位传输字对齐。
+后者可用 `--plan`、`--samples`、`--golden` 指定已有产物并加 `--rice-matrix` 运行四组全帧 SRAM 模拟；
+同时指定 `--rtl` 时额外回放第一帧的两组（原始装载、Rice 自动选择）第 2 阶段驻留 RTL。
+
+## Rice 编码模型装载（特性位 0x80 bit1）
+
+MODEL_BEGIN 和配置之后，主机可以把整个模型镜像的 Rice 码流顺序写入 `0x30000+4·i`，代替写 `0x10000` 的原始镜像。
+片上解码器（`npu_rice_decoder`，在 `npu_command_controller.sv` 内）每拍还原一个 nibble，按顺序写入模型区。
+码流格式见 `software/host/rice_codec.py`：每段 20-bit 段头 `mode[3:0] | (count-1)[15:0]`，
+mode 0 为原样 4 bit，mode 1..4 为 k=0..3 的 zigzag Rice 码。
+
+- 第一个码流字写入后配置冻结（错误 5）；之后写 `0x10000`、地址不连续、解码完成后再写，均返回错误 6。
+  先写过 `0x10000` 的装载不能再改用码流窗口（错误 6）。
+- 非法 mode、段长超出镜像、Rice 商超范围、末字填充位非 0 都会置 RICE_STATUS.error；之后的码流字返回错误 6。
+- MODEL_COMMIT 先等解码器把已缓冲的位全部写完；镜像不完整或解码器报错时返回错误 7，且不会启动验证。
+- 权重读取路径和 SRAM 占用不变，执行周期不变。PCIe 邮箱的 BULK_WRITE 也接受 `[0x30000, 0x34000)`。
+
+主机：`Npu.load_model(package, rice='auto'|True|False)`。`auto` 在传输后端和硬件均支持且码流更短时使用，
+显式 `True` 在不支持时于 MODEL_BEGIN 前报错。OpenOCD 批处理可选择压缩窗口。
+主机按镜像内容和描述符数量缓存最多 128 个码流。装载成功后返回镜像字节数、发送载荷字节数、是否走压缩窗口及码流准备时间。
+`TiledRuntime` 的 `model_image_bytes` 为原始镜像字节，`jtag_model_bytes` 按实际选用的窗口计模型载荷，
+`rice_model_loads` 和 `rice_encode_ms` 分别记录压缩装载次数和编码或缓存查询的耗时。载荷统计不含协议帧开销。
+验证：`hardware/npu/scripts/test_rice_codec.py`（软件往返、原生/JTAG/PCIe-XDMA 压缩装载 + 推理、错误规则）。
+设计与后续训练侧计划见 [权重流压缩规划](RICE_WEIGHT_COMPRESSION_PLAN.md)。
+
 ## 64-byte 物理执行描述符
 
 模型物理区为统一 byte 地址 `[16384-model_bytes,16384)`；硬件模型端口自动重定位。
@@ -122,10 +174,19 @@ ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`�
 | 10 | 低16位最终输出 H、高16位最终输出 W（融合/独立池化后的尺寸，硬件按 floor 校验） |
 | 11 | Add：第二操作数 byte offset（4-byte 对齐）；其余算子为0 |
 | 12 | Add：bits7:0 第一操作数权重 wa、bits15:8 第二操作数权重 wb（有符号 8 位）；其余为0 |
-| 13..14 | 保留，必须为0 |
+| 13..14 | Conv/FC：K 组错峰调度（见下）；其余算子必须为0 |
 | 15 | 格式标识 `0x49340f80 \| COLS`，4列为0x49340f44，8列为0x49340f48 |
 
 保留字段在取指时检查（错误码 18），不进入执行寄存器。
+
+K 组错峰调度（word13/14，仅 Conv/FC）：word14 bit31 使能，bit30:28 必须为0；word13 依次存 e(0..7)，
+word14 bits27:0 存 e(8..14)，每项 4 bit。G 个 K 组时，第 t 轮第 g 个 K 组阶段发射位置窗口
+`[16(t-1)+e(g), 16t+e(g))`（裁剪到 `[0, 输出位置数)`），e(G-1)=16 隐含；psum 按绝对位置模 16 索引。
+每个位置恰好遇到每个 K 组一次，完成（结果槽占用）均匀分布在各阶段，而不是集中在最后一个 K 组。
+使能时要求：TILE=16、2≤G≤16、未融合 MaxPool、e(0)≥1 且 e(0..G-2) 严格递增、其余表项为0；
+否则形状校验失败（错误码 19）。非 MAC 算子 word13/14 非0、或 word14 保留位非0 为取指错误（18）。
+编译器 `compile_model(schedule=...)`：`off` 全部对齐 tile；`on` 合法处全部错峰；
+默认 `auto` 仅在输出位置数 > 16 时错峰，e(g)=floor(16(g+1)/G)。旧模型包（word13/14 为0）行为与周期不变。
 
 word0 flags：bit8 融合 Requant、bit9 融合 ReLU、bit10 融合 MaxPool（Conv/FC，默认 2×2/2）、
 bit11 源为 INT32、bit12 目标为 INT32、bit13 深度可分离（Conv，groups=C，C 须为 COLS 的倍数）、

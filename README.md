@@ -1,9 +1,9 @@
 # ChipDesign：可编程无 CPU NPU
 
-`main` 是统一开发基线：**INT4 / ABI 5.0（0x00050000）：8×8 PE、128 条描述符、共享双 SRAM**。ABI 4 冻结时的版本来源、分支处置和验证边界见 [baseline 记录](docs/BASELINE_MAIN_20261106.md)；升级到 ABI 5 的改动见 [SoC 扩展记录](docs/SOC_EXPANSION_20261106.md)。
+`main` 的统一开发基线为 **ABI 6.1，8×8 PE、128 条描述符、共享双 SRAM**。基础 ABI 寄存器为 `0x00050000`，扩展能力寄存器 `0x80` 的低两位表示激活驻留和 Rice 模型装载。该版本也支持 W2 权重、早退和 JTAG Fast-Stream。[ABI 6.1 FPGA 实测](verification/fpga/results/2026-12-07-abi61/report.md) · [历史基线](docs/BASELINE_MAIN_20261106.md)
 
 当前默认系统是 **主机 JTAG → 事务控制器 → 描述符调度 → 共享 INT4 NPU 后端**。
-权重为 signed INT4，激活支持 i4/u4，每 byte 打包两个值；原始累加结果为 INT32。
+权重支持 signed INT4 与 W2，激活支持 i4/u4，每 byte 打包两个值；原始累加结果为 INT32。
 每通道参数用一个 32-bit 字打包 18-bit bias、Q8 multiplier 和 6-bit shift；JSON 接口仍接收 Q15 multiplier，编译后采用单次舍入。
 旧 ABI 3/4 模型包不兼容，必须重新编译。
 支持 Conv（含 depthwise、矩形核和 1D）、FC、MaxPool、AvgPool/GAP、Add、ReLU、Requant；形状、参数、执行顺序由模型包提供。
@@ -15,6 +15,7 @@
 24 项全局性能计数器保留；主机根据能力寄存器判断调试功能是否可用。
 
 - [架构与实现边界](docs/ARCHITECTURE.md)
+- [RTL2Sim 周期模型闭环设计](docs/RTL2SIM_DESIGN.md) · [实施与精度状态](docs/RTL2SIM_IMPLEMENTATION.md)
 - [六场景桌面 Demo 与无板运行](software/host/demos/README.md) · [2026-11-16 软件验收](docs/DEMO_SOFTWARE_20261116.md)
 - [模型格式、命令协议及主机使用](docs/CPU_LESS_CONTROL.md)
 - [INT4 v2 最终设计报告](docs/INT4_V2_REPORT.md)

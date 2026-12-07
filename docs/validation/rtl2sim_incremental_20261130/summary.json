@@ -1,0 +1,233 @@
+{
+  "status": "pass",
+  "proposal_rounds": 1,
+  "rtl_before_sha256": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+  "rtl_after_sha256": "e54eaf6d78eb32d8589b9d94e101b3c25802d9e59f61b84b70e0bd4fda3e361e",
+  "target_seal_id": "8d7c662e1bbac17e53260eadb6b7baef999f95ce90aee794bc3caca8e86a7e5e",
+  "old_candidate": {
+    "sha256": "442d1d0e9508c36e6b1434fd7cdc8fde87ae28e3c8c2fc3486844dd81a4a407d",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "2ecb6fecdf9e1bed0b298d22b37bbee26e24c803393598e615dcb54d4c063954",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "adapted_candidate": {
+    "sha256": "758e3cd3d0fd3845297698ae7a59caa190da7fafdfbf51933878cdbb32de5afd",
+    "files": {
+      "__init__.py": "cc91d1945c3b1db9680a95b12a271b4dad31fa1a6a4b2f40991c80550d8541df",
+      "__main__.py": "3f05ca63a7f2f913063388c36c1c34606cd4e0b0fdcb58589eaaca93c7f6eab1",
+      "core.py": "78ebe33d8e5624b4da9a9aa284d2392daa6f44543e6f0da0bb41a3165c428486",
+      "memory.py": "735057c996d24a3d338cd93ed4d529831b7fe80217190573ab7c95706aed8e6d"
+    }
+  },
+  "decision": {
+    "mechanism": "outstanding requests plus queued responses bounded by LQ",
+    "rtl_depth": 1,
+    "old_model_depth": 3,
+    "new_model_depth": 1,
+    "adaptation": "one deterministic structural proposal; no fitted cycle coefficient"
+  },
+  "stale": {
+    "candidate": "stale_model",
+    "train": {
+      "count": 44,
+      "geomean_ratio": 1.1146187324719259,
+      "median_error": 0.03610248023984737,
+      "p95_error": 0.4727272727272727,
+      "max_error": 0.5077720207253886,
+      "complete_counter_runs": 44,
+      "cycle_exact_runs": 20,
+      "cycle_exact_certified": false
+    },
+    "validation": {
+      "count": 12,
+      "geomean_ratio": 1.0925761691604747,
+      "median_error": 0.07344756325962412,
+      "p95_error": 0.17485549132947978,
+      "max_error": 0.17485549132947978,
+      "complete_counter_runs": 12,
+      "cycle_exact_runs": 0,
+      "cycle_exact_certified": false
+    },
+    "selected_parent": "stale_model",
+    "within_3_percent": false,
+    "note": "performance gate; not host-sequence cycle-exact certification"
+  },
+  "aligned": {
+    "candidate": "aligned_model",
+    "train": {
+      "count": 44,
+      "geomean_ratio": 1.0001781263538565,
+      "median_error": 0.0,
+      "p95_error": 0.0008176614881439084,
+      "max_error": 0.005633802816901409,
+      "complete_counter_runs": 44,
+      "cycle_exact_runs": 41,
+      "cycle_exact_certified": false
+    },
+    "validation": {
+      "count": 12,
+      "geomean_ratio": 1.0001205182492408,
+      "median_error": 0.0,
+      "p95_error": 0.001447178002894356,
+      "max_error": 0.001447178002894356,
+      "complete_counter_runs": 12,
+      "cycle_exact_runs": 11,
+      "cycle_exact_certified": false
+    },
+    "selected_parent": "aligned_model",
+    "within_3_percent": true,
+    "note": "performance gate; not host-sequence cycle-exact certification"
+  },
+  "holdout": {
+    "candidate": "aligned_model",
+    "holdout": {
+      "count": 18,
+      "geomean_ratio": 1.0000852880987983,
+      "median_error": 0.0,
+      "p95_error": 0.0004183225266680611,
+      "max_error": 0.0004183225266680611,
+      "complete_counter_runs": 18,
+      "cycle_exact_runs": 10,
+      "cycle_exact_certified": false
+    }
+  },
+  "normalized": [
+    {
+      "case": "strided",
+      "rtl_cycles": 714,
+      "model_cycles": 714,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "exact": true
+    },
+    {
+      "case": "long_k",
+      "rtl_cycles": 1760,
+      "model_cycles": 1760,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "exact": true
+    },
+    {
+      "case": "dwconv",
+      "rtl_cycles": 1798,
+      "model_cycles": 1798,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "exact": true
+    },
+    {
+      "case": "residual_add",
+      "rtl_cycles": 1119,
+      "model_cycles": 1119,
+      "counter_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_difference": null,
+      "exact": true
+    }
+  ],
+  "experiment_driver_sha256": "eb280d16c62617ea0d19f7802d5e14e35b1b2586c471e349ca9eb31749105f94",
+  "scope": "LQ-depth structural adapter only; public suite, not blinded generalization or a generic LLM repair benchmark"
+}

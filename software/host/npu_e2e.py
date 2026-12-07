@@ -49,9 +49,12 @@ class TimedTransport:
             raise AttributeError(name)
         return getattr(self.transport, name)
 
-    def pipeline_load_model(self, reg_pairs, image_words, burst=True):
+    def pipeline_load_model(self, reg_pairs, image_words, burst=True, image_addr=0x10000):
         if self.timer.name is not None:
             self.timer.mark('model_upload')
+        if getattr(self.transport, 'supports_image_addr', False):
+            return self.transport.pipeline_load_model(reg_pairs, image_words, burst=not self.wordwise,
+                                                      image_addr=image_addr)
         return self.transport.pipeline_load_model(reg_pairs, image_words, burst=not self.wordwise)
 
     def pipeline_infer(self, frame_words, expected_in_bytes, timeout=10, burst=True):

@@ -1,0 +1,157 @@
+{
+  "status": "pass",
+  "builds": {
+    "verilator": {
+      "seconds": 3.508316375002323,
+      "command": [
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "--top-module",
+        "tb_npu_program",
+        "-Wno-fatal",
+        "-j",
+        "4",
+        "--Mdir",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_verilator_ab/verilator/obj",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_verilator_ab/verilator/program_sim",
+        "-DSYNTHESIS",
+        "-DNPU_ARRAY_COLS=8",
+        "-DNPU_ENABLE_WAVE_TRACE=0",
+        "-DNPU_ENABLE_OP_TRACE=1",
+        "-DNPU_TILE=16",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/rtl/npu_program_core.sv",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/soc/rtl/control/npu_command_controller.sv",
+        "hardware/soc/rtl/control/npu_control_subsystem.sv",
+        "hardware/soc/rtl/control/npu_jtag_transport.sv",
+        "hardware/soc/rtl/my_soc_top.sv",
+        "hardware/soc/sim/tb/tb_npu_program.sv"
+      ]
+    },
+    "icarus": {
+      "seconds": 0.07724958399921888,
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_npu_program",
+        "-o",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_verilator_ab/icarus/program.vvp",
+        "-DSYNTHESIS",
+        "-DNPU_ARRAY_COLS=8",
+        "-DNPU_ENABLE_WAVE_TRACE=0",
+        "-DNPU_ENABLE_OP_TRACE=1",
+        "-DNPU_TILE=16",
+        "-DCHIPDESIGN_FPGA_MEM",
+        "hardware/npu/rtl/npu_mac_array.sv",
+        "hardware/npu/rtl/requant_lane.sv",
+        "hardware/npu/rtl/npu_model_store.sv",
+        "hardware/npu/rtl/npu_activation_store.sv",
+        "hardware/npu/rtl/npu_program_core.sv",
+        "hardware/npu/rtl/npu_trace_capture.sv",
+        "hardware/soc/rtl/control/npu_command_controller.sv",
+        "hardware/soc/rtl/control/npu_control_subsystem.sv",
+        "hardware/soc/rtl/control/npu_jtag_transport.sv",
+        "hardware/soc/rtl/my_soc_top.sv",
+        "hardware/soc/sim/tb/tb_npu_program.sv"
+      ]
+    }
+  },
+  "simulation_seconds": {
+    "verilator": 0.5253978329928941,
+    "icarus": 40.066133207008534
+  },
+  "cases": [
+    {
+      "id": "one_mac_f1",
+      "split": "train",
+      "cycles": [
+        92,
+        92
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/one_mac_f1_c8_f1_j0/commands.txt": "d3f17c9c86bcaa470a2df21701f4906d83b3be98b0bb8292f85d55fbe716bdcf",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/train/one_mac_f1_c8_f1_j0/writes.hex": "e506e0501de6f3c2b0000b6d4bda9283888bec0417e3587b73f66495b2bdd13e"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.32202937499823747,
+          "checked_write_events": 2
+        },
+        "icarus": {
+          "seconds": 0.10661470799823292,
+          "checked_write_events": 2
+        }
+      }
+    },
+    {
+      "id": "packaged_ecg_f1",
+      "split": "holdout",
+      "cycles": [
+        13939,
+        13939
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_ecg_f1_c8_f1_j0/commands.txt": "15715874fa77868fd4f731f9c716d203eca4b4e41c82c6997cf522cf1707dded",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_ecg_f1_c8_f1_j0/writes.hex": "5e4a8d95da2c2ffc5327027150b1f99e811440b8962ec189de51466f5ff21a6f"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.03686724999715807,
+          "checked_write_events": 10794
+        },
+        "icarus": {
+          "seconds": 5.328073916003632,
+          "checked_write_events": 10794
+        }
+      }
+    },
+    {
+      "id": "packaged_gtsrb_l_f1",
+      "split": "holdout",
+      "cycles": [
+        76203,
+        76203
+      ],
+      "input_sha256": {
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_gtsrb_l_f1_c8_f1_j0/commands.txt": "823cbd6576f0a71264a3e5ecd7486be6230920f04e72b23b10aa65b856eaee47",
+        "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_reference_v2/holdout/packaged_gtsrb_l_f1_c8_f1_j0/writes.hex": "11fd72b38a4239567219f0a6250ca11646cb5deae9b76bd3e25a177fe9f7275b"
+      },
+      "engines": {
+        "verilator": {
+          "seconds": 0.16650120799749857,
+          "checked_write_events": 28686
+        },
+        "icarus": {
+          "seconds": 34.63144458300667,
+          "checked_write_events": 28686
+        }
+      }
+    }
+  ],
+  "sources_sha256": {
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/control/npu_control_subsystem.sv": "f4113e79baee81c14c90d6d953c0bd23c58b997d7b867106490fbe8af228f736",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "/Users/mac/Documents/demos/ChipDesign/hardware/soc/sim/tb/tb_npu_program.sv": "413341b99ceb8c87fa1aa170b1f84c77766b65c07877a80cd2053283fde1dd29"
+  },
+  "reference_seal_id": "c39c0607fef4d61b114cbb8a000a37b85cd96927f6bd0270a4f06a1199950d40",
+  "memory": "fpga_mem",
+  "simulation_speedup": 76.25865713753414,
+  "build_plus_simulation_speedup": 9.951965042897593
+}

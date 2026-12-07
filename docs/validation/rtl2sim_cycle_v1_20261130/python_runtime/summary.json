@@ -1,0 +1,70 @@
+{
+  "status": "pass",
+  "rows": [
+    {
+      "model": "ecg",
+      "cycles": 13939,
+      "seconds": {
+        "baseline": 0.16908154099655803,
+        "candidate": 0.14236958300170954
+      },
+      "speedup": 1.1876240516524357
+    },
+    {
+      "model": "fashion_cnn",
+      "cycles": 36225,
+      "seconds": {
+        "baseline": 0.4906456250027986,
+        "candidate": 0.4211313749983674
+      },
+      "speedup": 1.1650654739383897
+    },
+    {
+      "model": "gtsrb_l",
+      "cycles": 76203,
+      "seconds": {
+        "baseline": 0.9897127920048661,
+        "candidate": 0.8518960419969517
+      },
+      "speedup": 1.1617764882260218
+    },
+    {
+      "model": "har",
+      "cycles": 15796,
+      "seconds": {
+        "baseline": 0.19670412500272505,
+        "candidate": 0.16533637500106124
+      },
+      "speedup": 1.1897208040363922
+    },
+    {
+      "model": "kws_l",
+      "cycles": 61961,
+      "seconds": {
+        "baseline": 0.8369376249975176,
+        "candidate": 0.7196614999993471
+      },
+      "speedup": 1.1629601208321925
+    },
+    {
+      "model": "kws_m",
+      "cycles": 63485,
+      "seconds": {
+        "baseline": 0.8960671669992735,
+        "candidate": 0.7235143329962739
+      },
+      "speedup": 1.2384926270754173
+    },
+    {
+      "model": "mnist_l",
+      "cycles": 28284,
+      "seconds": {
+        "baseline": 0.36058758400031365,
+        "candidate": 0.30495320800400805
+      },
+      "speedup": 1.1824357787886408
+    }
+  ],
+  "aggregate_speedup": 1.1835083480983228,
+  "note": "single-process sequential seven-network timing; Python models only; four trace-preservation checks"
+}

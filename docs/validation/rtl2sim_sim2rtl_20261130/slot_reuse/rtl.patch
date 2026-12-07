@@ -1,0 +1,32 @@
+--- baseline
++++ slot_reuse
+@@ -1,3 +1,4 @@
++`define NPU_RTL2SIM_SLOT_DEBUG
+ `timescale 1ns/1ps
+ // ABI 5.0 INT4 descriptor sequencer and shared seven-operator backend.
+ // No model geometry, layer index or output class count is hardwired.
+@@ -469,7 +470,8 @@
+     wire [1:0] issue_slot=!pool_enable ? tag_pos[1:0] : pool1d ? tag_pos[2:1] : tag_pos[3:2];
+     wire reserve_slot=!pool_enable || (pool1d ? !issue_p[0] : issue_p[1:0]==0);
+     wire pool_tap_last=pool1d ? issue_p[0] : issue_p[1:0]==3;
+-    wire slot_available=!last_flag || !reserve_slot || !slot_busy[issue_slot];
++    wire slot_available=!last_flag || !reserve_slot || !slot_busy[issue_slot] ||
++        (post_fire && post_last && read_slot==issue_slot);
+     wire issue_can_fire=mac_op && issue_more && gather_full && bank_ready[issue_seq[0]] && slot_available;
+     wire issue_fire=state==EXECUTE && issue_can_fire;
+     // First and last flags plus position (six bits total).
+@@ -1390,6 +1392,14 @@
+         (ROWS!=8) || MAX_OPS<1 || MAX_OPS>128 || PSUM_BITS<18 || ACT_BYTES<64 || ACT_BYTES>16384 ||
+         ACT_BYTES<4*(MAX_OPS+1))
+         $fatal(1,"unsupported program-core geometry");
++
++    // Dedicated experimental observer; does not change the host counter ABI.
++    reg [31:0] rtl2sim_slot_reuse;
++    always @(posedge clk) begin
++        if(rst || (state==IDLE && run)) rtl2sim_slot_reuse<=0;
++        else if(perf_active && issue_fire && last_flag && reserve_slot && slot_busy[issue_slot])
++            rtl2sim_slot_reuse<=rtl2sim_slot_reuse+1'b1;
++    end
+ endmodule
+ 
+ // Sequential tensor provenance check. Entry zero is the input and each

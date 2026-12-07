@@ -1,0 +1,321 @@
+test_conv_maxpool_halo_fusion_with_padded_borders_exact (test_compiler_coopt.HardwareAddAndFusionTests.test_conv_maxpool_halo_fusion_with_padded_borders_exact) ... ok
+test_hardware_add_packages_save_load_and_run_batch (test_compiler_coopt.HardwareAddAndFusionTests.test_hardware_add_packages_save_load_and_run_batch) ... ok
+test_hardware_add_rtl_bit_exact (test_compiler_coopt.HardwareAddAndFusionTests.test_hardware_add_rtl_bit_exact) ... ERROR
+test_joint_conv_and_fc_tiling_beats_naive_112 (test_compiler_coopt.HardwareAddAndFusionTests.test_joint_conv_and_fc_tiling_beats_naive_112) ... ok
+test_burst_read_respects_ft232h_1kb_rx_fifo (test_compiler_coopt.ResidencyAndTransportTests.test_burst_read_respects_ft232h_1kb_rx_fifo) ... ok
+test_close_invalidates_residency (test_compiler_coopt.ResidencyAndTransportTests.test_close_invalidates_residency) ... ok
+test_io_geometry_cache_and_invalidation (test_compiler_coopt.ResidencyAndTransportTests.test_io_geometry_cache_and_invalidation) ... ok
+test_repeated_ir_is_not_shifted (test_compiler_coopt.ResidencyAndTransportTests.test_repeated_ir_is_not_shifted) ... ok
+test_scan_burst_and_output_failures_invalidate_residency (test_compiler_coopt.ResidencyAndTransportTests.test_scan_burst_and_output_failures_invalidate_residency) ... ok
+test_sys_clk_mhz_plumbing_in_create_transport (test_compiler_coopt.ResidencyAndTransportTests.test_sys_clk_mhz_plumbing_in_create_transport) ... ok
+test_pack_unpack_i4_u4_odd_and_i32_roundtrip (test_compiler_coopt.VectorizedCodecAndRequantTests.test_pack_unpack_i4_u4_odd_and_i32_roundtrip) ... ok
+test_requant_np_matches_scalar_abi_including_q8_carry_and_shift_extremes (test_compiler_coopt.VectorizedCodecAndRequantTests.test_requant_np_matches_scalar_abi_including_q8_carry_and_shift_extremes) ... ok
+test_compiler_tiling (unittest.loader._FailedTest.test_compiler_tiling) ... ERROR
+test_dataset_contract (unittest.loader._FailedTest.test_dataset_contract) ... ERROR
+test_dense_box_decode_and_bad_output (test_demos.FaceGeometry.test_dense_box_decode_and_bad_output) ... ok
+test_letterbox_preserves_coordinates_and_clips_padding (test_demos.FaceGeometry.test_letterbox_preserves_coordinates_and_clips_padding) ... ok
+test_shared_emotion_pipeline_uses_largest_face_and_loads_on_demand (test_demos.FaceGeometry.test_shared_emotion_pipeline_uses_largest_face_and_loads_on_demand) ... ok
+test_digit_blank_multistroke_and_centering (test_demos.Frontends.test_digit_blank_multistroke_and_centering) ... ok
+test_ecg_matches_training_formula (test_demos.Frontends.test_ecg_matches_training_formula) ... ok
+test_har_time_major_axis_order_and_train_stats (test_demos.Frontends.test_har_time_major_axis_order_and_train_stats) ... ok
+test_phone_follow_resumes_after_gap_and_ignores_partial_tail (test_demos.Frontends.test_phone_follow_resumes_after_gap_and_ignores_partial_tail) ... ERROR
+test_phone_window_size_units_and_rejections (test_demos.Frontends.test_phone_window_size_units_and_rejections) ... ERROR
+test_wav_frontend_shape_resampling_and_finite_silence (test_demos.Frontends.test_wav_frontend_shape_resampling_and_finite_silence) ... ERROR
+test_face_defaults_to_fpga_and_does_not_fall_back (test_demos.Headless.test_face_defaults_to_fpga_and_does_not_fall_back) ... PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/tmpzz0vf53v/result.json
+FAIL: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/tmpzz0vf53v/failure.json
+ConnectionRefusedError: OpenOCD unavailable
+ok
+test_fpga_validation_requires_every_vector_from_every_demo (test_demos.Headless.test_fpga_validation_requires_every_vector_from_every_demo) ... mnist: 1 inputs checked
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/tmpv9_9g93i/report0.json
+mnist: 2 inputs checked
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/tmpv9_9g93i/report1.json
+mnist: 1 inputs checked
+face: 1 inputs checked
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/tmpv9_9g93i/report2.json
+mnist: 2 inputs checked
+face: 2 inputs checked
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/tmpv9_9g93i/report3.json
+ok
+test_wrong_golden_fails_and_existing_report_is_preserved (test_demos.Headless.test_wrong_golden_fails_and_existing_report_is_preserved) ... ERROR
+test_browser_restart_waits_for_the_previous_upload_queue (test_demos.PhoneCapture.test_browser_restart_waits_for_the_previous_upload_queue) ... ok
+test_real_http_auth_ordering_and_atomic_bad_packet (test_demos.PhoneCapture.test_real_http_auth_ordering_and_atomic_bad_packet) ... ok
+test_connect_failure_closes_socket (test_demos.Sessions.test_connect_failure_closes_socket) ... ok
+test_demo_reports_transfer_and_compute_wait_with_the_production_driver (test_demos.Sessions.test_demo_reports_transfer_and_compute_wait_with_the_production_driver) ... ok
+test_fpga_residency_and_timeout_are_not_replayed (test_demos.Sessions.test_fpga_residency_and_timeout_are_not_replayed) ... ok
+test_integer_golden_and_no_fabricated_cycles (test_demos.Sessions.test_integer_golden_and_no_fabricated_cycles) ... ERROR
+test_published_model_files_match_release_hashes (test_demos.Sessions.test_published_model_files_match_release_hashes) ... ok
+test_an108_lsb_first_opcodes_and_asymmetric_ir (test_mpsse_transport.MpsseEncodingTests.test_an108_lsb_first_opcodes_and_asymmetric_ir) ... ok
+test_decode_top_bit_and_byte_boundary (test_mpsse_transport.MpsseEncodingTests.test_decode_top_bit_and_byte_boundary) ... ok
+test_last_bit_is_sampled_with_tms (test_mpsse_transport.MpsseEncodingTests.test_last_bit_is_sampled_with_tms) ... ok
+test_write_scan_has_no_read_commands (test_mpsse_transport.MpsseEncodingTests.test_write_scan_has_no_read_commands) ... ok
+test_bulk_dual_clock_cdc_and_overrun_enforcement (test_mpsse_transport.TapTests.test_bulk_dual_clock_cdc_and_overrun_enforcement) ... ok
+test_burst_check_polls_until_valid_and_times_out_when_frozen (test_mpsse_transport.TapTests.test_burst_check_polls_until_valid_and_times_out_when_frozen) ... ok
+test_compiled_package_and_timing (test_mpsse_transport.TapTests.test_compiled_package_and_timing) ... ERROR
+test_errors_usb_disconnect_partial_read_and_no_retry (test_mpsse_transport.TapTests.test_errors_usb_disconnect_partial_read_and_no_retry) ... ok
+test_idcode_and_init_failure_closes_device (test_mpsse_transport.TapTests.test_idcode_and_init_failure_closes_device) ... ok
+test_libusb_package_backend_resolution_works_with_pyftdi (test_mpsse_transport.TapTests.test_libusb_package_backend_resolution_works_with_pyftdi) ... skipped 'optional pyftdi/pyusb/libusb_package not installed'
+test_mailbox_order (test_mpsse_transport.TapTests.test_mailbox_order) ... ok
+test_completed_frame_wins_over_deadline (test_nocpu_jtag_transport.CompletedDeadlineFrame.test_completed_frame_wins_over_deadline) ... ok
+test_malformed_or_out_of_range_reply_is_rejected (test_nocpu_jtag_transport.JtagScanTests.test_malformed_or_out_of_range_reply_is_rejected) ... ok
+test_packet_above_64_bits_uses_three_hex_fields (test_nocpu_jtag_transport.JtagScanTests.test_packet_above_64_bits_uses_three_hex_fields) ... ok
+test_zero_poll_and_space_separated_reply (test_nocpu_jtag_transport.JtagScanTests.test_zero_poll_and_space_separated_reply) ... ok
+test_bad_write_burst_aborts_before_commit (test_nocpu_jtag_transport.RealTclNpuTests.test_bad_write_burst_aborts_before_commit) ... ok
+test_failure_matrix (test_nocpu_jtag_transport.RealTclNpuTests.test_failure_matrix) ... ok
+test_infer_and_timing_and_wordwise (test_nocpu_jtag_transport.RealTclNpuTests.test_infer_and_timing_and_wordwise) ... ok
+test_input_length (test_nocpu_jtag_transport.RealTclNpuTests.test_input_length) ... ok
+test_load (test_nocpu_jtag_transport.RealTclNpuTests.test_load) ... ok
+test_manifest_failure_boundaries (test_nocpu_jtag_transport.RealTclNpuTests.test_manifest_failure_boundaries) ... ok
+test_bad_burst_replies (test_nocpu_jtag_transport.RealTclProtocolTests.test_bad_burst_replies) ... ok
+test_burst_read_pipeline_and_hex_formats (test_nocpu_jtag_transport.RealTclProtocolTests.test_burst_read_pipeline_and_hex_formats) ... ok
+test_checked_reply_field_widths (test_nocpu_jtag_transport.RealTclProtocolTests.test_checked_reply_field_widths) ... ok
+test_pipeline_errors_are_rpc_results (test_nocpu_jtag_transport.RealTclProtocolTests.test_pipeline_errors_are_rpc_results) ... ok
+test_failed_frames_poison_connection (test_nocpu_jtag_transport.TclRpcFailures.test_failed_frames_poison_connection) ... ok
+test_fragmented_response_has_one_monotonic_deadline (test_nocpu_jtag_transport.TclRpcFailures.test_fragmented_response_has_one_monotonic_deadline) ... ok
+test_per_call_timeout_and_explicit_close (test_nocpu_jtag_transport.TclRpcFailures.test_per_call_timeout_and_explicit_close) ... ok
+test_busy_does_not_read_bank (test_nocpu_performance.PerformanceTests.test_busy_does_not_read_bank) ... ok
+test_changed_job_is_discarded (test_nocpu_performance.PerformanceTests.test_changed_job_is_discarded) ... ok
+test_named_bank_and_no_mutating_commands (test_nocpu_performance.PerformanceTests.test_named_bank_and_no_mutating_commands) ... ok
+test_unknown_layout_is_rejected (test_nocpu_performance.PerformanceTests.test_unknown_layout_is_rejected) ... ok
+test_address_mismatch_is_rejected (test_nocpu_rpc_batch.BatchedMailboxTests.test_address_mismatch_is_rejected) ... ok
+test_busy_does_not_submit (test_nocpu_rpc_batch.BatchedMailboxTests.test_busy_does_not_submit) ... ok
+test_connection_loss_is_ambiguous_and_not_retried (test_nocpu_rpc_batch.BatchedMailboxTests.test_connection_loss_is_ambiguous_and_not_retried) ... ok
+test_device_error_is_preserved (test_nocpu_rpc_batch.BatchedMailboxTests.test_device_error_is_preserved) ... ok
+test_invalid_request_never_submits (test_nocpu_rpc_batch.BatchedMailboxTests.test_invalid_request_never_submits) ... ok
+test_malformed_completed_reply_is_rejected_without_replay (test_nocpu_rpc_batch.BatchedMailboxTests.test_malformed_completed_reply_is_rejected_without_replay) ... ok
+test_overrun_is_ambiguous_and_not_retried (test_nocpu_rpc_batch.BatchedMailboxTests.test_overrun_is_ambiguous_and_not_retried) ... ok
+test_pending_reply_then_completion_uses_one_rpc_and_one_submission (test_nocpu_rpc_batch.BatchedMailboxTests.test_pending_reply_then_completion_uses_one_rpc_and_one_submission) ... ok
+test_rpc_timeout_is_ambiguous_and_not_retried (test_nocpu_rpc_batch.BatchedMailboxTests.test_rpc_timeout_is_ambiguous_and_not_retried) ... ok
+test_timeout_does_not_replay_start (test_nocpu_rpc_batch.BatchedMailboxTests.test_timeout_does_not_replay_start) ... ok
+test_npu_e2e (unittest.loader._FailedTest.test_npu_e2e) ... ERROR
+test_descriptor_capacity_and_shared_tail (test_npu_int4.Int4Tests.test_descriptor_capacity_and_shared_tail) ... ok
+test_explicit_lossy_ptq_tracks_bias_units_and_scale (test_npu_int4.Int4Tests.test_explicit_lossy_ptq_tracks_bias_units_and_scale) ... ok
+test_host_rejects_mismatch_before_invalidating_current_model (test_npu_int4.Int4Tests.test_host_rejects_mismatch_before_invalidating_current_model) ... ok
+test_native_input_and_weights_reject_int8_range (test_npu_int4.Int4Tests.test_native_input_and_weights_reject_int8_range) ... FAIL
+test_package_load_rejects_old_or_mislabeled_encoding (test_npu_int4.Int4Tests.test_package_load_rejects_old_or_mislabeled_encoding) ... ok
+test_packed_model_row_layout_parameters_and_column_marker (test_npu_int4.Int4Tests.test_packed_model_row_layout_parameters_and_column_marker) ... ok
+test_q15_rounding_and_saturation_examples (test_npu_int4.Int4Tests.test_q15_rounding_and_saturation_examples) ... ok
+test_wire_encoding_signed_values_odd_padding_and_empty (test_npu_int4.Int4Tests.test_wire_encoding_signed_values_odd_padding_and_empty) ... ok
+test_busy_race_and_geometry_fail_closed (test_npu_trace.TraceTests.test_busy_race_and_geometry_fail_closed) ... ok
+test_configure_requires_bounded_pc_and_offset (test_npu_trace.TraceTests.test_configure_requires_bounded_pc_and_offset) ... ok
+test_decode_fields_and_bit_order (test_npu_trace.TraceTests.test_decode_fields_and_bit_order) ... ok
+test_export_real_rows_csv_json_and_clock (test_npu_trace.TraceTests.test_export_real_rows_csv_json_and_clock) ... ok
+test_invalid_samples_and_nonconsecutive_times (test_npu_trace.TraceTests.test_invalid_samples_and_nonconsecutive_times) ... ok
+test_metadata_only_does_not_read_ram (test_npu_trace.TraceTests.test_metadata_only_does_not_read_ram) ... ok
+test_read_capture_preserves_snapshotted_configuration (test_npu_trace.TraceTests.test_read_capture_preserves_snapshotted_configuration) ... ok
+test_mock_runs_package_through_driver (test_run_fpga_final_bench.MockTransport.test_mock_runs_package_through_driver) ... ok
+test_unregistered_image_is_rejected (test_run_fpga_final_bench.MockTransport.test_unregistered_image_is_rejected) ... ok
+test_mismatch_gives_nonzero_exit (test_run_fpga_final_bench.Suites.test_mismatch_gives_nonzero_exit) ... [models mock] ecg: golden_match=False
+[models mock] har: golden_match=False
+[models mock] mnist_l: golden_match=False
+[models mock] fashion_cnn: golden_match=False
+[models mock] kws_m: golden_match=False
+[models mock] kws_l: golden_match=False
+[models mock] gtsrb_l: golden_match=False
+FAIL: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_s9l6v_ia/summary.json
+ok
+test_missing_resnet_plans_are_skipped (test_run_fpga_final_bench.Suites.test_missing_resnet_plans_are_skipped) ... PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_xbizkk1n/summary.json
+ok
+test_models_mock (test_run_fpga_final_bench.Suites.test_models_mock) ... [models mock] ecg: golden_match=True
+[models mock] har: golden_match=True
+[models mock] mnist_l: golden_match=True
+[models mock] fashion_cnn: golden_match=True
+[models mock] kws_m: golden_match=True
+[models mock] kws_l: golden_match=True
+[models mock] gtsrb_l: golden_match=True
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_r3y2csp7/summary.json
+ok
+test_openocd_single_run (test_run_fpga_final_bench.Suites.test_openocd_single_run) ... [models openocd] ecg: golden_match=True
+[models openocd] har: golden_match=True
+[models openocd] mnist_l: golden_match=True
+[models openocd] fashion_cnn: golden_match=True
+[models openocd] kws_m: golden_match=True
+[models openocd] kws_l: golden_match=True
+[models openocd] gtsrb_l: golden_match=True
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_5s00ik7x/summary.json
+ok
+test_resnet_hardware_add_plan_mock (test_run_fpga_final_bench.Suites.test_resnet_hardware_add_plan_mock) ... [resnet] resnet20 sample 0: bit_exact=True wall=605 ms
+[resnet] resnet20 sample 1: bit_exact=True wall=654 ms
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_ld7dnjpf/summary.json
+ok
+test_resnet_tiny_plan_mock (test_run_fpga_final_bench.Suites.test_resnet_tiny_plan_mock) ... [resnet] resnet20 sample 0: bit_exact=True wall=3 ms
+[resnet] resnet20 sample 1: bit_exact=True wall=4 ms
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_x_j3qmas/summary.json
+ok
+test_scenes_mock_receipt (test_run_fpga_final_bench.Suites.test_scenes_mock_receipt) ... [scenes mock] mnist: 1/1 exact
+[scenes mock] kws: 1/1 exact
+[scenes mock] ecg: 1/1 exact
+[scenes mock] har: 1/1 exact
+[scenes mock] face: 1/1 exact
+[scenes mock] emotion: 1/1 exact
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_7txzanl4/summary.json
+ok
+test_sys_clk_and_tck_reach_create_transport (test_run_fpga_final_bench.Suites.test_sys_clk_and_tck_reach_create_transport) ... [models tck_2mhz] ecg: golden_match=True
+[models tck_2mhz] har: golden_match=True
+[models tck_2mhz] mnist_l: golden_match=True
+[models tck_2mhz] fashion_cnn: golden_match=True
+[models tck_2mhz] kws_m: golden_match=True
+[models tck_2mhz] kws_l: golden_match=True
+[models tck_2mhz] gtsrb_l: golden_match=True
+[models tck_5mhz] ecg: golden_match=True
+[models tck_5mhz] har: golden_match=True
+[models tck_5mhz] mnist_l: golden_match=True
+[models tck_5mhz] fashion_cnn: golden_match=True
+[models tck_5mhz] kws_m: golden_match=True
+[models tck_5mhz] kws_l: golden_match=True
+[models tck_5mhz] gtsrb_l: golden_match=True
+PASS: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_7vszzfdk/summary.json
+ok
+test_unreachable_board_fails (test_run_fpga_final_bench.Suites.test_unreachable_board_fails) ... FAIL: /var/folders/08/jdhpzkj9215ffq33tlr33rch0000gn/T/fb_test_inyidnn1/summary.json
+ok
+
+======================================================================
+ERROR: test_hardware_add_rtl_bit_exact (test_compiler_coopt.HardwareAddAndFusionTests.test_hardware_add_rtl_bit_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_compiler_coopt.py", line 350, in test_hardware_add_rtl_bit_exact
+    out_rtl = rtl.infer_tile(groups[0], a_arr, b_arr)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/compiler/runtime.py", line 347, in infer_tile
+    log = self._reg.run(
+          ^^^^^^^^^^^^^^
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/hardware/npu/scripts/run_program_regression.py", line 237, in run
+    if p.returncode or 'FATAL:' in p.stdout:raise RuntimeError(f'{command[0]} failed: {log}\n{p.stdout[-5000:]}')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: vvp failed: /Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/build/npu_compiler_rtl_rto59day/t0000_p0000/rtl.log
+FATAL: hardware/soc/sim/tb/tb_npu_program.sv:173: cmd=15 op=01 addr=00000080 got=00000003 expected=00000000 mask=ffffffff
+       Time: 980000  Scope: tb_npu_program
+
+
+======================================================================
+ERROR: test_compiler_tiling (unittest.loader._FailedTest.test_compiler_tiling)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_compiler_tiling
+Traceback (most recent call last):
+  File "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_compiler_tiling.py", line 10, in <module>
+    import onnx
+ModuleNotFoundError: No module named 'onnx'
+
+
+======================================================================
+ERROR: test_dataset_contract (unittest.loader._FailedTest.test_dataset_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dataset_contract
+Traceback (most recent call last):
+  File "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_dataset_contract.py", line 8, in <module>
+    from dataset import SpeechCommandsDataset, BACKGROUND_SPLIT  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/train/dataset.py", line 17, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+
+======================================================================
+ERROR: test_phone_follow_resumes_after_gap_and_ignores_partial_tail (test_demos.Frontends.test_phone_follow_resumes_after_gap_and_ignores_partial_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_demos.py", line 112, in test_phone_follow_resumes_after_gap_and_ignores_partial_tail
+    phone_csv(path, .455)
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/host/demos/signals.py", line 209, in phone_csv
+    return phone_windows(values[:, 0], values[:, 1:4], values[:, 4:7], scale,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/host/demos/signals.py", line 152, in phone_windows
+    from scipy.signal import butter, medfilt, sosfiltfilt
+ModuleNotFoundError: No module named 'scipy'
+
+======================================================================
+ERROR: test_phone_window_size_units_and_rejections (test_demos.Frontends.test_phone_window_size_units_and_rejections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_demos.py", line 89, in test_phone_window_size_units_and_rejections
+    samples=phone_windows(t,acc,gyro,.455)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/host/demos/signals.py", line 152, in phone_windows
+    from scipy.signal import butter, medfilt, sosfiltfilt
+ModuleNotFoundError: No module named 'scipy'
+
+======================================================================
+ERROR: test_wav_frontend_shape_resampling_and_finite_silence (test_demos.Frontends.test_wav_frontend_shape_resampling_and_finite_silence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_demos.py", line 54, in test_wav_frontend_shape_resampling_and_finite_silence
+    audio=one_second(np.zeros(24000),48000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/host/demos/kws_audio.py", line 45, in one_second
+    from scipy.signal import resample_poly
+ModuleNotFoundError: No module named 'scipy'
+
+======================================================================
+ERROR: test_wrong_golden_fails_and_existing_report_is_preserved (test_demos.Headless.test_wrong_golden_fails_and_existing_report_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_demos.py", line 361, in test_wrong_golden_fails_and_existing_report_is_preserved
+    self.assertFalse(report['runs'][0]['exact'])
+                     ~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_integer_golden_and_no_fabricated_cycles (test_demos.Sessions.test_integer_golden_and_no_fabricated_cycles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_demos.py", line 156, in test_integer_golden_and_no_fabricated_cycles
+    session.connect()
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/host/demos/inference.py", line 67, in connect
+    raise ValueError("model.json 与 FPGA 模型包不一致，请重新编译")
+ValueError: model.json 与 FPGA 模型包不一致，请重新编译
+
+======================================================================
+ERROR: test_compiled_package_and_timing (test_mpsse_transport.TapTests.test_compiled_package_and_timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_mpsse_transport.py", line 434, in test_compiled_package_and_timing
+    npu.load_model(pkg)
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/host/nocpu_jtag.py", line 1174, in load_model
+    self.transport.pipeline_load_model(pairs,words,image_addr=addr)
+TypeError: TimedTransport.pipeline_load_model() got an unexpected keyword argument 'image_addr'
+
+======================================================================
+ERROR: test_npu_e2e (unittest.loader._FailedTest.test_npu_e2e)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_npu_e2e
+Traceback (most recent call last):
+  File "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_npu_e2e.py", line 16, in <module>
+    board = importlib.util.module_from_spec(spec); spec.loader.exec_module(board)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/verification/fpga/board/nocpu_e2e_timing.py'
+
+
+======================================================================
+FAIL: test_native_input_and_weights_reject_int8_range (test_npu_int4.Int4Tests.test_native_input_and_weights_reject_int8_range)
+----------------------------------------------------------------------
+ValueError: weights outside signed INT4
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mac/Documents/demos/ChipDesign/build/rtl2sim_head_python_check/software/tests/test_npu_int4.py", line 84, in test_native_input_and_weights_reject_int8_range
+    with self.assertRaisesRegex(ValueError, 'signed i4'):compile_model(bad)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "signed i4" does not match "weights outside signed INT4"
+
+----------------------------------------------------------------------
+Ran 102 tests in 15.856s
+
+FAILED (failures=1, errors=10, skipped=1)

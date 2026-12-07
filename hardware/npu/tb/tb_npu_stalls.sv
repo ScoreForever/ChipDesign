@@ -10,7 +10,7 @@ module tb_npu_stalls;
  reg [31:0] model[0:2047],cfg[0:6];reg [3:0] act[0:16383];reg [7:0] input_data[0:8191],gold[0:8191];
  npu_program_core dut(.clk(clk),.rst(rst),.validate(validate),.run(run),.ready(ready),.busy(busy),
  .model_bytes(cfg[0][15:0]),.op_count(cfg[1][7:0]),.input_i32(cfg[6][0]),.input_base(cfg[2][15:0]),.input_bytes(cfg[3][15:0]),
- .output_base(cfg[4][15:0]),.output_bytes(cfg[5][15:0]),.validation_done(vd),.validation_ok(vok),.done(done),
+ .output_base(cfg[4][15:0]),.output_bytes(cfg[5][15:0]),.scratch_base(16'd0),.validation_done(vd),.validation_ok(vok),.done(done),
  .error(error),.error_op(error_op),.cycles(),.issues(),.model_reads(),.act_reads(),.act_writes(),
  .m_valid(mv),.m_ready(mr),.m_addr(ma),.m_rsp_valid(mrv),.m_rsp_ready(),.m_data(md),
  .a_valid(av),.a_ready(ar),.a_addr(aa),.a_rsp_valid(arv),.a_rsp_ready(),.a_data(ad),

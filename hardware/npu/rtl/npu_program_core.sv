@@ -19,6 +19,9 @@ module npu_program_core #(
     input wire [15:0] model_bytes,input_base,input_bytes,output_base,output_bytes,
     input wire [7:0] op_count,
     input wire input_i32,
+    // Byte offset of the provenance scratch (0 = legacy). The controller checks
+    // scratch_base+4*(op_count+1) <= ACT_BYTES-model_bytes before validation.
+    input wire [15:0] scratch_base,
     output wire ready, output wire busy,
     output reg validation_done,validation_ok,done,
     output reg [4:0] error, output reg [7:0] error_op,
@@ -390,7 +393,8 @@ module npu_program_core #(
     wire exit_tail_pad=!src32 && ic[0] && (exit_idx==ic[8:0]-9'd1);
     // Validation (lookup records), EXIT copy, and execution never own the write port together.
     assign w_valid=core_w_valid || lookup_wr_valid || exit_w_valid;
-    assign w_addr=checking ? {5'd0,lookup_wr_index,3'd0} : exit_w_valid ? (dst+exit_step_off) : write_addr[write_head];
+    wire [15:0] scratch_nibble=scratch_base<<1;
+    assign w_addr=checking ? scratch_nibble+{5'd0,lookup_wr_index,3'd0} : exit_w_valid ? (dst+exit_step_off) : write_addr[write_head];
     assign w_data=checking ? lookup_wr_data : exit_w_valid ? (src32 ? exit_copy_word : {28'd0,exit_copy_word[3:0]}) : write_data[write_head];
     assign w_mask=checking ? 8'hff : exit_w_valid ? (src32 ? 8'hff : (exit_tail_pad ? 8'h03 : 8'h01)) : write_mask[write_head];
 
@@ -708,7 +712,7 @@ module npu_program_core #(
             a_valid=1; a_addr=src+exit_step_off;
         end
         // Validation never executes, so the provenance scan owns the read port.
-        if(checking) begin a_valid=lookup_rd_valid; a_addr={5'd0,lookup_rd_index,3'd0}; end
+        if(checking) begin a_valid=lookup_rd_valid; a_addr=scratch_nibble+{5'd0,lookup_rd_index,3'd0}; end
     end
 
     // Setup operand select for the shared multiplier (see astep).
@@ -1392,10 +1396,11 @@ endmodule
 // accepted descriptor writes pc+1, so a scan only visits initialized entries.
 // Tensor provenance records for descriptor validation, kept in activation
 // SRAM instead of a standard-cell array. Record i occupies the 32-bit word at
-// activation byte 4*i (nibble 8*i): {valid,i32,last[14:0],base[14:0]}, where
+// activation byte scratch_base+4*i: {valid,i32,last[14:0],base[14:0]}, where
 // last=end-1. Validated nibble ranges end at or below 32768, so base and last
-// fit 15 bits. The activation region holds no live data while validating; the
-// host loads input only after validation succeeds.
+// fit 15 bits. The scratch range must hold no live data while validating: in
+// legacy use the host loads input only after validation succeeds; resident
+// programs place the scratch away from activations kept from earlier jobs.
 // One SRAM write is in flight at a time and no read is issued while a write
 // waits, so every read observes all earlier record updates. done is raised
 // only after the scan's own writes have been accepted.

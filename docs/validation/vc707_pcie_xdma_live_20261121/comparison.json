@@ -1,0 +1,82 @@
+{
+  "frames": 10,
+  "all_integer_outputs_equal": true,
+  "mailbox": {
+    "median_ms": 925.9393120000112,
+    "min_ms": 908.5768230000042,
+    "max_ms": 946.0696740000003,
+    "model_loads": 33.0,
+    "tile_infers": 39.0,
+    "npu_cycles": 887710.0,
+    "npu_compute_ms_at_50mhz": 17.7542,
+    "payload_model_bytes": 141160.0,
+    "payload_input_bytes": 160544.0,
+    "payload_output_bytes": 100392.0,
+    "median_mailbox_ops": 101448.0,
+    "WRITE": {
+      "median_count": 75657.0,
+      "median_ms": 494.0194
+    },
+    "READ": {
+      "median_count": 25569.0,
+      "median_ms": 172.381576
+    },
+    "MODEL_COMMIT": {
+      "median_count": 33.0,
+      "median_ms": 3.7993815
+    },
+    "BULK_WRITE": {
+      "median_count": 0.0,
+      "median_ms": 0.0
+    },
+    "BULK_READ": {
+      "median_count": 0.0,
+      "median_ms": 0.0
+    }
+  },
+  "xdma": {
+    "median_ms": 246.3254440000071,
+    "min_ms": 230.86871800001063,
+    "max_ms": 281.4088840000011,
+    "model_loads": 33.0,
+    "tile_infers": 39.0,
+    "npu_cycles": 887710.0,
+    "npu_compute_ms_at_50mhz": 17.7542,
+    "payload_model_bytes": 141160.0,
+    "payload_input_bytes": 160544.0,
+    "payload_output_bytes": 100392.0,
+    "median_mailbox_ops": 1035.0,
+    "WRITE": {
+      "median_count": 231.0,
+      "median_ms": 1.662754
+    },
+    "READ": {
+      "median_count": 471.0,
+      "median_ms": 5.3585895
+    },
+    "MODEL_COMMIT": {
+      "median_count": 33.0,
+      "median_ms": 3.7179029999999997
+    },
+    "BULK_WRITE": {
+      "median_count": 72.0,
+      "median_ms": 12.606345999999998
+    },
+    "BULK_READ": {
+      "median_count": 39.0,
+      "median_ms": 4.643319999999999
+    },
+    "h2c": {
+      "median_count": 72.0,
+      "median_bytes": 301712.0,
+      "median_wall_ms": 4.2451855
+    },
+    "c2h": {
+      "median_count": 39.0,
+      "median_bytes": 100400.0,
+      "median_wall_ms": 2.717751
+    }
+  },
+  "speedup": 3.759007989446614,
+  "median_reduction_percent": 73.3972366430853
+}

@@ -1,0 +1,8 @@
+set_property PACKAGE_PIN AV35 [get_ports pcie_reset_n]
+set_property IOSTANDARD LVCMOS18 [get_ports pcie_reset_n]
+set_property LOC IBUFDS_GTE2_X1Y5 [get_cells refclk_ibuf]
+create_clock -name pcie_refclk -period 10.000 [get_ports pcie_refclk_p]
+set_false_path -from [get_ports pcie_reset_n]
+set_property PACKAGE_PIN E19 [get_ports sys_clock_clk_p]
+set_property PACKAGE_PIN E18 [get_ports sys_clock_clk_n]
+set_property IOSTANDARD LVDS [get_ports {sys_clock_clk_p sys_clock_clk_n}]

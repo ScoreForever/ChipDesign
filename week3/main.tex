@@ -1,0 +1,533 @@
+% Week 3 全栈工程进展汇报：自底向上四章（架构与 RTL → 统一 ASIC 与 Lab 5 → 主机通信与 EGo1 → 六场景应用）
+% 编译：python3 make_data.py && latexmk -xelatex main.tex
+% 所有指标数字来自 data/（由 make_data.py 从 docs/validation/ 与 verification/fpga/results/ 读取），本文件不手写指标数字。
+% 模板：minimalist-pku-beamer-2026（MIT，见 LICENSE.template）
+\documentclass[10pt,aspectratio=169,hyperref={colorlinks,urlcolor=peking_blue,linkcolor=}]{beamer}
+\usepackage{PekingU}
+\setbeamertemplate{headline}{}  % 不显示顶部章节导航行；章节分隔页由 PekingU.sty 的 \AtBeginSection 生成
+\usefonttheme{serif}
+\usepackage[fontset=none, scheme=plain]{ctex}
+% CJK 字体一律用 TrueType（glyf）字体：pdf.js 等查看器对 CFF CJK 子集常显示空白
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
+  \setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
+  \setCJKmonofont{Songti SC}%
+}{%
+  \IfFileExists{/mnt/c/Windows/Fonts/msyh.ttc}{%
+    \setCJKmainfont{msyh.ttc}[Path=/mnt/c/Windows/Fonts/,BoldFont=msyhbd.ttc,AutoFakeSlant=0.2]%
+    \setCJKsansfont{msyh.ttc}[Path=/mnt/c/Windows/Fonts/,BoldFont=msyhbd.ttc,AutoFakeSlant=0.2]%
+    \setCJKmonofont{msyh.ttc}[Path=/mnt/c/Windows/Fonts/]%
+  }{%
+    \setCJKmainfont{wqy-zenhei.ttc}[Path=/usr/share/fonts/truetype/wqy/,AutoFakeBold=2,AutoFakeSlant=0.2]%
+    \setCJKsansfont{wqy-zenhei.ttc}[Path=/usr/share/fonts/truetype/wqy/,AutoFakeBold=2,AutoFakeSlant=0.2]%
+    \setCJKmonofont{wqy-zenhei.ttc}[Path=/usr/share/fonts/truetype/wqy/]%
+  }%
+}
+\setmainfont{XCharter}
+\IfFontExistsTF{Maple Mono NF}{\setmonofont{Maple Mono NF}[Scale=MatchLowercase]}{}
+\usepackage{amsmath,amssymb,xcolor,booktabs,graphicx,ragged2e,parskip,tabularx,array,multirow,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds,shapes.misc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\apptocmd{\frame}{}{\justifying}{}
+
+\input{data/numbers.tex}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+
+\title[先进芯片全栈设计与实践]{先进芯片全栈设计与实践}
+\subtitle{Week 3 全栈工程进展汇报}
+\author[]{何睿隽 \quad 章国懿 \quad 赵智远 \quad 程沐阳}
+\institute{北京大学}
+\date{2026 年 11 月}
+
+% ---------- 通用样式 ----------
+\newcommand{\hl}[1]{\textcolor{peking}{\textbf{#1}}}
+\newcommand{\snote}[1]{{\scriptsize\color{peking_gray}#1}}
+\newcommand{\src}[1]{{\tiny\color{peking_gray}\texttt{#1}}}
+% Okabe-Ito 色盲友好配色
+\definecolor{oiorange}{HTML}{E69F00}
+\definecolor{oisky}{HTML}{56B4E9}
+\definecolor{oigreen}{HTML}{009E73}
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oiverm}{HTML}{D55E00}
+\definecolor{oigray}{HTML}{3A3A3A}
+\newcommand{\ok}{\textcolor{oigreen}{\textbf{\checkmark}}}
+\newcommand{\todo}{\textcolor{oiverm}{\textbf{$\circ$}}}
+\newcommand{\abi}{ABI 5.0 \NCols$\times$\NCols}
+\tikzset{
+  blk/.style={draw=oigray!60, rounded corners=2pt, fill=white, align=center,
+              font=\scriptsize, inner sep=3pt, minimum height=0.9cm, text width=#1},
+  blk/.default=1.6cm,
+  arr/.style={-{Stealth[length=4pt,width=3pt]}, line width=0.8pt, draw=oigray, rounded corners=2pt},
+  card/.style={draw=#1!70, rounded corners=3pt, fill=#1!7, align=left,
+               inner sep=5pt, font=\scriptsize},
+  card/.default=peking,
+  lab/.style={font=\tiny, inner sep=1pt, fill=white, text=oigray},
+}
+\pgfplotsset{
+  pkubar/.style={
+    font=\scriptsize, axis lines*=left, grid style={peking_gray!25},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    legend style={font=\scriptsize, draw=none, fill=none},
+  },
+}
+\newcommand{\keybox}[2]{\fcolorbox{#1}{#1!8}{\parbox{0.94\linewidth}{\raggedright\scriptsize #2}}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+% ===================================================================== 封面
+{\setbeamertemplate{logo}{}
+\begin{frame}
+  \titlepage
+  \begin{center}\includegraphics[width=0.22\linewidth]{Figures/PKU-emblem-names.png}\end{center}
+\end{frame}}
+
+% ===================================================================== 总览
+\begin{frame}{本周全栈工程总览}
+  \centering
+  \begin{tikzpicture}[node distance=0.22cm]
+    \node[card=oigreen, text width=2.85cm, minimum height=3.0cm, anchor=north west] (a) at (0,0) {%
+      {\footnotesize\textbf{1 · 架构与 RTL}}\\[4pt]
+      查找表 \NRecords{} 条记录移入激活 SRAM\\[1pt]
+      FF：\NLookupFFBefore{} $\to$ \hl{\NLookupFFAfter}\\[1pt]
+      \NRtlModels{} 模型 $\times$ \NRtlConfigs{} 配置位级一致\\[1pt]
+      新增故障注入 \hl{\NMutKilled/\NMutNew} 检出};
+    \node[card=oiblue, text width=2.85cm, minimum height=3.0cm, right=of a.north east, anchor=north west] (b) {%
+      {\footnotesize\textbf{2 · 统一 ASIC 与 Lab 5}}\\[4pt]
+      单一基线 \texttt{\NBaseCommit}、单一 GDS\\[1pt]
+      TT \NCoreMHz{} MHz + \NMmmcCorners-Corner MMMC\\[1pt]
+      \texttt{postDummy.gds}：DRC / LVS / Antenna / WireBond \hl{全部通过}\\[1pt]
+      ERC \NErcHier/\NErcExp{} 逐管核账};
+    \node[card=oiorange, text width=2.85cm, minimum height=3.0cm, right=of b.north east, anchor=north west] (c) {%
+      {\footnotesize\textbf{3 · 主机通信与 EGo1}}\\[4pt]
+      \abi{} @ \NVivClk{} MHz 实板\\[1pt]
+      \hl{\NFpgaTotal} 次推理位级一致\\[1pt]
+      TCK 最优 \NFpgaBestMhz{} MHz\\[1pt]
+      Single-RPC：\NRpcBatchedMin--\NRpcBatchedMax{} $\to$ \NRpcPipe{} RPC};
+    \node[card=oisky, text width=2.85cm, minimum height=3.0cm, right=of c.north east, anchor=north west] (d) {%
+      {\footnotesize\textbf{4 · 六场景应用闭环}}\\[4pt]
+      \NNumScenes{} 个场景统一入口\\[1pt]
+      固定输入 \hl{\NDemoGolden/\NDemoGoldenTotal} 位级一致\\[1pt]
+      原七模型 \NDemoZoo/\NDemoZoo{} 帧一致\\[1pt]
+      修复 \NDemoFixes{} 项健壮性问题};
+    \draw[arr] (a.east) -- (b.west);
+    \draw[arr] (b.east) -- (c.west);
+    \draw[arr] (c.east) -- (d.west);
+  \end{tikzpicture}\par\vspace{10pt}
+  {\scriptsize
+  \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    & \textcolor{oigreen}{\textbf{已闭环}} & \textcolor{oiverm}{\textbf{剩余收尾项}} \\ \midrule
+    芯片 & RTL $\to$ 综合 $\to$ P\&R $\to$ STA / LEC / SDF $\to$ MMMC $\to$ VCD 功耗；Lab 5 Seal Ring + Dummy + 同源 DRC / LVS / Antenna / WireBond / ERC 审计 & ERC 厂商豁免；填充后 RC 提取与 Cmax / Cmin 角；IR / EM 与 bond 图 \\
+    系统 & \abi{} EGo1 实板 \NFpgaTotal{} 次推理；主机 Single-RPC 仿真；六场景软件闭环 & 查找表入 SRAM + Single-RPC 新镜像增量上板实测；真实传感器验收 \\ \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+% ##################################################################### 第一章
+\section{架构演进与 RTL 验证}
+
+\begin{frame}{\texttt{npu\_tensor\_lookup} 从触发器移入激活 SRAM}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+    \textbf{为什么能移走}
+    \begin{itemize}\scriptsize
+      \item 查找表只在 \texttt{MODEL\_COMMIT} 校验描述符时使用：每个算子的源张量必须由前序算子写过且未被覆盖
+      \item 校验时激活区尚无有效数据，可借作暂存；校验通过后描述符不再变化，\texttt{START} 不必重扫
+    \end{itemize}\vspace{4pt}
+    \textbf{做法}
+    \begin{itemize}\scriptsize
+      \item 原 \NRecords{} $\times$ \NRecordBitsOld{} bit 触发器表，占标准单元 \NLookupShareBefore\%
+      \item 每条记录压成一个 \NRecordWordBits{} bit 字，存于激活 SRAM 字节 $[0,\,4(\text{op}+1))$
+      \item 复用 NPU 现有读写口，不加端口
+    \end{itemize}\vspace{6pt}
+    \keybox{oigreen}{\textbf{效果}：查找表 FF \NLookupFFBefore{} $\to$ \hl{\NLookupFFAfter}，面积 \NLookupAreaBefore{} $\to$ \NLookupAreaAfter{} k µm²（\hl{\NLookupAreaPct\%}）}
+    \column{0.57\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm and 0.36cm]
+      \node[blk=1.55cm, fill=oiorange!12, draw=oiorange] (host) {主机 JTAG\\描述符 + 模型};
+      \node[blk=1.3cm, right=of host] (ctl) {控制器\\\texttt{VWAIT}};
+      \node[blk=2.45cm, right=of ctl, fill=oigreen!12, draw=oigreen] (lk) {\texttt{npu\_tensor\_lookup}\\顺序扫描 FSM};
+      \node[blk=4.7cm, below=1.0cm of lk.south east, anchor=north east, fill=oiblue!10, draw=oiblue, minimum height=1.05cm] (sram) {激活 SRAM（\texttt{RA1SHD}）\\[1pt]
+        \tiny 记录区 $[0,4(\text{op}+1))$ \quad | \quad 推理激活数据};
+      \draw[arr, draw=oiorange] (host) -- node[lab, above]{commit} (ctl);
+      \draw[arr] (ctl) -- node[lab, above]{校验} (lk);
+      \draw[arr, draw=oiblue] ([xshift=-4pt]lk.south) -- node[lab, left]{写记录} ([xshift=-4pt]lk.south |- sram.north);
+      \draw[arr, draw=oiblue] ([xshift=10pt]lk.south |- sram.north) -- node[lab, right]{读记录} ([xshift=10pt]lk.south);
+      \draw[arr, dashed] (ctl.south) -- node[lab, left]{\texttt{act\_owner\_o}} (ctl.south |- sram.north);
+    \end{tikzpicture}\par\vspace{10pt}
+    {\scriptsize
+    \begin{tabular}{@{}l l@{}}
+      \toprule
+      \textbf{时序约束} & \textbf{防止的问题} \\ \midrule
+      同时只有一笔写在途 & 写后读冲突（RAW） \\
+      写等待时不发读 & 读到旧记录 \\
+      记录写全部被接受才报 \texttt{done} & 主机输入与记录写竞争 \\
+      \texttt{VWAIT} 期间激活口归 NPU & 记录流量被阻塞 \\ \bottomrule
+    \end{tabular}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{七模型匹配基线回归与故障注入}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \textbf{七模型冷启动周期（\texttt{\NRtlBefore} $\to$ \texttt{\NRtlAfter}）}\\[3pt]
+    {\scriptsize
+    \begin{tabular}{@{}lrrrr@{}}
+      \toprule
+      模型 & behavioral & $\Delta$ & \texttt{FPGA\_MEM} & $\Delta$\% \\ \midrule
+      \tabinput{data/cycle_rows.tex}
+      \bottomrule
+    \end{tabular}}\par\vspace{4pt}
+    \snote{\NRtlRuns{} 组运行写回次数全部不变、逐写回位级一致，\NRtlNeg{} 项负例 / 生命周期检查通过；省下的 \NCycDeltaMin--\NCycDeltaMax{} 周期来自 \texttt{START} 不再重扫查找表。}
+    \column{0.42\textwidth}
+    \textbf{完整回归}\\[3pt]
+    {\scriptsize
+    \begin{tabular}{@{}lr@{}}
+      \toprule
+      behavioral 程序回归 & \NRegBeh \\
+      \texttt{FPGA\_MEM} 程序回归 & \NRegFpga \\
+      \texttt{RA1SHD} 宏模型回归 & \NRegMacro \\
+      CDC 极限扫描 & \NCdcLimits \\
+      原有严格故障注入 & \NMutOld{}（不变） \\ \bottomrule
+    \end{tabular}}\par\vspace{8pt}
+    \textbf{新增查找表故障注入：\hl{\NMutKilled/\NMutNew{} 检出（\NMutKillPct\%）}}\\[3pt]
+    {\tiny
+    \begin{tabular}{@{}lll@{}}
+      \tabinput{data/mutants.tex}
+    \end{tabular}}\par\vspace{2pt}
+    \snote{检出手段：\NMutKilledBy}
+  \end{columns}
+\end{frame}
+
+% ##################################################################### 第二章
+\section{统一 ASIC 后端与完整 Lab 5 物理签核}
+
+\begin{frame}{综合与物理实现对比（对比 11-11 基线）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.43\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[pkubar, xbar, width=0.92\linewidth, height=5.0cm, bar width=8pt,
+          xmin=0, xmax=122, xlabel={相对 11-11 的减少（\%）},
+          symbolic y coords/.expand once=\NDeltaTicks, ytick=data, y dir=reverse,
+          nodes near coords={$-$\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}\%},
+          nodes near coords style={font=\tiny}, xmajorgrids, enlarge y limits=0.12,
+          y tick label style={font=\scriptsize}]
+        \input{data/delta_plot.tex}
+      \end{axis}
+    \end{tikzpicture}\par\vspace{4pt}
+    \snote{统一基线 \texttt{\NBaseCommit}，候选 \texttt{\NCandidate}，Lab 4 与 Lab 5 共用同一份 GDS。}
+    \column{0.55\textwidth}
+    {\scriptsize\setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      \textbf{指标} & \textbf{11-11} & \textbf{本周} \\ \midrule
+      \texttt{npu\_tensor\_lookup} FF & \NLookupFFBefore & \hl{\NLookupFFAfter} \\
+      查找表面积（k µm²） & \NLookupAreaBefore & \hl{\NLookupAreaAfter} \\
+      综合标准单元（mm²） & \NSynStdBefore & \NSynStdAfter \\
+      综合触发器数 & \NSynSeqBefore & \NSynSeqAfter \\
+      布线后有效面积（mm²） & \NActBefore & \NActAfter \\
+      总线长（m） & \NWireBefore & \NWireAfter \\
+      无向量功耗 TT（mW） & \NVlessBefore & \NVlessAfter \\ \bottomrule
+    \end{tabular}}\par\vspace{8pt}
+    \textbf{布线后层次面积（k µm²）}\\[2pt]
+    {\scriptsize\setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{@{}lrrrr@{}}
+      \toprule
+      层次 & 11-11 & 本周 & $\Delta$ & 时序单元 \\ \midrule
+      \tabinput{data/hier_rows.tex}
+      \bottomrule
+    \end{tabular}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{物理版图与 WireBond 禁布区}
+  \centering
+  \begin{tabular}{@{}cccc@{}}
+    \includegraphics[width=0.225\linewidth]{figs/1_placement.png} &
+    \includegraphics[width=0.225\linewidth]{figs/5_all.png} &
+    \includegraphics[width=0.225\linewidth]{figs/4b_m56_with_fill.png} &
+    \includegraphics[width=0.225\linewidth]{figs/7_sram_diag_zoom.png} \\
+    \scriptsize 布局：对角双 SRAM & \scriptsize 全层布线 M1--M6 & \scriptsize M5/M6 金属填充 & \scriptsize SRAM 对角 halo 通道
+  \end{tabular}\par\vspace{8pt}
+  \justifying
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{itemize}\scriptsize
+      \item die 边长 \hl{\NDieSide{} µm} $\le$ \NDieLimit{} µm（Lab 4 上限），利用率 \NUtil
+      \item Innovus 几何 / 物理检查 \hl{\NGeoPass/\NGeoTotal} 通过
+      \item \NPadCount{} 个 \texttt{PAD60LU\_OBV} CUP 键合 PAD，布线前施加 \NPadMargin{} µm M5/M6 走线与填充禁布区
+    \end{itemize}
+    \column{0.48\textwidth}
+    \begin{itemize}\scriptsize
+      \item 门级 SDF 仿真 \hl{PASS}：\NSdfCmds{} 条 JTAG 命令，非预期告警 \NSdfUnexpected{} 条
+      \item Formality LEC：RTL vs 布线后网表 \texttt{\NLecVerified}
+      \item OpenSTA TT 标准单元 + IO：setup \NStaSetup{} / hold \NStaHold{} ns
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\NMmmcCorners-Corner MMMC 时序、SRAM 接口与 \NCdcRows{} 条 CDC 闭合}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+    {\scriptsize\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}llrrl@{}}
+      \toprule
+      \textbf{角} & \textbf{时钟} & \textbf{setup} & \textbf{hold} & \\ \midrule
+      \texttt{tt25} & \NCoreMHz{} MHz & \NTTSetup & \NTTHoldW & \ok \\
+      \texttt{ff0} & \NCoreMHz{} MHz & \NFFzSetup & \NFFzHoldW & \ok \\
+      \texttt{ffm40} & \NCoreMHz{} MHz & \NFFmSetup & \NFFmHoldW & \ok \\
+      \rowcolor{oiverm!10}\texttt{ss125} & \NCoreMHz{} MHz & \textbf{\NSSSetup} & \NSSHoldW & \todo \\
+      \rowcolor{oigreen!10}\texttt{SS125\_DERATED} & \NSSDPeriod{} ns / \NSSDFreq{} MHz & \textbf{\NSSDSetup} & \NSSDHoldW & \ok \\ \bottomrule
+    \end{tabular}}\par\vspace{2pt}
+    \snote{WNS，单位 ns。}\par\vspace{4pt}
+    \begin{itemize}\scriptsize
+      \item 三个角 \NCoreMHz{} MHz 闭合，最小 hold \NCleanHoldMin{} ns（\texttt{\NCleanHoldMinCorner}）
+      \item \texttt{ss125} 关键路径终点为 \NSSEndSram{} \texttt{WEN}；降至 \NSSDFreq{} MHz 后闭合
+    \end{itemize}\vspace{4pt}
+    \keybox{oiorange}{\textbf{RC 口径}：\texttt{\NRcNote}。各角只换库与温度。}
+    \column{0.49\textwidth}
+    \textbf{SRAM 接口时序（\NSramRows{} 行，ns）}\\[2pt]
+    {\scriptsize\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}llrrrr@{}}
+      \toprule
+      角 & 宏 & to S & to H & from S & from H \\ \midrule
+      \tabinput{data/sram_rows.tex}
+      \bottomrule
+    \end{tabular}}\par\vspace{6pt}
+    \textbf{JTAG $\leftrightarrow$ 核心 CDC}
+    \begin{itemize}\scriptsize
+      \item \NCdcPaths{} 条路径 $\times$ \NCdcCorners{} 角，\hl{\NCdcPos/\NCdcRows{} 为正}
+      \item 最小 slack \NCdcMin{} ns（\texttt{\NCdcMinCorner}）
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{窗口化 \NPwAnnot\% 标注 VCD 功耗与算子融合节能}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[pkubar, ybar, width=\linewidth, height=5.2cm, bar width=13pt,
+          ymin=0, ymax=70, ylabel={TT \NCoreMHz{} MHz 总功耗（mW）},
+          xmin=-0.5, xmax=\NPowerXmax, xtick={0,...,\NPowerLast}, xticklabels/.expand once=\NPowerTicks,
+          x tick label style={font=\tiny}, ymajorgrids,
+          nodes near coords, nodes near coords style={font=\tiny}]
+        \input{data/power_plot.tex}
+      \end{axis}
+    \end{tikzpicture}\par\vspace{2pt}
+    \snote{vectorless 估计为这 \NPwN{} 个 VCD 窗口功耗的 \NVlessOverMin--\NVlessOverMax$\times$。}
+    \column{0.48\textwidth}
+    {\scriptsize
+    \begin{tabular}{@{}lrrrr@{}}
+      \toprule
+      \textbf{负载} & \textbf{周期} & \textbf{窗口 µs} & \textbf{mW} & \textbf{µJ} \\ \midrule
+      \tabinput{data/power_rows.tex}
+      \bottomrule
+    \end{tabular}}\par\vspace{10pt}
+    \keybox{oigreen}{\textbf{融合 vs 非融合 CNN}\\[2pt]
+      周期 \NFusedCyc{} vs \NUnfusedCyc（快 \NFusionSpeed$\times$）\\[1pt]
+      单次推理能量 \hl{\NFusedE{} µJ vs \NUnfusedE{} µJ，节省 \NFusionSave\%}}\par\vspace{8pt}
+    \begin{itemize}\scriptsize
+      \item 布线后 SDF 仿真，VCD 只截取 \texttt{busy} $\to$ \texttt{irq} 窗口
+      \item \NPwN{} 个负载净标注率均为 \NPwAnnot\%；仅 TT 角、Typical RC
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Lab 5 物理版图工程（\texttt{postDummy.gds}，\NDbuPerUm{} DBU/µm）}
+  \centering
+  \begin{tabular}{@{}ccc@{}}
+    \includegraphics[width=0.315\linewidth]{figs/8_lab5_sealring_corner.png} &
+    \includegraphics[width=0.315\linewidth]{figs/9_lab5_dummy_fill_zoom.png} &
+    \includegraphics[width=0.315\linewidth]{figs/10_lab5_wirebond_keepout_zoom.png} \\[2pt]
+    \scriptsize\textbf{原生 Seal Ring（西南角）} & \scriptsize\textbf{Dummy OD/PO + Metal 填充} & \scriptsize\textbf{WireBond 禁布区}
+  \end{tabular}\par\vspace{8pt}
+  \justifying
+  \begin{columns}[T]
+    \column{0.32\textwidth}
+    \scriptsize 以 \NDbuPerUm{} DBU/µm 原生绘制 Seal Ring，封装后外框 \hl{\NSealSide{} $\times$ \NSealSide{} µm} $\le$ \NSealLimit{} µm
+    \column{0.32\textwidth}
+    \scriptsize 全芯片 \texttt{Dummy\_OD\_PO}（DOD / DPO）+ \texttt{Dummy\_Metal} M1--M6；M6 采用 \NDummyMsix{} $\times$ \NDummyMsix{} µm，\hl{M6.A.1 = \NDummyMsixViol}
+    \column{0.32\textwidth}
+    \scriptsize \NPadCount{} 个 PAD 周围保留 \hl{\NPadMargin{} µm} M5/M6 禁布间隙，Dummy 填充不侵入
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Lab 5 全引擎同源签核（DRC / nmLVS / Antenna / WireBond）}
+  \snote{全部引擎运行在同一份 \texttt{postDummy.gds}（顶层 \texttt{my\_soc\_top}）上。}\par\vspace{4pt}
+  {\scriptsize
+  \begin{tabularx}{\linewidth}{@{}l l c >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{引擎} & \textbf{规则集} & \textbf{结论} & \textbf{关键结果} \\ \midrule
+    DRC & \texttt{calibre.drc}，\NDrcRules{} 项，不屏蔽任何规则 & \ok & 阻塞类 \hl{\NDrcBlocking}；原始 \NDrcHier{}（\NDrcExp）条全部属于课程认可的教学类别（IO 单元 ESD / LUP、\texttt{MOM.R.2}、\texttt{DRM.R.1}） \\[3pt]
+    & \texttt{CO.R.4} 修复 & \ok & IO 单元 PIMP 精确补到与 NIMP 邻接：\texttt{CO.R.4} \NCorFourBefore{} $\to$ \hl{\NCorFourAfter} \\[3pt]
+    nmLVS & 完整 SRAM（不黑盒） & \ok & 严格 \NLvsStrictTol\% 容差：\NLvsErr{} 条 IO 电阻 R(PR) 偏差，最大 \NLvsMax\%；按 \NLvsTol\% 容差 \hl{\texttt{\NLvsStatus}}，端口 \NLvsPorts/\NLvsPorts{} 匹配 \\[3pt]
+    Antenna & \texttt{ant.drc}，\NAntRules{} 项 & \ok & \hl{\NAntHier{} (\NAntExp)} \\[3pt]
+    WireBond & \texttt{C18\_WIRE\_BOND\_6M}，\NWbRules{} 项 & \ok & \hl{\NWbHier{} (\NWbExp)}，\NPadCount{} 个 PAD 均无违例 \\[3pt]
+    ERC & \texttt{calibre.lvs}，\NErcRules{} 项 & 审计 & \NErcHier{}（\NErcExp）条全部定位到厂商 IO 单元或 Seal Ring 外框，见下页 \\ \bottomrule
+  \end{tabularx}}\par\vspace{10pt}
+  \keybox{oiblue}{\textbf{口径}：DRC 的“通过”是不屏蔽规则、仅余课程认可教学类别；LVS 严格 \NLvsStrictTol\% 为 \texttt{\NLvsStrictStatus}，差异全部是 IO 库 SPICE / GDS 版本间的电阻属性偏差（$<$ \NLvsTol\%），连接关系完全一致。}
+\end{frame}
+
+\begin{frame}{Lab 5 ERC 晶体管级深度审计（\NErcHier{} / \NErcExp）}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/11_lab5_cor4_and_erc_audit.png}\par\vspace{2pt}
+    \snote{左：\texttt{CO.R.4} PIMP 邻接修复；右：全片 ERC 标记分布}
+    \column{0.51\textwidth}
+    {\scriptsize\setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}X@{}}
+      \toprule
+      \textbf{规则} & \textbf{hier / exp} & \textbf{逐器件核账} \\ \midrule
+      \texttt{mnpg} & \NErcMnpgH{} / \NErcMnpgE & \NErcVddOneN$\times$\NErcVddOneF{} \texttt{PVDD1CDG} + \NErcVddTwoN$\times$\NErcVddTwoF{} \texttt{PVDD2CDG} + \NErcVddPocN$\times$\NErcVddTwoF{} \texttt{PVDD2POC}：有源电源轨 ESD 钳位大 NMOS \\[2pt]
+      \texttt{nxwell\_float} & \NErcNxwellH{} / \NErcNxwellE & \multirow{2}{=}{\NErcVssN$\times$\NErcVssD{} \texttt{PVSS1CDG}：\texttt{VSS}$\leftrightarrow$\texttt{VSSPST} 反并联 ESD 二极管} \\
+      \texttt{npvss49} & \NErcVssH{} / \NErcVssE & \\[2pt]
+      \texttt{psub\_float} & \NErcPsubH{} / \NErcPsubE & Seal Ring 外框衬底，位于 \texttt{SR.S.1} 隔离间隙之外 \\ \bottomrule
+    \end{tabularx}}\par\vspace{8pt}
+    \keybox{oigreen}{\textbf{结论}：设计 / 核心 / SRAM 缺陷 \hl{\NErcDesignDefects}；未加任何虚拟短接或伪地标签；Seal Ring 前后 ERC 计数不变。}\par\vspace{6pt}
+    \keybox{oiorange}{\texttt{formal\_tapeout\_signoff = \NFormalTapeout}：残余项需 IO 库 / 代工厂签核方出具豁免。}
+  \end{columns}
+\end{frame}
+
+% ##################################################################### 第三章
+\section{主机通信优化与 EGo1 FPGA 实板验证}
+
+\begin{frame}{\abi{} @ \NVivClk{} MHz EGo1 实板验证与 JTAG 频率扫描（2026-11-11）}
+  \centering
+  \includegraphics[width=0.83\linewidth]{figs/fpga_fine_timing.png}\par\vspace{6pt}
+  \justifying
+  \begin{columns}[T,onlytextwidth]
+    \column{0.33\textwidth}
+    \textbf{Vivado（\texttt{\NVivPart}）}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item WNS \NVivWns{} / WHS \NVivWhs{} ns
+      \item LUT \NVivLut{}（\NVivLutPct\%），FF \NVivFf{}（\NVivFfPct\%）
+      \item BRAM \NVivBram{}，DSP \NVivDsp
+    \end{itemize}
+    \column{0.31\textwidth}
+    \textbf{位级正确性}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item \hl{\NFpgaTotal} 次推理逐位一致
+      \item 粗扫 \NFpgaCoarse{} + 细扫 \NFpgaFine，\NFpgaModels{} 个模型
+      \item \NFpgaFreqs{} 个 TCK 频点
+    \end{itemize}
+    \column{0.34\textwidth}
+    \textbf{TCK 选择}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item \NFpgaBestMhz{} MHz 最优：部署 + 首推 \NFpgaCold{} ms，驻留 \NFpgaRes{} ms
+      \item 提频收益 $\le$ \NFpgaAltPct\%：\hl{主机 RPC 往返主导时延}，TCK 不是瓶颈
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{主机 JTAG Single-RPC 流水线优化}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \textbf{每模型 RPC 次数：batched $\to$ pipeline}\\[3pt]
+    {\scriptsize
+    \begin{tabular}{@{}lrrrr@{}}
+      \toprule
+      \textbf{模型} & \textbf{batched} & \textbf{pipeline} & \textbf{估计 ms} & \textbf{加速} \\ \midrule
+      \tabinput{data/jtag_rows.tex}
+      \bottomrule
+    \end{tabular}}\par\vspace{4pt}
+    \snote{估计 = RPC 次数 $\times$ \NRpcMsPer{} ms/RPC（历史 OpenOCD 基线）。}
+    \column{0.42\textwidth}
+    \textbf{协议}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item 每模型 load \NRpcPipeLoad{} + infer \NRpcPipeInfer{} 次 RPC，\NRpcModels{} 个模型均为 \NRpcPipe{} 次
+      \item 估计主机侧加速 \hl{\NRpcSpMin--\NRpcSpMax$\times$}
+      \item TclRpc fail-closed：任何一步出错即中止，不返回部分结果
+    \end{itemize}\vspace{4pt}
+    \textbf{\NAnchorTck{} MHz TCK RTL 锚点（\texttt{ecg}）}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item burst 总 TCK \hl{\NAnchorBurstMs{} ms}，wordwise \NAnchorWordMs{} ms（\NAnchorRatio$\times$）
+      \item 模型上传占 \NAnchorUpPct\%，计算本身可忽略
+    \end{itemize}\vspace{6pt}
+    \keybox{oiorange}{\textbf{范围}：Single-RPC 与查找表入 SRAM 的新镜像尚待 EGo1 增量上板与实板计时。}
+  \end{columns}
+\end{frame}
+
+% ##################################################################### 第四章
+\section{六场景应用闭环与后续计划}
+
+\begin{frame}{六场景统一应用软件与闭环验收}
+  \noindent{\scriptsize
+  \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{场景} & \textbf{输入与处理} & \textbf{尚缺} \\ \midrule
+    ECG 心拍 & 回放 MIT-BIH 标注记录，逐拍五类分类 & 真实 ECG / MAX30102 传感器 \\
+    HAR 活动 & 回放 UCI HAR，或跟随手机惯性数据 & 现场佩戴校准、MPU6050 \\
+    MNIST 手写 & 画板书写，停笔自动识别 & 实写样本验收 \\
+    KWS 语音 & 麦克风录音 + MFCC，四个目标词 & 麦克风现场 \\
+    Emotion 表情 & 裁取最大人脸 $\to$ INT4 七类模型 & 精度偏低，未现场验收 \\
+    Face 人脸 & 默认 YuNet（CPU）；另有 NPU INT4 检测模型 & NPU 模型精度偏低 \\ \bottomrule
+  \end{tabularx}}\par\vspace{8pt}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.34\textwidth}
+    \textbf{软件闭环}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item 固定输入 \hl{\NDemoGolden/\NDemoGoldenTotal}：完整 INT32 输出位级一致
+      \item 原七模型 \NDemoZoo/\NDemoZoo{} 帧与黄金一致
+      \item Demo \NDemoUnit{} 项、JTAG 驱动 \NDemoJtag{} 项测试通过
+    \end{itemize}
+    \column{0.33\textwidth}
+    \textbf{\NDemoFixes{} 项健壮性修复}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item 手机采集重启等上传队列排空
+      \item HAR 缺口 $>$ \NHarGapMs{} ms 时重新积累窗口
+      \item 自测区分部分覆盖与完整覆盖
+    \end{itemize}
+    \column{0.31\textwidth}
+    \textbf{视觉模型基线}\par\vspace{2pt}
+    \begin{itemize}\scriptsize
+      \item Emotion：\NEmoAcc\%（\NEmoSamples{} 张）
+      \item Face P / R / F1：\NFaceP{} / \NFaceR{} / \NFaceF\%
+      \item \texttt{fpga\_validated=\NDemoFpga}
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{诚实边界与期末收尾清单}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textcolor{oigreen}{\textbf{已闭环}}\\[4pt]
+    {\scriptsize
+    \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+      \toprule
+      ASIC & 统一基线单一 GDS：TT \NCoreMHz{} MHz、\NMmmcCorners-Corner MMMC、\NCdcRows{} 条 CDC、SDF、LEC \\[2pt]
+      Lab 5 & Seal Ring、Dummy、同源 DRC / nmLVS / Antenna / WireBond 通过；ERC 逐管核账 \\[2pt]
+      功耗 & \NPwN{} 负载 \NPwAnnot\% 标注 VCD，融合省能 \NFusionSave\% \\[2pt]
+      FPGA & \abi{} EGo1 实板 \NFpgaTotal{} 次推理位级一致 \\[2pt]
+      应用 & 六场景软件闭环，\NDemoGolden/\NDemoGoldenTotal{} 固定输入一致 \\ \bottomrule
+    \end{tabularx}}
+    \column{0.48\textwidth}
+    \textcolor{oiverm}{\textbf{剩余收尾项}}\\[4pt]
+    {\scriptsize
+    \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+      \toprule
+      ASIC & \texttt{formal\_tapeout\_signoff = \NFormalTapeout}：ERC 残余项需代工厂豁免 \\[2pt]
+      & \texttt{postDummy.gds} 填充后 RC 提取，补 Cmax / Cmin 工艺角 \\[2pt]
+      & 全芯片 IR / EM 分析与 bond 图 \\[2pt]
+      系统 & 查找表入 SRAM + Single-RPC 新镜像 EGo1 增量上板 \\[2pt]
+      & 真实传感器 MAX30102 / MPU6050 / 摄像头 / 麦克风验收 \\[2pt]
+      & 冻结统一发布版本（RTL / 模型 / GDS / bitstream） \\ \bottomrule
+    \end{tabularx}}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 致谢
+{\setbeamertemplate{logo}{}
+\begin{frame}
+  \centering\vspace{1.2cm}
+  {\Huge\textcolor{peking}{谢谢！}}\\[0.8cm]
+  {\large 欢迎提问}\\[1cm]
+  \includegraphics[width=0.22\linewidth]{Figures/PKU-emblem-names.png}
+\end{frame}}
+
+\end{document}

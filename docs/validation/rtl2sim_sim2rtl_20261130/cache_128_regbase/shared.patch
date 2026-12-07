@@ -1,0 +1,29 @@
+--- baseline
++++ registered_base
+@@ -1,3 +1,5 @@
++`define NPU_RTL2SIM_REGISTER_BASE
++`define NPU_RTL2SIM_BASE_DEBUG
+ `timescale 1ns/1ps
+ // One shared 32-bit synchronous physical port for the entire immutable model.
+ // Byte addresses: descriptors/parameters align to 4; packed weight rows to 2.
+@@ -57,7 +59,7 @@
+  input wire flush,output wire idle
+ );
+  wire rr,rv,wr,store_idle;wire [31:0] rd;
+-`ifdef CHIPDESIGN_FPGA_MEM
++`ifdef NPU_RTL2SIM_REGISTER_BASE
+  // Configuration settles before accesses. Hold new requests for the one
+  // cycle needed to update the registered model base when its size changes.
+  reg [15:0] model_bytes_q,model_base_q;
+@@ -160,4 +162,11 @@
+   .side_valid(side_valid),.side_ready(side_ready),.side_addr(model_base+(model_read_addr<<1)),
+   .side_rsp_valid(side_rsp_valid),.side_rsp_data(side_rsp_data));
+  initial if(BYTES!=16384)$fatal(1,"shared SRAM requires two 8KiB banks");
++
++ // Counts configuration settling, independent of workload traffic.
++ reg [31:0] rtl2sim_base_updates;
++ always @(posedge clk) begin
++  if(rst)rtl2sim_base_updates<=0;
++  else if(!base_ready)rtl2sim_base_updates<=rtl2sim_base_updates+1'b1;
++ end
+ endmodule

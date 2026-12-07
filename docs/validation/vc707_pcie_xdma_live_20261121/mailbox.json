@@ -1,0 +1,2179 @@
+{
+  "backend": "vc707_pcie",
+  "payload_transport": "mailbox",
+  "device": "/dev/xdma0_user",
+  "plan": "/data0/workspace_zgy/Chipdesign/resnet20-public-int4/tiled_plan",
+  "samples": "/data0/workspace_zgy/Chipdesign/resnet20-public-int4/test_samples_10.npz",
+  "frames": [
+    {
+      "sample": 0,
+      "label": 3,
+      "prediction": 3,
+      "output": [
+        -125,
+        -129,
+        77,
+        373,
+        -9,
+        34,
+        -59,
+        -37,
+        -92,
+        -124
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.873090999950591,
+      "wall_ms": 932.7726519999828,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.018272,
+          "tiles": 1,
+          "tile_wall_ms": 23.059442,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.645434,
+          "tiles": 2,
+          "tile_wall_ms": 44.425512999999995,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.569117,
+          "tiles": 2,
+          "tile_wall_ms": 42.455838,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.591352,
+          "tiles": 2,
+          "tile_wall_ms": 43.495442999999995,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.574778,
+          "tiles": 2,
+          "tile_wall_ms": 42.623537999999996,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.58407,
+          "tiles": 2,
+          "tile_wall_ms": 43.765194,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.638442,
+          "tiles": 2,
+          "tile_wall_ms": 54.354209,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.654382,
+          "tiles": 1,
+          "tile_wall_ms": 35.004416,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.764643,
+          "tiles": 1,
+          "tile_wall_ms": 29.652722,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.98126,
+          "tiles": 1,
+          "tile_wall_ms": 19.711071,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.968571,
+          "tiles": 1,
+          "tile_wall_ms": 19.750399,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.958822,
+          "tiles": 1,
+          "tile_wall_ms": 19.528259,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.014517,
+          "tiles": 1,
+          "tile_wall_ms": 19.839772,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.949299,
+          "tiles": 1,
+          "tile_wall_ms": 19.318143,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.74104,
+          "tiles": 1,
+          "tile_wall_ms": 15.512223,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.702657000000002,
+          "tiles": 2,
+          "tile_wall_ms": 28.952636,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.476299,
+          "tiles": 3,
+          "tile_wall_ms": 31.20802,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.708199,
+          "tiles": 3,
+          "tile_wall_ms": 30.374223999999998,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.552518000000006,
+          "tiles": 3,
+          "tile_wall_ms": 30.800255,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 35.801438,
+          "tiles": 3,
+          "tile_wall_ms": 31.466558,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.919823,
+          "tiles": 3,
+          "tile_wall_ms": 31.477145,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.695459,
+          "tiles": 1,
+          "tile_wall_ms": 6.370979,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 178.760424
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.247364
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 496.363846
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.798985
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.31019
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.301771
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.265329
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.322906
+        }
+      }
+    },
+    {
+      "sample": 1,
+      "label": 8,
+      "prediction": 8,
+      "output": [
+        30,
+        77,
+        -87,
+        -64,
+        -95,
+        -75,
+        -42,
+        -129,
+        388,
+        -73
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.541082000031338,
+      "wall_ms": 926.0053350000135,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.007945,
+          "tiles": 1,
+          "tile_wall_ms": 22.353063,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.599527,
+          "tiles": 2,
+          "tile_wall_ms": 43.673387,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.581729,
+          "tiles": 2,
+          "tile_wall_ms": 42.850381999999996,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.555662,
+          "tiles": 2,
+          "tile_wall_ms": 43.553777,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.585023,
+          "tiles": 2,
+          "tile_wall_ms": 42.815026,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.644131,
+          "tiles": 2,
+          "tile_wall_ms": 43.111576,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.561957,
+          "tiles": 2,
+          "tile_wall_ms": 42.353312,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.075188,
+          "tiles": 1,
+          "tile_wall_ms": 29.13063,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.726548,
+          "tiles": 1,
+          "tile_wall_ms": 29.691627,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.955378,
+          "tiles": 1,
+          "tile_wall_ms": 19.527655,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.928686,
+          "tiles": 1,
+          "tile_wall_ms": 19.828655,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.85107,
+          "tiles": 1,
+          "tile_wall_ms": 19.417551,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.160946,
+          "tiles": 1,
+          "tile_wall_ms": 20.123526,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.762137,
+          "tiles": 1,
+          "tile_wall_ms": 19.352774,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.690541,
+          "tiles": 1,
+          "tile_wall_ms": 15.322227,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.576639999999998,
+          "tiles": 2,
+          "tile_wall_ms": 29.169687,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 43.141521,
+          "tiles": 3,
+          "tile_wall_ms": 38.186587,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 35.740021999999996,
+          "tiles": 3,
+          "tile_wall_ms": 30.835847,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.388384,
+          "tiles": 3,
+          "tile_wall_ms": 30.747593,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.499477000000006,
+          "tiles": 3,
+          "tile_wall_ms": 31.2571,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.501275,
+          "tiles": 3,
+          "tile_wall_ms": 30.512665000000002,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.68989,
+          "tiles": 1,
+          "tile_wall_ms": 6.149831,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 170.866191
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.257813
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 498.904908
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.803489
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.278546
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.276338
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.262444
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.344026
+        }
+      }
+    },
+    {
+      "sample": 2,
+      "label": 8,
+      "prediction": 1,
+      "output": [
+        -40,
+        101,
+        63,
+        -97,
+        -9,
+        -32,
+        -29,
+        -47,
+        101,
+        -38
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.536381999912464,
+      "wall_ms": 923.5336700000119,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.88553,
+          "tiles": 1,
+          "tile_wall_ms": 35.404061,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.836841,
+          "tiles": 2,
+          "tile_wall_ms": 43.433882999999994,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.536742,
+          "tiles": 2,
+          "tile_wall_ms": 42.586247,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.59465,
+          "tiles": 2,
+          "tile_wall_ms": 43.526833999999994,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.552232,
+          "tiles": 2,
+          "tile_wall_ms": 42.723527,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.556095,
+          "tiles": 2,
+          "tile_wall_ms": 42.896271999999996,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.593037,
+          "tiles": 2,
+          "tile_wall_ms": 42.872266999999994,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.08412,
+          "tiles": 1,
+          "tile_wall_ms": 28.973845,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.725313,
+          "tiles": 1,
+          "tile_wall_ms": 29.287688,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.836487,
+          "tiles": 1,
+          "tile_wall_ms": 19.809576,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.996758,
+          "tiles": 1,
+          "tile_wall_ms": 19.741083,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.943473,
+          "tiles": 1,
+          "tile_wall_ms": 19.484304,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.876225,
+          "tiles": 1,
+          "tile_wall_ms": 19.434286,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.827795,
+          "tiles": 1,
+          "tile_wall_ms": 19.396274,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.702578,
+          "tiles": 1,
+          "tile_wall_ms": 15.281214,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.567499,
+          "tiles": 2,
+          "tile_wall_ms": 28.837308,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.480442,
+          "tiles": 3,
+          "tile_wall_ms": 31.315115,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.526842,
+          "tiles": 3,
+          "tile_wall_ms": 31.013847,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.400163000000006,
+          "tiles": 3,
+          "tile_wall_ms": 30.981431999999998,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.332466,
+          "tiles": 3,
+          "tile_wall_ms": 31.000252,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.636627000000004,
+          "tiles": 3,
+          "tile_wall_ms": 31.157697,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.726887,
+          "tiles": 1,
+          "tile_wall_ms": 6.33375,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 173.896961
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.261454
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 493.903726
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.697872
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.287562
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.286523
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.270768
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.342667
+        }
+      }
+    },
+    {
+      "sample": 3,
+      "label": 0,
+      "prediction": 8,
+      "output": [
+        90,
+        -32,
+        -17,
+        -43,
+        -97,
+        -88,
+        -87,
+        -103,
+        243,
+        54
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.511391000022513,
+      "wall_ms": 914.246468000016,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.013089,
+          "tiles": 1,
+          "tile_wall_ms": 22.243835,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.556857,
+          "tiles": 2,
+          "tile_wall_ms": 43.260172999999995,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.63141,
+          "tiles": 2,
+          "tile_wall_ms": 44.153863,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.620885,
+          "tiles": 2,
+          "tile_wall_ms": 43.903285,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.622434,
+          "tiles": 2,
+          "tile_wall_ms": 43.899952,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.635693,
+          "tiles": 2,
+          "tile_wall_ms": 44.113704999999996,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.570015,
+          "tiles": 2,
+          "tile_wall_ms": 42.308296999999996,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.057097,
+          "tiles": 1,
+          "tile_wall_ms": 28.879968,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.781438,
+          "tiles": 1,
+          "tile_wall_ms": 29.494729,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.992579,
+          "tiles": 1,
+          "tile_wall_ms": 19.440163,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.822973,
+          "tiles": 1,
+          "tile_wall_ms": 19.608128,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.83559,
+          "tiles": 1,
+          "tile_wall_ms": 19.409674,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.009397,
+          "tiles": 1,
+          "tile_wall_ms": 19.822136,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.893596,
+          "tiles": 1,
+          "tile_wall_ms": 19.476861,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.72465,
+          "tiles": 1,
+          "tile_wall_ms": 15.206871,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.612682,
+          "tiles": 2,
+          "tile_wall_ms": 29.030222000000002,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.591354,
+          "tiles": 3,
+          "tile_wall_ms": 30.863704,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 35.341663,
+          "tiles": 3,
+          "tile_wall_ms": 31.190177,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.866957,
+          "tiles": 3,
+          "tile_wall_ms": 30.833404,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.916546,
+          "tiles": 3,
+          "tile_wall_ms": 31.535992,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.783098,
+          "tiles": 3,
+          "tile_wall_ms": 31.005536,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.709649,
+          "tiles": 1,
+          "tile_wall_ms": 6.209101,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 168.688711
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.242922
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 492.680764
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.796907
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.274709
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.279169
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.272227
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.321463
+        }
+      }
+    },
+    {
+      "sample": 4,
+      "label": 6,
+      "prediction": 6,
+      "output": [
+        -89,
+        -55,
+        -6,
+        -23,
+        14,
+        -46,
+        287,
+        -100,
+        -35,
+        -43
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.871914000005972,
+      "wall_ms": 926.6605699999957,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.059957,
+          "tiles": 1,
+          "tile_wall_ms": 22.301074,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.688612,
+          "tiles": 2,
+          "tile_wall_ms": 43.490024000000005,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.593842,
+          "tiles": 2,
+          "tile_wall_ms": 42.617580000000004,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.569536,
+          "tiles": 2,
+          "tile_wall_ms": 43.228724,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.553985,
+          "tiles": 2,
+          "tile_wall_ms": 42.922302,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.597257,
+          "tiles": 2,
+          "tile_wall_ms": 43.008871,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.558639,
+          "tiles": 2,
+          "tile_wall_ms": 53.67817,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.643494,
+          "tiles": 1,
+          "tile_wall_ms": 34.650701,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.701063,
+          "tiles": 1,
+          "tile_wall_ms": 29.131483,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.877026,
+          "tiles": 1,
+          "tile_wall_ms": 19.65825,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.958887,
+          "tiles": 1,
+          "tile_wall_ms": 19.654229,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.849844,
+          "tiles": 1,
+          "tile_wall_ms": 19.319405,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.838838,
+          "tiles": 1,
+          "tile_wall_ms": 19.573458,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.868388,
+          "tiles": 1,
+          "tile_wall_ms": 19.16931,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.734165,
+          "tiles": 1,
+          "tile_wall_ms": 15.08501,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.665306,
+          "tiles": 2,
+          "tile_wall_ms": 29.227196,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.720569,
+          "tiles": 3,
+          "tile_wall_ms": 30.954062,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.951291,
+          "tiles": 3,
+          "tile_wall_ms": 31.360959,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.650374,
+          "tiles": 3,
+          "tile_wall_ms": 31.219784000000004,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.482966000000005,
+          "tiles": 3,
+          "tile_wall_ms": 31.216213999999997,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.677355999999996,
+          "tiles": 3,
+          "tile_wall_ms": 30.680991000000002,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.696131,
+          "tiles": 1,
+          "tile_wall_ms": 6.440471,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 175.778022
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.24556
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 492.787073
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.80631
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.27819
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.278768
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.27862
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.341834
+        }
+      }
+    },
+    {
+      "sample": 5,
+      "label": 6,
+      "prediction": 6,
+      "output": [
+        -91,
+        -99,
+        -9,
+        34,
+        9,
+        4,
+        264,
+        -39,
+        -101,
+        -73
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.621041999996578,
+      "wall_ms": 917.3896650000017,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.049619,
+          "tiles": 1,
+          "tile_wall_ms": 22.169177,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.576432,
+          "tiles": 2,
+          "tile_wall_ms": 43.132731,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.582198,
+          "tiles": 2,
+          "tile_wall_ms": 43.167111000000006,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.710653,
+          "tiles": 2,
+          "tile_wall_ms": 43.612398,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.593049,
+          "tiles": 2,
+          "tile_wall_ms": 42.5591,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.573694,
+          "tiles": 2,
+          "tile_wall_ms": 42.998582999999996,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.58673,
+          "tiles": 2,
+          "tile_wall_ms": 43.948155,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.119631,
+          "tiles": 1,
+          "tile_wall_ms": 30.601945,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.994647,
+          "tiles": 1,
+          "tile_wall_ms": 30.334855,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.990882,
+          "tiles": 1,
+          "tile_wall_ms": 19.895711,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.17998,
+          "tiles": 1,
+          "tile_wall_ms": 20.242661,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.215829,
+          "tiles": 1,
+          "tile_wall_ms": 20.165198,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.21081,
+          "tiles": 1,
+          "tile_wall_ms": 20.308095,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.246088,
+          "tiles": 1,
+          "tile_wall_ms": 19.982959,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.6954,
+          "tiles": 1,
+          "tile_wall_ms": 15.327477,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.645048,
+          "tiles": 2,
+          "tile_wall_ms": 29.098548,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.551926,
+          "tiles": 3,
+          "tile_wall_ms": 30.94623,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.590472,
+          "tiles": 3,
+          "tile_wall_ms": 31.041857,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.656769,
+          "tiles": 3,
+          "tile_wall_ms": 30.632894,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.55249499999999,
+          "tiles": 3,
+          "tile_wall_ms": 31.246136999999997,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.749348,
+          "tiles": 3,
+          "tile_wall_ms": 31.212993,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.697075,
+          "tiles": 1,
+          "tile_wall_ms": 6.108451,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 169.290429
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.244955
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 494.135074
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.800265
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.281975
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.283179
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.281402
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.324227
+        }
+      }
+    },
+    {
+      "sample": 6,
+      "label": 1,
+      "prediction": 9,
+      "output": [
+        0,
+        63,
+        -45,
+        63,
+        -92,
+        -79,
+        -94,
+        16,
+        -7,
+        119
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.876776000088512,
+      "wall_ms": 925.873289000009,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.052801,
+          "tiles": 1,
+          "tile_wall_ms": 22.011782,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.574881,
+          "tiles": 2,
+          "tile_wall_ms": 43.150645999999995,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.588751,
+          "tiles": 2,
+          "tile_wall_ms": 42.632858,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.589599,
+          "tiles": 2,
+          "tile_wall_ms": 43.475719,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.652923,
+          "tiles": 2,
+          "tile_wall_ms": 53.984065,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 4.013271,
+          "tiles": 2,
+          "tile_wall_ms": 47.647532,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.531591,
+          "tiles": 2,
+          "tile_wall_ms": 42.451418000000004,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.072447,
+          "tiles": 1,
+          "tile_wall_ms": 29.23196,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.748387,
+          "tiles": 1,
+          "tile_wall_ms": 29.219044,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.936722,
+          "tiles": 1,
+          "tile_wall_ms": 19.552882,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.917257,
+          "tiles": 1,
+          "tile_wall_ms": 19.682428,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.855515,
+          "tiles": 1,
+          "tile_wall_ms": 19.428041,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.991634,
+          "tiles": 1,
+          "tile_wall_ms": 19.865365,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.882868,
+          "tiles": 1,
+          "tile_wall_ms": 19.384559,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.701975,
+          "tiles": 1,
+          "tile_wall_ms": 15.419329,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.622967000000003,
+          "tiles": 2,
+          "tile_wall_ms": 28.939399,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.806062,
+          "tiles": 3,
+          "tile_wall_ms": 31.084975,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.570605,
+          "tiles": 3,
+          "tile_wall_ms": 31.124322999999997,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.484138,
+          "tiles": 3,
+          "tile_wall_ms": 30.818841999999997,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.412142,
+          "tiles": 3,
+          "tile_wall_ms": 31.25283,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.433818,
+          "tiles": 3,
+          "tile_wall_ms": 31.054592,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.712268,
+          "tiles": 1,
+          "tile_wall_ms": 6.170609,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 176.967577
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.247443
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 492.691119
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.799778
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.282013
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.277468
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.264464
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.323178
+        }
+      }
+    },
+    {
+      "sample": 7,
+      "label": 6,
+      "prediction": 6,
+      "output": [
+        -101,
+        -112,
+        47,
+        -6,
+        147,
+        -40,
+        205,
+        -50,
+        -100,
+        -85
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.501689999898417,
+      "wall_ms": 946.0696740000003,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.046514,
+          "tiles": 1,
+          "tile_wall_ms": 22.323074,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.553056,
+          "tiles": 2,
+          "tile_wall_ms": 43.273829,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.563677,
+          "tiles": 2,
+          "tile_wall_ms": 42.667877000000004,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.563943,
+          "tiles": 2,
+          "tile_wall_ms": 60.671454,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.638148,
+          "tiles": 2,
+          "tile_wall_ms": 42.710280999999995,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.583462,
+          "tiles": 2,
+          "tile_wall_ms": 43.151218,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.595803,
+          "tiles": 2,
+          "tile_wall_ms": 42.838705000000004,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.064401,
+          "tiles": 1,
+          "tile_wall_ms": 28.962559,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.78487,
+          "tiles": 1,
+          "tile_wall_ms": 29.129463,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.813298,
+          "tiles": 1,
+          "tile_wall_ms": 19.502175,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.872357,
+          "tiles": 1,
+          "tile_wall_ms": 19.794412,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 9.053734,
+          "tiles": 1,
+          "tile_wall_ms": 19.815614,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.838617,
+          "tiles": 1,
+          "tile_wall_ms": 19.660295,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.907902,
+          "tiles": 1,
+          "tile_wall_ms": 20.286446,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.780762,
+          "tiles": 1,
+          "tile_wall_ms": 15.680642,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 18.326036000000002,
+          "tiles": 2,
+          "tile_wall_ms": 29.735391999999997,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 35.235205,
+          "tiles": 3,
+          "tile_wall_ms": 31.548748000000003,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.701258,
+          "tiles": 3,
+          "tile_wall_ms": 30.679865,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.152884,
+          "tiles": 3,
+          "tile_wall_ms": 30.896085,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.608355,
+          "tiles": 3,
+          "tile_wall_ms": 31.003504999999997,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 43.038914,
+          "tiles": 3,
+          "tile_wall_ms": 38.157371,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 2.037812,
+          "tiles": 1,
+          "tile_wall_ms": 7.069652,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 181.173462
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.254998
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 503.407497
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.792371
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.280547
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.281992
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.267146
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.349559
+        }
+      }
+    },
+    {
+      "sample": 8,
+      "label": 3,
+      "prediction": 3,
+      "output": [
+        -109,
+        -151,
+        34,
+        331,
+        159,
+        -26,
+        -62,
+        -60,
+        -91,
+        -125
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.5018719999063705,
+      "wall_ms": 908.5768230000042,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.011247,
+          "tiles": 1,
+          "tile_wall_ms": 22.528643,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.583985,
+          "tiles": 2,
+          "tile_wall_ms": 43.472407000000004,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.584575,
+          "tiles": 2,
+          "tile_wall_ms": 42.863575999999995,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.601147,
+          "tiles": 2,
+          "tile_wall_ms": 43.158114,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.608638,
+          "tiles": 2,
+          "tile_wall_ms": 42.808657,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.592287,
+          "tiles": 2,
+          "tile_wall_ms": 43.226220999999995,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.610965,
+          "tiles": 2,
+          "tile_wall_ms": 42.44826,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.07194,
+          "tiles": 1,
+          "tile_wall_ms": 29.21118,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.747761,
+          "tiles": 1,
+          "tile_wall_ms": 29.431545,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.833841,
+          "tiles": 1,
+          "tile_wall_ms": 19.222586,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.89545,
+          "tiles": 1,
+          "tile_wall_ms": 19.711575,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.852454,
+          "tiles": 1,
+          "tile_wall_ms": 19.412884,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.937093,
+          "tiles": 1,
+          "tile_wall_ms": 19.921294,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.867373,
+          "tiles": 1,
+          "tile_wall_ms": 19.27956,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.691615,
+          "tiles": 1,
+          "tile_wall_ms": 15.409847,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.668591999999997,
+          "tiles": 2,
+          "tile_wall_ms": 29.003771999999998,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.699327,
+          "tiles": 3,
+          "tile_wall_ms": 31.151018,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.421865,
+          "tiles": 3,
+          "tile_wall_ms": 31.045616,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.482874,
+          "tiles": 3,
+          "tile_wall_ms": 31.141997999999997,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 34.478794,
+          "tiles": 3,
+          "tile_wall_ms": 30.786054,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 34.537926999999996,
+          "tiles": 3,
+          "tile_wall_ms": 30.784366,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.686072,
+          "tiles": 1,
+          "tile_wall_ms": 6.32804,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 167.075195
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.240726
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 489.276836
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.783236
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.278332
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.280871
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.281146
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.321878
+        }
+      }
+    },
+    {
+      "sample": 9,
+      "label": 1,
+      "prediction": 1,
+      "output": [
+        -101,
+        129,
+        -60,
+        -26,
+        -83,
+        -68,
+        79,
+        -17,
+        -27,
+        110
+      ],
+      "bit_exact": true,
+      "model_loads": 33,
+      "tile_infers": 39,
+      "npu_cycles": 887710,
+      "host_ms": 4.6032859999343145,
+      "wall_ms": 930.9737009999992,
+      "payload_model_bytes": 141160,
+      "payload_input_bytes": 160544,
+      "payload_output_bytes": 100392,
+      "npu_compute_ms_at_50mhz": 17.7542,
+      "layers": {
+        "stem..stem_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.05014,
+          "tiles": 1,
+          "tile_wall_ms": 22.252976,
+          "cycles": 21771
+        },
+        "s1_b0_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.538533,
+          "tiles": 2,
+          "tile_wall_ms": 43.539139,
+          "cycles": 52998
+        },
+        "s1_b0_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.517978,
+          "tiles": 2,
+          "tile_wall_ms": 42.622329,
+          "cycles": 52998
+        },
+        "s1_b1_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.606404,
+          "tiles": 2,
+          "tile_wall_ms": 43.253844,
+          "cycles": 52998
+        },
+        "s1_b1_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.570479,
+          "tiles": 2,
+          "tile_wall_ms": 42.905491,
+          "cycles": 52998
+        },
+        "s1_b2_c1": {
+          "model_loads": 1,
+          "model_load_ms": 2.588076,
+          "tiles": 2,
+          "tile_wall_ms": 43.310708000000005,
+          "cycles": 52998
+        },
+        "s1_b2_c2": {
+          "model_loads": 1,
+          "model_load_ms": 2.560987,
+          "tiles": 2,
+          "tile_wall_ms": 42.865009,
+          "cycles": 52998
+        },
+        "s2_b0_ds..s2_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 1.112485,
+          "tiles": 1,
+          "tile_wall_ms": 29.075904,
+          "cycles": 6569
+        },
+        "s2_b0_c1..s2_b0_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 4.826728,
+          "tiles": 1,
+          "tile_wall_ms": 29.277425,
+          "cycles": 26721
+        },
+        "s2_b0_c2..s2_b0_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.89754,
+          "tiles": 1,
+          "tile_wall_ms": 19.690636,
+          "cycles": 49065
+        },
+        "s2_b1_c1..s2_b1_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.867377,
+          "tiles": 1,
+          "tile_wall_ms": 19.756335,
+          "cycles": 49065
+        },
+        "s2_b1_c2..s2_b1_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.806559,
+          "tiles": 1,
+          "tile_wall_ms": 19.262688,
+          "cycles": 49065
+        },
+        "s2_b2_c1..s2_b2_c1_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.940168,
+          "tiles": 1,
+          "tile_wall_ms": 19.706024,
+          "cycles": 49065
+        },
+        "s2_b2_c2..s2_b2_c2_req": {
+          "model_loads": 1,
+          "model_load_ms": 8.773329,
+          "tiles": 1,
+          "tile_wall_ms": 19.486569,
+          "cycles": 49065
+        },
+        "s3_b0_ds..s3_b0_ds_req": {
+          "model_loads": 1,
+          "model_load_ms": 2.679143,
+          "tiles": 1,
+          "tile_wall_ms": 15.28411,
+          "cycles": 4677
+        },
+        "s3_b0_c1": {
+          "model_loads": 2,
+          "model_load_ms": 17.758676,
+          "tiles": 2,
+          "tile_wall_ms": 28.916017,
+          "cycles": 24978
+        },
+        "s3_b0_c2": {
+          "model_loads": 3,
+          "model_load_ms": 42.845781,
+          "tiles": 3,
+          "tile_wall_ms": 38.767268,
+          "cycles": 47487
+        },
+        "s3_b1_c1": {
+          "model_loads": 3,
+          "model_load_ms": 36.211699,
+          "tiles": 3,
+          "tile_wall_ms": 30.906757,
+          "cycles": 47487
+        },
+        "s3_b1_c2": {
+          "model_loads": 3,
+          "model_load_ms": 35.741853,
+          "tiles": 3,
+          "tile_wall_ms": 31.278427,
+          "cycles": 47487
+        },
+        "s3_b2_c1": {
+          "model_loads": 3,
+          "model_load_ms": 35.50664999999999,
+          "tiles": 3,
+          "tile_wall_ms": 31.828476000000002,
+          "cycles": 47487
+        },
+        "s3_b2_c2": {
+          "model_loads": 3,
+          "model_load_ms": 35.212724,
+          "tiles": 3,
+          "tile_wall_ms": 31.479013,
+          "cycles": 47487
+        },
+        "gap..fc": {
+          "model_loads": 1,
+          "model_load_ms": 1.699157,
+          "tiles": 1,
+          "tile_wall_ms": 6.310872,
+          "cycles": 2246
+        }
+      },
+      "pcie_mailbox_ops": {
+        "READ": {
+          "count": 25569,
+          "wall_ms": 170.272178
+        },
+        "MODEL_BEGIN": {
+          "count": 33,
+          "wall_ms": 0.256193
+        },
+        "WRITE": {
+          "count": 75657,
+          "wall_ms": 502.456865
+        },
+        "MODEL_COMMIT": {
+          "count": 33,
+          "wall_ms": 3.817456
+        },
+        "INPUT_BEGIN": {
+          "count": 39,
+          "wall_ms": 0.279886
+        },
+        "INPUT_COMMIT": {
+          "count": 39,
+          "wall_ms": 0.28355
+        },
+        "START": {
+          "count": 39,
+          "wall_ms": 0.264797
+        },
+        "ACK": {
+          "count": 39,
+          "wall_ms": 0.337878
+        }
+      }
+    }
+  ]
+}
