@@ -1938,6 +1938,17 @@
       }
     }
   ],
+  "post_route_repair": {
+    "source_commit": "e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06",
+    "candidate": "1980_timing_pin_full",
+    "report": "ABI61_TIMING_ANTENNA_ECO.md",
+    "delivery_manifest": "evidence/abi61-pin-access/delivery-manifest.json",
+    "physical_checks": "evidence/abi61-pin-access/lab5-final.json",
+    "timing_and_electrical_checks": "evidence/abi61-pin-access/extended-views.json",
+    "formal_tapeout_signoff": false,
+    "outstanding_max_capacitance_nets_expanded_views": 6,
+    "outstanding_max_transition_nets_expanded_views": 88
+  },
   "selected_routes": {
     "e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06": null,
     "23e84387a813108edb1eff91e7fb1f01b0bb21f2": "cts_reflow"

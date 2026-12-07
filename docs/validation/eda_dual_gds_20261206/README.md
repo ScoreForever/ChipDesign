@@ -8,7 +8,7 @@
 
 两版采用同一 TSMC 180 nm 工艺和 `my_soc_top` 顶层，各含两块 SRAM。约束为核心 50 MHz、JTAG 1 MHz、裸 die 每边不超过 1,950 µm，含封环版图目标为 1,980 µm。
 
-- **ABI 6.1 最新版** · 当前无候选满足交付检查。[`e0d09ec`](https://github.com/ScoreForever/ChipDesign/commit/e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06)
+- **ABI 6.1 最新版** · 已打包通过 Calibre、四角时序、等价和三角门级后仿的候选。扩展视图仍有 6 条最大电容违规和 88 条最大转换时间违规。[修复报告与交付清单](ABI61_TIMING_ANTENNA_ECO.md)
 - **ABI 6.0 保守版** · 已选定 CTS 重布线候选。[`23e8438`](https://github.com/ScoreForever/ChipDesign/commit/23e84387a813108edb1eff91e7fb1f01b0bb21f2)
 
 ## 路由候选比较
