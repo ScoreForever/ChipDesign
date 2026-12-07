@@ -1,15 +1,41 @@
 """MPSSE wire encoding and dual-clock CDC TAP emulator tests (no USB hardware required)."""
 import importlib.util
+import json
 import sys
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'host'))
-from nocpu_jtag import FtdiMpsseTransport, _ensure_libusb_backend
+from nocpu_jtag import FtdiMpsseTransport, Npu, _ensure_libusb_backend
 
 
 class MpsseEncodingTests(unittest.TestCase):
+    def test_large_rice_model_load_bounds_each_fast_stream_transaction(self):
+        from mpsse_sim import VirtualFtdi
+        from npu_program import Package
+        from software.compiler.resident import SramMock
+
+        class BoundedFtdi(VirtualFtdi):
+            def write_data(self, data):
+                if len(data) > 4096:
+                    raise AssertionError(f'oversized MPSSE write: {len(data)} bytes')
+                return super().write_data(data)
+
+        model_dir = Path(__file__).resolve().parents[1] / 'zoo/pretrained/fashion_cnn'
+        package = Package.load(model_dir / 'c8')
+        model = json.loads((model_dir / 'model.json').read_text(encoding='utf-8'))
+        frame = json.loads((model_dir / 'golden.json').read_text(encoding='utf-8'))['frames'][0]
+        backend = SramMock(rice=True)
+        backend.register_package(model, package)
+        transport = FtdiMpsseTransport(ftdi_dev=BoundedFtdi(backend, f_tck=1e6), frequency=1_000_000, fast=True)
+        self.addCleanup(transport.close)
+        npu = Npu(transport)
+        load = npu.load_model(package, rice=True)
+        self.assertTrue(load['rice_used'])
+        self.assertGreater(load['payload_bytes'], 4096)
+        self.assertEqual(npu.infer_values(frame['input']), frame['output'])
+
     def test_last_bit_is_sampled_with_tms(self):
         transport = object.__new__(FtdiMpsseTransport)
         wire = transport._encode_scan(72, 1 << 71)

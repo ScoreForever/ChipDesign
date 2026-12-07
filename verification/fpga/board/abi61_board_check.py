@@ -102,8 +102,10 @@ def main():
     try:
         transport, close = create_transport('mpsse', ftdi_url=args.ftdi_url, tck_khz=1000,
                                             sys_clk_mhz=args.sys_clk_mhz)
+        tap_idcode = transport.read_idcode()
+        transport.irscan(0x12)
         npu = Npu(transport)
-        report.update(tck_hz=transport.frequency, tap_idcode=transport.read_idcode(), abi=npu.read(0),
+        report.update(tck_hz=transport.frequency, tap_idcode=tap_idcode, abi=npu.read(0),
                       features=npu.features(), array=npu.read(0x58))
         if report['features'] & 3 != 3:
             raise AssertionError(f'Rice and residency required, got {report["features"]:#x}')

@@ -836,32 +836,39 @@ class FtdiMpsseTransport(JtagTransport):
         cycles = 400 + 8*n_words + 64*op_count*op_count
         return int(cycles*self.frequency/self.sys_clk_hz) + self.idle_tcks
 
-    # One write: MODEL_BEGIN, configuration, first image word, IR 15h stream of the rest
-    # with its completion poll, and MODEL_COMMIT with an idle window sized for validation.
-    # The committed geometry is the configuration just written (the commit succeeded).
+    # Batch short uploads. For larger images, drain replies between transactions
+    # so the FT232H can complete each bounded stream before accepting more data.
     def _fast_load_model(self, reg_pairs, image_words, image_addr=0x10000):
         try:
             regs = dict(reg_pairs)
-            self._ensure_idle(); self.irscan(0x12); self._mailbox_idle = False
             cmds = [(Op.MODEL_BEGIN, 0, 0)] + [(Op.WRITE, a, d) for a, d in reg_pairs]
             if image_words: cmds.append((Op.WRITE, image_addr, image_words[0]))
-            out = bytearray(b''.join(self._cmd_bytes(*c) for c in cmds)); n_rx = RX72*len(cmds)
-            if len(image_words) > 1:
-                out += self._stream_write_bytes(image_words[1:]) + self._encode_scan(72, 0, True); n_rx += RX72
-            out += self._cmd_bytes(Op.MODEL_COMMIT, 0, 0, self._commit_idle(regs.get(0x10, 4*len(image_words))//4, regs.get(0x14, 1)))
-            n_rx += RX72
-            self.ftdi.write_data(bytes(out) + b'\x87')
-            raw = self._read(n_rx); at = 0
-            for op, addr, _ in cmds:
-                self._check(self._decode(raw[at:at+RX72], 72), op, addr); at += RX72
-            if len(image_words) > 1:
-                last = image_addr+4*(len(image_words)-1)
-                if self._check(self._decode(raw[at:at+RX72], 72), Op.WRITE, last, pending_ok=True) is None:
-                    raise RuntimeError('model stream write not complete before MODEL_COMMIT; state uncertain')
-                at += RX72
-            if self._check(self._decode(raw[at:at+RX72], 72), Op.MODEL_COMMIT, 0, pending_ok=True) is None:
-                self.commit_misses = getattr(self, 'commit_misses', 0) + 1
-                self._poll_until(Op.MODEL_COMMIT, 0)
+            if len(image_words) > 2 * self.write_chunk_words:
+                # Drain the register replies before a large upload. Bound each
+                # IR 15h transaction and check it before continuing the window.
+                self.exchange_batch(cmds)
+                for start in range(1, len(image_words), self.write_chunk_words):
+                    self.stream_write(image_words[start:start + self.write_chunk_words])
+                self.exchange(Op.MODEL_COMMIT)
+            else:
+                self._ensure_idle(); self.irscan(0x12); self._mailbox_idle = False
+                out = bytearray(b''.join(self._cmd_bytes(*c) for c in cmds)); n_rx = RX72*len(cmds)
+                if len(image_words) > 1:
+                    out += self._stream_write_bytes(image_words[1:]) + self._encode_scan(72, 0, True); n_rx += RX72
+                out += self._cmd_bytes(Op.MODEL_COMMIT, 0, 0, self._commit_idle(regs.get(0x10, 4*len(image_words))//4, regs.get(0x14, 1)))
+                n_rx += RX72
+                self.ftdi.write_data(bytes(out) + b'\x87')
+                raw = self._read(n_rx); at = 0
+                for op, addr, _ in cmds:
+                    self._check(self._decode(raw[at:at+RX72], 72), op, addr); at += RX72
+                if len(image_words) > 1:
+                    last = image_addr+4*(len(image_words)-1)
+                    if self._check(self._decode(raw[at:at+RX72], 72), Op.WRITE, last, pending_ok=True) is None:
+                        raise RuntimeError('model stream write not complete before MODEL_COMMIT; state uncertain')
+                    at += RX72
+                if self._check(self._decode(raw[at:at+RX72], 72), Op.MODEL_COMMIT, 0, pending_ok=True) is None:
+                    self.commit_misses = getattr(self, 'commit_misses', 0) + 1
+                    self._poll_until(Op.MODEL_COMMIT, 0)
             self._mailbox_idle = True
             self._cached_io_geometry = tuple(regs[r] for r in _IO_GEOMETRY_REGS)
             self._image_key = hash(tuple(image_words))
