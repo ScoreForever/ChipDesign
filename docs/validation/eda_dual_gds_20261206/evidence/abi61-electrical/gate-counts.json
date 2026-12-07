@@ -1,0 +1,83 @@
+{
+  "candidate": "1980_electrical_local_12",
+  "gates": {
+    "ss125_max": {
+      "jtag_commands": 193,
+      "burst_scans": 365,
+      "annotation_errors": 0,
+      "annotation_warnings": 18246,
+      "statistics": {
+        "path_delays": {
+          "total": 545232,
+          "disabled": 0,
+          "annotated": 536110,
+          "eligible": 545232,
+          "percent": 98.33
+        },
+        "timing_checks": {
+          "total": 78304,
+          "disabled": 36,
+          "annotated": 78268,
+          "eligible": 78268,
+          "percent": 100.0
+        }
+      },
+      "checkpoints": [
+        1,
+        2,
+        3
+      ],
+      "warnings_classified": {
+        "fatal_diagnostics": 0,
+        "unexpected_iopath_diagnostics": 0,
+        "unexpected_timing_arc_diagnostics": 0,
+        "accepted_model_ifnone_path_warnings": 54732,
+        "accepted_sram_negedge_period_warnings": 6
+      },
+      "negative_iopaths_clamped": 3
+    },
+    "ffm40_min": {
+      "jtag_commands": 193,
+      "burst_scans": 365,
+      "annotation_errors": 0,
+      "annotation_warnings": 25746,
+      "statistics": {
+        "path_delays": {
+          "total": 545232,
+          "disabled": 0,
+          "annotated": 536110,
+          "eligible": 545232,
+          "percent": 98.33
+        },
+        "timing_checks": {
+          "total": 78304,
+          "disabled": 36,
+          "annotated": 78268,
+          "eligible": 78268,
+          "percent": 100.0
+        }
+      },
+      "checkpoints": [
+        1,
+        2,
+        3
+      ],
+      "warnings_classified": {
+        "fatal_diagnostics": 0,
+        "unexpected_iopath_diagnostics": 0,
+        "unexpected_timing_arc_diagnostics": 0,
+        "accepted_model_ifnone_path_warnings": 54732,
+        "accepted_sram_negedge_period_warnings": 6
+      },
+      "negative_iopaths_clamped": 143577
+    }
+  },
+  "reduced_nets": {
+    "layout": 253294,
+    "source": 253294
+  },
+  "reduced_ports": {
+    "layout": 12,
+    "source": 12
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "candidate": "1980_electrical_local_12",
+  "status": "views_verified_full_qualification_pending",
+  "qualification_at_render": {
+    "course_lab5_exit_code": 0,
+    "sta_lec_exit_code": 0,
+    "paired_corner_sdf": "running",
+    "formal_tapeout_signoff": false
+  },
+  "filled_checkpoint": {
+    "path": "repair_20261207/electrical_local/cap/filled_12/fill_candidate.enc.dat",
+    "readiness_marker": "repair_20261207/electrical_local/cap/filled_12/native.ok",
+    "sha256": {
+      "my_soc_top.route.gz": "e99018d932d6d4c48a453562905011229a52008a81a6d90a27d5229d0846b85c",
+      "my_soc_top.place.gz": "efb260df1c615c8ea9b4d17f09e5a7f64e873dde6ed0362cb9b91c88a386c163"
+    }
+  },
+  "lab5_gds": {
+    "path": "e0d09ec/candidates/1980_electrical_local_12/lab5/work/postDummy.gds",
+    "sha256": "7c54d3912ee653dd9be512355a875fa98f5ceedc7a622b4af439258eac602a4c",
+    "identical_to_lab5_delivery_gds": true,
+    "raw_export_gzip_sha256": "6edd4bd326c94b2b447662dc802977c8a033c815a445ad7a1c68e5885f4b9fed",
+    "measured_sealed_size_um": [1980.0, 1980.0],
+    "summary_sha256": "7ab8161132e1f349c19d16bea0e2b122ea7e8caf884fbebdafcd0706378753ce"
+  },
+  "images": {
+    "5_all.png": {
+      "source": "filled_checkpoint",
+      "renderer": "hardware/asic/week3/screenshots_week3.tcl",
+      "width_px": 1241,
+      "height_px": 1323,
+      "sha256": "1c2742b15c0efc2ef028fcc96660de6a935a48729dccd1ef040ecd337c158776"
+    },
+    "8_lab5_sealring_corner.png": {
+      "source": "lab5_gds",
+      "renderer": "hardware/asic/week3/render_lab5_views.py",
+      "width_px": 1628,
+      "height_px": 1232,
+      "sha256": "7ebe0a100fd7cfc412720d45f8da4d7722a1ee45453e6e6b39812ad022dbbf7e"
+    },
+    "9_lab5_dummy_fill_zoom.png": {
+      "source": "lab5_gds",
+      "renderer": "hardware/asic/week3/render_lab5_views.py",
+      "width_px": 1628,
+      "height_px": 1232,
+      "sha256": "ee732cbb4ee016d5bdcef7923e916416dfb88e28c693845beb2f169e16e47dd9"
+    }
+  }
+}

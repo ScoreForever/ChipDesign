@@ -1,0 +1,163 @@
+{
+  "setup": {
+    "view_ss125": {
+      "wns_ns": 0.106,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_tt25": {
+      "wns_ns": 7.656,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ff0": {
+      "wns_ns": 11.264,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40": {
+      "wns_ns": 11.655,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125_rcp15": {
+      "wns_ns": 0.182,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125_rcp20": {
+      "wns_ns": 0.033,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  },
+  "hold": {
+    "view_ffm40": {
+      "wns_ns": 0.011,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ff0": {
+      "wns_ns": 0.02,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_tt25": {
+      "wns_ns": 0.109,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125": {
+      "wns_ns": 0.29,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40_rcm15": {
+      "wns_ns": 0.019,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40_rcm20": {
+      "wns_ns": 0.021,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  },
+  "max_cap": {
+    "violating_nets": 5,
+    "violating_pins": 5,
+    "worst_margin": -0.011,
+    "worst_margin_by_net": {
+      "i_control/i_npu/n_16520": -0.011,
+      "i_control/i_npu/n_5489": -0.006,
+      "i_control/i_npu/n_11966": -0.006,
+      "i_control/i_npu/n_16521": -0.006,
+      "i_control/i_npu/n_2573": -0.003
+    }
+  },
+  "max_tran": {
+    "violating_nets": 78,
+    "violating_pins": 419,
+    "worst_margin": -1.455,
+    "worst_margin_by_net": {
+      "i_control/i_npu/psum[14][123]": -1.455,
+      "i_control/i_activation_i_store_n_9537": -1.453,
+      "i_control/i_npu/ret2_reduced[108]": -1.31,
+      "i_control/i_npu/psum[10][124]": -1.267,
+      "i_control/i_npu/n_16521": -0.585,
+      "i_control/i_npu/FE_PDN9_n_4474": -0.488,
+      "i_control/i_activation_i_store_n_9538": -0.485,
+      "i_control/i_npu/i_array_deskew[1].delayed.delay[4][10]": -0.484,
+      "i_control/n_219": -0.468,
+      "i_control/i_npu/i_array_csa_tree_add_135_46_I7_I8_groupi_n_42": -0.463,
+      "i_control/i_npu/n_5085": -0.457,
+      "i_control/i_npu/n_16520": -0.379,
+      "i_control/i_npu/n_17006": -0.359,
+      "i_control/i_npu/FE_PDN74_e_data_q_22": -0.279,
+      "i_control/i_npu/i_array_csa_tree_add_135_46_I7_I7_groupi_n_55": -0.268,
+      "i_control/i_npu/psum[8][8]": -0.252,
+      "i_control/n_1592": -0.208,
+      "i_control/FE_PDN73_i_activation_i_store_n_9534": -0.204,
+      "i_control/i_npu/n_12956": -0.189,
+      "i_control/i_npu/n_8537": -0.165,
+      "i_control/FE_OFN795_i_activation_i_store_n_275572": -0.156,
+      "i_control/i_npu/write_push": -0.151,
+      "i_control/i_npu/ret2_reduced[138]": -0.145,
+      "i_control/i_npu/n_16700": -0.137,
+      "i_control/i_npu/n_2573": -0.137,
+      "i_control/n_565": -0.136,
+      "i_control/i_activation_i_store_sram_wdata[9]": -0.118,
+      "i_control/i_npu/n_1775": -0.114,
+      "i_control/FE_OFN402_i_activation_i_store_sram_wdata_14": -0.104,
+      "i_control/i_npu/n_12695": -0.097,
+      "i_control/i_npu/n_5489": -0.087,
+      "i_control/i_npu/psum[1][69]": -0.085,
+      "i_control/i_npu/n_16514": -0.078,
+      "FE_OFN113_n_7": -0.071,
+      "i_control/i_npu/n_19828": -0.069,
+      "i_control/i_npu/n_3561": -0.067,
+      "i_control/n_1420": -0.066,
+      "i_control/i_npu/ret2_reduced[141]": -0.065,
+      "i_control/i_npu/n_8777": -0.065,
+      "i_control/i_npu/ret2_reduced[127]": -0.063,
+      "i_control/i_activation_i_store_side_word[7]": -0.062,
+      "i_control/i_npu/n_16555": -0.061,
+      "i_control/i_npu/n_15326": -0.057,
+      "i_control/n_2131": -0.054,
+      "i_control/i_npu/e_data_q[17]": -0.054,
+      "i_control/i_npu/n_9204": -0.054,
+      "i_control/n_619": -0.054,
+      "i_control/i_npu/lane_v[9]": -0.053,
+      "i_control/i_npu/n_11966": -0.05,
+      "i_control/i_npu/psum[3][132]": -0.049,
+      "i_control/i_npu/n_1711": -0.046,
+      "i_control/i_npu/FE_PHN3669_psum_11_113": -0.045,
+      "i_control/i_npu/n_4859": -0.043,
+      "i_control/i_npu/n_5491": -0.043,
+      "i_control/wd[0]": -0.043,
+      "i_control/i_npu/n_16093": -0.043,
+      "i_control/i_activation_i_store_n_231953": -0.043,
+      "i_control/i_npu/n_16476": -0.04,
+      "i_control/i_npu/n_16048": -0.034,
+      "i_control/i_activation_i_store_n_273679": -0.027,
+      "i_control/i_npu/FE_OFN695_n_5725": -0.027,
+      "i_control/i_npu/psum[5][99]": -0.022,
+      "i_control/i_npu/FE_OFN15727_md_7": -0.021,
+      "i_control/i_npu/e_data_q[14]": -0.019,
+      "i_control/n_3616": -0.019,
+      "i_control/i_npu/ret2_reduced[135]": -0.017,
+      "i_control/i_npu/FE_OFN15760_md_9": -0.017,
+      "i_control/n_845": -0.016,
+      "i_control/ma[6]": -0.014,
+      "i_control/i_npu/psum[5][123]": -0.014,
+      "i_control/wd[15]": -0.01,
+      "i_control/i_npu/psum[0][22]": -0.006,
+      "i_control/i_npu/ret2_reduced[123]": -0.006,
+      "i_control/i_activation_i_store_n_9536": -0.006,
+      "i_control/i_activation_i_store_sram_wdata[20]": -0.004,
+      "i_control/i_npu/n_14944": -0.002,
+      "i_control/i_npu/psum[6][67]": -0.001,
+      "i_control/n_361": -0.001
+    }
+  }
+}

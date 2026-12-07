@@ -1,0 +1,178 @@
+{
+  "setup": {
+    "view_ss125": {
+      "wns_ns": 0.085,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_tt25": {
+      "wns_ns": 7.654,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ff0": {
+      "wns_ns": 11.263,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40": {
+      "wns_ns": 11.653,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125_rcp15": {
+      "wns_ns": 0.188,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125_rcp20": {
+      "wns_ns": 0.107,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  },
+  "hold": {
+    "view_ffm40": {
+      "wns_ns": 0.011,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ff0": {
+      "wns_ns": 0.02,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_tt25": {
+      "wns_ns": 0.109,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125": {
+      "wns_ns": 0.29,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40_rcm15": {
+      "wns_ns": 0.019,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40_rcm20": {
+      "wns_ns": 0.021,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  },
+  "max_cap": {
+    "violating_nets": 4,
+    "violating_pins": 4,
+    "worst_margin": -0.053,
+    "worst_margin_by_net": {
+      "i_control/i_npu/n_16520": -0.053,
+      "i_control/i_npu/n_16521": -0.022,
+      "i_control/i_npu/n_5489": -0.006,
+      "i_control/i_npu/n_11966": -0.003
+    }
+  },
+  "max_tran": {
+    "violating_nets": 94,
+    "violating_pins": 437,
+    "worst_margin": -1.778,
+    "worst_margin_by_net": {
+      "i_control/FE_OFN397_i_activation_i_store_sram_wdata_19": -1.778,
+      "i_control/i_npu/psum[14][123]": -1.503,
+      "i_control/i_npu/FE_PDN157_ret2_reduced_114": -1.502,
+      "i_control/i_npu/FE_PDN176_psum_2__121": -1.5,
+      "i_control/i_npu/psum[10][124]": -1.461,
+      "i_control/i_activation_i_store_n_9537": -1.458,
+      "i_control/FE_PDN99_FE_OFN396_i_activation_i_store_sram_wdata_20": -1.416,
+      "i_control/i_npu/FE_PDN34_ret2_reduced_55": -1.294,
+      "i_control/i_npu/ret2_reduced[108]": -1.28,
+      "i_control/i_npu/n_16520": -0.853,
+      "i_control/i_npu/FE_PDN163_psum_14__106": -0.778,
+      "i_control/i_npu/FE_PDN187_psum_9__102": -0.71,
+      "i_control/i_npu/FE_PDN9_n_4474": -0.585,
+      "i_control/n_219": -0.536,
+      "i_control/i_activation_i_store_n_9538": -0.513,
+      "i_control/i_npu/i_array_deskew[1].delayed.delay[4][10]": -0.484,
+      "i_control/i_npu/i_array_csa_tree_add_135_46_I7_I8_groupi_n_42": -0.46,
+      "i_control/i_npu/n_5085": -0.447,
+      "i_control/i_npu/FE_PDN92_psum_3__113": -0.444,
+      "i_control/i_npu/n_16521": -0.361,
+      "i_control/i_npu/n_17006": -0.359,
+      "i_control/i_npu/FE_PDN143_psum_11__113": -0.352,
+      "i_control/i_npu/i_array_csa_tree_add_135_46_I7_I7_groupi_n_55": -0.289,
+      "i_control/i_npu/FE_PDN74_e_data_q_22": -0.255,
+      "i_control/i_npu/psum[8][8]": -0.25,
+      "i_control/i_npu/i_array_csa_tree_add_135_46_I7_I5_groupi_n_56": -0.235,
+      "i_control/FE_PDN73_i_activation_i_store_n_9534": -0.234,
+      "i_control/i_npu/n_12956": -0.217,
+      "i_control/n_1592": -0.19,
+      "i_control/i_npu/n_8537": -0.165,
+      "i_control/i_npu/write_push": -0.139,
+      "i_control/i_npu/n_16700": -0.137,
+      "i_control/i_npu/ret2_reduced[138]": -0.134,
+      "i_control/n_2131": -0.124,
+      "i_control/n_734": -0.124,
+      "i_control/n_565": -0.122,
+      "i_control/i_npu/n_16048": -0.116,
+      "i_control/i_npu/psum[5][99]": -0.113,
+      "i_control/i_activation_i_store_sram_wdata[9]": -0.104,
+      "i_control/i_npu/psum[13][113]": -0.103,
+      "i_control/i_npu/psum[3][132]": -0.101,
+      "i_control/i_npu/n_1775": -0.099,
+      "i_control/i_npu/FE_OFN15727_md_7": -0.098,
+      "i_control/i_npu/n_12695": -0.096,
+      "i_control/i_activation_i_store_sram_wdata[20]": -0.094,
+      "FE_OFN113_n_7": -0.091,
+      "i_control/FE_OFN795_i_activation_i_store_n_275572": -0.09,
+      "i_control/i_npu/psum[1][69]": -0.085,
+      "i_control/i_npu/n_5489": -0.085,
+      "i_control/i_npu/FE_OFN695_n_5725": -0.081,
+      "i_control/i_npu/n_8777": -0.08,
+      "i_control/i_npu/n_19828": -0.077,
+      "i_control/i_npu/n_3561": -0.075,
+      "i_control/i_activation_i_store_side_word[7]": -0.073,
+      "i_control/i_npu/n_15326": -0.069,
+      "i_control/n_1420": -0.066,
+      "i_control/i_activation_i_store_n_273081": -0.065,
+      "i_control/i_npu/ret2_reduced[141]": -0.063,
+      "i_control/i_npu/n_16555": -0.063,
+      "i_control/i_activation_i_store_n_231953": -0.063,
+      "i_control/i_npu/ret2_reduced[127]": -0.063,
+      "i_control/wd[0]": -0.06,
+      "i_control/n_361": -0.06,
+      "i_control/i_npu/n_2573": -0.055,
+      "i_control/n_619": -0.054,
+      "i_control/i_npu/e_data_q[17]": -0.053,
+      "i_control/i_npu/lane_v[9]": -0.052,
+      "i_control/i_npu/n_16514": -0.046,
+      "i_control/FE_OFN402_i_activation_i_store_sram_wdata_14": -0.046,
+      "i_control/i_npu/n_1711": -0.046,
+      "i_control/i_npu/n_4859": -0.043,
+      "i_control/FE_OFN793_i_activation_i_store_n_275372": -0.041,
+      "i_control/i_npu/n_9204": -0.037,
+      "i_control/act_data[17]": -0.037,
+      "i_control/n_845": -0.034,
+      "i_control/i_activation_i_store_n_236136": -0.033,
+      "i_control/i_npu/n_16093": -0.033,
+      "i_control/n_3616": -0.032,
+      "i_control/i_npu/e_data_q[14]": -0.028,
+      "i_control/i_activation_i_store_n_273679": -0.027,
+      "i_control/i_npu/psum[5][123]": -0.027,
+      "i_control/ma[6]": -0.026,
+      "i_control/i_npu/n_11966": -0.025,
+      "i_control/i_npu/FE_PHN3669_psum_11_113": -0.024,
+      "i_control/i_npu/ret2_reduced[135]": -0.019,
+      "i_control/i_activation_i_store_n_236054": -0.014,
+      "i_control/wd[15]": -0.014,
+      "i_control/FE_OFN388_act_data_8": -0.013,
+      "i_control/i_npu/n_19802": -0.011,
+      "i_control/i_npu/ret2_reduced[123]": -0.007,
+      "i_control/i_npu/psum[0][22]": -0.006,
+      "i_control/FE_OFN379_act_data_21": -0.005,
+      "i_control/i_activation_i_store_side_word[4]": -0.002,
+      "i_control/i_npu/FE_OFN127_md_14": -0.001
+    }
+  }
+}

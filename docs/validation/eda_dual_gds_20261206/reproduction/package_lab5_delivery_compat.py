@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -55,12 +56,19 @@ def package_delivery(pnr_dir, lab5_dir, delivery_dir, zero_pdk_manifest=None):
         shutil.copy2(src_file,stage/name)
         shutil.copy2(src_file,out/name)
     verify_checksums(stage,stage/'final_inputs.sha256',required=('postDummy.gds','my_soc_top.cdl'))
+    output_path = out.resolve()
     for label,root in [('pnr',pnr),('lab5',lab)]:
-        for path in root.rglob('*'):
-            if path.is_file() and path.suffix in ('.rpt','.tsv','.csv'):
-                dst=stage/'reports'/label/path.relative_to(root)
-                dst.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copy2(path,dst)
+        for directory, subdirectories, filenames in os.walk(root):
+            directory = Path(directory)
+            # A nested delivery must not collect the reports it is creating.
+            subdirectories[:] = [name for name in subdirectories
+                                 if (directory / name).resolve() != output_path]
+            for name in filenames:
+                path = directory / name
+                if path.is_file() and path.suffix in ('.rpt','.tsv','.csv'):
+                    dst=stage/'reports'/label/path.relative_to(root)
+                    dst.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(path,dst)
     archive=out/'design_and_reports.tar.gz'
     with tarfile.open(archive,'w:gz') as tf:
         for path in sorted(stage.rglob('*')):

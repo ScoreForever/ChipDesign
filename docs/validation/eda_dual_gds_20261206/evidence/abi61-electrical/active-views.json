@@ -1,0 +1,262 @@
+{
+  "description": "Matched post-route Innovus original active views on filled databases.",
+  "core_clock_mhz": 50,
+  "active_views": {
+    "setup": [
+      "view_ss125_rcp15",
+      "view_ss125",
+      "view_tt25"
+    ],
+    "hold": [
+      "view_ffm40_rcm20",
+      "view_ffm40",
+      "view_ff0",
+      "view_tt25",
+      "view_ss125"
+    ]
+  },
+  "violating_endpoints_source": "Innovus timeDesign all-column Violating Paths row.",
+  "electrical_counts_source": "Real-net and real-pin counts from the setup summary.",
+  "variants": {
+    "timing_pin_validation": {
+      "setup": {
+        "view_ss125_rcp15": {
+          "wns_ns": 0.183,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ss125": {
+          "wns_ns": 0.101,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_tt25": {
+          "wns_ns": 7.654,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "hold": {
+        "view_ffm40_rcm20": {
+          "wns_ns": 0.021,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ffm40": {
+          "wns_ns": 0.015,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ff0": {
+          "wns_ns": 0.023,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_tt25": {
+          "wns_ns": 0.113,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ss125": {
+          "wns_ns": 0.29,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "aggregate": {
+        "setup": {
+          "wns_ns": 0.101,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "hold": {
+          "wns_ns": 0.015,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "reports": [
+        "continue_20261207/timing_pin_validation/timing_setup/my_soc_top_postRoute.summary.gz",
+        "continue_20261207/timing_pin_validation/timing_hold/my_soc_top_postRoute_hold.summary.gz"
+      ],
+      "max_cap": {
+        "violating_nets": 2,
+        "violating_pins": 2,
+        "worst_margin": -0.007,
+        "margin_unit": "pF"
+      },
+      "max_tran": {
+        "violating_nets": 46,
+        "violating_pins": 219,
+        "worst_margin": -1.607,
+        "margin_unit": "ns"
+      },
+      "max_fanout": {
+        "violating_nets": 0,
+        "violating_pins": 0,
+        "worst_margin": 0.0,
+        "margin_unit": "fanout_load"
+      }
+    },
+    "filled_10": {
+      "setup": {
+        "view_ss125_rcp15": {
+          "wns_ns": 0.182,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ss125": {
+          "wns_ns": 0.101,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_tt25": {
+          "wns_ns": 7.654,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "hold": {
+        "view_ffm40_rcm20": {
+          "wns_ns": 0.021,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ffm40": {
+          "wns_ns": 0.015,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ff0": {
+          "wns_ns": 0.023,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_tt25": {
+          "wns_ns": 0.113,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ss125": {
+          "wns_ns": 0.29,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "aggregate": {
+        "setup": {
+          "wns_ns": 0.101,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "hold": {
+          "wns_ns": 0.015,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "reports": [
+        "electrical_local/root/filled_10/timing_setup/my_soc_top_postRoute.summary.gz",
+        "electrical_local/root/filled_10/timing_hold/my_soc_top_postRoute_hold.summary.gz"
+      ],
+      "max_cap": {
+        "violating_nets": 2,
+        "violating_pins": 2,
+        "worst_margin": -0.007,
+        "margin_unit": "pF"
+      },
+      "max_tran": {
+        "violating_nets": 37,
+        "violating_pins": 199,
+        "worst_margin": -1.286,
+        "margin_unit": "ns"
+      },
+      "max_fanout": {
+        "violating_nets": 0,
+        "violating_pins": 0,
+        "worst_margin": 0.0,
+        "margin_unit": "fanout_load"
+      }
+    },
+    "filled_12": {
+      "setup": {
+        "view_ss125_rcp15": {
+          "wns_ns": 0.182,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ss125": {
+          "wns_ns": 0.101,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_tt25": {
+          "wns_ns": 7.654,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "hold": {
+        "view_ffm40_rcm20": {
+          "wns_ns": 0.021,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ffm40": {
+          "wns_ns": 0.015,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ff0": {
+          "wns_ns": 0.023,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_tt25": {
+          "wns_ns": 0.113,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "view_ss125": {
+          "wns_ns": 0.29,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "aggregate": {
+        "setup": {
+          "wns_ns": 0.101,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        },
+        "hold": {
+          "wns_ns": 0.015,
+          "tns_ns": 0.0,
+          "violating_endpoints": 0
+        }
+      },
+      "reports": [
+        "electrical_local/cap/filled_12/timing_setup/my_soc_top_postRoute.summary.gz",
+        "electrical_local/cap/filled_12/timing_hold/my_soc_top_postRoute_hold.summary.gz"
+      ],
+      "max_cap": {
+        "violating_nets": 1,
+        "violating_pins": 1,
+        "worst_margin": -0.002,
+        "margin_unit": "pF"
+      },
+      "max_tran": {
+        "violating_nets": 36,
+        "violating_pins": 181,
+        "worst_margin": -1.286,
+        "margin_unit": "ns"
+      },
+      "max_fanout": {
+        "violating_nets": 0,
+        "violating_pins": 0,
+        "worst_margin": 0.0,
+        "margin_unit": "fanout_load"
+      }
+    }
+  }
+}

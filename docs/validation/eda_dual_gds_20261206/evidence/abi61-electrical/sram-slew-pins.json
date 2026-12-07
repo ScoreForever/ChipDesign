@@ -1,0 +1,179 @@
+{
+  "reference_filled": {
+    "max_cap_violations": 6,
+    "max_transition_net_violations": 88,
+    "max_transition_pin_violations": 448,
+    "worst_transition": {
+      "pin": "i_control/FE_OFC391_i_activation_i_store_sram_wdata_19/Z",
+      "limit_rise_ns": 2.392,
+      "limit_fall_ns": 2.392,
+      "rise_ns": 4.173,
+      "fall_ns": 1.117,
+      "slack_rise_ns": -1.781,
+      "slack_fall_ns": 1.275
+    },
+    "tracked_sram_pins": {
+      "sram_d19_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 4.173,
+        "fall_ns": 1.117,
+        "slack_rise_ns": -1.781,
+        "slack_fall_ns": 1.275
+      },
+      "sram_d19_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 4.0,
+        "rise_ns": 5.108,
+        "fall_ns": 1.322,
+        "slack_rise_ns": -1.108,
+        "slack_fall_ns": 2.678
+      },
+      "sram_d20_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 3.792,
+        "fall_ns": 1.258,
+        "slack_rise_ns": -1.4,
+        "slack_fall_ns": 1.134
+      },
+      "sram_d20_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 4.0,
+        "rise_ns": 4.491,
+        "fall_ns": 1.501,
+        "slack_rise_ns": -0.491,
+        "slack_fall_ns": 2.499
+      },
+      "sram_a4_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 3.825,
+        "fall_ns": 1.627,
+        "slack_rise_ns": -1.433,
+        "slack_fall_ns": 0.765
+      },
+      "sram_a4_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 4.0,
+        "rise_ns": 4.595,
+        "fall_ns": 1.968,
+        "slack_rise_ns": -0.595,
+        "slack_fall_ns": 2.032
+      }
+    },
+    "setup_wns_ns": 0.033,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.011,
+    "hold_tns_ns": 0.0
+  },
+  "reference_prefill": {
+    "max_cap_violations": 4,
+    "max_transition_net_violations": 93,
+    "max_transition_pin_violations": 435,
+    "worst_transition": {
+      "pin": "i_control/FE_OFC391_i_activation_i_store_sram_wdata_19/Z",
+      "limit_rise_ns": 2.392,
+      "limit_fall_ns": 2.392,
+      "rise_ns": 4.17,
+      "fall_ns": 1.122,
+      "slack_rise_ns": -1.778,
+      "slack_fall_ns": 1.27
+    },
+    "tracked_sram_pins": {
+      "sram_d19_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 4.17,
+        "fall_ns": 1.122,
+        "slack_rise_ns": -1.778,
+        "slack_fall_ns": 1.27
+      },
+      "sram_d19_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 4.0,
+        "rise_ns": 5.096,
+        "fall_ns": 1.329,
+        "slack_rise_ns": -1.096,
+        "slack_fall_ns": 2.671
+      },
+      "sram_d20_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 3.808,
+        "fall_ns": 1.261,
+        "slack_rise_ns": -1.416,
+        "slack_fall_ns": 1.131
+      },
+      "sram_d20_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 4.0,
+        "rise_ns": 4.512,
+        "fall_ns": 1.496,
+        "slack_rise_ns": -0.512,
+        "slack_fall_ns": 2.504
+      },
+      "sram_a4_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 3.85,
+        "fall_ns": 1.63,
+        "slack_rise_ns": -1.458,
+        "slack_fall_ns": 0.762
+      },
+      "sram_a4_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 2.0,
+        "rise_ns": 4.597,
+        "fall_ns": 0.836,
+        "slack_rise_ns": -0.597,
+        "slack_fall_ns": 1.164
+      }
+    },
+    "setup_wns_ns": 0.085,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.011,
+    "hold_tns_ns": 0.0
+  },
+  "candidate_prefill": {
+    "max_cap_violations": 4,
+    "max_transition_net_violations": 91,
+    "max_transition_pin_violations": 431,
+    "worst_transition": {
+      "pin": "i_control/i_npu/FE_PDC157_ret2_reduced_114/ZN",
+      "limit_rise_ns": 2.392,
+      "limit_fall_ns": 2.392,
+      "rise_ns": 3.894,
+      "fall_ns": 1.296,
+      "slack_rise_ns": -1.502,
+      "slack_fall_ns": 1.096
+    },
+    "tracked_sram_pins": {
+      "sram_d19_driver": null,
+      "sram_d19_sink": null,
+      "sram_d20_driver": null,
+      "sram_d20_sink": null,
+      "sram_a4_driver": {
+        "limit_rise_ns": 2.392,
+        "limit_fall_ns": 2.392,
+        "rise_ns": 3.85,
+        "fall_ns": 1.63,
+        "slack_rise_ns": -1.458,
+        "slack_fall_ns": 0.762
+      },
+      "sram_a4_sink": {
+        "limit_rise_ns": 4.0,
+        "limit_fall_ns": 2.0,
+        "rise_ns": 4.597,
+        "fall_ns": 0.836,
+        "slack_rise_ns": -0.597,
+        "slack_fall_ns": 1.164
+      }
+    },
+    "setup_wns_ns": 0.085,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.011,
+    "hold_tns_ns": 0.0
+  },
+  "absent_tracked_pin_means_no_violation_row": true
+}

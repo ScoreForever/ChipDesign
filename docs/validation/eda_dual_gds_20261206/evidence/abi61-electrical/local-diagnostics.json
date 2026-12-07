@@ -1,0 +1,46 @@
+{
+  "sram_a4": {
+    "signal_drc_passed": false,
+    "signal_markers": [
+      {
+        "rule_and_nets": "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_activation_i_store_n_9537 & Regular Wire of Net i_control/FE_PDN97_n_3624  ( METAL2 )",
+        "bounds_um": "( 1033.900, 515.420 ) ( 1033.910, 515.700 )"
+      }
+    ]
+  },
+  "sram_a4_local_obstacle": {
+    "signal_drc_passed": false,
+    "signal_markers": [
+      {
+        "rule_and_nets": "SPACING: ( ParallelRunLength Spacing ) Regular Wire of Net i_control/i_activation_i_store_n_9537 & Regular Wire of Net i_control/FE_PDN42_i_activation_i_store_n_236202  ( METAL2 )",
+        "bounds_um": "( 1033.900, 513.430 ) ( 1033.910, 513.520 )"
+      }
+    ]
+  },
+  "fa_pair_initial": {
+    "signal_drc_passed": false,
+    "signal_markers": [
+      {
+        "rule_and_nets": "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/n_13379 & Regular Wire of Net i_control/i_npu/FE_ECON0_n_16520  ( METAL2 )",
+        "bounds_um": "( 215.180, 1775.290 ) ( 215.320, 1776.015 )"
+      },
+      {
+        "rule_and_nets": "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/FE_PHN5560_psum_14_138 & Regular Wire of Net i_control/i_npu/FE_ECON1_n_16520  ( METAL2 )",
+        "bounds_um": "( 234.220, 1742.250 ) ( 234.500, 1742.975 )"
+      }
+    ]
+  },
+  "fa_pair_after_flip": {
+    "signal_drc_passed": true,
+    "signal_markers": []
+  },
+  "inverters_without_local_pin_routing": {
+    "disconnected_inputs": [
+      "i_control/i_npu/FE_PDC163_psum_14__106/I",
+      "i_control/i_npu/FE_PDC176_psum_2__121/I",
+      "i_control/i_npu/FE_PDC187_psum_9__102/I",
+      "i_control/i_npu/FE_PDC34_ret2_reduced_55/I",
+      "i_control/i_npu/FE_PDC92_psum_3__113/I"
+    ]
+  }
+}

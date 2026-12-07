@@ -1,0 +1,29 @@
+{
+  "topcell": "my_soc_top",
+  "dbu_per_um": 2000,
+  "rules_executed": 12,
+  "total_hier": 7,
+  "total_expanded": 977,
+  "rules": {
+    "mnpg": {
+      "hier_count": 4,
+      "expanded_count": 832,
+      "description": "MOS connected to both power and ground"
+    },
+    "floating.nxwell_float": {
+      "hier_count": 1,
+      "expanded_count": 72,
+      "description": "nxwell_float is not connected to POWER"
+    },
+    "floating.psub_float": {
+      "hier_count": 1,
+      "expanded_count": 1,
+      "description": "psub_float is not connected to GROUND"
+    },
+    "npvss49": {
+      "hier_count": 1,
+      "expanded_count": 72,
+      "description": "ntap connected to GROUND"
+    }
+  }
+}
