@@ -1,0 +1,13 @@
+{
+  "groups": [
+    {"name": "SRAM hard macros", "patterns": ["(^|[./_])i_sram$"]},
+    {"name": "Clock-tree instances", "patterns": ["(^|[/_])CTS_"]},
+    {"name": "MAC array", "patterns": ["i_(array|systolic|pe)([/_]|[0-9])"]},
+    {"name": "SRAM control and caches", "patterns": ["i_(activation|model|shared)_?store", "i_activation_i_store"]},
+    {"name": "JTAG and CDC", "patterns": ["i_(jtag|host|mailbox)"]},
+    {"name": "Rice decompressor", "patterns": ["i_rice([/_]|$)"]},
+    {"name": "Program core", "patterns": ["i_(npu|program_core)([/_]|$)"]},
+    {"name": "Command and control", "patterns": ["i_(control|controller|command)([/_]|$)"]}
+  ],
+  "residual_name": "Unattributed logic and implementation additions"
+}

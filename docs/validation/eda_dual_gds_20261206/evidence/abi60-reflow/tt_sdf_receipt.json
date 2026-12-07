@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "checks": {
+    "timing_view": true,
+    "source_sdf": true,
+    "annotated_sdf": true,
+    "annotation_log": true,
+    "functional_cases": true,
+    "timing_diagnostics": true
+  },
+  "cases": {
+    "cnn_f1": {
+      "commands": 31,
+      "cycles": 518,
+      "passed": true
+    },
+    "cnn_f0": {
+      "commands": 31,
+      "cycles": 1507,
+      "passed": true
+    },
+    "ecg": {
+      "commands": 31,
+      "cycles": 14024,
+      "passed": true
+    },
+    "har": {
+      "commands": 31,
+      "cycles": 15646,
+      "passed": true
+    },
+    "mnist_l": {
+      "commands": 31,
+      "cycles": 31250,
+      "passed": true
+    }
+  },
+  "timing_diagnostics": false,
+  "jtag_commands": 155,
+  "sram_clk_q_iopaths_unqualified": 64,
+  "accepted_time0_input_pad_conflicts": 25,
+  "sdfndp_clamped_negative_iopaths": 121,
+  "diagnostic": {
+    "fatal": [],
+    "unexpected_sdfnep": [],
+    "unexpected_sdfnet": [],
+    "accepted_ifnone_paths": {
+      "total": 17718,
+      "by_arc": {
+        "MUX2ND0BWP7T S->ZN": 16,
+        "XNR2D1BWP7T A1->ZN": 772,
+        "XNR2D1BWP7T A2->ZN": 772,
+        "FA1D0BWP7T A->S": 4602,
+        "FA1D0BWP7T B->S": 4602,
+        "FA1D0BWP7T CI->S": 4602,
+        "MUX2D1BWP7T S->Z": 124,
+        "CKXOR2D1BWP7T A1->Z": 816,
+        "CKXOR2D1BWP7T A2->Z": 816,
+        "CKMUX2D1BWP7T S->Z": 90,
+        "FA1D2BWP7T A->S": 4,
+        "FA1D2BWP7T B->S": 4,
+        "FA1D2BWP7T CI->S": 4,
+        "FA1D1BWP7T A->S": 44,
+        "FA1D1BWP7T B->S": 44,
+        "FA1D1BWP7T CI->S": 44,
+        "CKXOR2D0BWP7T A1->Z": 92,
+        "CKXOR2D0BWP7T A2->Z": 92,
+        "HA1D0BWP7T A->S": 34,
+        "HA1D0BWP7T B->S": 34,
+        "MUX2D0BWP7T S->Z": 4,
+        "MUX2D2BWP7T S->Z": 12,
+        "MUX2ND1BWP7T S->ZN": 2,
+        "XOR3D0BWP7T A1->Z": 6,
+        "XOR3D0BWP7T A2->Z": 6,
+        "XOR3D0BWP7T A3->Z": 6,
+        "XNR4D1BWP7T A1->ZN": 2,
+        "XNR4D1BWP7T A2->ZN": 2,
+        "XNR4D1BWP7T A3->ZN": 2,
+        "XNR4D1BWP7T A4->ZN": 2,
+        "XNR3D1BWP7T A1->ZN": 2,
+        "XNR3D1BWP7T A2->ZN": 2,
+        "XNR3D1BWP7T A3->ZN": 2,
+        "XNR3D0BWP7T A1->ZN": 16,
+        "XNR3D0BWP7T A2->ZN": 16,
+        "XNR3D0BWP7T A3->ZN": 16,
+        "XOR3D1BWP7T A1->Z": 4,
+        "XOR3D1BWP7T A2->Z": 4,
+        "XOR3D1BWP7T A3->Z": 4
+      }
+    },
+    "accepted_sram_negedge_period": 2
+  }
+}

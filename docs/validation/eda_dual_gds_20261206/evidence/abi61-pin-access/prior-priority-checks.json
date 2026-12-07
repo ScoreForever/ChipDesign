@@ -1,0 +1,140 @@
+{
+  "candidate": "1980_priority_baseline_full",
+  "source_commit": "e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06",
+  "selected_for_delivery": false,
+  "blocking_checks": [
+    "ss125_setup",
+    "ss125_setup_rc_sensitivity",
+    "calibre_antenna"
+  ],
+  "same_layout_inputs": {
+    "gds": {
+      "equal_except_dates_object_and_structure_order": true,
+      "library_header_matches": true,
+      "first_objects": 2189577,
+      "second_objects": 2189577,
+      "first_structures": 585,
+      "second_structures": 585,
+      "structures_only_first": 0,
+      "structures_only_second": 0,
+      "changed_structures": 0,
+      "first_sha256": "a50ac3084b958c6c9648e1a0ab0dbe51a0949159c095b72166c4928c87cdea66",
+      "second_sha256": "a50ac3084b958c6c9648e1a0ab0dbe51a0949159c095b72166c4928c87cdea66"
+    },
+    "physical_netlist": {
+      "port_set_equal": true,
+      "before_statement_count": 136265,
+      "after_statement_count": 136265,
+      "only_before": 0,
+      "only_after": 0,
+      "same_named_connectivity": true,
+      "before_canonical_sha256": "4d0a26ba6fd683fec1a869b12ff2bac003e6301273686e5b86738fc569cad867",
+      "after_canonical_sha256": "4d0a26ba6fd683fec1a869b12ff2bac003e6301273686e5b86738fc569cad867"
+    }
+  },
+  "innovus_mmmc": [
+    {
+      "corner": "ss125",
+      "mode": "setup",
+      "wns_ns": -0.772,
+      "tns_ns": -23.942,
+      "violating_endpoints": 122
+    },
+    {
+      "corner": "ss125",
+      "mode": "hold",
+      "wns_ns": 0.311,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  ],
+  "innovus_rc_sensitivity": [
+    {
+      "corner": "ss125",
+      "mode": "setup",
+      "rc_scale": 1.0,
+      "wns_ns": -0.769,
+      "tns_ns": -23.575,
+      "violating_endpoints": 118
+    },
+    {
+      "corner": "ss125",
+      "mode": "setup",
+      "rc_scale": 1.15,
+      "wns_ns": -2.282,
+      "tns_ns": -602.022,
+      "violating_endpoints": 835
+    },
+    {
+      "corner": "ss125",
+      "mode": "setup",
+      "rc_scale": 1.2,
+      "wns_ns": -2.762,
+      "tns_ns": -990.301,
+      "violating_endpoints": 1208
+    }
+  ],
+  "calibre_antenna": {
+    "hierarchical": 5,
+    "expanded": 5,
+    "markers_by_layer": {
+      "M3": 1,
+      "M4": 3,
+      "M5": 1
+    }
+  },
+  "independent_signoff": {
+    "prime_time_tt25": {
+      "passed": true,
+      "setup_wns_ns": 7.469035,
+      "hold_wns_ns": 0.13506,
+      "unannotated": false
+    },
+    "formality": {
+      "passed": true,
+      "verified": true,
+      "succeeded": true
+    },
+    "initial_stage_exit": 1,
+    "retry_stage_exit": 0,
+    "retry_reason": "initial artifact manifest was absent"
+  },
+  "dual_corner_sdf": {
+    "stage_exit": 0,
+    "passed": true,
+    "corners": {
+      "ss125_max": {
+        "passed": true,
+        "jtag_commands": 193,
+        "burst_scans": 365,
+        "complete_checkpoints": [
+          1,
+          2,
+          3
+        ],
+        "timing_diagnostics": false,
+        "accepted_time0_pad_conflicts": 5,
+        "sram_clock_to_q_rewrites": 64,
+        "negative_iopath_clamps": 3,
+        "corner_export": "lab4_exports/my_soc_top_ss125_max.sdf.gz",
+        "sdf_sha256": "551abece8f58eaedba118e08cb89dcaa3385245087a582b10d0287f855ed6240"
+      },
+      "ffm40_min": {
+        "passed": true,
+        "jtag_commands": 193,
+        "burst_scans": 365,
+        "complete_checkpoints": [
+          1,
+          2,
+          3
+        ],
+        "timing_diagnostics": false,
+        "accepted_time0_pad_conflicts": 5,
+        "sram_clock_to_q_rewrites": 64,
+        "negative_iopath_clamps": 144501,
+        "corner_export": "lab4_exports/my_soc_top_ffm40_min.sdf.gz",
+        "sdf_sha256": "79cbb9101fe22f254c6e7f60d1a2392082bf03771e7d7148ac721db00eef653e"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "Behavioral RTL simulation through the external JTAG pins, with no SDF annotation",
+  "simulator": "Icarus Verilog 12.0 stable",
+  "core_clock_mhz": 50,
+  "tck_mhz": 1,
+  "wire_abi": "0x00050000",
+  "deployed_runner_overlay_sha256": "064af5b17a0be0f7291569ecb72b66ffe4ad28edde40284d3a98b6f112ba0a70",
+  "checkpoint_note": "The deployed testbench additionally emits milestone messages. The RTL smoke checked the same protocol and arithmetic assertions.",
+  "cases": [
+    {
+      "rtl_commit": "23e84387a813108edb1eff91e7fb1f01b0bb21f2",
+      "passed": true,
+      "jtag_commands": 141,
+      "jtag_burst_scans": 340,
+      "finish_time_ps": 45782520000,
+      "trace_sha256": "8f4fa42dc8a455f5db2818d47fe625d93a47b95979b2377ce400423445b7b83f",
+      "rtl_smoke_testbench_sha256": "b3f7b56caecff004383e656e72efaa90e9ea7d072d0326132d9f9f75dabd4c60",
+      "deployed_testbench_sha256": "27bf86e1a01e5d2f6b8494dff705710935212bb06827f51d48dee98563414efa",
+      "simulation_log_sha256": "8395051ba4cc41b37e4900b982a452f317c863cb7b2c3400962eff738c83b290",
+      "coverage": [
+        "legacy I4 load and inference via physical JTAG pins",
+        "mixed t2/s2 weights",
+        "OP_EXIT taken and fallthrough"
+      ]
+    },
+    {
+      "rtl_commit": "e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06",
+      "passed": true,
+      "jtag_commands": 193,
+      "jtag_burst_scans": 365,
+      "finish_time_ps": 58797520000,
+      "trace_sha256": "fea8a36c1aaf7237f9d7c240730a954cb694178c7ddb0e0b5d06847b52a9694d",
+      "rtl_smoke_testbench_sha256": "b3f7b56caecff004383e656e72efaa90e9ea7d072d0326132d9f9f75dabd4c60",
+      "deployed_testbench_sha256": "27bf86e1a01e5d2f6b8494dff705710935212bb06827f51d48dee98563414efa",
+      "simulation_log_sha256": "fa886e5fc421c7e7852cd5d955722e7e751b19fdcb45af425e9e2bddcb7620c9",
+      "coverage": [
+        "legacy I4 load and inference via physical JTAG pins",
+        "mixed t2/s2 weights",
+        "OP_EXIT taken and fallthrough",
+        "forced Rice model load and two-program activation residency"
+      ]
+    }
+  ]
+}

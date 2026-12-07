@@ -1,0 +1,72 @@
+{
+  "rtl_commit": "23e84387a813108edb1eff91e7fb1f01b0bb21f2",
+  "candidate": "1980_region1",
+  "simulator_window": "cnn_f1, same gate-level TT25 VCD",
+  "start_ps": 10216352375,
+  "end_ps": 10226734099,
+  "duration_ps": 10381724,
+  "vcd_sha256": "c460f24dabf223f8b8b6a319d5ed03cddbfce78e9f3d71facc64ca0e095a864f",
+  "raw_saif_sha256": "e42c57a0c13cd0b703469ff2fac2f5a248f69d550587d6cda53094031c9f6a9d",
+  "tool": "Innovus 21.16",
+  "analysis_view": "view_tt25",
+  "threads": 2,
+  "direct_vcd": {
+    "annotated_nets": 68566,
+    "total_nets": 68566,
+    "power_mw": {
+      "internal_mw": 20.947464,
+      "switching_mw": 7.13103226,
+      "leakage_mw": 0.03725844,
+      "total_mw": 28.1157547,
+      "macro_mw": 3.31
+    }
+  },
+  "saif": {
+    "slash": {
+      "scope": "tb_fullchip_power/dut",
+      "annotated_nets": 68566,
+      "total_nets": 68566,
+      "scope_mismatch_warning": false,
+      "power_mw": {
+        "internal_mw": 20.81236023,
+        "switching_mw": 7.03317901,
+        "leakage_mw": 0.03728628,
+        "total_mw": 27.88282552,
+        "macro_mw": 3.305
+      },
+      "delta_total_mw": -0.2329291799999993,
+      "delta_total_percent": -0.8284649744792372
+    },
+    "named_root": {
+      "scope": "my_soc_top",
+      "annotated_nets": 68566,
+      "total_nets": 68566,
+      "scope_mismatch_warning": true,
+      "power_mw": {
+        "internal_mw": 20.81236023,
+        "switching_mw": 7.03317901,
+        "leakage_mw": 0.03728628,
+        "total_mw": 27.88282552,
+        "macro_mw": 3.305
+      },
+      "delta_total_mw": -0.2329291799999993,
+      "delta_total_percent": -0.8284649744792372
+    },
+    "default_root": {
+      "scope": null,
+      "annotated_nets": 68566,
+      "total_nets": 68566,
+      "scope_mismatch_warning": false,
+      "power_mw": {
+        "internal_mw": 20.81236023,
+        "switching_mw": 7.03317901,
+        "leakage_mw": 0.03728628,
+        "total_mw": 27.88282552,
+        "macro_mw": 3.305
+      },
+      "delta_total_mw": -0.2329291799999993,
+      "delta_total_percent": -0.8284649744792372
+    }
+  },
+  "caveat": "One workload paired comparison. This receipt does not establish the error or conversion speed for larger workloads."
+}

@@ -1,0 +1,35 @@
+{
+  "artifacts_sha256": {
+    "outputs/chip.gds.gz": "ca758d81bda7797c5e4755505857a61d2fdcf2b1081a6b2c07ebbba952045681",
+    "outputs/chip.lef": "5003f68f22698beb5818af7f241a6ca73b034047c37412dad8cc8fea765169e9",
+    "outputs/mapped.sdc": "b9aaa3fc87f76c6a4a78093a27380f633c136453beafad05ed41940504083cef",
+    "outputs/physical.v": "4c7959ba6bb23f3007beb1140ba2ce7461e131a627f1a0b0e5a4807090517d54",
+    "outputs/routed.def": "0de1dc6ef56cd4fd92786991ecb99b46d390ffaf6d86d7f831c6f84acd6583c4",
+    "outputs/routed.sdf.gz": "33f51e88b89f589b4b8d9402416d6aa07c267e7bf5a95f8eb2d213e13f6c5227",
+    "outputs/routed.spef.gz": "ea6dc7e7d0d586717d00a6af7ce70ff2ca90dd870295d837e918972256b60c32",
+    "outputs/simulation.v": "c18a1ef91364ebe54d53bb25ab99c3ba8523e03bf68ec9d580b9c4a7ca1cbbc7"
+  },
+  "note": "TT corner only; M5/M6 fill only; no IR/EM, seal ring or chip-level ESD review",
+  "passed": true,
+  "results": {
+    "lec": {
+      "check": "lec",
+      "passed": true,
+      "succeeded": true,
+      "tool_status": "complete",
+      "verified": true
+    },
+    "sta": {
+      "black_boxes": [
+        "RA1SHD_2048x32M8..."
+      ],
+      "check": "sta",
+      "hold_wns_ns": 0.119934,
+      "passed": true,
+      "scope": "standard cells and IO; SRAM interface timing is checked by Innovus only",
+      "setup_wns_ns": 8.647206,
+      "tool_status": "complete",
+      "unannotated": false
+    }
+  }
+}

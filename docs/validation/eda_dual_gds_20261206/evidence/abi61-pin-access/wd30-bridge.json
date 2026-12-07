@@ -1,0 +1,96 @@
+{
+  "rtl_commit": "e0d09ec023737c3d5086fcd2e2f3f324d3ff3c06",
+  "core_mhz": 50,
+  "tck_mhz": 1,
+  "formal_tapeout_signoff": false,
+  "course_candidate": "repair_20261207/continue_20261207/bridge_validation",
+  "raw_die_bbox_um": [
+    0.0,
+    0.0,
+    1949.36,
+    1949.92
+  ],
+  "sealed_size_um": [
+    1980.0,
+    1980.0
+  ],
+  "innovus_signal_drc": 0,
+  "innovus_process_antenna": 1,
+  "calibre_blocking_drc": {},
+  "calibre_drc_rules": 523,
+  "calibre_antenna": {
+    "rules_executed": 62,
+    "total_hier": 0,
+    "total_expanded": 0,
+    "nonzero_rules": {}
+  },
+  "calibre_wirebond": {
+    "rules_executed": 64,
+    "total_hier": 0,
+    "total_expanded": 0,
+    "nonzero_rules": {}
+  },
+  "calibre_lvs": {
+    "status": "CORRECT",
+    "layout_ports": 12,
+    "source_ports": 12,
+    "errors": [],
+    "property_error_count": 0,
+    "max_io_resistor_deviation_pct": null,
+    "sample_deviations": [],
+    "r_pr_tolerance_pct": 3.48,
+    "reduced_layout_nets": 253174,
+    "reduced_source_nets": 253174,
+    "sram_blackboxed": false
+  },
+  "zero_tolerance_lvs": "INCORRECT",
+  "zero_tolerance_lvs_errors": [
+    "Property errors."
+  ],
+  "setup": {
+    "view_ss125_rcp15": {
+      "wns_ns": -2.282,
+      "tns_ns": -602.033,
+      "violating_endpoints": 835
+    },
+    "view_ss125": {
+      "wns_ns": -0.772,
+      "tns_ns": -23.942,
+      "violating_endpoints": 122
+    },
+    "view_tt25": {
+      "wns_ns": 6.205,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  },
+  "hold": {
+    "view_ffm40_rcm20": {
+      "wns_ns": 0.038,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ffm40": {
+      "wns_ns": 0.041,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ff0": {
+      "wns_ns": 0.053,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_tt25": {
+      "wns_ns": 0.123,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    },
+    "view_ss125": {
+      "wns_ns": 0.311,
+      "tns_ns": 0.0,
+      "violating_endpoints": 0
+    }
+  },
+  "sealed_gds_sha256": "4aac0d7f22c9d93766cc0c5aa602ca15880006bb6a28279e91373a932aa00260",
+  "sealed_gds_bytes": 137752576
+}
