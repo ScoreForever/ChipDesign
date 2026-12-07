@@ -2,6 +2,8 @@
 
 [交付记录、签核范围与最终视图](HANDOFF.md)
 
+[ABI 6.1 最新修复、同版时序与封环后 Calibre 检查](ABI61_TIMING_ANTENNA_ECO.md)
+
 [ABI 6.1 局部 DRC 与 LVS 修复记录](DRC_LVS_ECO_20261207.md)
 
 两版采用同一 TSMC 180 nm 工艺和 `my_soc_top` 顶层，各含两块 SRAM。约束为核心 50 MHz、JTAG 1 MHz、裸 die 每边不超过 1,950 µm，含封环版图目标为 1,980 µm。
