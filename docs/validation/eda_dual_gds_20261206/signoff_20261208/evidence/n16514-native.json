@@ -1,0 +1,87 @@
+{
+  "input": "cap/psum5_on_g/branch_pair.enc.dat",
+  "checkpoint": "cap/n16514_on_h_alt_verified/cap_pair.enc.dat",
+  "replay": "cap/replay_fa16514.sh <new-dir> <H-prefill-db> alternate",
+  "native_pass": true,
+  "initial_drc": 2,
+  "after_selected_only_drc": 2,
+  "final_drc": 0,
+  "clock_shape_checkpoints": [
+    {
+      "phase": "target_route",
+      "unchanged_shapes": 343
+    },
+    {
+      "phase": "marker_fix",
+      "unchanged_shapes": 343
+    },
+    {
+      "phase": "marker_fix",
+      "unchanged_shapes": 343
+    },
+    {
+      "phase": "local_marker_fix",
+      "unchanged_shapes": 343
+    },
+    {
+      "phase": "local_marker_fix",
+      "unchanged_shapes": 343
+    }
+  ],
+  "source_H_cap_pf": 0.147,
+  "source_H_cap_limit_pf": 0.146,
+  "source_H_slew_violating_pins": 18,
+  "postfill_requalification_pending": true,
+  "topology": [
+    "CAP_PAIR_SITE plan=428.40 1758.96 MX,361.76 1782.48 MX sinks=17",
+    "CAP_PAIR_PLACED i_control/i_npu/FE_ECOC10_n_16514 bbox={428.4 1758.96 430.08 1762.88} orient=R180",
+    "CAP_PAIR_PLACED i_control/i_npu/FE_ECOC11_n_16514 bbox={361.76 1782.48 363.44 1786.4} orient=MX",
+    "CAP_PAIR_NET i_control/i_npu/n_16514 terms=2",
+    "CAP_PAIR_NET i_control/i_npu/FE_ECON10_n_16514 terms=2",
+    "CAP_PAIR_NET i_control/i_npu/FE_ECON11_n_16514 terms=18",
+    "FA16514_LOCAL_REPAIR_WINDOW 427.28 1760.45 430.22 1763.975",
+    "FA16514_LOCAL_REPAIR_WINDOW 428.26 1760.03 431.34 1763.11"
+  ],
+  "initial_failed_attempts": [
+    {
+      "path": "cap/n16514_on_h",
+      "failed_validator_diagnostic": "FA instance variable shadowed by inverter placement loop",
+      "log_sha256": "847ad0a2ef465f7cd5e673c7b963eea2f53058ac2d641112b2c0477b0e3b5d0e"
+    },
+    {
+      "path": "cap/n16514_on_h_alt",
+      "failed_validator_diagnostic": "FA instance variable shadowed by inverter placement loop",
+      "log_sha256": "f66e5178842637b970f3ce84e8b2721f7b7a1ee11e2d44496b94ccc95cb72444"
+    }
+  ],
+  "reports": {
+    "first.drc.rpt": {
+      "sha256": "941c85125a0df8b8d9fc5288b42430326bff128c9dfa7179dd03b8fda6ce38d5",
+      "expected_evidence_confirmed": true
+    },
+    "after_selected_fix.drc.rpt": {
+      "sha256": "be272c584b75a3ff691237c1d886fc5a7aa800843b39411257eea5b47d95ec99",
+      "expected_evidence_confirmed": true
+    },
+    "final.drc.rpt": {
+      "sha256": "0a043a6dd6454a67dce39e1c7a185a0bcdc4b25a89458f9e63b1dcdb0dd43541",
+      "expected_evidence_confirmed": true
+    },
+    "final.antenna.rpt": {
+      "sha256": "fcaa360b30ba373ac1af366005379c79c02302255a13ca19672d0a81955a61f5",
+      "expected_evidence_confirmed": true
+    },
+    "final.connectivity.rpt": {
+      "sha256": "306f69361c55d3055b5afc98e2f2177ce1ecd91d52ba0895df2876b039703f90",
+      "expected_evidence_confirmed": true
+    },
+    "final.pg.rpt": {
+      "sha256": "116b033e65d3da63026c3a4ba92c79327305e3b644245192a5c0791dfd000ab0",
+      "expected_evidence_confirmed": true
+    },
+    "final.placement.rpt": {
+      "sha256": "3142c2f6a7f736f43655afc17f7ff48b802157b78d67e035e6a64c74f92720e7",
+      "expected_evidence_confirmed": true
+    }
+  }
+}

@@ -4,13 +4,15 @@
 
 [ABI 6.1 局部电气修复、最终 GDSII 与后仿报告](ABI61_ELECTRICAL_ECO.md)
 
+[ABI 6.1 继续收敛与正式签核差距](signoff_20261208/SIGNOFF_PROGRESS.md)
+
 [ABI 6.1 上一次时序、天线与引脚接入修复](ABI61_TIMING_ANTENNA_ECO.md)
 
 [ABI 6.1 局部 DRC 与 LVS 修复记录](DRC_LVS_ECO_20261207.md)
 
 两版采用同一 TSMC 180 nm 工艺和 `my_soc_top` 顶层，各含两块 SRAM。约束为核心 50 MHz、JTAG 1 MHz、裸 die 每边不超过 1,950 µm，含封环版图目标为 1,980 µm。
 
-- **ABI 6.1 最新版** · 局部增强 SRAM 和 NPU 驱动后，扩展视图剩余 4 条最大电容违规和 77 条最大转换时间违规，最差 setup/hold 为 +0.033/+0.011 ns。[修复报告与交付清单](ABI61_ELECTRICAL_ECO.md)
+- **ABI 6.1 最新版** · 课程原始分析视图的最大电容和最大转换时间均无违规。扩展视图的电容违规为 0，仍剩 20 条转换时间违规网，最差 setup/hold 为 +0.034/+0.012 ns。[同版后仿、最终 GDSII 清单与正式签核缺口](signoff_20261208/SIGNOFF_PROGRESS.md)
 - **ABI 6.0 保守版** · 已选定 CTS 重布线候选。[`23e8438`](https://github.com/ScoreForever/ChipDesign/commit/23e84387a813108edb1eff91e7fb1f01b0bb21f2)
 
 ## 路由候选比较

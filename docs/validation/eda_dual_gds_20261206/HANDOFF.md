@@ -1,6 +1,6 @@
 # GDSII 交付与签核记录
 
-ABI 6.1 的局部电气修复版通过封环后 Calibre 阻塞性 DRC、LVS、天线和 WireBond 检查。扩展时序视图中仍有 4 条网超过最大电容限制，77 条网超过转换时间限制，最差 setup/hold 为 +0.033/+0.011 ns。[最新版报告与 GDSII 交付位置](ABI61_ELECTRICAL_ECO.md) · [上一份通过 LVS 的交付](ABI61_TIMING_ANTENNA_ECO.md)
+ABI 6.1 的继续收敛版通过封环后 Calibre 阻塞性 DRC、LVS、天线、WireBond 以及三角门级后仿。原始分析视图的电容与转换时间违规均为零。扩展视图电容违规为零，剩余 20 条转换时间违规网，最差 setup/hold 为 +0.034/+0.012 ns。[最新报告与 GDSII 交付位置](signoff_20261208/SIGNOFF_PROGRESS.md) · [上一份 ABI 6.1 局部修复交付](ABI61_ELECTRICAL_ECO.md)
 
 2026 年 12 月 6 日启动双版本复跑。从 RTL 回归、综合、布局布线、时序与等价检查、SDF 后仿和功耗评估跑到 Lab 5 的 GDSII 封环、填充及物理核验。两版均冻结 RTL 和编译器源码，采用同一 180 nm 工艺和两块 8 KiB SRAM。课程约束为核心 50 MHz、TCK 1 MHz、裸 die 每边不超过 1,950 µm。两版实际裸 die 均为 1,949.36 × 1,949.92 µm，封环后均为 1,980 × 1,980 µm。
 
@@ -8,6 +8,7 @@ ABI 6.1 的局部电气修复版通过封环后 Calibre 阻塞性 DRC、LVS、�
 
 | 版本 | 课程 EDA 实验根目录下的文件 | 状态 | SHA-256 |
 | --- | --- | --- | --- |
+| ABI 6.1 继续收敛版 | `e0d09ec/candidates/1980_signoff_20261208_i/delivery/postDummy.gds` | 课程交付检查通过 | `c0a719c3f68c11486f5f5845cda41afe1eee9be363de2b26834ccb371a1096b7` |
 | ABI 6.1 局部电气修复版 | `e0d09ec/candidates/1980_electrical_local_12/delivery/postDummy.gds` | 封环 GDSII | `7c54d3912ee653dd9be512355a875fa98f5ceedc7a622b4af439258eac602a4c` |
 | ABI 6.0 `23e8438` | `23e8438/reflow_result/delivery/postDummy.gds` | 通过课程交付检查 | `1f9af0610ba2feb906c768559543d3aa5026bf6b91626e60ae08188e4c4c3887` |
 | ABI 6.0 `23e8438` | `23e8438/reflow_result/delivery/design_and_reports.tar.gz` | 交付包校验通过 | `8b75621058c1023ec571f9c836ac504fb4f55856e1ed3cf5450386b35f21a618` |

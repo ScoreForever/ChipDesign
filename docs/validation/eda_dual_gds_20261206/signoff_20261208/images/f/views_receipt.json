@@ -1,0 +1,50 @@
+{
+  "candidate": "1980_signoff_20261208_f",
+  "classification": "selected_course_candidate",
+  "formal_tapeout_signoff": false,
+  "qualification_at_render": {
+    "filled_six_view_setup_hold_exit_code": 0,
+    "course_lab5_exit_code": 0,
+    "sta_lec_exit_code": 0,
+    "paired_corner_sdf": "running"
+  },
+  "filled_checkpoint": {
+    "path": "signoff_20261208/root/merge06/filled/fill_candidate.enc.dat",
+    "readiness_marker": "signoff_20261208/root/merge06/filled/native.ok",
+    "sha256": {
+      "my_soc_top.route.gz": "c2cab30d3b3f7992ea4c7a167f16009954cacf3d952fa72c4781484057a67575",
+      "my_soc_top.place.gz": "c59ab8e0b44f1cded2d7d06360d09bfd4ef2449efdd0a72be2241237657e7e8e"
+    }
+  },
+  "raw_export_gzip_sha256": "07b56fa8f54ac28978fb94bbd8afd7c9e7781b7ac98a26a0b2b864a5b4b7c789",
+  "lab5_gds": {
+    "path": "e0d09ec/candidates/1980_signoff_20261208_f/lab5/work/postDummy.gds",
+    "sha256": "25dc9ab708eb80835aebccb7c3f05890c89be1ca7a1b6f555c74c9fba8fa7e3d",
+    "identical_to_lab5_delivery_gds": true,
+    "measured_sealed_size_um": [1980.0, 1980.0],
+    "summary_sha256": "7ab8161132e1f349c19d16bea0e2b122ea7e8caf884fbebdafcd0706378753ce"
+  },
+  "images": {
+    "5_all.png": {
+      "source": "filled_checkpoint",
+      "renderer": "hardware/asic/week3/screenshots_week3.tcl",
+      "width_px": 1241,
+      "height_px": 1323,
+      "sha256": "bf735007a2684cacea3cc105ffed1b293eeda0007865f96234c89c0e74f155bd"
+    },
+    "8_lab5_sealring_corner.png": {
+      "source": "lab5_gds",
+      "renderer": "hardware/asic/week3/render_lab5_views.py",
+      "width_px": 1628,
+      "height_px": 1232,
+      "sha256": "7ebe0a100fd7cfc412720d45f8da4d7722a1ee45453e6e6b39812ad022dbbf7e"
+    },
+    "9_lab5_dummy_fill_zoom.png": {
+      "source": "lab5_gds",
+      "renderer": "hardware/asic/week3/render_lab5_views.py",
+      "width_px": 1628,
+      "height_px": 1232,
+      "sha256": "6b8bfa1eeab015bbf2d42de8cc85ee7ae203e1de6b627def088c207022d02eb1"
+    }
+  }
+}

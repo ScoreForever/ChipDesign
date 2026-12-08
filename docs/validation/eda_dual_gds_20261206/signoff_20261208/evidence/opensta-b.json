@@ -1,0 +1,85 @@
+{
+  "tool": "OpenSTA 2.6.0",
+  "upstream_revision": "812da8eaed86d8488795e343cef58f0459b15668",
+  "reported_parasitic_source": "innovus_routed_pre_seal_spef",
+  "all_pvt_completed": true,
+  "nominal_timing_closed": true,
+  "views": {
+    "tt25": {
+      "completed": true,
+      "timing": {
+        "setup_wns_ns": 8.736964,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.114695,
+        "hold_tns_ns": 0.0
+      },
+      "sram_native_instances": 2,
+      "sram_liberty": "tt_1p8_25C",
+      "cdc_pin_pairs": 111,
+      "cdc_data_setup_paths": 109,
+      "cdc_hold_remaining": 0,
+      "cdc_async_setup_remaining": 0,
+      "unconstrained_endpoints": 289,
+      "unannotated_drivers": 252,
+      "partially_unannotated_drivers": 0,
+      "sdc_warnings": 0
+    },
+    "ss125": {
+      "completed": true,
+      "timing": {
+        "setup_wns_ns": 1.11623,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.301455,
+        "hold_tns_ns": 0.0
+      },
+      "sram_native_instances": 2,
+      "sram_liberty": "ss_1p62_125C",
+      "cdc_pin_pairs": 111,
+      "cdc_data_setup_paths": 109,
+      "cdc_hold_remaining": 0,
+      "cdc_async_setup_remaining": 0,
+      "unconstrained_endpoints": 289,
+      "unannotated_drivers": 252,
+      "partially_unannotated_drivers": 0,
+      "sdc_warnings": 0
+    },
+    "ff0": {
+      "completed": true,
+      "timing": {
+        "setup_wns_ns": 11.879438,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.024159,
+        "hold_tns_ns": 0.0
+      },
+      "sram_native_instances": 2,
+      "sram_liberty": "ff_1p98_0C",
+      "cdc_pin_pairs": 111,
+      "cdc_data_setup_paths": 109,
+      "cdc_hold_remaining": 0,
+      "cdc_async_setup_remaining": 0,
+      "unconstrained_endpoints": 289,
+      "unannotated_drivers": 252,
+      "partially_unannotated_drivers": 0,
+      "sdc_warnings": 0
+    },
+    "ffm40": {
+      "completed": true,
+      "timing": {
+        "setup_wns_ns": 12.278559,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.015128,
+        "hold_tns_ns": 0.0
+      },
+      "sram_native_instances": 2,
+      "sram_liberty": "ff_1p98_-40C",
+      "cdc_pin_pairs": 111,
+      "cdc_data_setup_paths": 109,
+      "cdc_hold_remaining": 0,
+      "cdc_async_setup_remaining": 0,
+      "unconstrained_endpoints": 289,
+      "unannotated_drivers": 252,
+      "partially_unannotated_drivers": 0,
+      "sdc_warnings": 0
+    }
+  }
+}

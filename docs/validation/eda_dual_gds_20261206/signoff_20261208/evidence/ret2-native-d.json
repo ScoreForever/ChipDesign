@@ -1,0 +1,48 @@
+{
+  "input": "root/merge04/psum10/cap_pair.enc.dat",
+  "checkpoint": "cap/ret2_on_d/branch_pair.enc.dat",
+  "replay": "cap/replay_ret2.sh",
+  "native_pass": true,
+  "kept_feedback_terminal": "i_control/i_npu/ret2_reduced_reg[108]/D",
+  "isolated_far_terminal": "i_control/i_npu/g371626/B1",
+  "local_cts": {
+    "clock_net": "i_control/i_npu/CTS_20",
+    "identical_shapes_compared": 321,
+    "window_um": [
+      507.48,
+      1630.28,
+      560.44,
+      1687.72
+    ],
+    "same_snapshot_as_A": true
+  },
+  "prefill_initial_drc_markers": 1,
+  "prefill_final_drc_markers": 0,
+  "placed_cells_and_topology": [
+    "BRANCH_PLACED i_control/i_npu/FE_ECOC6_ret2_reduced_108 {543.76 1649.2 545.44 1653.12} R180",
+    "BRANCH_PLACED i_control/i_npu/FE_ECOC7_ret2_reduced_108 {537.04 1668.8 538.72 1672.72} MY",
+    "BRANCH_NET i_control/i_npu/ret2_reduced[108] i_control/i_npu/FE_ECOC6_ret2_reduced_108/I {i_control/i_npu/ret2_reduced_reg[108]/D} {i_control/i_npu/ret2_reduced_reg[108]/Q}",
+    "BRANCH_NET i_control/i_npu/FE_ECON6_ret2_reduced_108 i_control/i_npu/FE_ECOC6_ret2_reduced_108/ZN i_control/i_npu/FE_ECOC7_ret2_reduced_108/I",
+    "BRANCH_NET i_control/i_npu/FE_ECON7_ret2_reduced_108 i_control/i_npu/FE_ECOC7_ret2_reduced_108/ZN i_control/i_npu/g371626/B1"
+  ],
+  "reports": {
+    "first.drc.rpt": {
+      "sha256": "ae6878b24d3d5b4656cb65fd6d6c1356bb29506b8d67d4f502a2a48e1d032ae7"
+    },
+    "final.drc.rpt": {
+      "sha256": "e451498436cb109b0e13c7e4396524293db927828373ae51bb9ac78edb4d963a"
+    },
+    "final.antenna.rpt": {
+      "sha256": "35f2575cb6fdb09dae2d992279fdc08b3d096d58659d4164562a2bcabb2f921e"
+    },
+    "final.connectivity.rpt": {
+      "sha256": "bfd9e3c3a3546a415f2dc2124a6a1d5200d508b1caf19ab2d3f83c46bd588c3b"
+    },
+    "final.pg.rpt": {
+      "sha256": "969122f1d1d196babe3362134fbd7d18e4c31cd487716b9487e70fe97a473b86"
+    },
+    "final.placement.rpt": {
+      "sha256": "07e9f6539138052157950b2529ee4c757444e89cbde99a0133cd0e2f4c9c352b"
+    }
+  }
+}

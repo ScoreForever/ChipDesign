@@ -1,0 +1,67 @@
+{
+  "input": "root/merge07/drv/drv_clean.enc.dat",
+  "checkpoint": "cap/psum5_on_g/branch_pair.enc.dat",
+  "replay": "cap/replay_psum5_after_g.sh",
+  "native_pass": true,
+  "initial_drc": 3,
+  "final_drc": 0,
+  "clock_net": "i_control/i_npu/CTS_91",
+  "unchanged_clock_shapes": 567,
+  "clock_window_um": [
+    138.44,
+    1673.4,
+    227.8,
+    1805.32
+  ],
+  "q_xy_um": [
+    199.36,
+    1786.4
+  ],
+  "near_xy_and_distance_um": [
+    210.56,
+    1774.64,
+    22.96
+  ],
+  "far_xy_and_distance_um": [
+    150.08,
+    1449.28,
+    386.4
+  ],
+  "first_inverter_manhattan_distance_um": 57.68,
+  "F_far_manhattan_distance_um": 350.56,
+  "G_source_max_transition_deficit_ns": 0.369,
+  "F_source_max_transition_deficit_ns": 0.024,
+  "topology": [
+    "BRANCH_PLACED i_control/i_npu/FE_ECOC8_psum_5_123 {153.44 1774.64 155.12 1778.56} R180",
+    "BRANCH_PLACED i_control/i_npu/FE_ECOC9_psum_5_123 {200.48 1688.4 202.16 1692.32} MX",
+    "BRANCH_NET i_control/i_npu/psum[5][123] i_control/i_npu/FE_ECOC8_psum_5_123/I i_control/i_npu/g368837/B2 {i_control/i_npu/psum_reg[5][123]/Q}",
+    "BRANCH_NET i_control/i_npu/FE_ECON8_psum_5_123 i_control/i_npu/FE_ECOC8_psum_5_123/ZN i_control/i_npu/FE_ECOC9_psum_5_123/I",
+    "BRANCH_NET i_control/i_npu/FE_ECON9_psum_5_123 i_control/i_npu/FE_ECOC9_psum_5_123/ZN i_control/i_npu/FE_PDC198_psum_5_123/I"
+  ],
+  "reports": {
+    "first.drc.rpt": {
+      "sha256": "38f2d8e998f938044a1f2c3f122af63fae18bab834a7bf688c604a1702000040",
+      "pass": true
+    },
+    "final.drc.rpt": {
+      "sha256": "0135a2483e332513f0af2f03d5a7ae24c92c7e4b4fae83c099316fb5d7ef93d2",
+      "pass": true
+    },
+    "final.antenna.rpt": {
+      "sha256": "d680df2421a156be6ab48a11f85c31d71a9b7423d2c8d6485ed4b501b44317ad",
+      "pass": true
+    },
+    "final.connectivity.rpt": {
+      "sha256": "0f9a4f58ce5eebb1d056f1efc763fe7b301bbc6067cb5ad1bc436771ed3efbb0",
+      "pass": true
+    },
+    "final.pg.rpt": {
+      "sha256": "b85cd2f8b97f4b3e46e444ea5a2b13ff0b823869bf477a0b6ec0ffb2f31bcec0",
+      "pass": true
+    },
+    "final.placement.rpt": {
+      "sha256": "1fe913910efa27d95e1bd8c9116797cdee8eb86f426a49759762d9f2fb61a225",
+      "pass": true
+    }
+  }
+}

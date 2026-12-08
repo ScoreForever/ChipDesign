@@ -1,0 +1,157 @@
+{
+  "input": "repair_20261207/electrical_local/cap/combined_12/cap_fa_pair_flip.enc.dat",
+  "replay_script": "replay_cap.sh",
+  "native_checks_use_prefill_checkpoints": true,
+  "route_stage_order": [
+    {
+      "stage": "n16521_east_mirror_licensed",
+      "replay_plan": "n16521-east",
+      "checkpoint": "n16521_east_mirror_licensed/cap_pair.enc.dat",
+      "placement_and_topology": [
+        "CAP_PAIR_PLACED i_control/i_npu/FE_ECOC2_n_16521 bbox={257.04 1747.2 258.72 1751.12} orient=MY",
+        "CAP_PAIR_PLACED i_control/i_npu/FE_ECOC3_n_16521 bbox={267.12 1751.12 268.8 1755.04} orient=R180",
+        "CAP_PAIR_NET i_control/i_npu/n_16521 terms=2",
+        "CAP_PAIR_NET i_control/i_npu/FE_ECON2_n_16521 terms=2",
+        "CAP_PAIR_NET i_control/i_npu/FE_ECON3_n_16521 terms=18"
+      ],
+      "checks": {
+        "drc": {
+          "pass": true,
+          "report": "n16521_east_mirror_licensed/final.drc.rpt",
+          "sha256": "f94f743067b232ed317898d2bf835a4fc686927626791c44456ac73530e6decb"
+        },
+        "antenna": {
+          "pass": true,
+          "report": "n16521_east_mirror_licensed/final.antenna.rpt",
+          "sha256": "aaaebd92c18ca4b0594815bb88839b3b6ef066a417f289f71f7325d488607779"
+        },
+        "regular_connectivity": {
+          "pass": true,
+          "report": "n16521_east_mirror_licensed/final.connectivity.rpt",
+          "sha256": "95bacd98e873c6da81eef210279a6ea27d6751ec3dcafcb671207c9bb9b186f4"
+        },
+        "power_ground_connectivity": {
+          "pass": true,
+          "report": "n16521_east_mirror_licensed/final.pg.rpt",
+          "sha256": "54cecab3f5fb12d63212cc72792fbab0293cde0c57b8ce662bf3a3c25a07503d"
+        },
+        "placement": {
+          "pass": true,
+          "report": "n16521_east_mirror_licensed/final.placement.rpt",
+          "sha256": "06fdb7735948569c2b81c48e1de51a328b1db457bf6dd3065a71af9d069c758e"
+        }
+      }
+    },
+    {
+      "stage": "n11966_west_exact",
+      "replay_plan": "n11966",
+      "checkpoint": "n11966_west_exact/cap_buffer.enc.dat",
+      "placement_and_topology": [
+        "CAP_BUFFER_PLACED i_control/i_npu/CAP_11966_BUF bbox={309.12 1276.8 311.92 1280.72} orient=MY retained=i_control/i_npu/g370994/C i_control/i_npu/g370995/C i_control/i_npu/g370996/C i_control/i_npu/g370997/C i_control/i_npu/g370998/C i_control/i_npu/g370999/C i_control/i_npu/g371000/C i_control/i_npu/g371001/C i_control/i_npu/g371994/Z dst=i_control/i_npu/g370989/C i_control/i_npu/g370990/C i_control/i_npu/g370991/C i_control/i_npu/g370992/C i_control/i_npu/g370993/C i_control/i_npu/g371521/B",
+        "CAP_BUFFER_NET i_control/i_npu/n_11966 terms=10",
+        "CAP_BUFFER_NET i_control/i_npu/CAP_11966_BUF_NET terms=7"
+      ],
+      "checks": {
+        "drc": {
+          "pass": true,
+          "report": "n11966_west_exact/final.drc.rpt",
+          "sha256": "be84d8232e42f009235a3df390249b857fa6deaa8eafd2a716c0a89d9b60aaae"
+        },
+        "antenna": {
+          "pass": true,
+          "report": "n11966_west_exact/final.antenna.rpt",
+          "sha256": "bffd15d7edde87babee4f040743b9534b6b47f108eed6fd2137dc7eb238d3138"
+        },
+        "regular_connectivity": {
+          "pass": true,
+          "report": "n11966_west_exact/final.connectivity.rpt",
+          "sha256": "2355d856fe966d9335d73105ef405dafb987e68027b780068292a0849ed8843c"
+        },
+        "power_ground_connectivity": {
+          "pass": true,
+          "report": "n11966_west_exact/final.pg.rpt",
+          "sha256": "8b9d27f8eca02e23eb3e96c893baf785c9dfe5c76f693b50d33614078f9b8129"
+        },
+        "placement": {
+          "pass": true,
+          "report": "n11966_west_exact/final.placement.rpt",
+          "sha256": "c42d7c51e8d81239d906e17fa55adc766294e1e1eb579a8167c0b79e40db56d8"
+        }
+      }
+    },
+    {
+      "stage": "n2573_midpoint",
+      "replay_plan": "n2573",
+      "checkpoint": "n2573_midpoint/cap_buffer.enc.dat",
+      "placement_and_topology": [
+        "CAP_BUFFER_PLACED i_control/i_npu/CAP_2573_BUF bbox={795.2 974.96 798.0 978.88} orient=R180 retained=i_control/i_npu/g452428/ZN dst=i_control/i_npu/g446433/A1",
+        "CAP_BUFFER_NET i_control/i_npu/n_2573 terms=2",
+        "CAP_BUFFER_NET i_control/i_npu/CAP_2573_BUF_NET terms=2"
+      ],
+      "checks": {
+        "drc": {
+          "pass": true,
+          "report": "n2573_midpoint/final.drc.rpt",
+          "sha256": "4da5b206ec80f9c67a5996f3a035c6347112f9b2f311080ab57719adedc0dfc1"
+        },
+        "antenna": {
+          "pass": true,
+          "report": "n2573_midpoint/final.antenna.rpt",
+          "sha256": "986a08954355e3f84b1eaf3df4de197d2dab18b8ca52628523efd47165b65362"
+        },
+        "regular_connectivity": {
+          "pass": true,
+          "report": "n2573_midpoint/final.connectivity.rpt",
+          "sha256": "9ecc99449e39d9bfd1024ff6af6e6befb33c15d9860776c729ad4f2738f95919"
+        },
+        "power_ground_connectivity": {
+          "pass": true,
+          "report": "n2573_midpoint/final.pg.rpt",
+          "sha256": "639f4e1340b96e2a9dd386fafe8c49d6fe7d5de63704644500e45b45a589d3f5"
+        },
+        "placement": {
+          "pass": true,
+          "report": "n2573_midpoint/final.placement.rpt",
+          "sha256": "f32d05297b5100a7a55c4f58014b7dbf06d5d289d4fd759f45482e60c004ddd5"
+        }
+      }
+    },
+    {
+      "stage": "n5489_north_exact",
+      "replay_plan": "n5489-alt",
+      "checkpoint": "n5489_north_exact/cap_buffer.enc.dat",
+      "placement_and_topology": [
+        "CAP_BUFFER_PLACED i_control/i_npu/CAP_5489_BUF bbox={400.4 1316.0 403.2 1319.92} orient=MY retained=i_control/i_npu/g444904/B1 i_control/i_npu/g444905/B1 i_control/i_npu/g444998/B1 i_control/i_npu/g444999/B1 i_control/i_npu/g445000/B1 i_control/i_npu/g445001/B1 i_control/i_npu/g445114/A1 i_control/i_npu/g445203/ZN dst=i_control/i_npu/g444951/B1 i_control/i_npu/g445002/B1 i_control/i_npu/g445003/B1 i_control/i_npu/g445004/B1 i_control/i_npu/g445005/B1 i_control/i_npu/g445006/B1 i_control/i_npu/g445007/B1 i_control/i_npu/g445008/B1 i_control/i_npu/g445009/B1 i_control/i_npu/g445010/B1 i_control/i_npu/g445011/B1 i_control/i_npu/g445012/B1",
+        "CAP_BUFFER_NET i_control/i_npu/n_5489 terms=9",
+        "CAP_BUFFER_NET i_control/i_npu/CAP_5489_BUF_NET terms=13"
+      ],
+      "checks": {
+        "drc": {
+          "pass": true,
+          "report": "n5489_north_exact/final.drc.rpt",
+          "sha256": "63c07638c638354ef51a741bad95acb867c62e4b1554ae84338dd088d0ea75f0"
+        },
+        "antenna": {
+          "pass": true,
+          "report": "n5489_north_exact/final.antenna.rpt",
+          "sha256": "2c7cc61a2f1e91892011e9f5fb0d6ab6780602aa480df761da1ad3f27e99423f"
+        },
+        "regular_connectivity": {
+          "pass": true,
+          "report": "n5489_north_exact/final.connectivity.rpt",
+          "sha256": "81ff354e29674098ba51de5de9ff44c4207dac55e7f845806c5c13251e9d0d36"
+        },
+        "power_ground_connectivity": {
+          "pass": true,
+          "report": "n5489_north_exact/final.pg.rpt",
+          "sha256": "ffc75c4d8c52d857c3e20683b363af51ae38421bddf9e2c35043fa9008d563fe"
+        },
+        "placement": {
+          "pass": true,
+          "report": "n5489_north_exact/final.placement.rpt",
+          "sha256": "ac3d293766feb87e0d3af9c4848c9a7f127e2e25852bd1d808cc12ace75792a0"
+        }
+      }
+    }
+  ]
+}

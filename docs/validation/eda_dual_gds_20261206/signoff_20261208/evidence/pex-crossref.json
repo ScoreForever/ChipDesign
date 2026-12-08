@@ -1,0 +1,94 @@
+{
+  "sample_utc": "2026-12-08T11:00:37+00:00",
+  "tool": "Calibre 2022.3_17.8",
+  "rc_models": [
+    "typical"
+  ],
+  "scope": "Incomplete qualification of source-named gate-level extraction for the old ABI6.1-12 sealed GDS",
+  "original_inputs_sha256": {
+    "postDummy.gds": "7c54d3912ee653dd9be512355a875fa98f5ceedc7a622b4af439258eac602a4c",
+    "my_soc_top.cdl": "c874f6e9f72952d1c6ca19839318bf336282f4f9396b10d6566fa33232ba9c99"
+  },
+  "shared_official_xrc_source_wrapper_sha256": "5a7b915b74fbb09a97896401100b9ff9243b2d560313e0ec4343e317b63fe1db",
+  "exact_layout_and_source_match_between_official_and_xrc": true,
+  "course_lvs": {
+    "status": "CORRECT",
+    "resistor_tolerance_percent": 3.48,
+    "sram_blackboxed": false,
+    "top_correspondence": {
+      "ports": {
+        "layout_matched": 12,
+        "source_matched": 12,
+        "layout_unmatched": 0,
+        "source_unmatched": 0
+      },
+      "nets": {
+        "layout_matched": 253294,
+        "source_matched": 253294,
+        "layout_unmatched": 0,
+        "source_unmatched": 0
+      }
+    }
+  },
+  "xrc_cross_reference_lvs": {
+    "status": "INCORRECT",
+    "tool_process_exit_was_not_a_pass": true,
+    "status_categories": [
+      "Different numbers of ports.",
+      "Different numbers of nets.",
+      "Different numbers of instances.",
+      "Connectivity errors.",
+      "Cells with non-floating extra pins."
+    ],
+    "top_correspondence": {
+      "ports": {
+        "layout_matched": 12,
+        "source_matched": 12,
+        "layout_unmatched": 0,
+        "source_unmatched": 0
+      },
+      "nets": {
+        "layout_matched": 390889,
+        "source_matched": 390889,
+        "layout_unmatched": 335,
+        "source_unmatched": 24
+      }
+    },
+    "incorrect_hcells": [
+      "CKBD3BWP7T",
+      "CKBD4BWP7T",
+      "CKBD6BWP7T",
+      "CKBD8BWP7T",
+      "CKND3BWP7T",
+      "CKND4BWP7T",
+      "PVDD2CDG",
+      "PVDD2POC",
+      "PDDW0204CDG",
+      "PVDD1CDG"
+    ],
+    "sram_cell_comparison": "CORRECT",
+    "report_sha256": "ed78909346a399510daee6af5ce4181d2275c1eb6243f11306aba5bd3c753d3f",
+    "log_sha256": "4afc15f02c3b97a4e99b63dcf1d80961677320bbadd588da312f09cc3a335f01"
+  },
+  "stages": {
+    "lvs_cross_reference": {
+      "started": "2026-12-08T08:56:06+00:00",
+      "finished": "2026-12-08T10:47:34+00:00",
+      "exit": "0"
+    },
+    "pdb": {
+      "started": "2026-12-08T10:47:34+00:00"
+    }
+  },
+  "pdb_last_visible_extraction_event": "RESISTANCE EXTRACTION Cell:  my_soc_top COMPLETE",
+  "pdb_capacitance_bins": {
+    "last_started": 17,
+    "total": 56,
+    "last_completed_in_log": 15
+  },
+  "diagnostic_spef": null,
+  "qualified_post_dummy_sta": false,
+  "selected_candidate": "1980_signoff_20261208_i",
+  "selected_sealed_gds_sha256": "c0a719c3f68c11486f5f5845cda41afe1eee9be363de2b26834ccb371a1096b7",
+  "same_layout_as_selected_candidate": false
+}

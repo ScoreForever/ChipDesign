@@ -1,0 +1,51 @@
+{
+  "design": "ABI6.1 final sealed 1980_electrical_local_12",
+  "vendor_source": {
+    "document": "rn_tpd018nv_280a.pdf",
+    "sha256": "40a350bf527af03c38345023b75ea2b67ed7238969516771920d24e5bc0a9992",
+    "section_1_io_library_lvs_model": "T-018-LO-SP-001-C1 v2.1e",
+    "section_3_valid_release_bundle": {
+      "gds_layout": "280a",
+      "spi_schematic_lvs_netlist": "270a",
+      "lpe_layout_parasitic_extracted_netlist": "280a"
+    },
+    "section_5_limited_erc_context": "Rule and instance-specific legacy IO waiver context. This does not approve the current project or the course deck."
+  },
+  "course_deck": {
+    "document": "T-018-CM-SP-007-C1 v1.3a",
+    "official_course_rule_sha256": "e7d1665557109849cd47fc6fe556d5b1c7f6b6cf60301de17e38ed96b582d1a8",
+    "configured_strict_rule_sha256": "d7e47d724b06109cf15b48a89224ced3018bc7ab4a937dc2681f6d4b773321e2",
+    "verified_unchanged_pr_device_and_parameter_statements_excluding_tolerance": 38,
+    "rule_scope": "LVS extracts parametric resistor devices. Independent signal xRC is a separate stage.",
+    "exact_section_1_lo_deck_located_in_course_accessible_pdk_or_lab": false
+  },
+  "observations": {
+    "strict_r_pr_0_percent": {
+      "result": "INCORRECT",
+      "layout_and_source_ports": [
+        12,
+        12
+      ],
+      "r_pr_property_errors": 45,
+      "reported_deviation_percent_histogram": {
+        "3.47": 45
+      }
+    },
+    "course_r_pr_3_48_percent": {
+      "result": "CORRECT",
+      "r_pr_property_errors": 0,
+      "sram_blackboxed": false
+    },
+    "strict_vendor_lpe_alternative": {
+      "result": "NOT COMPARED",
+      "exit_code": 4,
+      "source_view": "280a LPE plus native HSPICE TT_RES",
+      "observed_parser_rejections": [
+        "agauss",
+        "v()"
+      ],
+      "device_parameters_edited": false
+    }
+  },
+  "formal_disposition": "Request the accepted logic-process LVS deck or written acceptance of the observed course-deck property tolerance. The vendor-supported release pairing does not establish the exact cause of the 3.47% difference."
+}
