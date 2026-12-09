@@ -48,8 +48,12 @@ from torch.utils.data import DataLoader, Subset  # noqa: E402
 from torchvision import datasets, transforms  # noqa: E402
 
 import npu_program as abi  # noqa: E402
+from nocpu_jtag import Npu  # noqa: E402
 import rice_codec  # noqa: E402
 from software.compiler import compile_graph_to_plan, oracle_reference, verify_plan  # noqa: E402
+from software.compiler.resident import HybridRuntime, SramMock  # noqa: E402
+from software.compiler.runtime import NpuBackend, TiledRuntime  # noqa: E402
+from software.compiler.tiler import ProgramGroup  # noqa: E402
 from software.zoo.train_resnet import (  # noqa: E402
     QConv2d, QLinear, QResNet, ResNet20FP32, _build_qat_optimizer, eval_graph_integer_gpu,
     eval_torch, export_qresnet_to_graph_and_onnx,
@@ -202,6 +206,66 @@ def train_one(lam: float, args, device, data) -> dict:
     return evaluate_export(lam, qnet, out, device, val_ds, val_loader, start, history)
 
 
+def _traffic_dict(stats: dict) -> dict:
+    return dict(
+        model_bytes=int(stats['model_bytes']),
+        host_write_bytes=int(stats['host_write_bytes']),
+        host_read_bytes=int(stats['host_read_bytes']),
+        total_bytes=int(stats['model_bytes'] + stats['host_write_bytes'] + stats['host_read_bytes']),
+        model_loads=int(stats['model_loads']),
+        rice_model_loads=int(stats['rice_model_loads']),
+        starts=int(stats['starts']),
+        commands=int(stats['commands']),
+    )
+
+
+def measure_four_quadrants(graph, plan, val_ds, out: Path, n_golden: int = 10, n_quad: int = 2) -> dict:
+    """Measure exact per-frame host traffic across (S0 baseline / S1 resident) x (Rice off / auto)
+    through SramMock + Npu, verify 0-bit exactness vs oracle_reference, and save golden frames."""
+    n = min(n_golden, len(val_ds))
+    nq = min(n_quad, n)
+    frames = []
+    golden = []
+    for idx in range(n):
+        img, label = val_ds[idx]
+        x_q = np.clip(np.rint(img.numpy().transpose(1, 2, 0) / graph.input.scale), -8, 7).astype(np.int64)
+        ref = oracle_reference(graph, x_q)
+        logits = np.asarray(ref[graph.output]).reshape(-1)
+        frames.append(x_q)
+        golden.append(dict(index=idx, label=int(label), pred=int(np.argmax(logits)), logits=[int(v) for v in logits]))
+    np.savez_compressed(out / 'test_samples_10.npz', inputs=np.stack(frames, axis=0))
+    (out / 'golden_frames.json').write_text(json.dumps(golden, indent=2) + '\n')
+
+    quadrants = {}
+    for rice_flag in (False, 'auto'):
+        for mode in ('baseline', 'resident'):
+            mock = SramMock(rice=bool(rice_flag))
+            npu = Npu(mock)
+            if mode == 'baseline':
+                for s in plan.steps:
+                    if isinstance(s, ProgramGroup):
+                        mock.register_package(s.sub_model, s.package)
+                rt = TiledRuntime(NpuBackend(npu, read_cycles=False, rice=rice_flag))
+                run_fn = lambda f, _rt=rt: _rt.run(plan, f)[0]
+            else:
+                hy = HybridRuntime(npu, plan, stage='s2', mock=mock, rice=rice_flag)
+                run_fn = lambda f, _hy=hy: _hy.run(f)[0]
+            per_frame = []
+            exact = 0
+            for g, f in zip(golden[:nq], frames[:nq]):
+                before = dict(mock.stats)
+                got = np.asarray(run_fn(f)).reshape(-1)
+                after = mock.stats
+                per_frame.append({k: after[k] - before[k] for k in after})
+                exact += int(got.tolist() == g['logits'])
+            key = f'{"s1_resident" if mode == "resident" else "s0_baseline"}_{"rice" if rice_flag else "raw"}'
+            quadrants[key] = dict(mode=mode, rice='auto' if rice_flag else 'off',
+                                  frames=nq, bit_exact=exact, **_traffic_dict(per_frame[0]))
+            if exact != nq:
+                raise RuntimeError(f'Four-quadrant bit-exact mismatch in {key}: {exact}/{nq}')
+    return quadrants
+
+
 def evaluate_export(lam, qnet, out, device, val_ds, val_loader, start, history) -> dict:
     graph, _ = export_qresnet_to_graph_and_onnx(qnet, (32, 32, 3), out, 'resnet20')
     # exact Rice weight bits from the exported integer weights (what the chip receives)
@@ -225,37 +289,51 @@ def evaluate_export(lam, qnet, out, device, val_ds, val_loader, start, history) 
         img, _ = val_ds[idx]
         x_q = np.clip(np.rint(img.numpy().transpose(1, 2, 0) / graph.input.scale), -8, 7).astype(np.int64)
         exact.append(bool(verify_plan(graph, plan, x_q)['oracle_vs_tiled_ref_exact']))
-        oracle_reference(graph, x_q)
+    quadrants = measure_four_quadrants(graph, plan, val_ds, out, n_golden=10, n_quad=1)
+    s0_raw = quadrants['s0_baseline_raw']['total_bytes']
+    s1_rice = quadrants['s1_resident_rice']['total_bytes']
+    s1_raw = quadrants['s1_resident_raw']['total_bytes']
+    four_quad_exact = all(q['bit_exact'] == q['frames'] for q in quadrants.values())
     rr = rate_report(qnet)
     summary = dict(
         lam=lam, integer_top1_acc=int_eval['top1_acc'], eval_samples=int_eval['samples'],
         fakequant_start_acc=start['fakequant_acc'], bits_per_weight_start=start['bits_per_weight'],
         weights=w_n, weight_rice_bits=w_bits, weight_bits_per_weight=w_bits / w_n, weight_ratio=4 * w_n / w_bits,
         image_raw_bytes=raw, image_rice_bytes=coded, image_ratio=raw / coded,
+        s0_raw_frame_bytes=s0_raw, s1_raw_frame_bytes=s1_raw, s1_rice_frame_bytes=s1_rice,
+        s1_rice_vs_s0_raw_ratio=s0_raw / s1_rice, s1_rice_vs_s1_raw_ratio=s1_raw / s1_rice,
+        four_quadrants=quadrants, four_quad_exact=four_quad_exact,
         bit_exact_frames=exact, layers=rr['layers'], history=history,
     )
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(f'[lambda={lam:g}] INTEGER top1={int_eval["top1_acc"]*100:.2f}% ({int_eval["samples"]} imgs)  '
           f'weights {w_bits/w_n:.3f} bit/w ({4*w_n/w_bits:.3f}x)  images {raw} -> {coded} B ({raw/coded:.3f}x)  '
-          f'bit-exact {exact}', flush=True)
+          f'S0->S1+Rice {s0_raw:,} -> {s1_rice:,} B ({s0_raw/s1_rice:.3f}x)  4-quad={four_quad_exact}', flush=True)
     return summary
 
 
 def write_pareto(results: list[dict], out_dir: Path, smoke: bool) -> None:
-    rows = sorted(results, key=lambda r: r['lam'])
+    by_lam = {r['lam']: r for r in results}
+    rows = sorted(by_lam.values(), key=lambda r: r['lam'])
     (out_dir / 'pareto.json').write_text(json.dumps(
         [{k: v for k, v in r.items() if k not in ('layers', 'history')} for r in rows], indent=2) + '\n')
     base = next((r for r in rows if r['lam'] == 0), None)
     lines = ['# Entropy-aware QAT Pareto (ResNet-20 INT4, CIFAR-10)', '',
              '> SMOKE RUN on random data: numbers are meaningless, only the pipeline is checked.' if smoke else
-             f'Integer-exact accuracy on {rows[0]["eval_samples"]} test images; bytes are exact Rice streams of the compiled program images.',
-             '', '| lambda | integer top-1 | Δ vs λ=0 | weight bit/w | weight ratio | image bytes (raw → Rice) | image ratio | bit-exact |',
-             '|---:|---:|---:|---:|---:|---|---:|---|']
+             f'Integer-exact accuracy on {rows[0]["eval_samples"]} test images; bytes are exact Rice streams and SramMock S0/S1 frame totals.',
+             '',
+             '| lambda | integer top-1 | Δ vs λ=0 | weight bit/w | weight ratio | image bytes (raw → Rice) | image ratio | S0→S1+Rice frame bytes | S0/S1+Rice | 4-quad exact |',
+             '|---:|---:|---:|---:|---:|---|---:|---|---:|---|']
     for r in rows:
         d = f'{(r["integer_top1_acc"] - base["integer_top1_acc"]) * 100:+.2f} pp' if base else '—'
+        s0_b = r.get('s0_raw_frame_bytes')
+        s1_b = r.get('s1_rice_frame_bytes')
+        s_str = f'{s0_b:,} → {s1_b:,}' if s0_b and s1_b else '—'
+        s_rat = f'{r["s1_rice_vs_s0_raw_ratio"]:.3f}×' if r.get('s1_rice_vs_s0_raw_ratio') else '—'
+        q_ok = bool(r.get('four_quad_exact', all(r['bit_exact_frames'])))
         lines.append(f'| {r["lam"]:g} | {r["integer_top1_acc"]*100:.2f}% | {d} | {r["weight_bits_per_weight"]:.3f} | '
                      f'{r["weight_ratio"]:.3f}× | {r["image_raw_bytes"]:,} → {r["image_rice_bytes"]:,} | '
-                     f'{r["image_ratio"]:.3f}× | {all(r["bit_exact_frames"])} |')
+                     f'{r["image_ratio"]:.3f}× | {s_str} | {s_rat} | {q_ok} |')
     (out_dir / 'PARETO.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines), flush=True)
 
@@ -274,6 +352,7 @@ def main() -> None:
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--max-steps', type=int, default=0, help='cap steps per epoch (debug)')
+    ap.add_argument('--resume', action='store_true', help='skip lambdas with existing summary.json and merge all into PARETO.md')
     ap.add_argument('--smoke', action='store_true', help='random data, random init, 1 epoch, 2 lambdas, CPU ok')
     args = ap.parse_args()
     if args.smoke:
@@ -285,9 +364,18 @@ def main() -> None:
     t0 = time.time()
     data = loaders(args)
     results = []
+    if args.resume:
+        for sp in sorted(args.out_dir.glob('lambda_*/summary.json')):
+            results.append(json.loads(sp.read_text()))
+    done_lams = {r['lam'] for r in results}
     for lam in args.lambdas:
+        if args.resume and lam in done_lams:
+            print(f'[lambda={lam:g}] resuming: using existing summary.json', flush=True)
+            continue
         results.append(train_one(lam, args, device, data))
         write_pareto(results, args.out_dir, args.smoke)    # partial table survives an interrupted sweep
+    if results:
+        write_pareto(results, args.out_dir, args.smoke)
     print(f'done in {time.time() - t0:.0f} s', flush=True)
 
 

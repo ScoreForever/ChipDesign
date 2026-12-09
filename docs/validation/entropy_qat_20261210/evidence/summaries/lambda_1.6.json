@@ -1,0 +1,293 @@
+{
+  "lam": 1.6,
+  "integer_top1_acc": 0.8916,
+  "eval_samples": 10000,
+  "fakequant_start_acc": 0.9118,
+  "bits_per_weight_start": 3.403686285511783,
+  "weights": 270896,
+  "weight_rice_bits": 479382,
+  "weight_bits_per_weight": 1.769616384147422,
+  "weight_ratio": 2.260376901927899,
+  "image_raw_bytes": 143080,
+  "image_rice_bytes": 66492,
+  "image_ratio": 2.1518378150754978,
+  "s0_raw_frame_bytes": 533040,
+  "s1_raw_frame_bytes": 466096,
+  "s1_rice_frame_bytes": 382728,
+  "s1_rice_vs_s0_raw_ratio": 1.3927384461027152,
+  "s1_rice_vs_s1_raw_ratio": 1.2178257143454359,
+  "four_quadrants": {
+    "s0_baseline_raw": {
+      "mode": "baseline",
+      "rice": "off",
+      "frames": 1,
+      "bit_exact": 1,
+      "model_bytes": 143080,
+      "host_write_bytes": 246560,
+      "host_read_bytes": 143400,
+      "total_bytes": 533040,
+      "model_loads": 42,
+      "rice_model_loads": 0,
+      "starts": 51,
+      "commands": 1233
+    },
+    "s1_resident_raw": {
+      "mode": "resident",
+      "rice": "off",
+      "frames": 1,
+      "bit_exact": 1,
+      "model_bytes": 158056,
+      "host_write_bytes": 197408,
+      "host_read_bytes": 110632,
+      "total_bytes": 466096,
+      "model_loads": 42,
+      "rice_model_loads": 0,
+      "starts": 51,
+      "commands": 1199
+    },
+    "s0_baseline_rice": {
+      "mode": "baseline",
+      "rice": "auto",
+      "frames": 1,
+      "bit_exact": 1,
+      "model_bytes": 66492,
+      "host_write_bytes": 246560,
+      "host_read_bytes": 143400,
+      "total_bytes": 456452,
+      "model_loads": 42,
+      "rice_model_loads": 42,
+      "starts": 51,
+      "commands": 1234
+    },
+    "s1_resident_rice": {
+      "mode": "resident",
+      "rice": "auto",
+      "frames": 1,
+      "bit_exact": 1,
+      "model_bytes": 74688,
+      "host_write_bytes": 197408,
+      "host_read_bytes": 110632,
+      "total_bytes": 382728,
+      "model_loads": 42,
+      "rice_model_loads": 42,
+      "starts": 51,
+      "commands": 1199
+    }
+  },
+  "four_quad_exact": true,
+  "bit_exact_frames": [
+    true,
+    true,
+    true
+  ],
+  "layers": [
+    {
+      "layer": "conv1",
+      "n": 432,
+      "mode": "rice_k1",
+      "bits_per_weight": 3.212962962962963,
+      "entropy": 2.834470410092488,
+      "zero_frac": 0.33101851851851855
+    },
+    {
+      "layer": "stages.0.0.conv1",
+      "n": 2304,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.9088541666666667,
+      "entropy": 1.8479091754082646,
+      "zero_frac": 0.6076388888888888
+    },
+    {
+      "layer": "stages.0.0.conv2",
+      "n": 2304,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.1558159722222223,
+      "entropy": 2.102975012618213,
+      "zero_frac": 0.5303819444444444
+    },
+    {
+      "layer": "stages.0.1.conv1",
+      "n": 2304,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.6710069444444444,
+      "entropy": 1.5699437285212225,
+      "zero_frac": 0.6662326388888888
+    },
+    {
+      "layer": "stages.0.1.conv2",
+      "n": 2304,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.2565104166666665,
+      "entropy": 2.208026693224366,
+      "zero_frac": 0.4965277777777778
+    },
+    {
+      "layer": "stages.0.2.conv1",
+      "n": 2304,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.82421875,
+      "entropy": 1.7544138048881073,
+      "zero_frac": 0.5946180555555556
+    },
+    {
+      "layer": "stages.0.2.conv2",
+      "n": 2304,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.1770833333333335,
+      "entropy": 2.132066031284898,
+      "zero_frac": 0.5182291666666666
+    },
+    {
+      "layer": "stages.1.0.conv1",
+      "n": 4608,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.8005642361111112,
+      "entropy": 1.733591684666243,
+      "zero_frac": 0.5891927083333334
+    },
+    {
+      "layer": "stages.1.0.conv2",
+      "n": 9216,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.134765625,
+      "entropy": 2.095973949971863,
+      "zero_frac": 0.5009765625
+    },
+    {
+      "layer": "stages.1.0.downsample",
+      "n": 512,
+      "mode": "rice_k1",
+      "bits_per_weight": 2.8828125,
+      "entropy": 2.781286417088241,
+      "zero_frac": 0.326171875
+    },
+    {
+      "layer": "stages.1.1.conv1",
+      "n": 9216,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.5310329861111112,
+      "entropy": 1.356985745621976,
+      "zero_frac": 0.7144097222222222
+    },
+    {
+      "layer": "stages.1.1.conv2",
+      "n": 9216,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.046875,
+      "entropy": 1.999003770557339,
+      "zero_frac": 0.5465494791666666
+    },
+    {
+      "layer": "stages.1.2.conv1",
+      "n": 9216,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.4718967013888888,
+      "entropy": 1.2836813289787699,
+      "zero_frac": 0.7266710069444444
+    },
+    {
+      "layer": "stages.1.2.conv2",
+      "n": 9216,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.0365668402777777,
+      "entropy": 1.9909258279662096,
+      "zero_frac": 0.5567491319444444
+    },
+    {
+      "layer": "stages.2.0.conv1",
+      "n": 18432,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.4828559027777777,
+      "entropy": 1.2850881822747118,
+      "zero_frac": 0.7208116319444444
+    },
+    {
+      "layer": "stages.2.0.conv2",
+      "n": 36864,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.7319607204861112,
+      "entropy": 1.6564298604343157,
+      "zero_frac": 0.6241319444444444
+    },
+    {
+      "layer": "stages.2.0.downsample",
+      "n": 2048,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.55908203125,
+      "entropy": 1.3655546727825723,
+      "zero_frac": 0.6982421875
+    },
+    {
+      "layer": "stages.2.1.conv1",
+      "n": 36864,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.8689507378472223,
+      "entropy": 1.8192405760720978,
+      "zero_frac": 0.5848524305555556
+    },
+    {
+      "layer": "stages.2.1.conv2",
+      "n": 36864,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.7611762152777777,
+      "entropy": 1.6862522896349579,
+      "zero_frac": 0.6443142361111112
+    },
+    {
+      "layer": "stages.2.2.conv1",
+      "n": 36864,
+      "mode": "rice_k0",
+      "bits_per_weight": 1.2559678819444444,
+      "entropy": 0.8209897091332652,
+      "zero_frac": 0.8615993923611112
+    },
+    {
+      "layer": "stages.2.2.conv2",
+      "n": 36864,
+      "mode": "rice_k0",
+      "bits_per_weight": 2.1428765190972223,
+      "entropy": 2.05594865400359,
+      "zero_frac": 0.5853407118055556
+    },
+    {
+      "layer": "fc",
+      "n": 640,
+      "mode": "rice_k1",
+      "bits_per_weight": 2.625,
+      "entropy": 2.4261143315219873,
+      "zero_frac": 0.2921875
+    }
+  ],
+  "history": [
+    {
+      "epoch": 5,
+      "fakequant_acc": 0.8979,
+      "bits_per_weight": 2.590938958124151
+    },
+    {
+      "epoch": 10,
+      "fakequant_acc": 0.8963,
+      "bits_per_weight": 2.1414712657255923
+    },
+    {
+      "epoch": 15,
+      "fakequant_acc": 0.8902,
+      "bits_per_weight": 1.916477172051267
+    },
+    {
+      "epoch": 20,
+      "fakequant_acc": 0.8922,
+      "bits_per_weight": 1.821721250959778
+    },
+    {
+      "epoch": 25,
+      "fakequant_acc": 0.893,
+      "bits_per_weight": 1.7794061189533992
+    },
+    {
+      "epoch": 30,
+      "fakequant_acc": 0.893,
+      "bits_per_weight": 1.7696237670545154
+    }
+  ]
+}

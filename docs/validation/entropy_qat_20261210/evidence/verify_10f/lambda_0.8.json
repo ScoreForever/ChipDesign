@@ -1,0 +1,318 @@
+{
+ "rows": [
+  {
+   "mode": "baseline",
+   "rice": "off",
+   "frames": 10,
+   "bit_exact": 10,
+   "model_bytes": 143080,
+   "host_write_bytes": 246560,
+   "host_read_bytes": 143400,
+   "model_loads": 42,
+   "starts": 51,
+   "model_image_bytes": 143080,
+   "rice_model_loads": 0,
+   "total_bytes": 533040,
+   "commands": 1233
+  },
+  {
+   "mode": "resident",
+   "rice": "off",
+   "frames": 10,
+   "bit_exact": 10,
+   "model_bytes": 158056,
+   "host_write_bytes": 197408,
+   "host_read_bytes": 110632,
+   "model_loads": 42,
+   "starts": 51,
+   "model_image_bytes": 158056,
+   "rice_model_loads": 0,
+   "total_bytes": 466096,
+   "commands": 1199
+  },
+  {
+   "mode": "baseline",
+   "rice": "auto",
+   "frames": 10,
+   "bit_exact": 10,
+   "model_bytes": 73844,
+   "host_write_bytes": 246560,
+   "host_read_bytes": 143400,
+   "model_loads": 42,
+   "starts": 51,
+   "model_image_bytes": 143080,
+   "rice_model_loads": 42,
+   "total_bytes": 463804,
+   "commands": 1234
+  },
+  {
+   "mode": "resident",
+   "rice": "auto",
+   "frames": 10,
+   "bit_exact": 10,
+   "model_bytes": 83008,
+   "host_write_bytes": 197408,
+   "host_read_bytes": 110632,
+   "model_loads": 42,
+   "starts": 51,
+   "model_image_bytes": 158056,
+   "rice_model_loads": 42,
+   "total_bytes": 391048,
+   "commands": 1199
+  }
+ ],
+ "stage2_jobs": [
+  {
+   "name": "s2_b0.ds",
+   "model_bytes": 448,
+   "input_span": [
+    4096,
+    8192
+   ],
+   "scratch": 0,
+   "tensors": {
+    "X": [
+     4096,
+     8192
+    ],
+    "D": [
+     0,
+     4096
+    ]
+   }
+  },
+  {
+   "name": "s2_b0.c1",
+   "model_bytes": 2496,
+   "input_span": [
+    4096,
+    8192
+   ],
+   "scratch": 0,
+   "tensors": {
+    "X": [
+     4096,
+     8192
+    ],
+    "C": [
+     0,
+     4096
+    ]
+   }
+  },
+  {
+   "name": "s2_b0.c2add.top",
+   "model_bytes": 4992,
+   "input_span": [
+    0,
+    8192
+   ],
+   "scratch": 8192,
+   "tensors": {
+    "Cw": [
+     0,
+     2304
+    ],
+    "Sh": [
+     4096,
+     2048
+    ],
+    "So": [
+     6144,
+     2048
+    ],
+    "b": [
+     8192,
+     2048
+    ],
+    "Y": [
+     4096,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "s2_b0.c2add.bot",
+   "model_bytes": 4992,
+   "input_span": [
+    1792,
+    6400
+   ],
+   "scratch": 0,
+   "tensors": {
+    "Cw": [
+     1792,
+     2304
+    ],
+    "Sh": [
+     6144,
+     2048
+    ],
+    "b": [
+     8192,
+     2048
+    ],
+    "Y": [
+     6144,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "s2_b1.c1",
+   "model_bytes": 4800,
+   "input_span": [
+    4096,
+    4096
+   ],
+   "scratch": 0,
+   "tensors": {
+    "X": [
+     4096,
+     4096
+    ],
+    "C": [
+     0,
+     4096
+    ]
+   }
+  },
+  {
+   "name": "s2_b1.c2add.top",
+   "model_bytes": 4992,
+   "input_span": [
+    0,
+    8192
+   ],
+   "scratch": 8192,
+   "tensors": {
+    "Cw": [
+     0,
+     2304
+    ],
+    "Sh": [
+     4096,
+     2048
+    ],
+    "So": [
+     6144,
+     2048
+    ],
+    "b": [
+     8192,
+     2048
+    ],
+    "Y": [
+     4096,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "s2_b1.c2add.bot",
+   "model_bytes": 4992,
+   "input_span": [
+    1792,
+    6400
+   ],
+   "scratch": 0,
+   "tensors": {
+    "Cw": [
+     1792,
+     2304
+    ],
+    "Sh": [
+     6144,
+     2048
+    ],
+    "b": [
+     8192,
+     2048
+    ],
+    "Y": [
+     6144,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "s2_b2.c1",
+   "model_bytes": 4800,
+   "input_span": [
+    4096,
+    4096
+   ],
+   "scratch": 0,
+   "tensors": {
+    "X": [
+     4096,
+     4096
+    ],
+    "C": [
+     0,
+     4096
+    ]
+   }
+  },
+  {
+   "name": "s2_b2.c2add.top",
+   "model_bytes": 4992,
+   "input_span": [
+    0,
+    8192
+   ],
+   "scratch": 8192,
+   "tensors": {
+    "Cw": [
+     0,
+     2304
+    ],
+    "Sh": [
+     4096,
+     2048
+    ],
+    "So": [
+     6144,
+     2048
+    ],
+    "b": [
+     8192,
+     2048
+    ],
+    "Y": [
+     4096,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "s2_b2.c2add.bot",
+   "model_bytes": 4992,
+   "input_span": [
+    1792,
+    6400
+   ],
+   "scratch": 0,
+   "tensors": {
+    "Cw": [
+     1792,
+     2304
+    ],
+    "Sh": [
+     6144,
+     2048
+    ],
+    "b": [
+     8192,
+     2048
+    ],
+    "Y": [
+     6144,
+     2048
+    ]
+   }
+  }
+ ],
+ "traffic_reduction": 1.1436270639524904,
+ "bytes_saved": 66944
+}
