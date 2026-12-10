@@ -49,7 +49,7 @@ python hardware/npu/scripts/test_command_sequencer.py --simulator xrun --memory 
 | 定序器单元 | Icarus 通过。覆盖块写、成功和故障的 WAIT、命令回复背压、FIFO 满、上传超时及缺失 WAIT |
 | 引脚级定序器 | Xcelium 的行为 RAM、FPGA 存储逻辑、ASIC 宏功能模型均通过。每种配置执行 413 条 JTAG 命令、1,119 个连续 Fast-Stream 数据字 |
 | 四程序驻留链 | 原始镜像 514 个脚本字，Rice 镜像 494 个。两组最终 INT32 输出均为 `[-28, 17, 25, -14, 1]` |
-| 旧接口回归 | 物理 JTAG 基线通过，193 条命令、365 次突发扫描。行为 RAM 和原厂 ASIC 宏模型各通过 85 个程序用例 |
+| 旧接口回归 | JTAG 引脚级基线通过，193 条命令、365 次突发扫描。行为 RAM 和原厂 ASIC 宏模型各通过 85 个程序用例 |
 | 既有专项 | 激活驻留／Rice 对照、Rice 装载、早退和混合 W2 均通过 |
 | 主机回归 | 5 项定序器客户端测试及 45 项相关运输、RPC、性能与 INT4 测试通过 |
 
@@ -103,9 +103,11 @@ Innovus 的实际布线寄生下，setup 为 **+0.187 ns**，TNS 为 0。Hold �
 
 同一布线网表的三角 SDF 后仿均通过。每角使用 50 MHz 核心和 1 MHz TCK，执行同一套 **413 条 JTAG 命令、1,119 个 Fast-Stream 字**的功能回归，包含原始与 Rice 四程序链、非法顺序、任务故障和复位恢复。每角反标 **548,010 / 557,016** 条路径延迟（98.38%），**80,514 / 80,514** 项启用时序检查全部反标，反标错误为零。CDC 接收端沿用 36 项时序检查例外，日志仍保留库模型警告。
 
+沿用课程脚本的旧 ABI 引脚级回放在 SS125／MAX 和 FFM40／MIN 各执行 **193 条命令**，每角三个检查点均通过。该专项沿用课程脚本的功能回放配置，时序检查另由上面的定序器三角后仿覆盖。
+
 Formality 首次调用引用路径错误。修正为本次真实的映射网表并核对两份网表哈希后，功能等价性通过。PrimeTime 的独立 TT25 标准单元和 IO 检查为 **+8.746 / +0.031 ns**。该次 PrimeTime 对 SRAM 使用黑盒，SRAM 接口的实际时序以 Innovus 的结果为准。
 
-[SS125／MAX](sdf_initial_ss125.json) · [TT25／TYP](sdf_initial_tt25.json) · [FFM40／MIN](sdf_initial_ffm40.json) · [独立 STA 和 Formality 回执](sta_lec_initial.json)
+[SS125／MAX](sdf_initial_ss125.json) · [TT25／TYP](sdf_initial_tt25.json) · [FFM40／MIN](sdf_initial_ffm40.json) · [旧 ABI 双角回放](sdf_initial_legacy_dual.json) · [独立 STA 和 Formality 回执](sta_lec_initial.json)
 
 ### 首轮封环、填充和 Calibre
 
@@ -116,3 +118,54 @@ Formality 首次调用引用路径错误。修正为本次真实的映射网表�
 首轮已布线导出位于服务器运行根目录下的 `pnr/outputs/`。合并后的诊断 GDS 为 `lab5/work/postDummy.gds`，LVS 检查在 `lab5/work/lvs/`。用于复查的工艺库及数据库留在课程服务器。
 
 [首轮 Innovus 全片图](initial_layout.png)
+
+### 布线与 hold 修复
+
+对首轮检查点做局部重布线，再生 M5／M6 浮空填充，Innovus 信号 DRC 从 **19 降到 13**，其中 **10 个短路、3 个间距违规**。单独移除填充时违规坐标完全一致。再进行一轮局部重布线后仍有 13 项，未采用这一轮走线。较大窗口的重布线会增加短路，多处试探的相邻金属层通道也已有信号线占用。剩余标记分布在已有的阵列、部分和及输出周围。
+
+Hold 修复在 9 个原有阵列 deskew 目标端前各插入一对小驱动反相器，利用附近填充单元位置。两次反相保持逻辑极性，增大最短数据路径延迟。此修复属于布局后 ECO，未修改综合输入 RTL。
+
+在首轮布线版上独立实施 hold ECO 时，原来 9 条违规全部消失。FFM40 hold 余量为 **+0.010 ns**，−20% RC 视图为 **+0.001 ns**，+20% RC setup 为 **+0.155 ns**。该试验只重布了所编辑的 27 个网络，新增 **19 项**信号几何违规，每项都涉及其中的原 deskew 网络或新增分支。该版本作为时序修复试验留存。
+
+把同一 hold ECO 应用到 13 项信号 DRC 的局部重布线版后，原生 setup／hold 为 **+0.187／+0.001 ns**，均无负余量路径。信号 DRC 升至 **32 项**，短路由 10 增至 23，另出现 **5 项**特殊走线规则标记，涉及 M6 浮空填充重叠。后续门级和 Calibre 复检采用仅做局部重布线的 13 项 DRC 版。
+
+[局部重布线试验回执](route_eco_trials.json) · [独立 hold ECO 回执](hold_eco_only.json) · [合并 ECO 回执](hold_eco_combined.json)
+
+下图由局部重布线检查点直接恢复后生成。查图时重新运行 Innovus 原生 DRC，复现 13 个信号标记。白色叉号标出违规位置。
+
+![局部重布线候选的 Innovus 全片图](route13_layout.png)
+
+[违规集中区域放大](route13_drc.png)
+
+### 局部重布线候选复检
+
+仅应用局部布线修复的候选重新导出网表、SDC、SPEF、三角 SDF、DEF、LEF 和 GDS。裸片和两颗 SRAM 的放置保留。该候选的 **3 个 setup／5 个 hold** 视图最差余量为 **+0.187／−0.042 ns**，hold TNS **−0.169 ns**，共 9 条违规。信号 DRC **13**，PG DRC、工艺天线均为 **0**。布局网表按实例和引脚名展开，首轮及修复版各有 **146,460** 条同样的连接记录。Formality 对照同一份综合网表，功能等价性通过。
+
+在同一修复版的寄生参数上，独立 PrimeTime TT25 标准单元和 IO 复测得到 **+8.746／+0.031 ns**。PrimeTime 对两颗 SRAM 使用黑盒。含 SRAM 时序和快角 hold 以 Innovus 的结果为准。
+
+SS125／MAX、TT25／TYP、FFM40／MIN 的同版 SDF 后仿全数通过。每角覆盖 **82 条 JTAG 命令、223 个 Fast-Stream 字**，执行原始和 Rice 两种镜像上的两程序驻留回放，检查 INT32 输出 `[0, 4, 0, 1, 1, 0, 3, 3]`。每角反标 **548,010 / 557,016** 条路径延迟及 **80,514 / 80,514** 项启用时序检查，反标错误为零。首轮版图保留 413 条命令的范围较大的回归。
+
+[原生检查和导出文件哈希](route13_postroute.json) · [独立 STA 和等价性](route13_sta_lec.json) · [SS125／MAX](sdf_route13_ss125.json) · [TT25／TYP](sdf_route13_tt25.json) · [FFM40／MIN](sdf_route13_ffm40.json)
+
+同一修复版完成封环和 Dummy Fill，`postDummy.gds` 的实际外轮廓为 **1980 × 1980 µm**。Calibre Lab 5 复检如下。
+
+| 检查 | 首轮 | 局部重布线版 |
+|---|---|---|
+| Calibre DRC 课程阻塞标记 | 6 项。M4 间距 2 项，M5 间距 4 项 | **3 项**，全部为 `M5.S.1` |
+| LVS（3.48% IO 电阻容差） | `INCORRECT`，转换后网络 260,622／260,634 | `INCORRECT`，转换后版图／源网表网络 **260,624／260,634**。12 个端口均匹配，仍有连通性差异 |
+| 天线／打线焊盘 | 0／0 | **0／0**，检查 62／64 条规则 |
+| ERC | 7 个层次标记，展开为 977 个 | **7 个层次标记**，展开为 977 个，待评审 |
+
+[修复版 Calibre 回执和 postDummy.gds 哈希](lab5_route13.json) · [同一合并 GDS 的封环局部图](route13_sealring.png)
+
+### 交付状态
+
+RTL、主机客户端、各阶段回执和版图图片记录在本地分支 `feat/abi61-command-sequencer`。原始后端产物留在课程服务器，以下路径相对于 `~/chip-fullstack-2026/abi61_sequencer_20261210/v2`。
+
+| 产物 | 路径 |
+|---|---|
+| 修复版 GDS、DEF、LEF、SPEF、SDF、网表 | `route_drc_candidate/diagnostic_export_route13/outputs/` 与 `lab4_exports/` |
+| 修复版封环填充 GDSII | `repaired_validation/diagnostic_export_route13/lab5/work/postDummy.gds` |
+| 修复版门级、Formality 和 Calibre 回执 | `repaired_validation/diagnostic_export_route13/`，独立 STA 在导出目录的 `signoff/` |
+
+定序器在课程裸片尺寸内完成布局布线，前仿、等价性及选定的 SDF 回放通过。当前封环 GDSII 为诊断候选，仍有 hold、DRC、LVS 和 ERC 项待处理，签核 PEX／多角 STA 与 IR／EM 未完成。FPGA 存储路径已做 RTL 仿真，本轮未生成新版位流或进行板卡实测。

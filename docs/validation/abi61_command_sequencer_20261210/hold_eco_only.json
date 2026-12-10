@@ -1,0 +1,223 @@
+{
+  "input_checkpoint": "v2/pnr/final.enc.dat",
+  "output_checkpoint": "v2/hold_eco_candidate/run_20261210T165056Z/deskew_hold_fixed.enc.dat",
+  "post_route_setup_views": {
+    "view_ff0": {
+      "wns_ns": 10.887,
+      "endpoint": "i_control/i_controller_rsp_data_o_reg[24]/D",
+      "violating_paths_in_report": 0
+    },
+    "view_ffm40": {
+      "wns_ns": 11.385,
+      "endpoint": "i_control/i_controller_rsp_data_o_reg[24]/D",
+      "violating_paths_in_report": 0
+    },
+    "view_ss125": {
+      "wns_ns": 0.201,
+      "endpoint": "i_control/i_activation_i_store_held_data_reg[4]/D",
+      "violating_paths_in_report": 0
+    },
+    "view_ss125_rcp15": {
+      "wns_ns": 0.192,
+      "endpoint": "i_control/i_npu/i_tensor_lookup/RC_CG_HIER_INST276/RC_CGIC_INST/E",
+      "violating_paths_in_report": 0
+    },
+    "view_ss125_rcp20": {
+      "wns_ns": 0.155,
+      "endpoint": "i_control/i_activation_i_store_g_bank[1].i_sram/WEN[0]",
+      "violating_paths_in_report": 0
+    },
+    "view_tt25": {
+      "wns_ns": 7.254,
+      "endpoint": "i_control/i_controller_rsp_data_o_reg[24]/D",
+      "violating_paths_in_report": 0
+    }
+  },
+  "post_route_hold_views": {
+    "view_ff0": {
+      "wns_ns": 0.023,
+      "endpoint": "i_control/i_npu/i_array_deskew[3].delayed.delay_reg[2][9]/CN",
+      "violating_paths_in_report": 0
+    },
+    "view_ffm40": {
+      "wns_ns": 0.01,
+      "endpoint": "i_control/i_npu/i_array_deskew[3].delayed.delay_reg[2][9]/CN",
+      "violating_paths_in_report": 0
+    },
+    "view_ffm40_rcm15": {
+      "wns_ns": 0.003,
+      "endpoint": "i_control/i_npu/i_array_deskew[3].delayed.delay_reg[2][9]/CN",
+      "violating_paths_in_report": 0
+    },
+    "view_ffm40_rcm20": {
+      "wns_ns": 0.001,
+      "endpoint": "i_control/i_npu/i_array_deskew[3].delayed.delay_reg[2][9]/CN",
+      "violating_paths_in_report": 0
+    },
+    "view_ss125": {
+      "wns_ns": 0.315,
+      "endpoint": "i_control/i_npu/i_array_deskew[1].delayed.delay_reg[4][0]/CN",
+      "violating_paths_in_report": 0
+    },
+    "view_tt25": {
+      "wns_ns": 0.114,
+      "endpoint": "i_control/i_npu/i_array_deskew[1].delayed.delay_reg[4][0]/CN",
+      "violating_paths_in_report": 0
+    }
+  },
+  "native_setup": {
+    "wns_ns": 0.187,
+    "tns_ns": 0.0,
+    "violating_paths": 0,
+    "drv": {
+      "max_cap": {
+        "nets": 2,
+        "pins": 2,
+        "worst": -0.007
+      },
+      "max_tran": {
+        "nets": 55,
+        "pins": 432,
+        "worst": -1.423
+      },
+      "max_fanout": {
+        "nets": 0,
+        "pins": 0,
+        "worst": 0.0
+      }
+    }
+  },
+  "native_hold": {
+    "wns_ns": 0.001,
+    "tns_ns": 0.0,
+    "violating_paths": 0,
+    "drv": {}
+  },
+  "target_setup_before_min_ns": 18.894,
+  "target_setup_after_min_ns": 18.202,
+  "target_hold_min_ns": {
+    "after.view_ffm40_rcm20": 0.053,
+    "after.view_ffm40": 0.062
+  },
+  "inverter_count": 18,
+  "inverter_master": "INVD0BWP7T",
+  "added_active_placed_footprint_um2": 118.5408,
+  "routed_selected_nets": [
+    27
+  ],
+  "skipped_unselected_routable_nets": [
+    71806
+  ],
+  "drc_before": 19,
+  "drc_after": 38,
+  "removed_markers": [],
+  "added_markers": [
+    [
+      "MAR: ( Minimum Area ) Regular Wire of Net i_control/i_npu/FE_ECON9_i_array_deskew_2_delayed_delay_2_4  ( METAL2 )",
+      "( 1247.820, 196.650 ) ( 1248.100, 197.030 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/CTS_220 & Regular Wire of Net i_control/i_npu/FE_ECON9_i_array_deskew_2_delayed_delay_2_4 ( METAL3 )",
+      "( 1247.820, 197.260 ) ( 1248.100, 197.540 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/FE_ECON10_i_array_deskew_3_delayed_delay_1_7 & Regular Wire of Net i_control/i_npu/FE_OFN276284_n_12934 ( METAL2 )",
+      "( 1369.340, 187.180 ) ( 1369.620, 188.070 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/FE_ECON15_i_array_deskew_3_delayed_delay_1_6 & Regular Wire of Net i_control/i_npu/i_array_csa_tree_add_135_46_I6_I5_groupi_n_72 ( METAL5 )",
+      "( 1293.740, 282.380 ) ( 1294.020, 282.660 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/FE_ECON2_i_array_deskew_2_delayed_delay_1_1 & Regular Wire of Net i_control/i_npu/FE_PHN3600_i_array_rows_7_cols_1_psum_q_3 ( METAL2 )",
+      "( 1250.620, 154.090 ) ( 1250.900, 154.470 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/FE_ECON4_i_array_deskew_3_delayed_delay_1_8 & Regular Wire of Net i_control/i_npu/FE_OFN60_FE_DBTN0_rst ( METAL2 )",
+      "( 1312.220, 209.530 ) ( 1312.360, 210.255 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/FE_ECON9_i_array_deskew_2_delayed_delay_2_4 & Regular Wire of Net i_control/i_npu/i_array_rows[7].cols[2].psum_q[6] ( METAL2 )",
+      "( 1247.820, 196.650 ) ( 1248.100, 197.030 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_csa_tree_add_135_46_I8_I4_groupi_n_44 & Regular Wire of Net i_control/i_npu/i_array_deskew[3].delayed.delay[1][8] ( METAL2 )",
+      "( 1311.100, 208.550 ) ( 1311.355, 208.930 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_deskew[2].delayed.delay[2][5] & Special Wire of Net _FILLS_RESERVED ( METAL6 )",
+      "( 1290.460, 200.260 ) ( 1290.740, 210.260 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_deskew[2].delayed.delay[2][5] & Special Wire of Net _FILLS_RESERVED ( METAL6 )",
+      "( 1290.460, 211.060 ) ( 1290.740, 215.540 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_deskew[2].delayed.delay[2][5] & Special Wire of Net _FILLS_RESERVED ( METAL6 )",
+      "( 1290.460, 215.100 ) ( 1291.580, 215.540 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_deskew[2].delayed.delay[2][5] & Special Wire of Net _FILLS_RESERVED ( METAL6 )",
+      "( 1291.370, 215.050 ) ( 1291.580, 215.590 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_deskew[3].delayed.delay[1][6] & Special Wire of Net _FILLS_RESERVED ( METAL6 )",
+      "( 1288.010, 211.910 ) ( 1288.180, 212.180 )"
+    ],
+    [
+      "SHORT: ( Metal Short ) Regular Wire of Net i_control/i_npu/i_array_deskew[3].delayed.delay[1][7] & Regular Wire of Net i_control/i_npu/out_sum[25] ( METAL2 )",
+      "( 1368.780, 188.950 ) ( 1369.060, 189.750 )"
+    ],
+    [
+      "SPACING: ( ParallelRunLength Spacing ) Regular Wire of Net i_control/i_npu/CTS_410 & Regular Wire of Net i_control/i_npu/FE_ECON11_i_array_deskew_3_delayed_delay_1_7 ( METAL4 )",
+      "( 1373.820, 219.990 ) ( 1374.100, 220.170 )"
+    ],
+    [
+      "SPACING: ( ParallelRunLength Spacing ) Regular Wire of Net i_control/i_npu/FE_ECON10_i_array_deskew_3_delayed_delay_1_7 & Regular Wire of Net i_control/i_npu/n_16592 ( METAL2 )",
+      "( 1372.420, 211.680 ) ( 1372.650, 211.820 )"
+    ],
+    [
+      "SPACING: ( ParallelRunLength Spacing ) Regular Wire of Net i_control/i_npu/FE_ECON11_i_array_deskew_3_delayed_delay_1_7 & Regular Wire of Net i_control/i_npu/i_array_deskew[1].delayed.delay[1][10] ( METAL5 )",
+      "( 1369.800, 250.280 ) ( 1370.280, 250.460 )"
+    ],
+    [
+      "SPACING: ( ParallelRunLength Spacing ) Regular Wire of Net i_control/i_npu/add_1269_125_I3_n_1 & Regular Wire of Net i_control/i_npu/i_array_deskew[3].delayed.delay[1][7] ( METAL3 )",
+      "( 1368.550, 189.420 ) ( 1368.730, 189.700 )"
+    ],
+    [
+      "SPACING: ( ParallelRunLength Spacing ) Regular Wire of Net i_control/i_npu/i_array_deskew[3].delayed.delay[1][8]  ( METAL2 )",
+      "( 1310.820, 208.880 ) ( 1311.075, 208.930 )"
+    ]
+  ],
+  "antenna_clear": true,
+  "special_wire_drc_count": 5,
+  "new_fill_overlap_markers": 5,
+  "new_deskew_net_markers": 19,
+  "placement_unplaced": 0,
+  "regular_connectivity": {
+    "unrouted_nets": [
+      "VSSPST",
+      "VDDPST"
+    ],
+    "summary": [
+      "2 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.",
+      "    2 total info(s) created."
+    ]
+  },
+  "pg_connectivity": {
+    "unrouted_nets": [
+      "VSSPST",
+      "VDDPST"
+    ],
+    "summary": [
+      "2 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.",
+      "    2 total info(s) created."
+    ]
+  },
+  "checkpoint_sha256": {
+    "my_soc_top.db.da.gz": "4edaf7043747e52ce1097f5dfa3d81494bb4277522d5d576661d049e338990c1",
+    "my_soc_top.place.gz": "06394f1a3af987b447368cd9953167cb8f3ffc8875e3cfef7b51adaabac896d6",
+    "my_soc_top.route.gz": "7e717520e74a89e51d87872318eeafb18e615ad9b88376798a094f13c6cc7f73",
+    "viewDefinition.tcl": "0ef3c9eacfedf6f835b878f91059ea00afb0292c6b2e9dc12e80e277cb68e549"
+  }
+}
