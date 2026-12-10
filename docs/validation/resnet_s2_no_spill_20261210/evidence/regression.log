@@ -1,0 +1,6 @@
+baseline  rice=off bit-exact 10/10  per-frame: model 141,160 B, host write 160,544 B, host read 100,392 B, total 402,096 B, loads 33, starts 39
+resident  rice=off bit-exact 10/10  per-frame: model 157,160 B, host write 131,872 B, host read 75,816 B, total 364,848 B, loads 37, starts 43
+baseline  rice=auto bit-exact 10/10  per-frame: model 110,984 B, host write 160,544 B, host read 100,392 B, total 371,920 B, loads 33, starts 39
+resident  rice=auto bit-exact 10/10  per-frame: model 123,968 B, host write 131,872 B, host read 75,816 B, total 331,656 B, loads 37, starts 43
+traffic 402,096 -> 364,848 B per frame (1.102x, saved 37,248 B)
+PASS resident ResNet-20 bit-exact

@@ -1,0 +1,92 @@
+{
+  "base": "dc640e9e045aa38edd363833dd10c53d7209a978",
+  "frame": 0,
+  "tck_hz": 1000000,
+  "core_hz": 50000000,
+  "scenarios": [
+    {
+      "variant": "baseline",
+      "usb_rtt_ms": 0.65,
+      "golden_exact": true,
+      "stage2_cycles": 307448,
+      "sram_mock": {
+        "model_loads": 36,
+        "model_bytes": 123540,
+        "model_image_bytes": 156712,
+        "rice_model_loads": 36,
+        "host_write_bytes": 135968,
+        "host_read_bytes": 79912,
+        "starts": 42,
+        "commands": 85476
+      },
+      "time": 3.0400230000693487,
+      "tcks": 2849523,
+      "rtts": 439,
+      "usb_writes": 482,
+      "usb_bytes": 383295
+    },
+    {
+      "variant": "baseline",
+      "usb_rtt_ms": 0.0,
+      "golden_exact": true,
+      "stage2_cycles": 307448,
+      "sram_mock": {
+        "model_loads": 36,
+        "model_bytes": 123540,
+        "model_image_bytes": 156712,
+        "rice_model_loads": 36,
+        "host_write_bytes": 135968,
+        "host_read_bytes": 79912,
+        "starts": 42,
+        "commands": 85490
+      },
+      "time": 2.860749000046747,
+      "tcks": 2851749,
+      "rtts": 453,
+      "usb_writes": 496,
+      "usb_bytes": 383981
+    },
+    {
+      "variant": "split",
+      "usb_rtt_ms": 0.65,
+      "golden_exact": true,
+      "stage2_cycles": 308965,
+      "sram_mock": {
+        "model_loads": 37,
+        "model_bytes": 123968,
+        "model_image_bytes": 157160,
+        "rice_model_loads": 37,
+        "host_write_bytes": 131872,
+        "host_read_bytes": 75816,
+        "starts": 43,
+        "commands": 83547
+      },
+      "time": 2.9715840000598623,
+      "tcks": 2788884,
+      "rtts": 427,
+      "usb_writes": 466,
+      "usb_bytes": 375865
+    },
+    {
+      "variant": "split",
+      "usb_rtt_ms": 0.0,
+      "golden_exact": true,
+      "stage2_cycles": 308965,
+      "sram_mock": {
+        "model_loads": 37,
+        "model_bytes": 123968,
+        "model_image_bytes": 157160,
+        "rice_model_loads": 37,
+        "host_write_bytes": 131872,
+        "host_read_bytes": 75816,
+        "starts": 43,
+        "commands": 83561
+      },
+      "time": 2.800110000038271,
+      "tcks": 2791110,
+      "rtts": 441,
+      "usb_writes": 480,
+      "usb_bytes": 376551
+    }
+  ]
+}
