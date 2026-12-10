@@ -1,0 +1,32 @@
+{
+  "core_mhz": 50,
+  "tck_mhz": 1,
+  "setup": {
+    "wns_ns": 0.187,
+    "tns_ns": 0.0,
+    "violating_paths": 0
+  },
+  "hold": {
+    "wns_ns": -0.042,
+    "tns_ns": -0.169,
+    "violating_paths": 9
+  },
+  "signal_drc": 19,
+  "pg_drc": 0,
+  "process_antenna": 0,
+  "unplaced_instances": 0,
+  "connectivity_diagnostics": [
+    "VDDPST",
+    "VSSPST"
+  ],
+  "sha256": {
+    "timing_setup/my_soc_top_postRoute.summary.gz": "f06825d1a06addb19f2766965dfa7be6285f8ab3af2634647c5651e6990432bc",
+    "timing_hold/my_soc_top_postRoute_hold.summary.gz": "32dec7d122c2b2746d4ab83e6c55b34f3ae079ac359a9defb7a116fb4a4f1a6f",
+    "placement.rpt": "8dfffd92bb4e9ae97eb038ee6329c508601e8015dc4a8b269b0dc0b63ae8ab2e",
+    "drc.rpt": "2846bc59dfbcdaf849db5820da7757a325ba8709b9f26cfe27de6ddf3baf6ed5",
+    "pg_drc.rpt": "251608776f675dec637bf7388a2c603a9506ccfb47849f3d997e6d48269f677d",
+    "antenna.rpt": "bcc8534981f7027d72b857f85a7ead2141bc523dc39db0f2c5a23ab872f9880f",
+    "connectivity.rpt": "2169eed74fc9cb824fb70089d952a03e8453234c4d952fddc2aa9d573c0e3484",
+    "pg_connectivity.rpt": "f2f29ef879b50a0c1326bd336ae11bb503295aab81c2947d9741692bdd78f91e"
+  }
+}

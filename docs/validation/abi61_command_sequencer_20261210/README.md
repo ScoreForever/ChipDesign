@@ -88,3 +88,31 @@ python hardware/npu/scripts/test_command_sequencer.py --simulator xrun --memory 
 同版映射网表在 Xcelium 完成了 413 条命令和 1,119 个 Fast-Stream 数据字的功能回归。这一步使用综合门级网表和硬宏功能模型，布局后的延迟反标另行执行。
 
 [映射综合与基线对照](synthesis.json)
+
+### 首轮布线后检查
+
+Innovus 21.16 已完成布局、CTS、布线并导出首轮网表、SDC、SPEF、SDF、DEF、LEF 和 GDS。裸片为 **1949.36 × 1949.92 µm**，核心面积 **2.715243 mm²**。已放置的 68,414 个活动标准单元约占 **1.423578 mm²**，两颗 SRAM 共占 **0.802887 mm²**。定序器的 **1,564 个**活动单元占 **0.033391 mm²**，约为核心面积的 **1.23%**。该模块面积用导出的 DEF 与 LEF 独立核对。
+
+Innovus 的实际布线寄生下，setup 为 **+0.187 ns**，TNS 为 0。Hold 为 **−0.042 ns**，TNS 为 **−0.169 ns**，共 **9 条**相邻阵列 deskew 寄存器间的 Q→CN 路径。最终报告中的信号几何规则仍有 **19 项**，集中在 M3 至 M5 的普通走线。电源 DRC、Innovus 工艺天线及未放置单元数均为 **0**。连通性报告保留 Lab 4 所述的 VDDPST 和 VSSPST 原生侧轨诊断，完成几何修复后还需以同版合并 GDS 的 Calibre 比对复核。
+
+附加 RC 压力分析在 **+20% RC** 的 setup 视图仍有 **+0.155 ns**，在 **−20% RC** 的 hold 视图仍有上述 9 条违规。有效电气规则报告中最大转换时间有 146 个违规报告条目，最差超出 **0.119 ns**，最大电容有 2 个违规报告条目，最大扇出为零。报告条目数按工具报告计，单一网络可出现多项。
+
+[首轮布线实测与报告哈希](initial_postroute.json) · [定序器 DEF／LEF 面积](sequencer_def_lef_area.json) · [旧候选 I 同口径放置面积](baseline_i_placed_area.json) · [课程 Lab 4 的连通性检查边界](https://full-stack-ai-chip.tianyuj.com/lab-4/)
+
+### 首轮门级后仿及等价复核
+
+同一布线网表的三角 SDF 后仿均通过。每角使用 50 MHz 核心和 1 MHz TCK，执行同一套 **413 条 JTAG 命令、1,119 个 Fast-Stream 字**的功能回归，包含原始与 Rice 四程序链、非法顺序、任务故障和复位恢复。每角反标 **548,010 / 557,016** 条路径延迟（98.38%），**80,514 / 80,514** 项启用时序检查全部反标，反标错误为零。CDC 接收端沿用 36 项时序检查例外，日志仍保留库模型警告。
+
+Formality 首次调用引用路径错误。修正为本次真实的映射网表并核对两份网表哈希后，功能等价性通过。PrimeTime 的独立 TT25 标准单元和 IO 检查为 **+8.746 / +0.031 ns**。该次 PrimeTime 对 SRAM 使用黑盒，SRAM 接口的实际时序以 Innovus 的结果为准。
+
+[SS125／MAX](sdf_initial_ss125.json) · [TT25／TYP](sdf_initial_tt25.json) · [FFM40／MIN](sdf_initial_ffm40.json) · [独立 STA 和 Formality 回执](sta_lec_initial.json)
+
+### 首轮封环、填充和 Calibre
+
+同版 GDS 完成封环和 Dummy Fill，实际外轮廓 **1980 × 1980 µm**。Calibre 的 **523** 条 DRC 规则中有 **6** 个课程阻塞性标记，M4 间距 2 个、M5 间距 4 个。天线和打线焊盘各 **0** 违规。LVS 在课程 **3.48%** IO 电阻容差下仍为 `INCORRECT`，12 个端口匹配，实际存在连通性、网络数和器件数差异。ERC 有 **7** 个层次标记，待评审。首轮封环文件是诊断候选。
+
+[同一 postDummy.gds 的 Calibre 回执与哈希](lab5_initial.json)
+
+首轮已布线导出位于服务器运行根目录下的 `pnr/outputs/`。合并后的诊断 GDS 为 `lab5/work/postDummy.gds`，LVS 检查在 `lab5/work/lvs/`。用于复查的工艺库及数据库留在课程服务器。
+
+[首轮 Innovus 全片图](initial_layout.png)

@@ -1,0 +1,24 @@
+{
+  "formality": {
+    "passed": true,
+    "reference": "synthesis/mapped.v",
+    "implementation": "pnr/outputs/simulation.v",
+    "reference_path_corrected": true,
+    "netlist_sha256": [
+      "5251df66c3679b6970e46bbc21a874329b655445e45ac9daa91e1ce948f488b4",
+      "d73ff8754cc21f20ea192074737ab9a34b9a58ab81ffd7b3d4c3c2ac0ecf784d"
+    ]
+  },
+  "primetime_tt25": {
+    "black_boxes": [
+      "RA1SHD_2048x32M8..."
+    ],
+    "check": "sta",
+    "hold_wns_ns": 0.031046,
+    "passed": true,
+    "scope": "standard cells and IO; SRAM interface timing is checked by Innovus only",
+    "setup_wns_ns": 8.746026,
+    "tool_status": "complete",
+    "unannotated": false
+  }
+}
