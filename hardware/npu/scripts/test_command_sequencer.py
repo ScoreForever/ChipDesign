@@ -119,6 +119,7 @@ def generate(out, rice_modes):
                                       resident=True, check_intermediates=False)
         assert all(load["rice_used"] == rice for load in loads)
         words, output_reads = sequence_words(recorded.rows)
+        (out / f"{kind}_program.json").write_text(json.dumps(words) + "\n")
 
         trace.raw(9)
         trace.push_words(words[:8])
@@ -133,6 +134,7 @@ def generate(out, rice_modes):
         trace.raw(0xF2, data=phase)
         details.append({"mode": kind, "programs": 4, "words": len(words),
                         "logits": [value for _, _, value in output_reads],
+                        "logit_addresses": [addr for addr, _, _ in output_reads],
                         "model_payload_bytes": sum(load["payload_bytes"] for load in loads),
                         "activation_write_bytes": sum(load["host_bytes"] for load in loads)})
 

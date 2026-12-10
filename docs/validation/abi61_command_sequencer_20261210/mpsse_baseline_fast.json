@@ -1,0 +1,56 @@
+{
+  "core_mhz": 50,
+  "tck_mhz": 1,
+  "stages": 2,
+  "stage2_input_resident": true,
+  "expected": [
+    0,
+    4,
+    0,
+    1,
+    1,
+    0,
+    3,
+    3
+  ],
+  "rows": [
+    {
+      "rice": false,
+      "result": [
+        0,
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      "exact": true,
+      "model_payload_bytes": 160,
+      "activation_write_bytes": 4,
+      "tcks": 8285,
+      "rtts": 19,
+      "modeled_ms": 8.285
+    },
+    {
+      "rice": true,
+      "result": [
+        0,
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      "exact": true,
+      "model_payload_bytes": 88,
+      "activation_write_bytes": 4,
+      "tcks": 6596,
+      "rtts": 17,
+      "modeled_ms": 6.595999999999991
+    }
+  ]
+}

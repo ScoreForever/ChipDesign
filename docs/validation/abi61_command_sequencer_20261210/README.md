@@ -22,6 +22,8 @@
 
 终态保留至显式清理。脚本词法错误、任一 ABI 命令错误或执行故障都会终止脚本，保留错误码和已消耗字数。解析器缺少后续字时，在 50 MHz 下等待约 1 秒后返回错误 10。推理及下游 ABI 命令由原控制器看门狗计时。发生部分执行后，可以读状态并按原 ABI 恢复 NPU，再清理定序器和装载新段。
 
+切回普通主机推理时，若脚本换过模型，用 `Npu.load_model` 更新模型和软件端清单。若模型相同且脚本为驻留输入设置了 `HOST_SPAN`，在任务 ACK 后写 `npu.write(0x7c, 0)`，恢复普通的完整输入上传。
+
 ## 前仿复现
 
 运行环境是 Icarus Verilog 或 Xcelium，Python 需能运行现有驻留参考模型。以下命令从仓库根目录执行。
@@ -38,8 +40,51 @@ python hardware/npu/scripts/test_command_sequencer.py --simulator xrun --memory 
   --macro-model /path/to/RA1SHD_2048x32M8.v --output build/command_sequencer_ra1shd
 ```
 
+`--generate-only` 可单独导出 `raw_program.json`、`rice_program.json` 和预期结果地址。连到支持定序器的板卡后，从上电或管脚复位状态开始，用 `python software/host/npu_sequencer.py run --program build/command_sequencer/rice_program.json --backend mpsse --burst --fast` 提交对应脚本。
+
 引脚级测试使用 50 MHz 核心和 1 MHz TCK。原始镜像和 Rice 镜像各跑一次四程序驻留链，逐字读回五个 INT32 logits。定向负例覆盖 FIFO 满、错误指令、非法工作顺序、模型前置条件、运行中故障、被拒绝的并行主机操作、清理和引脚复位。单元测试另外覆盖主机延迟接收回复和输入超时。
+
+| 前仿项目 | 结果 |
+|---|---|
+| 定序器单元 | Icarus 通过。覆盖块写、成功和故障的 WAIT、命令回复背压、FIFO 满、上传超时及缺失 WAIT |
+| 引脚级定序器 | Xcelium 的行为 RAM、FPGA 存储逻辑、ASIC 宏功能模型均通过。每种配置执行 413 条 JTAG 命令、1,119 个连续 Fast-Stream 数据字 |
+| 四程序驻留链 | 原始镜像 514 个脚本字，Rice 镜像 494 个。两组最终 INT32 输出均为 `[-28, 17, 25, -14, 1]` |
+| 旧接口回归 | 物理 JTAG 基线通过，193 条命令、365 次突发扫描。行为 RAM 和原厂 ASIC 宏模型各通过 85 个程序用例 |
+| 既有专项 | 激活驻留／Rice 对照、Rice 装载、早退和混合 W2 均通过 |
+| 主机回归 | 5 项定序器客户端测试及 45 项相关运输、RPC、性能与 INT4 测试通过 |
+
+厂商 SRAM 模型的 RTL 功能前仿使用零延迟连线。在 Xcelium 直接启用其正 hold 限值会触发模型诊断，因此这组功能测试关闭模型时序检查。门级 SDF 流程单独启用时序检查并记录其反标覆盖率。
+
+[前仿结果和输入哈希](front_validation.json)
+
+## 主机链路联合仿真
+
+用真实 Python MPSSE 客户端驱动 RTL JTAG 引脚。两程序链使用同一模型、输入和驻留布局，50 MHz 核心、1 MHz TCK。第二个程序直接使用第一个程序保留的激活，所有传输组合均读回 `[0, 4, 0, 1, 1, 0, 3, 3]`。
+
+| 方式 | 原始镜像 TCK 周期／往返 | Rice 镜像 TCK 周期／往返 |
+|---|---:|---:|
+| 当前主机调度 + Fast-Stream | 8,285／19 | 6,596／17 |
+| 片上定序器 + Fast-Stream | 11,865／57 | 10,223／49 |
+| 片上定序器 + 单字写 | 48,664／632 | 42,196／548 |
+
+往返由联合仿真统计，USB 额外等待设为 0。这个小链的模型载荷仅 160 B／88 B，8 字 FIFO 每次补充的状态读和组开销占比较高。在这个用例上，定序模式保留了片上任务等待功能，但整体传输开销高于已有的主机 Fast-Stream 调度。
+
+[定序器联合仿真](mpsse_cosim.json) · [主机调度对照](mpsse_baseline_fast.json) · [恢复 HOST_SPAN 后的普通推理](mpsse_mixed_usage.json)
 
 ## EDA 复现
 
 沿用课程 180 nm 流程、两颗 8 KiB SRAM、50 MHz 核心和 1 MHz TCK。裸片每边上限为 1950 µm。课程后端运行根目录为 `~/chip-fullstack-2026/abi61_sequencer_20261210/v2`，原 ABI 6.1 的交付目录仍可用于对照。
+
+综合使用 Genus 19.17。新版和基线使用相同标准单元库、硬 SRAM 库、时钟门控选项和时钟约束。以下面积是映射库单元面积。
+
+| 设计 | 单元数 | 面积 |
+|---|---:|---:|
+| ABI 6.1 基线 | 56,331 | 2.059433 mm² |
+| 加入定序器 | 57,606 | 2.089727 mm² |
+| 新版中的定序器 | 1,313 | 0.030535 mm² |
+
+整芯片映射面积增加 **1.47%**。定序器的 FIFO 映射为 256 个触发器，存储位面积 **0.010682 mm²**。新版综合网表仍包含两颗 RA1SHD SRAM，完整的定序器包含 438 个时序单元。综合报告中的 setup 余量为 **+5.712 ns**。
+
+同版映射网表在 Xcelium 完成了 413 条命令和 1,119 个 Fast-Stream 数据字的功能回归。这一步使用综合门级网表和硬宏功能模型，布局后的延迟反标另行执行。
+
+[映射综合与基线对照](synthesis.json)

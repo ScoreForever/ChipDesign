@@ -10,7 +10,9 @@ Read the resulting activations through the existing ABI read path. The terminal
 status stays visible until an explicit ``seq.clear()``. Clear resets only the
 sequencer. Clear a faulted NPU separately using the normal ABI recovery path.
 If a segment changes the active model, reload the model with ``Npu.load_model``
-before reusing a high-level ``Npu`` instance for typed inference.
+before reusing a high-level ``Npu`` instance for typed inference. For the same
+model, after ACK, restore full input uploads with ``npu.write(0x7c, 0)`` if the
+segment configured HOST_SPAN for resident input.
 """
 from __future__ import annotations
 
