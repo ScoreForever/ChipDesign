@@ -35,3 +35,11 @@ python3 -m unittest software.tests.test_compiler_coopt software.tests.test_mpsse
 | 0.65 ms | 3,040.023 ms | 2,971.584 ms | 68.439 ms（2.25%） |
 
 两种 USB 假设下均少用 60,639 个 TCK，模拟 USB 往返减少 12 次。Stage 2 本身从 307,448 增至 308,965 个核心周期，增加 30.34 µs。表中时间为协议模型估算，未实测目标设备的 USB、主机计算与调度延迟。
+
+## 配对脚本的软件模型试跑
+
+用同一组 10 帧按帧交替执行旧驻留和无 spill 调度。两种调度各预热一帧，随后逐帧计时并对照 golden logits。两种调度均为 **10/10** 帧逐位一致。回执记录了每帧的执行顺序、输出 logits 和主机运行时间。主机运行时间来自 `SramMock`，用于检查脚本的计时和报告流程，硬件性能对比仍以目标接口的实测为准。 [配对试跑回执](evidence/paired_sram_mock.json)
+
+```sh
+python3 software/host/benchmark_resident_spill.py --mock
+```

@@ -242,7 +242,8 @@ def _row_window_conv(conv: dict, src: str, dst: str, top: bool) -> dict:
     return conv
 
 
-def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input: str) -> list[Job]:
+def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input: str, *,
+                      split_downsample: bool = True) -> list[Job]:
     """Resident job chain for one stage of 3x3 basic blocks with a 16x16x32 working shape."""
     N = _nodes_by_output(graph)
     shape = {}
@@ -278,7 +279,8 @@ def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input
             ds = _abi(N, f'{blk}_ds_i32'); qd = _abi(N, f'{blk}_ds')
             input_shape, input_dtype = shape[xin]
             split_projection = (
-                blk == 's2_b0' and input_shape == [32, 32, 16] and input_dtype in ('i4', 'u4')
+                split_downsample and blk == 's2_b0'
+                and input_shape == [32, 32, 16] and input_dtype in ('i4', 'u4')
                 and abi.pair(ds.get('kernel', 3), 'kernel') == (1, 1)
                 and abi.pair(ds.get('stride', 1), 'stride') == (2, 2)
                 and not any(ds.get('pads', ()))
@@ -338,7 +340,8 @@ def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input
 class HybridRuntime:
     """TiledPlan execution with one stage replaced by a resident job chain."""
 
-    def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None, *, rice='auto'):
+    def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None, *,
+                 rice='auto', split_downsample: bool = True):
         self.npu = npu; self.plan = plan; self.stage = stage
         self.backend = NpuBackend(npu, read_cycles=not getattr(npu.transport, 'is_mock', False), rice=rice)
         self.tiled = TiledRuntime(self.backend)
@@ -346,7 +349,8 @@ class HybridRuntime:
         self.blocks = sorted({o.rsplit('_', 1)[0] for o in names if o.startswith(stage + '_b') and o.endswith('_out')})
         first = [s for s in plan.steps if isinstance(s, ProgramGroup) and s.layer_name.startswith(stage + '_')][0]
         self.stage_input = first.calls[0].src_name
-        self.jobs = resnet_stage_jobs(plan.graph, stage, self.blocks, self.stage_input)
+        self.jobs = resnet_stage_jobs(plan.graph, stage, self.blocks, self.stage_input,
+                                     split_downsample=split_downsample)
         if mock is not None:
             for s in plan.steps:
                 if isinstance(s, ProgramGroup):
