@@ -1,0 +1,327 @@
+{
+  "commit": "91a85ad9cdbb9a50eaa9d5d2e3e28619fe0afb02",
+  "ftdi_url": "ftdi://ftdi:232h:210512180081/1",
+  "sys_clk_mhz": 50.0,
+  "passed": true,
+  "resident_matrix": [
+    {
+      "size": 8,
+      "rice": false,
+      "resident": false,
+      "jobs": [
+        {
+          "job": 0,
+          "image_bytes": 256,
+          "payload_bytes": 256,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 128,
+          "tensor": "s",
+          "checked_bytes": 256,
+          "output_sha256": "159153a0001e075c6a3bb4700a012d2cd550d19909bdf04cd9a029ba2d8357f7",
+          "cycles": 759
+        },
+        {
+          "job": 1,
+          "image_bytes": 384,
+          "payload_bytes": 384,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 256,
+          "tensor": "a",
+          "checked_bytes": 256,
+          "output_sha256": "539d00e947a5f677175114719cc31f7dabe5495c6795e69b311dac252725e35b",
+          "cycles": 897
+        },
+        {
+          "job": 2,
+          "image_bytes": 480,
+          "payload_bytes": 480,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 512,
+          "tensor": "y",
+          "checked_bytes": 256,
+          "output_sha256": "4fa5a1d56d8846706c067122b2b5e0a053532965f673d6a8ee4c8732617a88c3",
+          "cycles": 1494
+        },
+        {
+          "job": 3,
+          "image_bytes": 212,
+          "payload_bytes": 212,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 256,
+          "tensor": "logits",
+          "checked_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "cycles": 383
+        }
+      ]
+    },
+    {
+      "size": 8,
+      "rice": false,
+      "resident": true,
+      "jobs": [
+        {
+          "job": 0,
+          "image_bytes": 256,
+          "payload_bytes": 256,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 128,
+          "tensor": "s",
+          "checked_bytes": 256,
+          "output_sha256": "159153a0001e075c6a3bb4700a012d2cd550d19909bdf04cd9a029ba2d8357f7",
+          "cycles": 759
+        },
+        {
+          "job": 1,
+          "image_bytes": 384,
+          "payload_bytes": 384,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 0,
+          "tensor": "a",
+          "checked_bytes": 256,
+          "output_sha256": "539d00e947a5f677175114719cc31f7dabe5495c6795e69b311dac252725e35b",
+          "cycles": 897
+        },
+        {
+          "job": 2,
+          "image_bytes": 480,
+          "payload_bytes": 480,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 0,
+          "tensor": "y",
+          "checked_bytes": 256,
+          "output_sha256": "4fa5a1d56d8846706c067122b2b5e0a053532965f673d6a8ee4c8732617a88c3",
+          "cycles": 1494
+        },
+        {
+          "job": 3,
+          "image_bytes": 212,
+          "payload_bytes": 212,
+          "rice_used": false,
+          "rice_encode_ms": 0.0,
+          "activation_write_bytes": 0,
+          "tensor": "logits",
+          "checked_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "cycles": 383
+        }
+      ]
+    },
+    {
+      "size": 8,
+      "rice": true,
+      "resident": false,
+      "jobs": [
+        {
+          "job": 0,
+          "image_bytes": 256,
+          "payload_bytes": 248,
+          "rice_used": true,
+          "rice_encode_ms": 0.7274000090546906,
+          "activation_write_bytes": 128,
+          "tensor": "s",
+          "checked_bytes": 256,
+          "output_sha256": "159153a0001e075c6a3bb4700a012d2cd550d19909bdf04cd9a029ba2d8357f7",
+          "cycles": 759
+        },
+        {
+          "job": 1,
+          "image_bytes": 384,
+          "payload_bytes": 380,
+          "rice_used": true,
+          "rice_encode_ms": 1.0338000138290226,
+          "activation_write_bytes": 256,
+          "tensor": "a",
+          "checked_bytes": 256,
+          "output_sha256": "539d00e947a5f677175114719cc31f7dabe5495c6795e69b311dac252725e35b",
+          "cycles": 897
+        },
+        {
+          "job": 2,
+          "image_bytes": 480,
+          "payload_bytes": 456,
+          "rice_used": true,
+          "rice_encode_ms": 1.2743999832309783,
+          "activation_write_bytes": 512,
+          "tensor": "y",
+          "checked_bytes": 256,
+          "output_sha256": "4fa5a1d56d8846706c067122b2b5e0a053532965f673d6a8ee4c8732617a88c3",
+          "cycles": 1494
+        },
+        {
+          "job": 3,
+          "image_bytes": 212,
+          "payload_bytes": 168,
+          "rice_used": true,
+          "rice_encode_ms": 0.6802000571042299,
+          "activation_write_bytes": 256,
+          "tensor": "logits",
+          "checked_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "cycles": 383
+        }
+      ]
+    },
+    {
+      "size": 8,
+      "rice": true,
+      "resident": true,
+      "jobs": [
+        {
+          "job": 0,
+          "image_bytes": 256,
+          "payload_bytes": 248,
+          "rice_used": true,
+          "rice_encode_ms": 0.003700028173625469,
+          "activation_write_bytes": 128,
+          "tensor": "s",
+          "checked_bytes": 256,
+          "output_sha256": "159153a0001e075c6a3bb4700a012d2cd550d19909bdf04cd9a029ba2d8357f7",
+          "cycles": 759
+        },
+        {
+          "job": 1,
+          "image_bytes": 384,
+          "payload_bytes": 380,
+          "rice_used": true,
+          "rice_encode_ms": 0.004199973773211241,
+          "activation_write_bytes": 0,
+          "tensor": "a",
+          "checked_bytes": 256,
+          "output_sha256": "539d00e947a5f677175114719cc31f7dabe5495c6795e69b311dac252725e35b",
+          "cycles": 897
+        },
+        {
+          "job": 2,
+          "image_bytes": 480,
+          "payload_bytes": 456,
+          "rice_used": true,
+          "rice_encode_ms": 0.004099973011761904,
+          "activation_write_bytes": 0,
+          "tensor": "y",
+          "checked_bytes": 256,
+          "output_sha256": "4fa5a1d56d8846706c067122b2b5e0a053532965f673d6a8ee4c8732617a88c3",
+          "cycles": 1494
+        },
+        {
+          "job": 3,
+          "image_bytes": 212,
+          "payload_bytes": 168,
+          "rice_used": true,
+          "rice_encode_ms": 0.003100023604929447,
+          "activation_write_bytes": 0,
+          "tensor": "logits",
+          "checked_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "cycles": 383
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "rice": true,
+      "resident": true,
+      "jobs": [
+        {
+          "job": 0,
+          "image_bytes": 256,
+          "payload_bytes": 240,
+          "rice_used": true,
+          "rice_encode_ms": 0.8095999946817756,
+          "activation_write_bytes": 512,
+          "tensor": "s",
+          "checked_bytes": 1024,
+          "output_sha256": "0e55e245a30233d82841529b13062e4ebff7fc0276a5bd97e121dceedfe7dcd8",
+          "cycles": 2709
+        },
+        {
+          "job": 1,
+          "image_bytes": 384,
+          "payload_bytes": 376,
+          "rice_used": true,
+          "rice_encode_ms": 1.2719999649561942,
+          "activation_write_bytes": 0,
+          "tensor": "a",
+          "checked_bytes": 1024,
+          "output_sha256": "d9903822116be3f477ad5998efed924d9a42c58f60badb8bfb2b9556b5ae830a",
+          "cycles": 3003
+        },
+        {
+          "job": 2,
+          "image_bytes": 480,
+          "payload_bytes": 452,
+          "rice_used": true,
+          "rice_encode_ms": 1.9096999894827604,
+          "activation_write_bytes": 0,
+          "tensor": "y",
+          "checked_bytes": 1024,
+          "output_sha256": "4b94629c51923d3e514225c672c0527b5af9317b6a98ae18dd778958087119cb",
+          "cycles": 5136
+        },
+        {
+          "job": 3,
+          "image_bytes": 212,
+          "payload_bytes": 160,
+          "rice_used": true,
+          "rice_encode_ms": 0.7811999530531466,
+          "activation_write_bytes": 0,
+          "tensor": "logits",
+          "checked_bytes": 20,
+          "output_sha256": "9bc526a977952c0bc2b03d46304cba0b318d5ab092da9f7774bd838dcb42bf05",
+          "cycles": 959
+        }
+      ]
+    }
+  ],
+  "tck_hz": 1000000.0,
+  "tap_idcode": 1,
+  "abi": 327680,
+  "features": 3,
+  "array": 524296,
+  "early_exit_w2": [
+    {
+      "taken": true,
+      "expected_output": [
+        12,
+        0,
+        0,
+        0
+      ],
+      "reads": {
+        "0x4": 10,
+        "0x70": 2147680512,
+        "0x74": 12,
+        "0x20014": 12,
+        "0x20018": 0,
+        "0x2001c": 0,
+        "0x20020": 0,
+        "0x38": 168
+      }
+    },
+    {
+      "taken": false,
+      "expected_output": [
+        0,
+        0,
+        -4,
+        -8
+      ],
+      "reads": {
+        "0x4": 10,
+        "0x70": 0,
+        "0x20014": 0,
+        "0x20018": 0,
+        "0x2001c": 4294967292,
+        "0x20020": 4294967288,
+        "0x38": 256
+      }
+    }
+  ]
+}
