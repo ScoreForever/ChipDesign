@@ -1,0 +1,570 @@
+{
+  "features": 3,
+  "job_names": {
+    "old_resident": [
+      "s2_b0.ds",
+      "s2_b0.c1",
+      "s2_b0.c2add.top",
+      "s2_b0.c2add.bot",
+      "s2_b1.c1",
+      "s2_b1.c2add.top",
+      "s2_b1.c2add.bot",
+      "s2_b2.c1",
+      "s2_b2.c2add.top",
+      "s2_b2.c2add.bot"
+    ],
+    "no_spill": [
+      "s2_b0.c1",
+      "s2_b0.ds.first",
+      "s2_b0.ds.rest",
+      "s2_b0.c2add.top",
+      "s2_b0.c2add.bot",
+      "s2_b1.c1",
+      "s2_b1.c2add.top",
+      "s2_b1.c2add.bot",
+      "s2_b2.c1",
+      "s2_b2.c2add.top",
+      "s2_b2.c2add.bot"
+    ]
+  },
+  "passed": true,
+  "frames": [
+    {
+      "frame": 0,
+      "order": [
+        "old_resident",
+        "no_spill"
+      ],
+      "expected_logits": [
+        -125,
+        -129,
+        77,
+        373,
+        -9,
+        34,
+        -59,
+        -37,
+        -92,
+        -124
+      ],
+      "saved_ms": 355.66362500000014,
+      "old_resident": {
+        "elapsed_ms": 4342.384833,
+        "logits": [
+          -125,
+          -129,
+          77,
+          373,
+          -9,
+          34,
+          -59,
+          -37,
+          -92,
+          -124
+        ],
+        "bit_exact": true
+      },
+      "no_spill": {
+        "elapsed_ms": 3986.721208,
+        "logits": [
+          -125,
+          -129,
+          77,
+          373,
+          -9,
+          34,
+          -59,
+          -37,
+          -92,
+          -124
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 1,
+      "order": [
+        "no_spill",
+        "old_resident"
+      ],
+      "expected_logits": [
+        30,
+        77,
+        -87,
+        -64,
+        -95,
+        -75,
+        -42,
+        -129,
+        388,
+        -73
+      ],
+      "saved_ms": 367.5813339999995,
+      "no_spill": {
+        "elapsed_ms": 4124.38875,
+        "logits": [
+          30,
+          77,
+          -87,
+          -64,
+          -95,
+          -75,
+          -42,
+          -129,
+          388,
+          -73
+        ],
+        "bit_exact": true
+      },
+      "old_resident": {
+        "elapsed_ms": 4491.970084,
+        "logits": [
+          30,
+          77,
+          -87,
+          -64,
+          -95,
+          -75,
+          -42,
+          -129,
+          388,
+          -73
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 2,
+      "order": [
+        "old_resident",
+        "no_spill"
+      ],
+      "expected_logits": [
+        -40,
+        101,
+        63,
+        -97,
+        -9,
+        -32,
+        -29,
+        -47,
+        101,
+        -38
+      ],
+      "saved_ms": 114.0285829999998,
+      "old_resident": {
+        "elapsed_ms": 4092.604583,
+        "logits": [
+          -40,
+          101,
+          63,
+          -97,
+          -9,
+          -32,
+          -29,
+          -47,
+          101,
+          -38
+        ],
+        "bit_exact": true
+      },
+      "no_spill": {
+        "elapsed_ms": 3978.576,
+        "logits": [
+          -40,
+          101,
+          63,
+          -97,
+          -9,
+          -32,
+          -29,
+          -47,
+          101,
+          -38
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 3,
+      "order": [
+        "no_spill",
+        "old_resident"
+      ],
+      "expected_logits": [
+        90,
+        -32,
+        -17,
+        -43,
+        -97,
+        -88,
+        -87,
+        -103,
+        243,
+        54
+      ],
+      "saved_ms": -8.832126000000244,
+      "no_spill": {
+        "elapsed_ms": 3944.362834,
+        "logits": [
+          90,
+          -32,
+          -17,
+          -43,
+          -97,
+          -88,
+          -87,
+          -103,
+          243,
+          54
+        ],
+        "bit_exact": true
+      },
+      "old_resident": {
+        "elapsed_ms": 3935.530708,
+        "logits": [
+          90,
+          -32,
+          -17,
+          -43,
+          -97,
+          -88,
+          -87,
+          -103,
+          243,
+          54
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 4,
+      "order": [
+        "old_resident",
+        "no_spill"
+      ],
+      "expected_logits": [
+        -89,
+        -55,
+        -6,
+        -23,
+        14,
+        -46,
+        287,
+        -100,
+        -35,
+        -43
+      ],
+      "saved_ms": -95.56854199999998,
+      "old_resident": {
+        "elapsed_ms": 4126.070167,
+        "logits": [
+          -89,
+          -55,
+          -6,
+          -23,
+          14,
+          -46,
+          287,
+          -100,
+          -35,
+          -43
+        ],
+        "bit_exact": true
+      },
+      "no_spill": {
+        "elapsed_ms": 4221.638709,
+        "logits": [
+          -89,
+          -55,
+          -6,
+          -23,
+          14,
+          -46,
+          287,
+          -100,
+          -35,
+          -43
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 5,
+      "order": [
+        "no_spill",
+        "old_resident"
+      ],
+      "expected_logits": [
+        -91,
+        -99,
+        -9,
+        34,
+        9,
+        4,
+        264,
+        -39,
+        -101,
+        -73
+      ],
+      "saved_ms": 285.8312500000002,
+      "no_spill": {
+        "elapsed_ms": 4013.33475,
+        "logits": [
+          -91,
+          -99,
+          -9,
+          34,
+          9,
+          4,
+          264,
+          -39,
+          -101,
+          -73
+        ],
+        "bit_exact": true
+      },
+      "old_resident": {
+        "elapsed_ms": 4299.166,
+        "logits": [
+          -91,
+          -99,
+          -9,
+          34,
+          9,
+          4,
+          264,
+          -39,
+          -101,
+          -73
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 6,
+      "order": [
+        "old_resident",
+        "no_spill"
+      ],
+      "expected_logits": [
+        0,
+        63,
+        -45,
+        63,
+        -92,
+        -79,
+        -94,
+        16,
+        -7,
+        119
+      ],
+      "saved_ms": -18.332124999999905,
+      "old_resident": {
+        "elapsed_ms": 4418.440125,
+        "logits": [
+          0,
+          63,
+          -45,
+          63,
+          -92,
+          -79,
+          -94,
+          16,
+          -7,
+          119
+        ],
+        "bit_exact": true
+      },
+      "no_spill": {
+        "elapsed_ms": 4436.77225,
+        "logits": [
+          0,
+          63,
+          -45,
+          63,
+          -92,
+          -79,
+          -94,
+          16,
+          -7,
+          119
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 7,
+      "order": [
+        "no_spill",
+        "old_resident"
+      ],
+      "expected_logits": [
+        -101,
+        -112,
+        47,
+        -6,
+        147,
+        -40,
+        205,
+        -50,
+        -100,
+        -85
+      ],
+      "saved_ms": -400.7413749999996,
+      "no_spill": {
+        "elapsed_ms": 4743.345125,
+        "logits": [
+          -101,
+          -112,
+          47,
+          -6,
+          147,
+          -40,
+          205,
+          -50,
+          -100,
+          -85
+        ],
+        "bit_exact": true
+      },
+      "old_resident": {
+        "elapsed_ms": 4342.60375,
+        "logits": [
+          -101,
+          -112,
+          47,
+          -6,
+          147,
+          -40,
+          205,
+          -50,
+          -100,
+          -85
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 8,
+      "order": [
+        "old_resident",
+        "no_spill"
+      ],
+      "expected_logits": [
+        -109,
+        -151,
+        34,
+        331,
+        159,
+        -26,
+        -62,
+        -60,
+        -91,
+        -125
+      ],
+      "saved_ms": -616.7284590000004,
+      "old_resident": {
+        "elapsed_ms": 4030.351666,
+        "logits": [
+          -109,
+          -151,
+          34,
+          331,
+          159,
+          -26,
+          -62,
+          -60,
+          -91,
+          -125
+        ],
+        "bit_exact": true
+      },
+      "no_spill": {
+        "elapsed_ms": 4647.080125,
+        "logits": [
+          -109,
+          -151,
+          34,
+          331,
+          159,
+          -26,
+          -62,
+          -60,
+          -91,
+          -125
+        ],
+        "bit_exact": true
+      }
+    },
+    {
+      "frame": 9,
+      "order": [
+        "no_spill",
+        "old_resident"
+      ],
+      "expected_logits": [
+        -101,
+        129,
+        -60,
+        -26,
+        -83,
+        -68,
+        79,
+        -17,
+        -27,
+        110
+      ],
+      "saved_ms": 43.71033299999999,
+      "no_spill": {
+        "elapsed_ms": 4208.463125,
+        "logits": [
+          -101,
+          129,
+          -60,
+          -26,
+          -83,
+          -68,
+          79,
+          -17,
+          -27,
+          110
+        ],
+        "bit_exact": true
+      },
+      "old_resident": {
+        "elapsed_ms": 4252.173458,
+        "logits": [
+          -101,
+          129,
+          -60,
+          -26,
+          -83,
+          -68,
+          79,
+          -17,
+          -27,
+          110
+        ],
+        "bit_exact": true
+      }
+    }
+  ],
+  "median_ms": {
+    "old_resident": 4275.669729,
+    "no_spill": 4166.4259375
+  },
+  "paired_median_saved_ms": 17.439103499999874,
+  "device": {
+    "backend": "sram_mock"
+  },
+  "fixture_sha256": {
+    "test_samples_10.npz": "1e4c2959a270a5e1acead084d646076307c33f998867c9aca5ae3a8b148a225a",
+    "golden_frames.json": "ce03a9a43ab1986ac0ce4893202758a8ee669d6feb028065e842beda47749f2f",
+    "tiled_plan/graph.json": "7fa01354a7788234cfad2dfff297dad938c6b4905715882154da80c2d2f27a62",
+    "tiled_plan/plan.json": "1b7f7b9a7b2f5f56918373239c8853e6bb2072882671ef5afca3c0e726289ec2"
+  },
+  "rice_model_load": "auto",
+  "warmup_frames_per_schedule": 1,
+  "timing": "HybridRuntime.run wall time, with fresh first model load in every frame"
+}

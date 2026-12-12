@@ -10,18 +10,19 @@ Three pieces:
   16x16x32 basic blocks (ResNet-20 stage 2) from the GraphIR, with a fixed SRAM layout
   that fits the 16 KiB envelope without in-place convolution or channel-strided output.
 * ``HybridRuntime`` -- runs a TiledPlan, replacing the stage's per-layer program groups
-  and host residual Adds with the resident chain. Activations of that stage never leave
-  the chip except one 4 KiB spill per downsampling block.
+  and host residual Adds with the resident chain.
 
 Layout of the 16x16x32 stage (T = 4096 B per tensor, R = 256 B per row):
 
     [0, T)        block temporary C (output of c1), read by c2 through 9-row windows
     [T, 2T)       block input / skip X; block output is written in place over it
     [2T, 2T+T/2)  c2 half-output temporary (i4) before the residual Add
-    [T, 3T)       stage input (8 KiB, 32x32x16) for the downsampling block only
+    [T+6R, T+6R+8192)  input of the split s2_b0 downsampling block
 
-Downsampling block: X(8K) + ds(4K) + c1(4K) do not fit next to a model image, so the ds
-output is read back once (4 KiB) and rewritten (4 KiB) as the skip of the first Add.
+For the unpadded stride-2 s2_b0 projection, c1 runs first. The projection writes
+its first six output rows into the gap after C, then writes the other ten into
+input rows that the first projection has consumed. The two half-height Adds
+read the resulting contiguous skip. Other downsampling blocks use a host spill.
 c2 + Add exceeds the 16 KiB envelope as one job (C + X + tmp + 4.8 KiB weights), so it
 runs as two half-height jobs that reuse the same weights (one extra 4.8 KiB load each).
 """
@@ -241,7 +242,8 @@ def _row_window_conv(conv: dict, src: str, dst: str, top: bool) -> dict:
     return conv
 
 
-def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input: str) -> list[Job]:
+def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input: str, *,
+                      split_downsample: bool = True) -> list[Job]:
     """Resident job chain for one stage of 3x3 basic blocks with a 16x16x32 working shape."""
     N = _nodes_by_output(graph)
     shape = {}
@@ -264,26 +266,52 @@ def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input
         pkg = abi.compile_model(model, placement=placement, persist=persist, reserved=reserved)
         jobs.append(Job(name, model, pkg, list(writes), list(reads)))
 
-    C_BASE, X_BASE, TMP_BASE, IN_BASE = 0, T, 2 * T, T
+    C_BASE, X_BASE = 0, T
     for bi, blk in enumerate(blocks):
         has_ds = f'{blk}_ds_i32' in N
         c1 = _abi(N, f'{blk}_c1_i32'); q1 = _abi(N, f'{blk}_c1')
         c2 = _abi(N, f'{blk}_c2_i32'); q2 = _abi(N, f'{blk}_c2')
         add = _abi(N, f'{blk}_add_i32'); qa = _abi(N, f'{blk}_out')
         skip_real = add['input']                       # graph Add inputs: [skip, conv branch]
+        skip_written = False
         if has_ds:
             xin = stage_input
             ds = _abi(N, f'{blk}_ds_i32'); qd = _abi(N, f'{blk}_ds')
-            # ds: host writes the 8 KiB stage input, keeps it for c1; ds output is spilled
-            add_job(f'{blk}.ds', dict(input=decl('X', xin), nodes=[dict(ds, input='X'), dict(qd, output='D')]),
-                    {'X': IN_BASE, 'D': C_BASE}, persist={'X'}, writes=[('X', xin)], reads=[('D', skip_real)])
-            add_job(f'{blk}.c1', dict(input=decl('X', xin), nodes=[dict(c1, input='X'), dict(q1, output='C')]),
-                    {'X': IN_BASE, 'C': C_BASE})
-            skip_written = True
+            input_shape, input_dtype = shape[xin]
+            split_projection = (
+                split_downsample and blk == 's2_b0'
+                and input_shape == [32, 32, 16] and input_dtype in ('i4', 'u4')
+                and abi.pair(ds.get('kernel', 3), 'kernel') == (1, 1)
+                and abi.pair(ds.get('stride', 1), 'stride') == (2, 2)
+                and not any(ds.get('pads', ()))
+            )
+            if split_projection:
+                first_rows = 6
+                first_tile = first_rows * R
+                input_base = X_BASE + first_tile
+                input_rows, input_width, input_channels = input_shape
+                input_row_bytes = input_width * input_channels // 2
+                first_input_rows = 2 * first_rows
+                rest_input_rows = input_rows - first_input_rows
+                rest_input_base = input_base + first_input_rows * input_row_bytes
+                add_job(f'{blk}.c1', dict(input=decl('X', xin), nodes=[dict(c1, input='X'), dict(q1, output='C')]),
+                        {'X': input_base, 'C': C_BASE}, writes=[('X', xin)])
+                projection = [dict(ds, input='X'), dict(qd, output='D')]
+                add_job(f'{blk}.ds.first', dict(input=decl('X', xin, first_input_rows), nodes=projection),
+                        {'X': input_base, 'D': X_BASE},
+                        reserved=[(C_BASE, T), (rest_input_base, rest_input_rows * input_row_bytes)])
+                add_job(f'{blk}.ds.rest', dict(input=decl('X', xin, rest_input_rows), nodes=projection),
+                        {'X': rest_input_base, 'D': X_BASE + first_tile},
+                        reserved=[(C_BASE, T + first_tile)])
+            else:
+                add_job(f'{blk}.ds', dict(input=decl('X', xin), nodes=[dict(ds, input='X'), dict(qd, output='D')]),
+                        {'X': X_BASE, 'D': C_BASE}, persist={'X'}, writes=[('X', xin)], reads=[('D', skip_real)])
+                add_job(f'{blk}.c1', dict(input=decl('X', xin), nodes=[dict(c1, input='X'), dict(q1, output='C')]),
+                        {'X': X_BASE, 'C': C_BASE})
+                skip_written = True
         else:
             add_job(f'{blk}.c1', dict(input=decl('X', skip_real), nodes=[dict(c1, input='X'), dict(q1, output='C')]),
                     {'X': X_BASE, 'C': C_BASE}, persist={'X'})
-            skip_written = False
         for top in (True, False):
             r0 = 0 if top else half - 1                # 9-row window incl. one halo row
             win = decl('Cw', f'{blk}_c1', rows=half + 1)
@@ -312,7 +340,8 @@ def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input
 class HybridRuntime:
     """TiledPlan execution with one stage replaced by a resident job chain."""
 
-    def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None, *, rice='auto'):
+    def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None, *,
+                 rice='auto', split_downsample: bool = True):
         self.npu = npu; self.plan = plan; self.stage = stage
         self.backend = NpuBackend(npu, read_cycles=not getattr(npu.transport, 'is_mock', False), rice=rice)
         self.tiled = TiledRuntime(self.backend)
@@ -320,7 +349,8 @@ class HybridRuntime:
         self.blocks = sorted({o.rsplit('_', 1)[0] for o in names if o.startswith(stage + '_b') and o.endswith('_out')})
         first = [s for s in plan.steps if isinstance(s, ProgramGroup) and s.layer_name.startswith(stage + '_')][0]
         self.stage_input = first.calls[0].src_name
-        self.jobs = resnet_stage_jobs(plan.graph, stage, self.blocks, self.stage_input)
+        self.jobs = resnet_stage_jobs(plan.graph, stage, self.blocks, self.stage_input,
+                                     split_downsample=split_downsample)
         if mock is not None:
             for s in plan.steps:
                 if isinstance(s, ProgramGroup):
