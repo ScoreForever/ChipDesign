@@ -843,7 +843,9 @@ class FtdiMpsseTransport(JtagTransport):
             regs = dict(reg_pairs)
             cmds = [(Op.MODEL_BEGIN, 0, 0)] + [(Op.WRITE, a, d) for a, d in reg_pairs]
             if image_words: cmds.append((Op.WRITE, image_addr, image_words[0]))
-            if len(image_words) > 2 * self.write_chunk_words:
+            # The combined write also carries register scans, a poll and COMMIT.
+            # Keep its image within one chunk (e.g. HAR's 3928 B became 4469 B).
+            if len(image_words) > self.write_chunk_words:
                 # Drain the register replies before a large upload. Bound each
                 # IR 15h transaction and check it before continuing the window.
                 self.exchange_batch(cmds)

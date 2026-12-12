@@ -12,6 +12,13 @@ from nocpu_jtag import FtdiMpsseTransport, Npu, _ensure_libusb_backend
 
 class MpsseEncodingTests(unittest.TestCase):
     def test_large_rice_model_load_bounds_each_fast_stream_transaction(self):
+        self._check_bounded_rice_load('fashion_cnn', 4097, 8192)
+
+    def test_medium_rice_load_leaves_room_for_mpsse_commands(self):
+        # HAR fits in 4 KiB by itself, but not with register scans and COMMIT.
+        self._check_bounded_rice_load('har', 2049, 4096)
+
+    def _check_bounded_rice_load(self, model_name, minimum, maximum):
         from mpsse_sim import VirtualFtdi
         from npu_program import Package
         from software.compiler.resident import SramMock
@@ -22,7 +29,7 @@ class MpsseEncodingTests(unittest.TestCase):
                     raise AssertionError(f'oversized MPSSE write: {len(data)} bytes')
                 return super().write_data(data)
 
-        model_dir = Path(__file__).resolve().parents[1] / 'zoo/pretrained/fashion_cnn'
+        model_dir = Path(__file__).resolve().parents[1] / 'zoo/pretrained' / model_name
         package = Package.load(model_dir / 'c8')
         model = json.loads((model_dir / 'model.json').read_text(encoding='utf-8'))
         frame = json.loads((model_dir / 'golden.json').read_text(encoding='utf-8'))['frames'][0]
@@ -33,7 +40,7 @@ class MpsseEncodingTests(unittest.TestCase):
         npu = Npu(transport)
         load = npu.load_model(package, rice=True)
         self.assertTrue(load['rice_used'])
-        self.assertGreater(load['payload_bytes'], 4096)
+        self.assertTrue(minimum <= load['payload_bytes'] <= maximum)
         self.assertEqual(npu.infer_values(frame['input']), frame['output'])
 
     def test_last_bit_is_sampled_with_tms(self):
