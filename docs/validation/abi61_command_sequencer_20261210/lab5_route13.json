@@ -1,0 +1,154 @@
+{
+  "raw_die_bbox_um": [
+    0.0,
+    0.0,
+    1949.36,
+    1949.92
+  ],
+  "actual_postdummy_size_um": [
+    1980.0,
+    1980.0
+  ],
+  "actual_postdummy_bbox_um": [
+    -15.32,
+    -15.04,
+    1964.68,
+    1964.96
+  ],
+  "formal_tapeout_signoff": false,
+  "checks": {
+    "drc": {
+      "blocking": {
+        "M5.S.1": {
+          "hier": 3,
+          "expanded": 3
+        }
+      },
+      "raw_total_hier": 2430,
+      "raw_total_expanded": 16938,
+      "rules_executed": 523,
+      "passed": false
+    },
+    "lvs": {
+      "pr_0pct": {
+        "status": "INCORRECT",
+        "layout_ports": 12,
+        "source_ports": 12,
+        "errors": [
+          "Connectivity errors.",
+          "Different numbers of nets (see below).",
+          "Different numbers of nets.",
+          "Property errors."
+        ],
+        "property_error_count": 45,
+        "max_io_resistor_deviation_pct": 3.47,
+        "sample_deviations": [
+          {
+            "layout_ohm": 3404990.0,
+            "source_ohm": 3290710.0,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 787.162,
+            "source_ohm": 760.744,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 3404990.0,
+            "source_ohm": 3290710.0,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 787.162,
+            "source_ohm": 760.744,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 1375190.0,
+            "source_ohm": 1329040.0,
+            "diff_pct": 3.47
+          }
+        ],
+        "r_pr_tolerance_pct": 0.0
+      },
+      "pr_3_48pct": {
+        "status": "INCORRECT",
+        "layout_ports": 12,
+        "source_ports": 12,
+        "errors": [
+          "Connectivity errors.",
+          "Different numbers of nets (see below).",
+          "Different numbers of nets."
+        ],
+        "property_error_count": 45,
+        "max_io_resistor_deviation_pct": null,
+        "sample_deviations": [],
+        "r_pr_tolerance_pct": 3.48,
+        "initial_object_net_count": {
+          "layout": 719257,
+          "source": 703279
+        },
+        "transformed_object_net_count": {
+          "layout": 260624,
+          "source": 260634
+        }
+      },
+      "sram_blackboxed": false
+    },
+    "antenna": {
+      "rules_executed": 62,
+      "total_hier": 0,
+      "total_expanded": 0,
+      "nonzero_rules": {}
+    },
+    "wirebond": {
+      "rules_executed": 64,
+      "total_hier": 0,
+      "total_expanded": 0,
+      "nonzero_rules": {}
+    },
+    "erc": {
+      "rules_executed": 12,
+      "total_hier": 7,
+      "total_expanded": 977,
+      "nonzero_rules": {
+        "mnpg": {
+          "hier": 4,
+          "expanded": 832
+        },
+        "floating.nxwell_float": {
+          "hier": 1,
+          "expanded": 72
+        },
+        "floating.psub_float": {
+          "hier": 1,
+          "expanded": 1
+        },
+        "npvss49": {
+          "hier": 1,
+          "expanded": 72
+        }
+      }
+    }
+  },
+  "diagnostic_receipt": true,
+  "raw_gds": {
+    "path": "route_drc_candidate/diagnostic_export_route13/outputs/chip.gds.gz",
+    "sha256": "bff7cf41666661815add14d4cd87d0a49af266d370ab9c655216290bb6918482"
+  },
+  "sealed_gds": {
+    "path": "repaired_validation/diagnostic_export_route13/lab5/work/postDummy.gds",
+    "sha256": "b5e83bf6eacfcb54ed67a4e021dc76556011769a2d439f27f917804951d09652",
+    "size_bytes": 147798016
+  },
+  "calibre_lvs_report_sha256": "ebf511a50a2a801891eb4f9eb48d7a81b37bfd3b011078f6a8a8dbe4bb48d824",
+  "lab5_stage": {
+    "started": "2026-12-10T17:18:22+00:00",
+    "finished": "2026-12-10T17:26:02+00:00",
+    "exit": "1"
+  },
+  "sealring_corner_figure": {
+    "path": "route13_sealring.png",
+    "sha256": "7ebe0a100fd7cfc412720d45f8da4d7722a1ee45453e6e6b39812ad022dbbf7e"
+  }
+}

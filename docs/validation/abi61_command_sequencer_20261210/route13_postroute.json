@@ -1,0 +1,129 @@
+{
+  "export_path": "route_drc_candidate/diagnostic_export_route13",
+  "source_checkpoint": "route_drc_candidate/prefill_local_20261210_165119/proposed.enc.dat",
+  "export_stage": {
+    "started": "2026-12-10T17:11:23+00:00",
+    "finished": "2026-12-10T17:18:14+00:00",
+    "exit": "0"
+  },
+  "geometry": {
+    "die_bbox_um": [
+      0.0,
+      0.0,
+      1949.36,
+      1949.92
+    ],
+    "core_bbox_um": [
+      150.08,
+      151.76,
+      1799.28,
+      1798.16
+    ]
+  },
+  "setup": {
+    "wns_ns": 0.187,
+    "tns_ns": 0.0,
+    "violating_paths": 0,
+    "views": {
+      "view_ss125_rcp15": {
+        "wns_ns": 0.201,
+        "tns_ns": 0.0,
+        "violating_paths": 0
+      },
+      "view_ss125": {
+        "wns_ns": 0.187,
+        "tns_ns": 0.0,
+        "violating_paths": 0
+      },
+      "view_tt25": {
+        "wns_ns": 7.241,
+        "tns_ns": 0.0,
+        "violating_paths": 0
+      }
+    },
+    "path": "route_drc_candidate/prefill_local_20261210_165119/timing_check/timing_setup/my_soc_top_postRoute.summary.gz",
+    "sha256": "3e896894419b2b2ee5dacb569795dbd77848306cede762b42cbeb05201156719"
+  },
+  "hold": {
+    "wns_ns": -0.042,
+    "tns_ns": -0.169,
+    "violating_paths": 9,
+    "views": {
+      "view_ffm40_rcm20": {
+        "wns_ns": -0.042,
+        "tns_ns": -0.168,
+        "violating_paths": 9
+      },
+      "view_ffm40": {
+        "wns_ns": -0.042,
+        "tns_ns": -0.122,
+        "violating_paths": 7
+      },
+      "view_ff0": {
+        "wns_ns": -0.032,
+        "tns_ns": -0.059,
+        "violating_paths": 3
+      },
+      "view_tt25": {
+        "wns_ns": 0.037,
+        "tns_ns": 0.0,
+        "violating_paths": 0
+      },
+      "view_ss125": {
+        "wns_ns": 0.191,
+        "tns_ns": 0.0,
+        "violating_paths": 0
+      }
+    },
+    "path": "route_drc_candidate/prefill_local_20261210_165119/timing_check/timing_hold/my_soc_top_postRoute_hold.summary.gz",
+    "sha256": "9dae0f70bac251f19b62aa9fa91854a471cc192a599ededc8e3a3a6f13e4d809"
+  },
+  "innovus_drc_and_connectivity": {
+    "before": {
+      "violations": 17,
+      "shorts": 12
+    },
+    "after": {
+      "violations": 13,
+      "shorts": 10
+    },
+    "pg_drc": 0,
+    "regular_connectivity": true,
+    "pg_connectivity": true,
+    "antenna_clean": true,
+    "placement_clean": true,
+    "native_clean": false
+  },
+  "named_physical_connectivity": {
+    "port_set_equal": true,
+    "before_statement_count": 146460,
+    "after_statement_count": 146460,
+    "only_before": 0,
+    "only_after": 0,
+    "same_named_connectivity": true,
+    "before_canonical_sha256": "15c2d22a403519fa3a98523ad2238667fd138bb15ffe8089c8f6e2b849f035e9",
+    "after_canonical_sha256": "15c2d22a403519fa3a98523ad2238667fd138bb15ffe8089c8f6e2b849f035e9"
+  },
+  "report_sha256": {
+    "drc.rpt": "229f7d5aea431ec9133a1e50857ae442b87b756385a18ed31cf5f91e6982472a",
+    "pg_drc.rpt": "ff35d10f1403d7a482017e2b82887aba2e3593b8140f5d9e1929f7effeea8cf8",
+    "connectivity.rpt": "51f1b09bea5c2c214fc0038b5fa8c854b9f6842a57e87c8d10f2135d3ec6346f",
+    "pg_connectivity.rpt": "9813aa7b141e97d7c6f79c143349c6b42301222f2753818d6388e742c4328fe0",
+    "placement.rpt": "76ee3c1a42a8b56575c2416df988815a808adeb7df68bec33d6a8ef79536dcc7",
+    "antenna.rpt": "8e921808a926127ca6c8cb85eb487203ae7c4d4393888e03098e756458744533"
+  },
+  "artifacts_sha256": {
+    "outputs/chip.gds.gz": "bff7cf41666661815add14d4cd87d0a49af266d370ab9c655216290bb6918482",
+    "outputs/chip.lef": "2bb419a8359f80193e7bfbe2ff6829a44170532ccd33527663e8a59d3059721f",
+    "outputs/mapped.sdc": "523f8345caeda630b3661adea10510afac93debe2ad11f6498bd6501dc235c49",
+    "outputs/physical.v": "5d7243526a22868608a7d7d9ebab14b5112f3bb1bb86449f885347833a3ecb0b",
+    "outputs/routed.def": "747859a5710cc181ac07df051efa41328dd4ac2c13201915237175731f38b8b6",
+    "outputs/routed.sdf.gz": "8892e983fbe31cdfcf56e0a2953845fc55de3dfd95d57a2f4ed8a418f8adf0e7",
+    "outputs/routed.spef.gz": "665e8115a811efec95991ef1be4f9cd25e2d9b6061f9d3b293db32e1b2b3d4f1",
+    "outputs/simulation.v": "5815cebf007f4fc5aa065d3537b20dec4090c7ede75698017c58b96b0b626a96"
+  },
+  "figure_sha256": {
+    "route13_layout.png": "93a696751990683e863a0ac6f14d5a78d8ed75fe83bbb23237c3c4cd40d3e2ec",
+    "route13_drc.png": "b3aedf65256e92b2ae9e400b56f99bcb4cad9458d680f3d79b8cd66c49d5c3f8"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "core_mhz": 50,
+  "tck_mhz": 1,
+  "stages": 2,
+  "stage2_input_resident": true,
+  "source_snapshot": "v2/source_inputs.sha256",
+  "expected": [
+    0,
+    4,
+    0,
+    1,
+    1,
+    0,
+    3,
+    3
+  ],
+  "rows": [
+    {
+      "mode": "fast",
+      "rice": false,
+      "segment_words": 137,
+      "result": [
+        0,
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      "exact": true,
+      "tcks": 11865,
+      "rtts": 57,
+      "modeled_ms": 11.864999999999995
+    },
+    {
+      "mode": "fast",
+      "rice": true,
+      "segment_words": 119,
+      "result": [
+        0,
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      "exact": true,
+      "tcks": 10223,
+      "rtts": 49,
+      "modeled_ms": 10.223000000000003
+    },
+    {
+      "mode": "ordinary",
+      "rice": false,
+      "segment_words": 137,
+      "result": [
+        0,
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      "exact": true,
+      "tcks": 48664,
+      "rtts": 632,
+      "modeled_ms": 48.66400000000034
+    },
+    {
+      "mode": "ordinary",
+      "rice": true,
+      "segment_words": 119,
+      "result": [
+        0,
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      "exact": true,
+      "tcks": 42196,
+      "rtts": 548,
+      "modeled_ms": 42.195999999997696
+    }
+  ]
+}

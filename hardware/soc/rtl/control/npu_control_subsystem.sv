@@ -28,11 +28,25 @@ module npu_control_subsystem #(
  wire [15:0] host_wa,host_ra; wire [31:0] host_wd; wire [3:0] host_wm;
  wire av,arv,arr,aw; wire [15:0] aa,wa; wire [31:0] wd,act_data; wire [7:0] wm;
  wire act_write_ready,act_idle,core_flush;
+ wire ctrl_cmd_valid,ctrl_cmd_ready,ctrl_rsp_valid,ctrl_rsp_ready;
+ wire [7:0] ctrl_cmd_op;
+ wire [4:0] ctrl_rsp_error;
+ wire [31:0] ctrl_cmd_addr,ctrl_cmd_data,ctrl_rsp_data;
+ npu_cmd_sequencer i_sequencer (
+  .clk_i(clk_i),.rst_ni(rst_ni),
+  .host_cmd_valid_i(cmd_valid_i),.host_cmd_ready_o(cmd_ready_o),
+  .host_cmd_op_i(cmd_op_i),.host_cmd_addr_i(cmd_addr_i),.host_cmd_data_i(cmd_data_i),
+  .host_rsp_valid_o(rsp_valid_o),.host_rsp_ready_i(rsp_ready_i),
+  .host_rsp_error_o(rsp_error_o),.host_rsp_data_o(rsp_data_o),
+  .ctrl_cmd_valid_o(ctrl_cmd_valid),.ctrl_cmd_ready_i(ctrl_cmd_ready),
+  .ctrl_cmd_op_o(ctrl_cmd_op),.ctrl_cmd_addr_o(ctrl_cmd_addr),.ctrl_cmd_data_o(ctrl_cmd_data),
+  .ctrl_rsp_valid_i(ctrl_rsp_valid),.ctrl_rsp_ready_o(ctrl_rsp_ready),
+  .ctrl_rsp_error_i(ctrl_rsp_error),.ctrl_rsp_data_i(ctrl_rsp_data),.ctrl_running_i(running));
  npu_command_controller #(.ACT_BYTES(ACT_BYTES),.MODEL_BYTES(MODEL_BYTES),.COLS(COLS),
   .MAX_OPS(MAX_OPS),.MAX_K(MAX_K),.DEFAULT_TIMEOUT(DEFAULT_TIMEOUT)) i_controller (
-  .clk_i(clk_i),.rst_ni(rst_ni),.cmd_valid_i(cmd_valid_i),.cmd_ready_o(cmd_ready_o),
-  .cmd_op_i(cmd_op_i),.cmd_addr_i(cmd_addr_i),.cmd_data_i(cmd_data_i),
-  .rsp_valid_o(rsp_valid_o),.rsp_ready_i(rsp_ready_i),.rsp_error_o(rsp_error_o),.rsp_data_o(rsp_data_o),
+  .clk_i(clk_i),.rst_ni(rst_ni),.cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),
+  .cmd_op_i(ctrl_cmd_op),.cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
+  .rsp_valid_o(ctrl_rsp_valid),.rsp_ready_i(ctrl_rsp_ready),.rsp_error_o(ctrl_rsp_error),.rsp_data_o(ctrl_rsp_data),
   .irq_o(irq_o),.running_o(running),.act_owner_o(act_owner),.core_reset_o(core_reset),.validate_o(validate),.run_o(run),
   .core_ready_i(ready),.core_busy_i(busy),.validation_done_i(vdone),.validation_ok_i(vok),.done_i(done),
   .core_error_i(error),.core_error_op_i(error_op),.cycles_i(cycles),.issues_i(issues),

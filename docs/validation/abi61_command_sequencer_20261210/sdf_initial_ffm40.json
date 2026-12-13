@@ -1,0 +1,72 @@
+{
+  "accepted_time0_input_pad_conflicts": [
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_td_i",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_rst_ni",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_tms_i",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_clk_i",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_tck_i"
+  ],
+  "annotation_diagnostics": {
+    "accepted_model_ifnone_path_warnings": 18012,
+    "accepted_sram_negedge_period_warnings": 2,
+    "fatal_diagnostics": 0,
+    "unexpected_iopath_diagnostics": 0,
+    "unexpected_timing_arc_diagnostics": 0
+  },
+  "annotation_errors": 0,
+  "annotation_statistics": {
+    "path_delays": {
+      "annotated": 548010,
+      "disabled": 0,
+      "eligible": 557016,
+      "percent": 98.38,
+      "total": 557016
+    },
+    "timing_checks": {
+      "annotated": 80514,
+      "disabled": 36,
+      "eligible": 80514,
+      "percent": 100.0,
+      "total": 80550
+    }
+  },
+  "annotation_warnings": 26588,
+  "candidate": "pnr",
+  "cdc_timing_check_exemptions": [
+    "i_host.\\ack_sync_reg[0]",
+    "i_host.\\req_sync_reg[0]",
+    "i_host.\\sys_reset_sync_reg[0]",
+    "i_host.\\sys_reset_sync_reg[1]",
+    "i_host.\\tck_reset_sync_reg[0]",
+    "i_host.\\tck_reset_sync_reg[1]"
+  ],
+  "checks": {
+    "annotated_path_delays_and_timing_checks": true,
+    "exact_export_inputs_unchanged": true,
+    "exact_sdf_scope_and_corner": true,
+    "sequence_checks_completed": true,
+    "simulator_completed": true,
+    "timing_diagnostics_clean": true,
+    "xcelium_annotation_zero_errors": true
+  },
+  "corner": "ffm40",
+  "input_sha256": {
+    "annotated_sdf": "6aecc0eb27e2273cd69417ac01eabb2e99f888522ebd7c387e04b1e007d15799",
+    "exported_sdf_gzip": "68fbad7c3ddfa01c0176aaf2ba17adca5a7bd4cf9620ca70270ec6e48a6cea4c",
+    "simulation_netlist": "d73ff8754cc21f20ea192074737ab9a34b9a58ab81ffd7b3d4c3c2ac0ecf784d",
+    "testbench": "5dbbab9a98df4474d980d3bfae39bea2c543dca61aaa4252c2b077952e0a0930",
+    "trace": "ce83b59618fcba826ebff05e99daa14e1a33175e3dfaa0efcc1ad9430794379a"
+  },
+  "mtm_control": "MINIMUM",
+  "passed": true,
+  "simulation_completion": "PASS sequencer JTAG commands=413 fast_words=1119 ticks=148511 sim_ns=148571380",
+  "simulation_diagnostics": {
+    "accepted_model_ifnone_path_warnings": 18012,
+    "accepted_sram_negedge_period_warnings": 2,
+    "fatal_diagnostics": 0,
+    "unexpected_iopath_diagnostics": 0,
+    "unexpected_timing_arc_diagnostics": 0
+  },
+  "simulator_exit_code": 0,
+  "sram_clock_q_arc_normalizations": 64
+}

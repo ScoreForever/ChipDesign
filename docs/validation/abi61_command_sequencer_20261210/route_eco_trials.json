@@ -1,0 +1,272 @@
+{
+  "baseline": {
+    "total_drc": 19,
+    "regular_shorts": 13,
+    "candidate": "v2/pnr/final.enc.dat"
+  },
+  "trials": [
+    {
+      "trial": "fragment_n1458",
+      "stage": {
+        "started": "2026-12-10T16:39:09+00:00",
+        "finished": "2026-12-10T16:41:10+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": true,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=fragment drc=21 shorts=17 before=19 before_shorts=13"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 19,
+          "shorts": 13
+        },
+        "after": {
+          "violations": 21,
+          "shorts": 17
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    },
+    {
+      "trial": "manual_bridge4",
+      "stage": {
+        "started": "2026-12-10T16:47:26+00:00",
+        "finished": "2026-12-10T16:49:17+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": false,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=bridge4 bridges=0 drc=17 shorts=12 before=17 before_shorts=12"
+      ],
+      "bridge_geometric_blockers": [
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/FE_OFN276349_FE_OFN250_n_1458 occupied by i_control/i_npu/FE_OFN699_n_5799, {1593.34 642.46 1593.62 644.42}",
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/FE_OFN276356_n_15344 occupied by i_control/i_npu/FE_PHN5320_results_0_134, {1491.42 629.58 1491.7 666.26}",
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/FE_PDN276681_ret2_reduced_75 occupied by i_control/i_npu/n_5134, {1469.02 607.18 1469.3 615.3}"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "after": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    },
+    {
+      "trial": "manual_bridge6",
+      "stage": {
+        "started": "2026-12-10T16:45:39+00:00",
+        "finished": "2026-12-10T16:47:18+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": false,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=bridge6 bridges=0 drc=17 shorts=12 before=17 before_shorts=12"
+      ],
+      "bridge_geometric_blockers": [
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL6 for i_control/i_npu/FE_OFN276349_FE_OFN250_n_1458 occupied by {i_control/i_npu/psum[14][112]}, {1593.82 589.74 1594.26 660.18}",
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL6 for i_control/i_npu/FE_OFN276356_n_15344 occupied by i_control/i_npu/n_3843, {1491.9 611.58 1492.34 652.29}",
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL6 for i_control/i_npu/FE_PDN276681_ret2_reduced_75 occupied by i_control/i_npu/FE_PHN7922_psum_2_10, {1468.38 555.02 1468.82 675.86}"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "after": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    },
+    {
+      "trial": "manual_bridge_adjacent4",
+      "stage": {
+        "started": "2026-12-10T16:48:54+00:00",
+        "finished": "2026-12-10T16:50:29+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": false,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=bridge4 bridges=0 drc=17 shorts=12 before=17 before_shorts=12"
+      ],
+      "bridge_geometric_blockers": [
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/FE_OFN276349_FE_OFN250_n_1458 occupied by {i_control/i_npu/ret2_reduced[82]}, {1593.9 583.1 1594.18 683.06}",
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/FE_OFN276356_n_15344 occupied by i_control/i_npu/FE_PHN8724_psum_12_112, {1491.98 528.22 1492.26 638.26}",
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/FE_PDN276681_ret2_reduced_75 occupied by i_control/i_npu/FE_PHN7722_psum_5_110, {1468.46 520.94 1468.74 641.06}"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "after": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    },
+    {
+      "trial": "manual_bridge_m3",
+      "stage": {
+        "started": "2026-12-10T16:51:51+00:00",
+        "finished": "2026-12-10T16:53:23+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": false,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=bridge4 bridges=0 drc=17 shorts=12 before=17 before_shorts=12"
+      ],
+      "bridge_geometric_blockers": [
+        "CSE_MANUAL_BRIDGE_SKIPPED Upper/lower corridor METAL4 for i_control/i_npu/n_5458 occupied by {i_control/i_npu/psum[12][0]}, {1452.22 565.18 1452.5 667.94}"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "after": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    },
+    {
+      "trial": "prefill_local_20261210_165119",
+      "stage": {
+        "started": "2026-12-10T16:51:19+00:00",
+        "finished": "2026-12-10T16:56:11+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": true,
+      "terminal_markers": [
+        "CSE_PREFILL_BASELINE drc=17",
+        "CSE_PREFILL_REMOVED drc=17",
+        "CSE_PREFILL_REPAIRED drc=13",
+        "CSE_PREFILL_FINAL drc=13",
+        "CSE_PREFILL_COMPLETE"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "after": {
+          "violations": 13,
+          "shorts": 10
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    },
+    {
+      "trial": "prefill_local_20261210_170444",
+      "stage": {
+        "started": "2026-12-10T17:04:44+00:00",
+        "finished": "2026-12-10T17:06:51+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": false,
+      "terminal_markers": [
+        "CSE_PREFILL_BASELINE drc=13",
+        "CSE_PREFILL_REMOVED drc=13",
+        "CSE_PREFILL_REPAIRED drc=13",
+        "CSE_PREFILL_COMPLETE"
+      ]
+    },
+    {
+      "trial": "regional_actual",
+      "stage": {
+        "started": "2026-12-10T16:40:54+00:00"
+      },
+      "proposed_checkpoint": true,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=regional drc=17 shorts=12 before=19 before_shorts=13"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 19,
+          "shorts": 13
+        },
+        "after": {
+          "violations": 17,
+          "shorts": 12
+        },
+        "pg_drc": 0,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      },
+      "receipt_recovery": [
+        "terminal_marker_verified=2026-12-10T16:45:39+00:00",
+        "wrapper_exit=2"
+      ]
+    },
+    {
+      "trial": "shorter_initial",
+      "stage": {
+        "started": "2026-12-10T16:34:50+00:00",
+        "finished": "2026-12-10T16:38:51+00:00",
+        "exit": "0"
+      },
+      "proposed_checkpoint": true,
+      "terminal_markers": [
+        "CSE_ROUTE_TRIAL_DONE mode=shorter drc=86 shorts=57 before=19 before_shorts=13"
+      ],
+      "native_summary": {
+        "before": {
+          "violations": 19,
+          "shorts": 13
+        },
+        "after": {
+          "violations": 86,
+          "shorts": 57
+        },
+        "pg_drc": 24,
+        "regular_connectivity": true,
+        "pg_connectivity": true,
+        "antenna_clean": true,
+        "placement_clean": true,
+        "native_clean": false
+      }
+    }
+  ]
+}
