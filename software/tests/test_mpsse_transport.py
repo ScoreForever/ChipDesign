@@ -11,6 +11,35 @@ from nocpu_jtag import FtdiMpsseTransport, Npu, _ensure_libusb_backend
 
 
 class MpsseEncodingTests(unittest.TestCase):
+    def test_fast_load_accounts_for_register_scans_before_batching(self):
+        from mpsse_sim import VirtualFtdi
+        from npu_program import compile_model
+        from software.compiler.resident import SramMock
+
+        class Capture(VirtualFtdi):
+            def write_data(self, data):
+                writes.append(bytes(data))
+                return super().write_data(data)
+
+        for width in (8, 80, 208):
+            with self.subTest(width=width):
+                writes = []
+                model = dict(input=dict(name='x', shape=[1, 1, width], dtype='i4'),
+                             nodes=[dict(op='FC', input='x', output='y', channels=16,
+                                         weights=[1] * (width * 16), bias=[0] * 16)])
+                package = compile_model(model)
+                backend = SramMock()
+                backend.register_package(model, package)
+                transport = FtdiMpsseTransport(ftdi_dev=Capture(backend, f_tck=1e6), fast=True)
+                self.addCleanup(transport.close)
+                npu = Npu(transport)
+                with patch.object(transport, 'stream_write', wraps=transport.stream_write) as stream:
+                    npu.load_model(package, rice=False)
+                    self.assertEqual(stream.called, width != 8)
+                # Only writes requesting an immediate reply mix reads with the upload.
+                self.assertLessEqual(max(len(w) for w in writes if w.endswith(b'\x87')), 1024)
+                self.assertEqual(npu.infer_values([1] * width), [width] * 16)
+
     def test_large_rice_model_load_bounds_each_fast_stream_transaction(self):
         self._check_bounded_rice_load('fashion_cnn', 4097, 8192)
 

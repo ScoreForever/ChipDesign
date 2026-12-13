@@ -836,6 +836,10 @@ class FtdiMpsseTransport(JtagTransport):
         cycles = 400 + 8*n_words + 64*op_count*op_count
         return int(cycles*self.frequency/self.sys_clk_hz) + self.idle_tcks
 
+    # Limit writes with pending register replies to one default PyFtdi write
+    # chunk on EGo1. Pure IR 15h writes have no pending reads.
+    MODEL_BATCH_BYTES = 1024
+
     # Batch short uploads. For larger images, drain replies between transactions
     # so the FT232H can complete each bounded stream before accepting more data.
     def _fast_load_model(self, reg_pairs, image_words, image_addr=0x10000):
@@ -843,9 +847,20 @@ class FtdiMpsseTransport(JtagTransport):
             regs = dict(reg_pairs)
             cmds = [(Op.MODEL_BEGIN, 0, 0)] + [(Op.WRITE, a, d) for a, d in reg_pairs]
             if image_words: cmds.append((Op.WRITE, image_addr, image_words[0]))
-            # The combined write also carries register scans, a poll and COMMIT.
-            # Keep its image within one chunk (e.g. HAR's 3928 B became 4469 B).
-            if len(image_words) > self.write_chunk_words:
+            batch = None
+            if len(image_words) <= self.write_chunk_words and 4*len(image_words) < self.MODEL_BATCH_BYTES:
+                self._ensure_idle()
+                self.irscan(0x12)
+                out = bytearray(b''.join(self._cmd_bytes(*c) for c in cmds))
+                n_rx = RX72 * (len(cmds) + 1)  # register replies and COMMIT
+                if len(image_words) > 1:
+                    out += self._stream_write_bytes(image_words[1:]) + self._encode_scan(72, 0, True)
+                    n_rx += RX72
+                idle = self._commit_idle(regs.get(0x10, 4*len(image_words))//4, regs.get(0x14, 1))
+                out += self._cmd_bytes(Op.MODEL_COMMIT, 0, 0, idle) + b'\x87'
+                if len(out) <= self.MODEL_BATCH_BYTES:
+                    batch = bytes(out)
+            if batch is None:
                 # Drain the register replies before a large upload. Bound each
                 # IR 15h transaction and check it before continuing the window.
                 self.exchange_batch(cmds)
@@ -853,13 +868,8 @@ class FtdiMpsseTransport(JtagTransport):
                     self.stream_write(image_words[start:start + self.write_chunk_words])
                 self.exchange(Op.MODEL_COMMIT)
             else:
-                self._ensure_idle(); self.irscan(0x12); self._mailbox_idle = False
-                out = bytearray(b''.join(self._cmd_bytes(*c) for c in cmds)); n_rx = RX72*len(cmds)
-                if len(image_words) > 1:
-                    out += self._stream_write_bytes(image_words[1:]) + self._encode_scan(72, 0, True); n_rx += RX72
-                out += self._cmd_bytes(Op.MODEL_COMMIT, 0, 0, self._commit_idle(regs.get(0x10, 4*len(image_words))//4, regs.get(0x14, 1)))
-                n_rx += RX72
-                self.ftdi.write_data(bytes(out) + b'\x87')
+                self._mailbox_idle = False
+                self.ftdi.write_data(batch)
                 raw = self._read(n_rx); at = 0
                 for op, addr, _ in cmds:
                     self._check(self._decode(raw[at:at+RX72], 72), op, addr); at += RX72
