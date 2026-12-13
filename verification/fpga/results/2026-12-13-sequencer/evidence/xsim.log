@@ -1,0 +1,32 @@
+tb_npu_cmd_sequencer
+****** xsim v2025.2 (64-bit)
+# xsim {tb_npu_cmd_sequencer} -testplusarg TRACE=sequencer.trace -testplusarg TCK_NS=1000 -autoloadwcfg -runall
+PASS npu_cmd_sequencer unit
+tb_npu_sequencer_jtag
+****** xsim v2025.2 (64-bit)
+# xsim {tb_npu_sequencer_jtag} -testplusarg TRACE=sequencer.trace -testplusarg TCK_NS=1000 -autoloadwcfg -runall
+SEQ phase=1 commands=46 fast_words=12 ticks=11652
+SEQ phase=2 commands=187 fast_words=461 ticks=65351
+SEQ phase=3 commands=322 fast_words=893 ticks=116808
+SEQ phase=4 commands=363 fast_words=1007 ticks=131695
+SEQ phase=5 commands=406 fast_words=1119 ticks=146876
+SEQ phase=6 commands=413 fast_words=1119 ticks=148511
+PASS sequencer JTAG commands=413 fast_words=1119 ticks=148511 sim_ns=148571380
+add_1
+****** xsim v2025.2 (64-bit)
+# xsim {add_tb} -testplusarg TRACE=commands.txt -testplusarg EVENTS=writes.hex -testplusarg EVENT_COUNT=80 -autoloadwcfg -runall
+METRIC reg=00000038 value=245
+METRIC reg=00000040 value=80
+PASS program commands=30
+add_2
+****** xsim v2025.2 (64-bit)
+# xsim {add_tb} -testplusarg TRACE=commands.txt -testplusarg EVENTS=writes.hex -testplusarg EVENT_COUNT=80 -autoloadwcfg -runall
+METRIC reg=00000038 value=245
+METRIC reg=00000040 value=80
+PASS program commands=30
+add_3
+****** xsim v2025.2 (64-bit)
+# xsim {add_tb} -testplusarg TRACE=commands.txt -testplusarg EVENTS=writes.hex -testplusarg EVENT_COUNT=80 -autoloadwcfg -runall
+METRIC reg=00000038 value=245
+METRIC reg=00000040 value=80
+PASS program commands=30

@@ -1,0 +1,42 @@
+{
+  "base": "a78c3e46db8fedc8bd4e40ff111b1e95b4e082fe",
+  "feature": "8210be2cbfa5f8b978cd9adf012664923315fadd",
+  "bitstream_sha256": "c902e2e29e2d4195584fb383c1908684604fb65d4136dba0ca7e61e4e07bb90a",
+  "checkpoint_sha256": "f6331d0770ee2ec6698a0ba2415124457cc7a81d951456bcb63f36b44ab122ac",
+  "source_sha256": {
+    "hardware/npu/rtl/npu_mac_array.sv": "fe108ca40e3de612020072169a8a69358d558219bde8b625d3e78994c512047b",
+    "hardware/npu/rtl/requant_lane.sv": "60be7cfcbf57fb7705a08338a1f1f4328fbc646e08cfe205f66df5db84c7bae1",
+    "hardware/npu/rtl/npu_model_store.sv": "75ac211bbe6033e9749e8b4c9b8420f3b54a297c70cc93889c4627bd8b7d1bb2",
+    "hardware/npu/rtl/npu_activation_store.sv": "514e9bfd33ae1f4c5237d7082c155ee6569b91a22a117eeeeba981a3410df9b2",
+    "hardware/npu/rtl/npu_program_core.sv": "0765adc1574ce7599815649aeb5ec77fe49bfe96cc4a81061110ce7e67b6ae91",
+    "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "hardware/soc/rtl/control/npu_command_controller.sv": "12a8d9c0adeabe992cfeeb4c6b0d597e018f0480b013d63d7565dc56024c0af9",
+    "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "9f3ac1db72153195e36f0c94f12266312e9230b763e5bbbfd0698b977fb4944c",
+    "hardware/soc/rtl/control/npu_control_subsystem.sv": "2ab2fd2b29e00a0c7334cfa1eb7ec59656c47feaf638e759cf8f8718b81ac42a",
+    "hardware/soc/rtl/control/npu_jtag_transport.sv": "f852a652f9baf3b1d2c34756a81ac03098b586e07be41c9383f7e5046e772c19",
+    "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "hardware/soc/sim/filelists/chipdesign_nocpu.f": "0a8f837d3631969024ced0cc050844057ef2a0e9181772f93cf963edd436b9d8",
+    "hardware/fpga/fpga_top.sv": "236ed0f77c6b0379e848edffb8a81cbfcfe233ff7e61eb0b599b60d0dbb31080",
+    "hardware/fpga/ego1_pins.xdc": "8628583cf2f2078a50d72a42e1da6fda8b80dfef77192f7f43272e7e92c517bc",
+    "hardware/fpga/ego1_timing.xdc": "1053d6db3987abd5eb558c72a9d5b4be7944633cf329439c766173e87aa5c0d0",
+    "hardware/fpga/ego1_configuration.xdc": "c25b411c7385ff165e341597cd0680af860adc87cf73fb682b3667f9b79050cf",
+    "hardware/fpga/check_bram_drc.tcl": "ecd6c298117a6e7bdafd04e17b0545db07fee86dbff9cfbe383c5948e57bd835",
+    "hardware/fpga/scripts/build_ego1.tcl": "19ec8f352d47a7350670bdbf76cc5bcfa9d2dcb2b251e7e0f851b2db5de9e608",
+    "hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl": "10fd23d35f7df29033ee4d77a5886f1a1ed81b3db6576c5c7c971a595eb116ff",
+    "hardware/fpga/scripts/audit_jtag_io.tcl": "81c5d6831abb805b075f8339f80c37b12206fe0a4071db1905de5eac811dea9a"
+  },
+  "metrics": {
+    "requested_mhz": "50.0",
+    "period_ns": "20.000",
+    "wns_ns": "0.099",
+    "whs_ns": "0.041"
+  },
+  "board_script_sha256": "71eaf11326f18d9b12d18f91b3fa8aa885b90607d63307b3c7fdae2d311722f2",
+  "tested_commit": "82e9175d7952e2f71b0611ae1e52f65e721eab99",
+  "merge": "e9e33810d90ca2e06124097bfddf021240c7a5bd",
+  "host_sha256": {
+    "software/host/nocpu_jtag.py": "298929aed098e8e66cd688de67854f01314945b50a507e70fcd3a7103e9680a1",
+    "software/host/npu_sequencer.py": "a23953aa2676410cd0d6eb799dca07b6d66410913a9dfd12fbc87ecdb2b2c4f6",
+    "verification/fpga/board/sequencer_board_check.py": "71eaf11326f18d9b12d18f91b3fa8aa885b90607d63307b3c7fdae2d311722f2"
+  }
+}

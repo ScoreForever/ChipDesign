@@ -1,0 +1,44 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec 13 23:23:27 2026
+| Host         : Windows
+| Command      : report_utilization -hierarchical -file route_utilization_hierarchical.rpt
+| Design       : fpga_top
+| Device       : xc7a35tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|         Instance        |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| fpga_top                |                        (top) |      18441 |      17580 |     844 |   17 | 8470 |      4 |      0 |         85 |
+|   (fpga_top)            |                        (top) |         15 |         15 |       0 |    0 |   47 |      0 |      0 |          0 |
+|   u_soc                 |                   my_soc_top |      18426 |      17565 |     844 |   17 | 8423 |      4 |      0 |         85 |
+|     i_control           |        npu_control_subsystem |      18141 |      17280 |     844 |   17 | 8065 |      4 |      0 |         85 |
+|       i_sequencer       |            npu_cmd_sequencer |        279 |        257 |      22 |    0 |  186 |      0 |      0 |          0 |
+|       i_activation      |             npu_shared_store |       4388 |       4388 |       0 |    0 | 1388 |      4 |      0 |          0 |
+|         (i_activation)  |             npu_shared_store |         70 |         70 |       0 |    0 |   65 |      0 |      0 |          0 |
+|         i_store         |         npu_activation_store |       4319 |       4319 |       0 |    0 | 1323 |      4 |      0 |          0 |
+|       i_controller      |       npu_command_controller |       3099 |       3099 |       0 |    0 |  726 |      0 |      0 |          0 |
+|         (i_controller)  |       npu_command_controller |       1580 |       1580 |       0 |    0 |  551 |      0 |      0 |          0 |
+|         i_rice          |             npu_rice_decoder |       1520 |       1520 |       0 |    0 |  175 |      0 |      0 |          0 |
+|       i_npu             |             npu_program_core |      10385 |       9546 |     822 |   17 | 5711 |      0 |      0 |         85 |
+|         (i_npu)         |             npu_program_core |       8624 |       7802 |     822 |    0 | 4208 |      0 |      0 |         17 |
+|         i_array         |                npu_mac_array |        584 |        577 |       0 |    7 | 1217 |      0 |      0 |         64 |
+|         i_requant       |                 requant_lane |        569 |        559 |       0 |   10 |  104 |      0 |      0 |          2 |
+|         i_requant1      | requant_lane__parameterized0 |        464 |        464 |       0 |    0 |   95 |      0 |      0 |          2 |
+|         i_tensor_lookup |            npu_tensor_lookup |        150 |        150 |       0 |    0 |   87 |      0 |      0 |          0 |
+|     i_host              |           npu_jtag_transport |        286 |        286 |       0 |    0 |  358 |      0 |      0 |          0 |
++-------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
