@@ -15,7 +15,7 @@
 
 [实现摘要](evidence/build_summary.md) · [布线后时序](evidence/route_timing_summary.rpt) · [资源](evidence/route_utilization_hierarchical.rpt) · [DRC](evidence/route_drc.rpt) · [BRAM 检查](evidence/route_bram_guard.rpt) · [CDC](evidence/route_npu_jtag_cdc.tsv) · [JTAG 引脚检查](evidence/jtag_io.tsv)
 
-[实测位流](evidence/fpga_top.bit) SHA-256 为 `0f031854495a0ff5eb764aaf73f5a8c6526cbe0ab8c7d86a1d0771890d8d1f9c`。下载前逐项复核了 23 项 Vivado 输入，以及临时目录中的待下载位流。[构建来源](evidence/provenance.json) · [配置回执](evidence/program.json) · [下载日志](evidence/program.log) · [实测文件与源码哈希](evidence/identity.json)
+[实测位流](evidence/fpga_top.bit) SHA-256 为 `0f031854495a0ff5eb764aaf73f5a8c6526cbe0ab8c7d86a1d0771890d8d1f9c`。下载前逐项复核了 23 项 Vivado 输入，以及临时目录中的待下载位流。 归档文本以 LF 换行计算哈希，位流和实测源码按原始字节校验。[构建来源](evidence/provenance.json) · [配置回执](evidence/program.json) · [下载日志](evidence/program.log) · [实测文件与源码哈希](evidence/identity.json)
 
 ## 实板功能
 
