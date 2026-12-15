@@ -1,0 +1,1466 @@
+{
+  "sha256": {
+    "baseline": {
+      "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+      "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+      "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+      "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+      "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+      "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+      "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+      "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "5325f2ebea8e24a98fb207c9dc6eabffc0d7e583a11fa5214827421fc0cc6386",
+      "hardware/soc/rtl/control/npu_activation_codec.sv": "3aa980e09945b0af87e05cc3ae190ac994f132e3dcec03b979762dd91d1e1756",
+      "hardware/soc/rtl/control/npu_model_library.sv": "0f0b1df9e2170aa7c5676b6dba9abeb689f4afe69e674752fa540c54f2a863c3",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv": "4b66eb1e153f683f8b72c7df07f7a2dee9df1971b16a060ebb228606389e8d36",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+      "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+      "hardware/soc/sim/filelists/chipdesign_nocpu.f": "e9955e88a563f223c555b378ece1d6d457adbe0650d7e2957900fbb040557d34",
+      "hardware/fpga/fpga_top.sv": "771af27c0809587dea74d8398a36832b06f716c54e24fc74f4e61c053baa174c",
+      "hardware/fpga/ego1_configuration.xdc": "59d57e523e9515083b29f1baa4d6119329c2330443713d9c0ac8038e801400d5",
+      "hardware/fpga/ego1_pins.xdc": "872842fb761f6c97e90391acfe335ffaf757cd518791dad01ff1308b24a79044",
+      "hardware/fpga/ego1_timing.xdc": "591ffbd9982430aed692e10b4a09fd2d96bcbebe6d557aca10836b42b0effe6e",
+      "hardware/fpga/ego1_timing_fast.xdc": "9d1d120a3ba22d4bf6af074f142a61ff56501dcaf5298c6d3d8187543cda63c1",
+      "hardware/fpga/check_bram_drc.tcl": "4467ca0c148afc6f4b8cc959eec11967de46144cfadbaf2d22c42f518efe675a",
+      "hardware/fpga/scripts/audit_jtag_io.tcl": "ef41b0c379a5c7437fe5fa2b2acd39bef58927ee6a15db008c38ca5b49738c64",
+      "hardware/fpga/scripts/build_ego1.tcl": "187b2ae48eef9cd77cad9d4efc3ac37b2a9cf1d27d0196b318a7e9c0bc7e7c91",
+      "hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl": "773a2eda5cb77c3c9264459d7e56fed7191961fa2ad0515a0096850de8a3c407"
+    },
+    "phase6": {
+      "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+      "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+      "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+      "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+      "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+      "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+      "hardware/soc/rtl/control/npu_command_controller.sv": "c53a0ba2cf4fba781518cd85a82dfb9a1d55d36c6bffa18ff2995423e50775e1",
+      "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "5325f2ebea8e24a98fb207c9dc6eabffc0d7e583a11fa5214827421fc0cc6386",
+      "hardware/soc/rtl/control/npu_activation_codec.sv": "3aa980e09945b0af87e05cc3ae190ac994f132e3dcec03b979762dd91d1e1756",
+      "hardware/soc/rtl/control/npu_model_library.sv": "0f0b1df9e2170aa7c5676b6dba9abeb689f4afe69e674752fa540c54f2a863c3",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv": "4b66eb1e153f683f8b72c7df07f7a2dee9df1971b16a060ebb228606389e8d36",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+      "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+      "hardware/soc/sim/filelists/chipdesign_nocpu.f": "e9955e88a563f223c555b378ece1d6d457adbe0650d7e2957900fbb040557d34",
+      "hardware/fpga/fpga_top.sv": "771af27c0809587dea74d8398a36832b06f716c54e24fc74f4e61c053baa174c",
+      "hardware/fpga/ego1_configuration.xdc": "59d57e523e9515083b29f1baa4d6119329c2330443713d9c0ac8038e801400d5",
+      "hardware/fpga/ego1_pins.xdc": "872842fb761f6c97e90391acfe335ffaf757cd518791dad01ff1308b24a79044",
+      "hardware/fpga/ego1_timing.xdc": "591ffbd9982430aed692e10b4a09fd2d96bcbebe6d557aca10836b42b0effe6e",
+      "hardware/fpga/ego1_timing_fast.xdc": "9d1d120a3ba22d4bf6af074f142a61ff56501dcaf5298c6d3d8187543cda63c1",
+      "hardware/fpga/check_bram_drc.tcl": "4467ca0c148afc6f4b8cc959eec11967de46144cfadbaf2d22c42f518efe675a",
+      "hardware/fpga/scripts/audit_jtag_io.tcl": "ef41b0c379a5c7437fe5fa2b2acd39bef58927ee6a15db008c38ca5b49738c64",
+      "hardware/fpga/scripts/build_ego1.tcl": "187b2ae48eef9cd77cad9d4efc3ac37b2a9cf1d27d0196b318a7e9c0bc7e7c91",
+      "hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl": "773a2eda5cb77c3c9264459d7e56fed7191961fa2ad0515a0096850de8a3c407"
+    }
+  },
+  "vivado": {
+    "tool": "Vivado 2018.2 build 2258646 Linux",
+    "top": "fpga_top",
+    "device": "xc7a35tcsg324-1",
+    "tcl": "hardware/fpga/scripts/build_ego1.tcl",
+    "args": [
+      "repo",
+      "out",
+      4,
+      50,
+      "implement",
+      8,
+      7500
+    ],
+    "available": {
+      "luts": 20800,
+      "ff": 41600,
+      "bram36": 50,
+      "dsp": 90
+    },
+    "notes": "Same high-speed XDC and tool flow. Baseline uses previous Rice. Extra checkpoint writes in CDC Tcl, no change to constraints. Archived build Tcl precedes a summary-only utilization column fix. Resource numbers are parsed directly from the utilization reports. No board attached.",
+    "baseline": {
+      "stages": {
+        "synth": {
+          "fpga_top": {
+            "luts": 20211,
+            "logic": 19246,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8976,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 581,
+            "logic": 557,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 463,
+            "logic": 375,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 344,
+            "logic": 344,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 194,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1882,
+            "logic": 1882,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 175,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3330,
+            "logic": 3330,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 734,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -2.771,
+            "tns_ns": -135.408,
+            "setup_fail": 64.0,
+            "setup_total": 37110.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37001.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10749.0
+          }
+        },
+        "opt": {
+          "fpga_top": {
+            "luts": 20184,
+            "logic": 19219,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8978,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 581,
+            "logic": 557,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 470,
+            "logic": 382,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 345,
+            "logic": 345,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1881,
+            "logic": 1881,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 175,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3327,
+            "logic": 3327,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 734,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -2.771,
+            "tns_ns": -135.408,
+            "setup_fail": 64.0,
+            "setup_total": 37113.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37004.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10751.0
+          }
+        },
+        "place": {
+          "fpga_top": {
+            "luts": 20107,
+            "logic": 19150,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 9006,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 578,
+            "logic": 554,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 469,
+            "logic": 381,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 344,
+            "logic": 344,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1892,
+            "logic": 1892,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 175,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3337,
+            "logic": 3337,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 734,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -0.039,
+            "tns_ns": -0.039,
+            "setup_fail": 1.0,
+            "setup_total": 37147.0,
+            "whs_ns": -0.102,
+            "ths_ns": -1.048,
+            "hold_fail": 29.0,
+            "hold_total": 37038.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10779.0
+          }
+        },
+        "route": {
+          "fpga_top": {
+            "luts": 20122,
+            "logic": 19165,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 9006,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 578,
+            "logic": 554,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 469,
+            "logic": 381,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 344,
+            "logic": 344,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1904,
+            "logic": 1904,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 175,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3350,
+            "logic": 3350,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 734,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": 0.044,
+            "tns_ns": 0.0,
+            "setup_fail": 0.0,
+            "setup_total": 37147.0,
+            "whs_ns": 0.045,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37038.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10782.0
+          }
+        }
+      },
+      "setup": {
+        "Source": "u_soc/i_control/i_npu/d_reg[0][11]_rep/C",
+        "Destination": "u_soc/i_control/i_controller/i_rice/bits_reg[58]/D",
+        "Data Path Delay": "20.068ns  (logic 5.561ns (27.710%)  route 14.507ns (72.290%))",
+        "Logic Levels": "27  (CARRY4=4 LUT2=4 LUT3=2 LUT4=2 LUT5=4 LUT6=11)"
+      },
+      "hold": {
+        "Source": "u_soc/i_control/i_controller/addr_reg[12]/C",
+        "Destination": "u_soc/i_control/i_activation/i_store/saved_word1_reg[10]/D",
+        "Data Path Delay": "0.497ns  (logic 0.251ns (50.483%)  route 0.246ns (49.517%))",
+        "Logic Levels": "2  (CARRY4=1 LUT3=1)"
+      },
+      "methodology": [
+        "| LUTAR-1   | Warning  | LUT drives async reset alert  | 1          |",
+        "| TIMING-18 | Warning  | Missing input or output delay | 1          |"
+      ],
+      "drc": [
+        "| DPIP-1      | Warning  | Input pipelining                | 105        |",
+        "| DPOP-1      | Warning  | PREG Output pipelining          | 16         |",
+        "| DPOP-2      | Warning  | MREG Output pipelining          | 23         |",
+        "| DPREG-4     | Warning  | DSP48E1_PregDynOpmodeZmuxP:     | 9          |",
+        "| PLBUFGOPT-1 | Warning  | Non-Optimal connections to BUFG | 3          |"
+      ],
+      "jtag_cdc": [
+        {
+          "group": "request_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "72",
+          "target_pins": "72",
+          "paths": "72",
+          "bound_ns": "20.0",
+          "min_slack_ns": "17.967",
+          "launch_clock": "tck_i",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "response_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "37",
+          "target_pins": "37",
+          "paths": "37",
+          "bound_ns": "20.0",
+          "min_slack_ns": "18.144",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "20.000",
+          "min_slack_ns": "19.223",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.122",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "132.000",
+          "min_slack_ns": "131.241",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.160",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        }
+      ],
+      "io": [
+        {
+          "port": "td_i",
+          "type": "max",
+          "paths": "5",
+          "io_delay_ns": "98.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "132.000",
+          "min_slack_ns": "31.742",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "td_i",
+          "type": "min",
+          "paths": "5",
+          "io_delay_ns": "41.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "39.375",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "tms_i",
+          "type": "max",
+          "paths": "215",
+          "io_delay_ns": "98.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "132.000",
+          "min_slack_ns": "30.04",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "tms_i",
+          "type": "min",
+          "paths": "215",
+          "io_delay_ns": "41.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "39.397",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "td_o",
+          "type": "max",
+          "paths": "1",
+          "io_delay_ns": "107.000",
+          "launch_edge_ns": "66.000",
+          "capture_edge_ns": "198.000",
+          "min_slack_ns": "12.816",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        },
+        {
+          "port": "td_o",
+          "type": "min",
+          "paths": "1",
+          "io_delay_ns": "46.000",
+          "launch_edge_ns": "66.000",
+          "capture_edge_ns": "66.000",
+          "min_slack_ns": "49.706",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        }
+      ],
+      "local_paths": [
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "7.886",
+          "from": "u_soc/i_control/i_sequencer/busy_reg/C",
+          "to": "u_soc/i_control/i_codec/reply_reg[13]/CE"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.085",
+          "from": "u_soc/i_control/i_sequencer/seq_data_reg[18]/C",
+          "to": "u_soc/i_control/i_library/ctrl_data_o_reg[18]/D"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "7.646",
+          "from": "u_soc/i_control/i_controller/job_active_reg/C",
+          "to": "u_soc/i_control/i_sequencer/chain_cycles_reg[1]/R"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.116",
+          "from": "u_soc/i_control/i_sequencer/words_consumed_reg[5]/C",
+          "to": "u_soc/i_control/i_sequencer/local_rsp_data_reg[21]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "8.072",
+          "from": "u_soc/i_control/i_library/field_reg[1]/C",
+          "to": "u_soc/i_control/i_library/rsp_data_o_reg[19]/CE"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.063",
+          "from": "u_soc/i_control/i_library/ctrl_data_o_reg[27]/C",
+          "to": "u_soc/i_control/i_library/directory_reg_64_127_27_29/RAMA/I"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "8.072",
+          "from": "u_soc/i_control/i_library/field_reg[1]/C",
+          "to": "u_soc/i_control/i_library/rsp_data_o_reg[19]/CE"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.063",
+          "from": "u_soc/i_control/i_library/ctrl_data_o_reg[27]/C",
+          "to": "u_soc/i_control/i_library/directory_reg_64_127_27_29/RAMA/I"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "8.816",
+          "from": "u_soc/i_control/i_codec/stored_reg[0]/C",
+          "to": "u_soc/i_control/i_codec/reply_reg[13]/CE"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.121",
+          "from": "u_soc/i_control/i_codec/sink_reg[9]/C",
+          "to": "u_soc/i_control/i_library/ctrl_data_o_reg[9]/D"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "7.886",
+          "from": "u_soc/i_control/i_sequencer/busy_reg/C",
+          "to": "u_soc/i_control/i_codec/reply_reg[13]/CE"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.168",
+          "from": "u_soc/i_control/i_codec/code_reg[7]/C",
+          "to": "u_soc/i_control/i_codec/code_reg[6]/D"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "2.342",
+          "from": "u_soc/i_control/i_controller/i_rice/out_valid_reg/C",
+          "to": "u_soc/i_control/i_controller/i_rice/bits_reg[58]/D"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.154",
+          "from": "u_soc/i_control/i_controller/i_rice/word_reg[13]/C",
+          "to": "u_soc/i_control/i_controller/i_rice/out_data_reg[13]/D"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "0.044",
+          "from": "u_soc/i_control/i_npu/d_reg[0][11]_rep/C",
+          "to": "u_soc/i_control/i_controller/i_rice/bits_reg[58]/D"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.154",
+          "from": "u_soc/i_control/i_controller/i_rice/word_reg[13]/C",
+          "to": "u_soc/i_control/i_controller/i_rice/out_data_reg[13]/D"
+        }
+      ],
+      "files_sha256": {
+        "route_utilization.rpt": "e9750496209681f25dc14e649d63eddd5f10bb2e083455e032055ffdb712c16c",
+        "route_utilization_hierarchical.rpt": "90fbf7e9294bf0a1b903f1c8228a7f209fd45071de57bf842cba792bf7acfe79",
+        "route_timing_summary.rpt": "396595f7a8be0b04b0f6f7ec6030fcbdd15e8460fe58950243f271cb85e78ba8",
+        "route_setup_paths.rpt": "63e46d45f355b4024a0406d49343e0d06f31750e84f28986b4dcd8585a03b5c6",
+        "route_hold_paths.rpt": "6ec7008bd3c1633d1af4767aeb27ede0b9089de040bedc4aa7f27f985049bf05",
+        "route_cdc.rpt": "785ca06d53010f1a11fa355bff50062bba1d009243302b4143dfe02809269b74",
+        "route_drc.rpt": "f5404c3a2c52a6807bacc23a0d410882e59ad87794e1cf883cc422887abbb5a9",
+        "route_methodology.rpt": "4db5a19a31ada4a9b70f3959b0f0c3343a23f3c0bdd12e543496623087ada6ab",
+        "local_paths.tsv": "c8a1e314fe2c7d13949692223a215ff31dbf860e9c484e07762f0fb350b2fa21",
+        "status.rpt": "f744762dfd90fc5b30fe2bc9966eb16b71aad74962da26d5be791e7f76e9728e",
+        "route.dcp": "b05c64431f142ed476ad462e5b739d880308b12c895ff14ed7ed1ea6fafe3c0b",
+        "rice_internal_min.rpt": "bcddd1cc12660bc2c0ecc1254b637e631ef1b0aca396f6fd6cb7a01ab3cc7b27",
+        "rice_internal_max.rpt": "7014b2ab950b44be3762713f3a2a56046e13926ed716d131729ad30747fe1fbc"
+      },
+      "accepted": true,
+      "rice_internal": {
+        "min": {
+          "Source": "u_soc/i_control/i_controller/i_rice/word_reg[13]/C",
+          "Destination": "u_soc/i_control/i_controller/i_rice/out_data_reg[13]/D",
+          "Data Path Delay": "0.214ns  (logic 0.164ns (76.598%)  route 0.050ns (23.402%))",
+          "Logic Levels": "0",
+          "slack_ns": 0.154
+        },
+        "max": {
+          "Source": "u_soc/i_control/i_controller/i_rice/out_valid_reg/C",
+          "Destination": "u_soc/i_control/i_controller/i_rice/bits_reg[58]/D",
+          "Data Path Delay": "17.623ns  (logic 5.606ns (31.810%)  route 12.017ns (68.190%))",
+          "Logic Levels": "26  (CARRY4=5 LUT2=3 LUT3=1 LUT4=3 LUT5=2 LUT6=12)",
+          "slack_ns": 2.342
+        }
+      }
+    },
+    "phase6": {
+      "stages": {
+        "synth": {
+          "fpga_top": {
+            "luts": 20010,
+            "logic": 19045,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8978,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 579,
+            "logic": 555,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 458,
+            "logic": 370,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 348,
+            "logic": 348,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 194,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1704,
+            "logic": 1704,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 180,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3137,
+            "logic": 3137,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 739,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": 0.018,
+            "tns_ns": 0.0,
+            "setup_fail": 0.0,
+            "setup_total": 37176.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37067.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10751.0
+          }
+        },
+        "opt": {
+          "fpga_top": {
+            "luts": 19983,
+            "logic": 19018,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8980,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 579,
+            "logic": 555,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 465,
+            "logic": 377,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 349,
+            "logic": 349,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1703,
+            "logic": 1703,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 180,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3134,
+            "logic": 3134,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 739,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -0.015,
+            "tns_ns": -0.469,
+            "setup_fail": 32.0,
+            "setup_total": 37179.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37070.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10753.0
+          }
+        },
+        "place": {
+          "fpga_top": {
+            "luts": 19888,
+            "logic": 18931,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 8987,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 578,
+            "logic": 554,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 463,
+            "logic": 375,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 349,
+            "logic": 349,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1701,
+            "logic": 1701,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 180,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3132,
+            "logic": 3132,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 739,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": 0.572,
+            "tns_ns": 0.0,
+            "setup_fail": 0.0,
+            "setup_total": 37193.0,
+            "whs_ns": -0.103,
+            "ths_ns": -0.891,
+            "hold_fail": 25.0,
+            "hold_total": 37084.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10760.0
+          }
+        },
+        "route": {
+          "fpga_top": {
+            "luts": 19888,
+            "logic": 18931,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 8987,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 578,
+            "logic": 554,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 463,
+            "logic": 375,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 349,
+            "logic": 349,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_rice": {
+            "luts": 1701,
+            "logic": 1701,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 180,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_controller": {
+            "luts": 3132,
+            "logic": 3132,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 739,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": 0.138,
+            "tns_ns": 0.0,
+            "setup_fail": 0.0,
+            "setup_total": 37193.0,
+            "whs_ns": 0.019,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37084.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10760.0
+          }
+        }
+      },
+      "setup": {
+        "Source": "u_soc/i_control/i_npu/elem_pool_reg/C",
+        "Destination": "u_soc/i_control/i_controller/i_rice/following_word_reg[1]/R",
+        "Data Path Delay": "19.392ns  (logic 5.108ns (26.340%)  route 14.284ns (73.660%))",
+        "Logic Levels": "22  (CARRY4=2 LUT2=3 LUT3=2 LUT5=4 LUT6=11)"
+      },
+      "hold": {
+        "Source": "u_soc/i_control/i_npu/i_requant/s3_tag_reg[1]_u_soc_i_control_i_npu_i_requant_s3_valid_reg_r/C",
+        "Destination": "u_soc/i_control/i_npu/i_requant/out_tag_reg[1]/D",
+        "Data Path Delay": "0.392ns  (logic 0.212ns (54.143%)  route 0.180ns (45.857%))",
+        "Logic Levels": "1  (LUT2=1)"
+      },
+      "methodology": [
+        "| LUTAR-1   | Warning  | LUT drives async reset alert  | 1          |",
+        "| TIMING-18 | Warning  | Missing input or output delay | 1          |"
+      ],
+      "drc": [
+        "| DPIP-1  | Warning  | Input pipelining            | 105        |",
+        "| DPOP-1  | Warning  | PREG Output pipelining      | 16         |",
+        "| DPOP-2  | Warning  | MREG Output pipelining      | 23         |",
+        "| DPREG-4 | Warning  | DSP48E1_PregDynOpmodeZmuxP: | 9          |"
+      ],
+      "jtag_cdc": [
+        {
+          "group": "request_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "72",
+          "target_pins": "72",
+          "paths": "72",
+          "bound_ns": "20.0",
+          "min_slack_ns": "18.257",
+          "launch_clock": "tck_i",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "response_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "37",
+          "target_pins": "37",
+          "paths": "37",
+          "bound_ns": "20.0",
+          "min_slack_ns": "17.989",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "20.000",
+          "min_slack_ns": "18.859",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.245",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "132.000",
+          "min_slack_ns": "130.923",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.244",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        }
+      ],
+      "io": [
+        {
+          "port": "td_i",
+          "type": "max",
+          "paths": "5",
+          "io_delay_ns": "98.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "132.000",
+          "min_slack_ns": "30.998",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "td_i",
+          "type": "min",
+          "paths": "5",
+          "io_delay_ns": "41.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "40.107",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "tms_i",
+          "type": "max",
+          "paths": "215",
+          "io_delay_ns": "98.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "132.000",
+          "min_slack_ns": "29.431",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "tms_i",
+          "type": "min",
+          "paths": "215",
+          "io_delay_ns": "41.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "39.129",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "td_o",
+          "type": "max",
+          "paths": "1",
+          "io_delay_ns": "107.000",
+          "launch_edge_ns": "66.000",
+          "capture_edge_ns": "198.000",
+          "min_slack_ns": "12.543",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        },
+        {
+          "port": "td_o",
+          "type": "min",
+          "paths": "1",
+          "io_delay_ns": "46.000",
+          "launch_edge_ns": "66.000",
+          "capture_edge_ns": "66.000",
+          "min_slack_ns": "49.945",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        }
+      ],
+      "local_paths": [
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "7.115",
+          "from": "u_soc/i_control/i_sequencer/busy_reg/C",
+          "to": "u_soc/i_control/i_codec/remaining_reg[0]/CE"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.132",
+          "from": "u_soc/i_control/i_sequencer/write_pointer_reg[1]/C",
+          "to": "u_soc/i_control/i_sequencer/fifo_reg_0_7_12_17/RAMA/WADR1"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "7.991",
+          "from": "u_soc/i_control/i_controller/job_active_reg/C",
+          "to": "u_soc/i_control/i_sequencer/chain_cycles_reg[1]/R"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.069",
+          "from": "u_soc/i_host/cmd_data_o_reg[3]/C",
+          "to": "u_soc/i_control/i_sequencer/script_reg[5][3]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "8.184",
+          "from": "u_soc/i_control/i_library/entries_reg[5]/C",
+          "to": "u_soc/i_control/i_sequencer/chain_cycles_reg[1]/R"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.056",
+          "from": "u_soc/i_control/i_library/index_reg[5]/C",
+          "to": "u_soc/i_control/i_library/ctrl_addr_o_reg[7]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "8.243",
+          "from": "u_soc/i_control/i_sequencer/busy_reg/C",
+          "to": "u_soc/i_control/i_library/ctrl_addr_o_reg[22]/CE"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.056",
+          "from": "u_soc/i_control/i_library/index_reg[5]/C",
+          "to": "u_soc/i_control/i_library/ctrl_addr_o_reg[7]/D"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "8.892",
+          "from": "u_soc/i_control/i_codec/channel_reg[2]/C",
+          "to": "u_soc/i_control/i_codec/state_reg[3]/D"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.064",
+          "from": "u_soc/i_control/i_codec/address_reg[3]/C",
+          "to": "u_soc/i_control/i_library/ctrl_addr_o_reg[5]/D"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "7.115",
+          "from": "u_soc/i_control/i_sequencer/busy_reg/C",
+          "to": "u_soc/i_control/i_codec/remaining_reg[0]/CE"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.086",
+          "from": "u_soc/i_host/cmd_data_o_reg[30]/C",
+          "to": "u_soc/i_control/i_codec/remaining_reg[12]/D"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "1.341",
+          "from": "u_soc/i_control/i_controller/i_rice/following_word_reg[3]/C",
+          "to": "u_soc/i_control/i_trace/register_data_reg[10]/R"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.158",
+          "from": "u_soc/i_control/i_controller/i_rice/word_reg[4]/C",
+          "to": "u_soc/i_control/i_controller/i_rice/out_data_reg[4]/D"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "0.138",
+          "from": "u_soc/i_control/i_npu/elem_pool_reg/C",
+          "to": "u_soc/i_control/i_controller/i_rice/following_word_reg[1]/R"
+        },
+        {
+          "cell": "i_controller/i_rice",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.158",
+          "from": "u_soc/i_control/i_controller/i_rice/word_reg[4]/C",
+          "to": "u_soc/i_control/i_controller/i_rice/out_data_reg[4]/D"
+        }
+      ],
+      "files_sha256": {
+        "fpga_top.bit": "04b3207990c1eb4e14df28ab690e5167b6fe92ef7e8d4266108c7816560f0a0c",
+        "route_utilization.rpt": "6735105a3ea89e2ef0ec9a601a16483242ed4a3879cc43f6126833c1d0d81351",
+        "route_utilization_hierarchical.rpt": "a4fb4fa82991e259328b5e65501d14badf40b17232c5b9b2675d81c7abfa8c32",
+        "route_timing_summary.rpt": "fbb8a6cb979feed3f39c64c123ffab4236f76d382f3c91a7e1dd7c291d156288",
+        "route_setup_paths.rpt": "912c58a06dd1541d302767fd57d4bec222e796079313a0ce2e394711d15210cd",
+        "route_hold_paths.rpt": "ad95a28adaa6485186e7d3c113fac7db64e49a3a609b900351288278d553efae",
+        "route_cdc.rpt": "281010788755adb5d8c3e6fd6906ced99e49c1e4215bcfa5772d3a24b2890d81",
+        "route_drc.rpt": "a60f77e9887dbb38c8002faee09cb0eefdcfb2e22cfa555666ba115953df7e25",
+        "route_methodology.rpt": "bc1ab1c528c5199e4f53e847b9806ba212de0a2e52a35343279c74127c1f301f",
+        "local_paths.tsv": "a1073cbfbd7c553a85c3c79edda9cd9f81fbf840265d541e60abbddaa545ad7b",
+        "status.rpt": "00d2baa9069a274f55335e6696345c8ba63732e83b86df1a51c0c37382b152de",
+        "route.dcp": "dfe94535d296b22ac3bab0a9c13e5796549e91c5047ab11cec5a44d3480d095f",
+        "rice_internal_min.rpt": "0f1360085f789a906626648e7ec0ba305c85f29c5f33436ca73ca8418c620b04",
+        "rice_internal_max.rpt": "bf422f1c171bc497bc811c31891bfd4eb2f3611140aacdff7a5a06b95e37b6a5"
+      },
+      "accepted": true,
+      "rice_internal": {
+        "min": {
+          "Source": "u_soc/i_control/i_controller/i_rice/word_reg[4]/C",
+          "Destination": "u_soc/i_control/i_controller/i_rice/out_data_reg[4]/D",
+          "Data Path Delay": "0.254ns  (logic 0.141ns (55.522%)  route 0.113ns (44.478%))",
+          "Logic Levels": "0",
+          "slack_ns": 0.158
+        },
+        "max": {
+          "Source": "u_soc/i_control/i_controller/i_rice/out_valid_reg/C",
+          "Destination": "u_soc/i_control/i_controller/i_rice/following_word_reg[1]/R",
+          "Data Path Delay": "16.236ns  (logic 4.475ns (27.563%)  route 11.761ns (72.437%))",
+          "Logic Levels": "20  (CARRY4=3 LUT2=2 LUT3=1 LUT4=1 LUT5=3 LUT6=10)",
+          "slack_ns": 3.186
+        }
+      }
+    }
+  }
+}

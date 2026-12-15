@@ -338,10 +338,19 @@ def resnet_stage_jobs(graph: GraphIR, stage: str, blocks: list[str], stage_input
 # ----------------------------------------------------------------------------- hybrid runtime
 
 class HybridRuntime:
-    """TiledPlan execution with one stage replaced by a resident job chain."""
+    """TiledPlan with a resident stage. Opt in to one on-chip control segment
+    per program with sequenced=True on a Fast-Stream MPSSE transport.
+    model_library=True installs this stage once on a compatible FPGA.
+    resident_script=True additionally runs a no-spill stage in one GO.
+    activation_compression=True enables that mode with lossless FPGA transport."""
 
     def __init__(self, npu, plan: TiledPlan, stage: str = 's2', mock: SramMock | None = None, *,
-                 rice='auto', split_downsample: bool = True):
+                 rice='auto', split_downsample: bool = True, sequenced: bool = False,
+                 model_library: bool = False, resident_script: bool = False,
+                 activation_compression: bool = False):
+        self.activation_compression = activation_compression
+        resident_script = resident_script or activation_compression
+        self.sequenced = sequenced
         self.npu = npu; self.plan = plan; self.stage = stage
         self.backend = NpuBackend(npu, read_cycles=not getattr(npu.transport, 'is_mock', False), rice=rice)
         self.tiled = TiledRuntime(self.backend)
@@ -358,6 +367,19 @@ class HybridRuntime:
             for j in self.jobs:
                 mock.register_package(j.model, j.package)
         self.stats = dict(resident_jobs=len(self.jobs))
+        if resident_script:
+            first = self.jobs[0]
+            if (len(first.writes) != 1 or any(j.writes for j in self.jobs[1:])
+                    or any(j.reads for j in self.jobs[:-1])
+                    or self.jobs[-1].reads != [('__stage_out__', self.jobs[-1].stage_out[2])]):
+                raise ValueError('resident script requires a no-spill stage')
+            manifest = first.package.manifest
+            tensor = manifest['tensors'][first.writes[0][0]]
+            if (tensor['base'], tensor['bytes']) != (manifest['input_base'], manifest['input_bytes']):
+                raise ValueError('resident script requires one complete input')
+        self.library = (npu.install_model_library(j.package for j in self.jobs)
+                        if model_library or resident_script else None)
+        self.chain = npu.install_resident_chain() if resident_script else None
 
     def _in_stage(self, step) -> bool:
         if isinstance(step, ProgramGroup):
@@ -388,8 +410,21 @@ class HybridRuntime:
 
     def _run_stage(self, buffers):
         td = self.plan.tensor_descs
-        for job in self.jobs:
-            self.npu.load_model(job.package, rice=self.backend.rice)
+        if self.chain is not None:
+            first = self.jobs[0]
+            _, payload = self._payload(first, *first.writes[0], buffers)
+            base, size, dst = self.jobs[-1].stage_out
+            self.backend.resident_key = None
+            raw = self.npu.run_resident_chain(self.chain, payload, readback=(base, size),
+                                              activation_compression=self.activation_compression)
+            d = td[dst]
+            buffers[dst] = decode_tensor_np(raw, d.dtype, int(np.prod(d.shape))).reshape(d.shape)
+            return
+        for slot, job in enumerate(self.jobs):
+            if self.library is None:
+                self.npu.load_model(job.package, rice=self.backend.rice)
+            else:
+                self.npu.select_model(slot, expected_tag=self.library['tag'])
             writes = [self._payload(job, t, src, buffers) for t, src in job.writes]
             reads = []
             for t, dst in job.reads:
@@ -398,7 +433,10 @@ class HybridRuntime:
                 else:
                     base, n = job.package.manifest['tensors'][t]['base'], job.package.manifest['tensors'][t]['bytes']
                 reads.append((base, n))
-            got = self.npu.run_resident(writes=writes, reads=reads)
+            if self.sequenced:
+                got = self.npu.run_resident(writes=writes, reads=reads, sequenced=True)
+            else:
+                got = self.npu.run_resident(writes=writes, reads=reads)
             for (t, dst), raw in zip(job.reads, got):
                 d = td[dst]
                 buffers[dst] = decode_tensor_np(raw, d.dtype, int(np.prod(d.shape))).reshape(d.shape)

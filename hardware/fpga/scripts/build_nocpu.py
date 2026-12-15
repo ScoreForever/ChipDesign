@@ -26,6 +26,7 @@ def main():
     ap.add_argument('--jobs',type=int,default=4)
     ap.add_argument('--mhz',type=float,default=50)
     ap.add_argument('--cols',type=int,choices=(4,8),default=8)
+    ap.add_argument('--tck-khz',type=int,choices=(1000,7500),default=1000)
     ap.add_argument('--implement',action='store_true')
     args=ap.parse_args()
     out=args.output.resolve()
@@ -40,7 +41,7 @@ def main():
     filelist=Path('hardware/soc/sim/filelists/chipdesign_nocpu.f')
     sources=(ROOT/filelist).read_text().splitlines()
     sources += [filelist.as_posix(),'hardware/fpga/fpga_top.sv',
-                'hardware/fpga/ego1_pins.xdc','hardware/fpga/ego1_timing.xdc',
+                'hardware/fpga/ego1_pins.xdc','hardware/fpga/ego1_timing.xdc','hardware/fpga/ego1_timing_fast.xdc',
                 'hardware/fpga/ego1_configuration.xdc','hardware/fpga/check_bram_drc.tcl',
                 'hardware/fpga/scripts/build_ego1.tcl',
                 'hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl',
@@ -54,7 +55,7 @@ def main():
     command=[str(vivado),'-mode','batch','-source',str(repo/'hardware/fpga/scripts/build_ego1.tcl'),
              '-log',str(run/'vivado.log'),'-journal',str(run/'vivado.jou'),
              '-tclargs',str(repo),str(run),str(args.jobs),str(args.mhz),
-             'full' if args.implement else 'synth_only',str(args.cols)]
+             'full' if args.implement else 'synth_only',str(args.cols),str(args.tck_khz)]
     startup=None
     if os.name=='nt':
         startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW
@@ -67,7 +68,7 @@ def main():
     finally:
         shutil.copytree(run,out)
         (out/'provenance.json').write_text(json.dumps({'staging':str(stage),'command':command,
-            'source_sha256':hashes,'synthesis_only':not args.implement},indent=2)+'\n')
+            'source_sha256':hashes,'tck_khz':args.tck_khz,'synthesis_only':not args.implement},indent=2)+'\n')
     summary=out/'summary.md'
     if code or not summary.is_file():
         print((out/'console.log').read_text(errors='replace')[-5000:])

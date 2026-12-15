@@ -98,6 +98,29 @@ class SequencerTests(unittest.TestCase):
         seq.clear()
         self.assertTrue(seq.run(program, poll_interval=0).done)
 
+    def test_mpsse_batched_refills_keep_credit_and_verify_faults(self):
+        from mpsse_sim import VirtualFtdi
+        from nocpu_jtag import FtdiMpsseTransport
+        program = [*wblk(0x10000, range(22)), END]
+        for rate, fault_at in [(8, None), (2, None), (1, None), (8, 12)]:
+            with self.subTest(rate=rate, fault=fault_at):
+                mailbox = Mailbox(program, fault_at=fault_at)
+                mailbox.rate = rate
+                dev = VirtualFtdi(mailbox, f_tck=1e6)
+                transport = FtdiMpsseTransport(ftdi_dev=dev, fast=True)
+                self.addCleanup(transport.close)
+                seq = Sequencer(transport)
+                if fault_at:
+                    with self.assertRaises(SequencerFault):
+                        seq.run(program, burst=True, batch_refills=True, poll_interval=0)
+                    self.assertEqual(mailbox.consumed, program[:fault_at])
+                else:
+                    result = seq.run(program, burst=True, batch_refills=True, poll_interval=0)
+                    self.assertTrue(result.done)
+                    self.assertEqual(mailbox.consumed, program)
+                self.assertEqual(mailbox.commands.count((Op.WRITE, SEQ_CONTROL, GO)), 1)
+                self.assertNotIn((Op.WRITE, SEQ_CONTROL, CLEAR), mailbox.commands)
+
     def test_fault_preserves_status_and_stops_upload(self):
         program = [*wblk(0x10000, range(21)), END]
         mailbox = Mailbox(program, fault_at=3)

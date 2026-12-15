@@ -4,13 +4,68 @@ import json
 import sys
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'host'))
 from nocpu_jtag import FtdiMpsseTransport, Npu, _ensure_libusb_backend
 
 
 class MpsseEncodingTests(unittest.TestCase):
+    def _batched_transport(self):
+        from mpsse_sim import VirtualFtdi
+        from software.compiler.resident import SramMock
+        dev = VirtualFtdi(SramMock(), f_tck=1e6)
+        tx = FtdiMpsseTransport(ftdi_dev=dev, fast=True, batch_stream=True)
+        self.addCleanup(tx.close)
+        return tx
+
+    def test_batched_stream_preserves_shift_dr_across_usb_writes(self):
+        tx = self._batched_transport()
+        dev = tx.ftdi
+        dev.write_data = Mock()
+        self.assertEqual(tx.write_chunk_words, 2048)
+        for n in (999, 1000, 1001, 2000, 2048):
+            with self.subTest(words=n), patch.object(tx, 'burst_check') as check:
+                dev.write_data.reset_mock()
+                words = [(i * 0x91234567) & 0xffffffff for i in range(n)]
+                expected, _ = dev._parse(tx._stream_write_bytes(words))
+                tx.stream_write(words)
+                actual = []
+                for call in dev.write_data.call_args_list:
+                    packet, = call.args
+                    self.assertLessEqual(len(packet), 4096)
+                    ticks, replies = dev._parse(packet)
+                    self.assertFalse(replies)
+                    actual.extend(ticks)
+                self.assertEqual(actual, expected)
+                check.assert_called_once_with()
+
+    def test_batched_stream_stops_on_partial_write_error(self):
+        tx = self._batched_transport()
+        tx._seq_clean = tx._mailbox_idle = True
+        tx._cached_io_geometry = (0, 4, 8, 4)
+        tx.ftdi.write_data = Mock(side_effect=[None, OSError('disconnect')])
+        with patch.object(tx, 'burst_check') as check, self.assertRaises(OSError):
+            tx.stream_write([1] * 2048)
+        self.assertEqual(tx.ftdi.write_data.call_count, 2)
+        check.assert_not_called()
+        self.assertIsNone(tx._cur_ir)
+        self.assertIsNone(tx._cached_io_geometry)
+        self.assertFalse(tx._mailbox_idle or tx._seq_clean)
+
+    def test_batched_read_reserves_space_for_command_replies(self):
+        with self.assertRaisesRegex(ValueError, 'requires fast'):
+            FtdiMpsseTransport(ftdi_dev=Mock(), batch_stream=True)
+        tx = self._batched_transport()
+        self.assertEqual(tx.read_chunk_words, 240)
+        with self.assertRaisesRegex(ValueError, 'RX budget'):
+            tx._run_pieces(b'', 100, tx._output_plan(0, 221))
+        for n in (1, 2, 221, 222, 441, 442, 2048):
+            plan = tx._output_plan(0, n)
+            self.assertEqual(len(plan), max(1, (n - 1 + 219) // 220))
+            for _, rx, _ in plan:
+                self.assertLessEqual(rx + 6 * 10, 1000)
+
     def test_fast_load_accounts_for_register_scans_before_batching(self):
         from mpsse_sim import VirtualFtdi
         from npu_program import compile_model

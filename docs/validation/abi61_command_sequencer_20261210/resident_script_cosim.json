@@ -1,0 +1,941 @@
+{
+  "sys_hz": 50000000,
+  "tck_hz": 1000000,
+  "gap_us": 180,
+  "backend": "Verilator FPGA pin cosimulation",
+  "timing": "Independent sessions per mode. Cold includes installation and frame 0. Warm = median of frames 1 to 4.",
+  "cases": {
+    "8x8": {
+      "rice": "on",
+      "install": {
+        "tag": 37799298,
+        "slots": 4,
+        "model_bytes": 1332,
+        "directory_bytes": 128,
+        "raw_bytes": 1332,
+        "ms": 15.013,
+        "tcks": 13573,
+        "rtts": 8
+      },
+      "script_install": {
+        "instructions": 4,
+        "script_id": 3361460333,
+        "ms": 2.075,
+        "tcks": 995,
+        "rtts": 6
+      },
+      "cold_ms": {
+        "legacy": 30.281,
+        "library": 26.681,
+        "chain": 21.75
+      },
+      "warm_median": {
+        "legacy": {
+          "ms": 29.147,
+          "tcks": 22667.0,
+          "rtts": 36.0,
+          "last_cycles": 383.0,
+          "model_bytes": 1252.0,
+          "script_words": 0.0
+        },
+        "library": {
+          "ms": 10.534,
+          "tcks": 7654.0,
+          "rtts": 16.0,
+          "last_cycles": 383.0,
+          "model_bytes": 0.0,
+          "script_words": 32.0
+        },
+        "chain": {
+          "ms": 3.666,
+          "tcks": 2946.0,
+          "rtts": 4.0,
+          "last_cycles": 383.0,
+          "model_bytes": 0.0,
+          "script_words": 0.0,
+          "chain_cycles": 5499.0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "jobs": 4,
+          "host_write_bytes": 128,
+          "host_read_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "measurements": {
+            "legacy": {
+              "ms": 30.281,
+              "tcks": 23621,
+              "rtts": 37,
+              "last_cycles": 383,
+              "model_bytes": 1252,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 11.668,
+              "tcks": 8608,
+              "rtts": 17,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 4.662,
+              "tcks": 3582,
+              "rtts": 6,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 5499
+            }
+          }
+        },
+        {
+          "index": 1,
+          "jobs": 4,
+          "host_write_bytes": 128,
+          "host_read_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "measurements": {
+            "legacy": {
+              "ms": 29.147,
+              "tcks": 22667,
+              "rtts": 36,
+              "last_cycles": 383,
+              "model_bytes": 1252,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 10.534,
+              "tcks": 7654,
+              "rtts": 16,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 3.666,
+              "tcks": 2946,
+              "rtts": 4,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 5499
+            }
+          }
+        },
+        {
+          "index": 2,
+          "jobs": 4,
+          "host_write_bytes": 128,
+          "host_read_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "measurements": {
+            "legacy": {
+              "ms": 29.147,
+              "tcks": 22667,
+              "rtts": 36,
+              "last_cycles": 383,
+              "model_bytes": 1252,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 10.534,
+              "tcks": 7654,
+              "rtts": 16,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 3.666,
+              "tcks": 2946,
+              "rtts": 4,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 5499
+            }
+          }
+        },
+        {
+          "index": 3,
+          "jobs": 4,
+          "host_write_bytes": 128,
+          "host_read_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "measurements": {
+            "legacy": {
+              "ms": 29.147,
+              "tcks": 22667,
+              "rtts": 36,
+              "last_cycles": 383,
+              "model_bytes": 1252,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 10.534,
+              "tcks": 7654,
+              "rtts": 16,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 3.666,
+              "tcks": 2946,
+              "rtts": 4,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 5499
+            }
+          }
+        },
+        {
+          "index": 4,
+          "jobs": 4,
+          "host_write_bytes": 128,
+          "host_read_bytes": 20,
+          "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+          "measurements": {
+            "legacy": {
+              "ms": 29.147,
+              "tcks": 22667,
+              "rtts": 36,
+              "last_cycles": 383,
+              "model_bytes": 1252,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 10.534,
+              "tcks": 7654,
+              "rtts": 16,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 3.666,
+              "tcks": 2946,
+              "rtts": 4,
+              "last_cycles": 383,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 5499
+            }
+          }
+        }
+      ]
+    },
+    "16x16": {
+      "rice": "on",
+      "install": {
+        "tag": 179757051,
+        "slots": 4,
+        "model_bytes": 1332,
+        "directory_bytes": 128,
+        "raw_bytes": 1332,
+        "ms": 15.013,
+        "tcks": 13573,
+        "rtts": 8
+      },
+      "script_install": {
+        "instructions": 4,
+        "script_id": 2043022513,
+        "ms": 2.075,
+        "tcks": 995,
+        "rtts": 6
+      },
+      "cold_ms": {
+        "legacy": 33.161,
+        "library": 29.753,
+        "chain": 25.161
+      },
+      "warm_median": {
+        "legacy": {
+          "ms": 32.027,
+          "tcks": 25547.0,
+          "rtts": 36.0,
+          "last_cycles": 959.0,
+          "model_bytes": 1228.0,
+          "script_words": 0.0
+        },
+        "library": {
+          "ms": 13.606,
+          "tcks": 10726.0,
+          "rtts": 16.0,
+          "last_cycles": 959.0,
+          "model_bytes": 0.0,
+          "script_words": 32.0
+        },
+        "chain": {
+          "ms": 6.871,
+          "tcks": 6151.0,
+          "rtts": 4.0,
+          "last_cycles": 959.0,
+          "model_bytes": 0.0,
+          "script_words": 0.0,
+          "chain_cycles": 13773.0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "jobs": 4,
+          "host_write_bytes": 512,
+          "host_read_bytes": 20,
+          "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+          "measurements": {
+            "legacy": {
+              "ms": 33.161,
+              "tcks": 26501,
+              "rtts": 37,
+              "last_cycles": 959,
+              "model_bytes": 1228,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 14.74,
+              "tcks": 11680,
+              "rtts": 17,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 8.073,
+              "tcks": 6813,
+              "rtts": 7,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 13773
+            }
+          }
+        },
+        {
+          "index": 1,
+          "jobs": 4,
+          "host_write_bytes": 512,
+          "host_read_bytes": 20,
+          "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+          "measurements": {
+            "legacy": {
+              "ms": 32.027,
+              "tcks": 25547,
+              "rtts": 36,
+              "last_cycles": 959,
+              "model_bytes": 1228,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 13.606,
+              "tcks": 10726,
+              "rtts": 16,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 6.871,
+              "tcks": 6151,
+              "rtts": 4,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 13773
+            }
+          }
+        },
+        {
+          "index": 2,
+          "jobs": 4,
+          "host_write_bytes": 512,
+          "host_read_bytes": 20,
+          "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+          "measurements": {
+            "legacy": {
+              "ms": 32.027,
+              "tcks": 25547,
+              "rtts": 36,
+              "last_cycles": 959,
+              "model_bytes": 1228,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 13.606,
+              "tcks": 10726,
+              "rtts": 16,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 6.871,
+              "tcks": 6151,
+              "rtts": 4,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 13773
+            }
+          }
+        },
+        {
+          "index": 3,
+          "jobs": 4,
+          "host_write_bytes": 512,
+          "host_read_bytes": 20,
+          "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+          "measurements": {
+            "legacy": {
+              "ms": 32.027,
+              "tcks": 25547,
+              "rtts": 36,
+              "last_cycles": 959,
+              "model_bytes": 1228,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 13.606,
+              "tcks": 10726,
+              "rtts": 16,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 6.871,
+              "tcks": 6151,
+              "rtts": 4,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 13773
+            }
+          }
+        },
+        {
+          "index": 4,
+          "jobs": 4,
+          "host_write_bytes": 512,
+          "host_read_bytes": 20,
+          "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+          "measurements": {
+            "legacy": {
+              "ms": 32.027,
+              "tcks": 25547,
+              "rtts": 36,
+              "last_cycles": 959,
+              "model_bytes": 1228,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 13.606,
+              "tcks": 10726,
+              "rtts": 16,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 32
+            },
+            "chain": {
+              "ms": 6.871,
+              "tcks": 6151,
+              "rtts": 4,
+              "last_cycles": 959,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 13773
+            }
+          }
+        }
+      ]
+    },
+    "resnet20-s2": {
+      "rice": "auto",
+      "install": {
+        "tag": 181718908,
+        "slots": 11,
+        "model_bytes": 27968,
+        "directory_bytes": 352,
+        "raw_bytes": 42944,
+        "ms": 237.576,
+        "tcks": 231456,
+        "rtts": 34
+      },
+      "script_install": {
+        "instructions": 11,
+        "script_id": 500236948,
+        "ms": 2.299,
+        "tcks": 1219,
+        "rtts": 6
+      },
+      "cold_ms": {
+        "legacy": 435.305,
+        "library": 374.537,
+        "chain": 351.585
+      },
+      "warm_median": {
+        "legacy": {
+          "ms": 434.171,
+          "tcks": 410771.0,
+          "rtts": 130.0,
+          "last_cycles": 29038.0,
+          "model_bytes": 34916.0,
+          "script_words": 0.0
+        },
+        "library": {
+          "ms": 132.755,
+          "tcks": 122495.0,
+          "rtts": 57.0,
+          "last_cycles": 29038.0,
+          "model_bytes": 0.0,
+          "script_words": 88.0
+        },
+        "chain": {
+          "ms": 110.796,
+          "tcks": 107736.0,
+          "rtts": 17.0,
+          "last_cycles": 29038.0,
+          "model_bytes": 0.0,
+          "script_words": 0.0,
+          "chain_cycles": 363667.0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+          "measurements": {
+            "legacy": {
+              "ms": 435.305,
+              "tcks": 411725,
+              "rtts": 131,
+              "last_cycles": 29038,
+              "model_bytes": 34916,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 136.961,
+              "tcks": 122921,
+              "rtts": 78,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 111.71,
+              "tcks": 104510,
+              "rtts": 40,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        },
+        {
+          "index": 1,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "46d7410c62f54ab97aeef23ad1178027b7e0e3956f1554cbc797fb9f4a859dd6",
+          "measurements": {
+            "legacy": {
+              "ms": 434.171,
+              "tcks": 410771,
+              "rtts": 130,
+              "last_cycles": 29038,
+              "model_bytes": 34916,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 132.755,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 110.796,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        },
+        {
+          "index": 2,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "f1e6728968be28da2b694f95f3f1f89e8204ed6bff4955a3feb5ed4bc7c23b48",
+          "measurements": {
+            "legacy": {
+              "ms": 434.171,
+              "tcks": 410771,
+              "rtts": 130,
+              "last_cycles": 29038,
+              "model_bytes": 34916,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 132.755,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 110.796,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        },
+        {
+          "index": 3,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "8dc01c8ff5c387c620e8816e6136a3bc19cde9174fd9131b45ef0760112895ba",
+          "measurements": {
+            "legacy": {
+              "ms": 434.171,
+              "tcks": 410771,
+              "rtts": 130,
+              "last_cycles": 29038,
+              "model_bytes": 34916,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 132.755,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 110.796,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        },
+        {
+          "index": 4,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "4a7e880bdfa903cfd2ada006bf97150271ba0dfe302acd8e0fa04faa90229dce",
+          "measurements": {
+            "legacy": {
+              "ms": 434.171,
+              "tcks": 410771,
+              "rtts": 130,
+              "last_cycles": 29038,
+              "model_bytes": 34916,
+              "script_words": 0
+            },
+            "library": {
+              "ms": 132.755,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 110.796,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        }
+      ]
+    }
+  },
+  "s2_gap_sweep": [
+    {
+      "verified_frames": 3,
+      "median": {
+        "library": {
+          "ms": 122.495,
+          "tcks": 122495,
+          "rtts": 57,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 88
+        },
+        "chain": {
+          "ms": 107.736,
+          "tcks": 107736,
+          "rtts": 17,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 363667
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+          "measurements": {
+            "library": {
+              "ms": 122.495,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 107.736,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        },
+        {
+          "index": 1,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "46d7410c62f54ab97aeef23ad1178027b7e0e3956f1554cbc797fb9f4a859dd6",
+          "measurements": {
+            "chain": {
+              "ms": 107.736,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            },
+            "library": {
+              "ms": 122.495,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            }
+          }
+        },
+        {
+          "index": 2,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "f1e6728968be28da2b694f95f3f1f89e8204ed6bff4955a3feb5ed4bc7c23b48",
+          "measurements": {
+            "library": {
+              "ms": 122.495,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 107.736,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        }
+      ],
+      "install": {
+        "tag": 181718908,
+        "slots": 11,
+        "model_bytes": 27968,
+        "directory_bytes": 352,
+        "raw_bytes": 42944,
+        "ms": 231.456,
+        "tcks": 231456,
+        "rtts": 34
+      },
+      "script_install": {
+        "instructions": 11,
+        "script_id": 500236948,
+        "ms": 1.219,
+        "tcks": 1219,
+        "rtts": 6
+      },
+      "backend": "rtl",
+      "tck_hz": 1000000,
+      "sys_hz": 50000000,
+      "gap_us": 0,
+      "case": "resnet20-s2",
+      "rice": "auto",
+      "warmup": true
+    },
+    {
+      "verified_frames": 3,
+      "median": {
+        "library": {
+          "ms": 159.545,
+          "tcks": 122495,
+          "rtts": 57,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 88
+        },
+        "chain": {
+          "ms": 118.786,
+          "tcks": 107736,
+          "rtts": 17,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 363667
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+          "measurements": {
+            "library": {
+              "ms": 159.545,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 118.786,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        },
+        {
+          "index": 1,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "46d7410c62f54ab97aeef23ad1178027b7e0e3956f1554cbc797fb9f4a859dd6",
+          "measurements": {
+            "chain": {
+              "ms": 118.786,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            },
+            "library": {
+              "ms": 159.545,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            }
+          }
+        },
+        {
+          "index": 2,
+          "jobs": 11,
+          "host_write_bytes": 8192,
+          "host_read_bytes": 4096,
+          "output_sha256": "f1e6728968be28da2b694f95f3f1f89e8204ed6bff4955a3feb5ed4bc7c23b48",
+          "measurements": {
+            "library": {
+              "ms": 159.545,
+              "tcks": 122495,
+              "rtts": 57,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 88
+            },
+            "chain": {
+              "ms": 118.786,
+              "tcks": 107736,
+              "rtts": 17,
+              "last_cycles": 29038,
+              "model_bytes": 0,
+              "script_words": 0,
+              "chain_cycles": 363667
+            }
+          }
+        }
+      ],
+      "install": {
+        "tag": 181718908,
+        "slots": 11,
+        "model_bytes": 27968,
+        "directory_bytes": 352,
+        "raw_bytes": 42944,
+        "ms": 253.556,
+        "tcks": 231456,
+        "rtts": 34
+      },
+      "script_install": {
+        "instructions": 11,
+        "script_id": 500236948,
+        "ms": 5.119,
+        "tcks": 1219,
+        "rtts": 6
+      },
+      "backend": "rtl",
+      "tck_hz": 1000000,
+      "sys_hz": 50000000,
+      "gap_us": 650,
+      "case": "resnet20-s2",
+      "rice": "auto",
+      "warmup": true
+    }
+  ],
+  "source_sha256": {
+    "software/host/nocpu_jtag.py": "b0bf2d1035393e2eef99e8dee64e60662ee9a2ace2284993924b38c927a27eab",
+    "software/host/npu_sequencer.py": "43a4f8071a570ac088fc5274f8c459908442abbe4363455edfefe9c6fe59529b",
+    "software/host/mpsse_sim.py": "f780d7de6107613eb8a3f909022a7b5bb83d5ce4deb32294749e34a07795f54b",
+    "verification/fpga/board/benchmark_resident_chain.py": "b0bf4b044a6fbb802061556eb246417c8c3738a9197834176c63bbe301ffb14f"
+  }
+}

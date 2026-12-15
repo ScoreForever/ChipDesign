@@ -1,0 +1,1204 @@
+{
+  "16x16-off": {
+    "verified_frames": 3,
+    "median": {
+      "legacy": {
+        "ms": 32.859,
+        "tcks": 26379,
+        "rtts": 36,
+        "last_cycles": 959,
+        "model_bytes": 1332,
+        "script_words": 0
+      },
+      "control": {
+        "ms": 31.535,
+        "tcks": 28115,
+        "rtts": 19,
+        "last_cycles": 959,
+        "model_bytes": 1332,
+        "script_words": 32
+      },
+      "full": {
+        "ms": 93.346,
+        "tcks": 50506,
+        "rtts": 238,
+        "last_cycles": 959,
+        "model_bytes": 1332,
+        "script_words": 610
+      },
+      "batched": {
+        "ms": 65.986,
+        "tcks": 50506,
+        "rtts": 86,
+        "last_cycles": 959,
+        "model_bytes": 1332,
+        "script_words": 610
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 4,
+        "host_write_bytes": 512,
+        "host_read_bytes": 20,
+        "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+        "measurements": {
+          "legacy": {
+            "ms": 32.859,
+            "tcks": 26379,
+            "rtts": 36,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 31.535,
+            "tcks": 28115,
+            "rtts": 19,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 93.346,
+            "tcks": 50506,
+            "rtts": 238,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 610
+          },
+          "batched": {
+            "ms": 65.986,
+            "tcks": 50506,
+            "rtts": 86,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 610
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 4,
+        "host_write_bytes": 512,
+        "host_read_bytes": 20,
+        "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+        "measurements": {
+          "batched": {
+            "ms": 65.986,
+            "tcks": 50506,
+            "rtts": 86,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 610
+          },
+          "full": {
+            "ms": 93.346,
+            "tcks": 50506,
+            "rtts": 238,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 610
+          },
+          "control": {
+            "ms": 31.535,
+            "tcks": 28115,
+            "rtts": 19,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 32
+          },
+          "legacy": {
+            "ms": 32.859,
+            "tcks": 26379,
+            "rtts": 36,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 0
+          }
+        }
+      },
+      {
+        "index": 2,
+        "jobs": 4,
+        "host_write_bytes": 512,
+        "host_read_bytes": 20,
+        "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+        "measurements": {
+          "legacy": {
+            "ms": 32.859,
+            "tcks": 26379,
+            "rtts": 36,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 31.535,
+            "tcks": 28115,
+            "rtts": 19,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 93.346,
+            "tcks": 50506,
+            "rtts": 238,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 610
+          },
+          "batched": {
+            "ms": 65.986,
+            "tcks": 50506,
+            "rtts": 86,
+            "last_cycles": 959,
+            "model_bytes": 1332,
+            "script_words": 610
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "16x16",
+    "rice": "off",
+    "warmup": true
+  },
+  "16x16-on": {
+    "verified_frames": 3,
+    "median": {
+      "legacy": {
+        "ms": 32.027,
+        "tcks": 25547,
+        "rtts": 36,
+        "last_cycles": 959,
+        "model_bytes": 1228,
+        "script_words": 0
+      },
+      "control": {
+        "ms": 30.703,
+        "tcks": 27283,
+        "rtts": 19,
+        "last_cycles": 959,
+        "model_bytes": 1228,
+        "script_words": 32
+      },
+      "full": {
+        "ms": 88.794,
+        "tcks": 48114,
+        "rtts": 226,
+        "last_cycles": 959,
+        "model_bytes": 1228,
+        "script_words": 584
+      },
+      "batched": {
+        "ms": 62.874,
+        "tcks": 48114,
+        "rtts": 82,
+        "last_cycles": 959,
+        "model_bytes": 1228,
+        "script_words": 584
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 4,
+        "host_write_bytes": 512,
+        "host_read_bytes": 20,
+        "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+        "measurements": {
+          "legacy": {
+            "ms": 32.027,
+            "tcks": 25547,
+            "rtts": 36,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 30.703,
+            "tcks": 27283,
+            "rtts": 19,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 88.794,
+            "tcks": 48114,
+            "rtts": 226,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 584
+          },
+          "batched": {
+            "ms": 62.874,
+            "tcks": 48114,
+            "rtts": 82,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 584
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 4,
+        "host_write_bytes": 512,
+        "host_read_bytes": 20,
+        "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+        "measurements": {
+          "batched": {
+            "ms": 62.874,
+            "tcks": 48114,
+            "rtts": 82,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 584
+          },
+          "full": {
+            "ms": 88.794,
+            "tcks": 48114,
+            "rtts": 226,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 584
+          },
+          "control": {
+            "ms": 30.703,
+            "tcks": 27283,
+            "rtts": 19,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 32
+          },
+          "legacy": {
+            "ms": 32.027,
+            "tcks": 25547,
+            "rtts": 36,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 0
+          }
+        }
+      },
+      {
+        "index": 2,
+        "jobs": 4,
+        "host_write_bytes": 512,
+        "host_read_bytes": 20,
+        "output_sha256": "33dcc796109e954e29dac91f7fb6aac34b005a1440df044ce017378bd3cf0b6e",
+        "measurements": {
+          "legacy": {
+            "ms": 32.027,
+            "tcks": 25547,
+            "rtts": 36,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 30.703,
+            "tcks": 27283,
+            "rtts": 19,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 88.794,
+            "tcks": 48114,
+            "rtts": 226,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 584
+          },
+          "batched": {
+            "ms": 62.874,
+            "tcks": 48114,
+            "rtts": 82,
+            "last_cycles": 959,
+            "model_bytes": 1228,
+            "script_words": 584
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "16x16",
+    "rice": "on",
+    "warmup": true
+  },
+  "8x8-off": {
+    "verified_frames": 3,
+    "median": {
+      "legacy": {
+        "ms": 29.787,
+        "tcks": 23307,
+        "rtts": 36,
+        "last_cycles": 383,
+        "model_bytes": 1332,
+        "script_words": 0
+      },
+      "control": {
+        "ms": 28.463,
+        "tcks": 25043,
+        "rtts": 19,
+        "last_cycles": 383,
+        "model_bytes": 1332,
+        "script_words": 32
+      },
+      "full": {
+        "ms": 79.114,
+        "tcks": 42754,
+        "rtts": 202,
+        "last_cycles": 383,
+        "model_bytes": 1332,
+        "script_words": 514
+      },
+      "batched": {
+        "ms": 56.074,
+        "tcks": 42754,
+        "rtts": 74,
+        "last_cycles": 383,
+        "model_bytes": 1332,
+        "script_words": 514
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 29.787,
+            "tcks": 23307,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 28.463,
+            "tcks": 25043,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 79.114,
+            "tcks": 42754,
+            "rtts": 202,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 514
+          },
+          "batched": {
+            "ms": 56.074,
+            "tcks": 42754,
+            "rtts": 74,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 514
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "batched": {
+            "ms": 56.074,
+            "tcks": 42754,
+            "rtts": 74,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 514
+          },
+          "full": {
+            "ms": 79.114,
+            "tcks": 42754,
+            "rtts": 202,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 514
+          },
+          "control": {
+            "ms": 28.463,
+            "tcks": 25043,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 32
+          },
+          "legacy": {
+            "ms": 29.787,
+            "tcks": 23307,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 0
+          }
+        }
+      },
+      {
+        "index": 2,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 29.787,
+            "tcks": 23307,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 28.463,
+            "tcks": 25043,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 79.114,
+            "tcks": 42754,
+            "rtts": 202,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 514
+          },
+          "batched": {
+            "ms": 56.074,
+            "tcks": 42754,
+            "rtts": 74,
+            "last_cycles": 383,
+            "model_bytes": 1332,
+            "script_words": 514
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "8x8",
+    "rice": "off",
+    "warmup": true
+  },
+  "8x8-on": {
+    "verified_frames": 3,
+    "median": {
+      "legacy": {
+        "ms": 29.147,
+        "tcks": 22667,
+        "rtts": 36,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 0
+      },
+      "control": {
+        "ms": 27.823,
+        "tcks": 24403,
+        "rtts": 19,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 32
+      },
+      "full": {
+        "ms": 75.684,
+        "tcks": 40944,
+        "rtts": 193,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 494
+      },
+      "batched": {
+        "ms": 53.724,
+        "tcks": 40944,
+        "rtts": 71,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 494
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 29.147,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 27.823,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 75.684,
+            "tcks": 40944,
+            "rtts": 193,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 494
+          },
+          "batched": {
+            "ms": 53.724,
+            "tcks": 40944,
+            "rtts": 71,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 494
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "batched": {
+            "ms": 53.724,
+            "tcks": 40944,
+            "rtts": 71,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 494
+          },
+          "full": {
+            "ms": 75.684,
+            "tcks": 40944,
+            "rtts": 193,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 494
+          },
+          "control": {
+            "ms": 27.823,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          },
+          "legacy": {
+            "ms": 29.147,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          }
+        }
+      },
+      {
+        "index": 2,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 29.147,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 27.823,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          },
+          "full": {
+            "ms": 75.684,
+            "tcks": 40944,
+            "rtts": 193,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 494
+          },
+          "batched": {
+            "ms": 53.724,
+            "tcks": 40944,
+            "rtts": 71,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 494
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "8x8",
+    "rice": "on",
+    "warmup": true
+  },
+  "gap-0": {
+    "verified_frames": 3,
+    "median": {
+      "legacy": {
+        "ms": 22.667,
+        "tcks": 22667,
+        "rtts": 36,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 0
+      },
+      "control": {
+        "ms": 24.403,
+        "tcks": 24403,
+        "rtts": 19,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 32
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 22.667,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 24.403,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "control": {
+            "ms": 23.926,
+            "tcks": 23926,
+            "rtts": 18,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          },
+          "legacy": {
+            "ms": 22.667,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          }
+        }
+      },
+      {
+        "index": 2,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 22.667,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 24.403,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 0,
+    "case": "8x8",
+    "rice": "on",
+    "warmup": true
+  },
+  "gap-650": {
+    "verified_frames": 3,
+    "median": {
+      "legacy": {
+        "ms": 46.067,
+        "tcks": 22667,
+        "rtts": 36,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 0
+      },
+      "control": {
+        "ms": 36.753,
+        "tcks": 24403,
+        "rtts": 19,
+        "last_cycles": 383,
+        "model_bytes": 1252,
+        "script_words": 32
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 46.067,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 36.753,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "control": {
+            "ms": 35.626,
+            "tcks": 23926,
+            "rtts": 18,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          },
+          "legacy": {
+            "ms": 46.067,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          }
+        }
+      },
+      {
+        "index": 2,
+        "jobs": 4,
+        "host_write_bytes": 128,
+        "host_read_bytes": 20,
+        "output_sha256": "209bcd1d0942686a2c457481ce11ee7859a00f26004f586d0c81529c60642924",
+        "measurements": {
+          "legacy": {
+            "ms": 46.067,
+            "tcks": 22667,
+            "rtts": 36,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 36.753,
+            "tcks": 24403,
+            "rtts": 19,
+            "last_cycles": 383,
+            "model_bytes": 1252,
+            "script_words": 32
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 650,
+    "case": "8x8",
+    "rice": "on",
+    "warmup": true
+  },
+  "long-batched": {
+    "verified_frames": 1,
+    "median": {
+      "batched": {
+        "ms": 1192.204,
+        "tcks": 937324,
+        "rtts": 1416,
+        "last_cycles": 29038,
+        "model_bytes": 34916,
+        "script_words": 11180
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+        "measurements": {
+          "batched": {
+            "ms": 1192.204,
+            "tcks": 937324,
+            "rtts": 1416,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 11180
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "resnet20-s2",
+    "rice": "auto",
+    "warmup": false
+  },
+  "long-control": {
+    "verified_frames": 1,
+    "median": {
+      "control": {
+        "ms": 438.032,
+        "tcks": 418592,
+        "rtts": 108,
+        "last_cycles": 29038,
+        "model_bytes": 34916,
+        "script_words": 88
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+        "measurements": {
+          "control": {
+            "ms": 438.032,
+            "tcks": 418592,
+            "rtts": 108,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 88
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "resnet20-s2",
+    "rice": "auto",
+    "warmup": false
+  },
+  "long-full": {
+    "verified_frames": 1,
+    "median": {
+      "full": {
+        "ms": 1695.844,
+        "tcks": 937324,
+        "rtts": 4214,
+        "last_cycles": 29038,
+        "model_bytes": 34916,
+        "script_words": 11180
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+        "measurements": {
+          "full": {
+            "ms": 1695.844,
+            "tcks": 937324,
+            "rtts": 4214,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 11180
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "resnet20-s2",
+    "rice": "auto",
+    "warmup": false
+  },
+  "long-legacy": {
+    "verified_frames": 1,
+    "median": {
+      "legacy": {
+        "ms": 435.305,
+        "tcks": 411725,
+        "rtts": 131,
+        "last_cycles": 29038,
+        "model_bytes": 34916,
+        "script_words": 0
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+        "measurements": {
+          "legacy": {
+            "ms": 435.305,
+            "tcks": 411725,
+            "rtts": 131,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 0
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "resnet20-s2",
+    "rice": "auto",
+    "warmup": false
+  },
+  "resnet20-s2-auto": {
+    "verified_frames": 2,
+    "median": {
+      "legacy": {
+        "ms": 434.171,
+        "tcks": 410771.0,
+        "rtts": 130.0,
+        "last_cycles": 29038.0,
+        "model_bytes": 34916.0,
+        "script_words": 0.0
+      },
+      "control": {
+        "ms": 433.02049999999997,
+        "tcks": 417450.5,
+        "rtts": 86.5,
+        "last_cycles": 29038.0,
+        "model_bytes": 34916.0,
+        "script_words": 88.0
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+        "measurements": {
+          "legacy": {
+            "ms": 434.171,
+            "tcks": 410771,
+            "rtts": 130,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 433.349,
+            "tcks": 417689,
+            "rtts": 87,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 88
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "46d7410c62f54ab97aeef23ad1178027b7e0e3956f1554cbc797fb9f4a859dd6",
+        "measurements": {
+          "control": {
+            "ms": 432.692,
+            "tcks": 417212,
+            "rtts": 86,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 88
+          },
+          "legacy": {
+            "ms": 434.171,
+            "tcks": 410771,
+            "rtts": 130,
+            "last_cycles": 29038,
+            "model_bytes": 34916,
+            "script_words": 0
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "resnet20-s2",
+    "rice": "auto",
+    "warmup": true
+  },
+  "resnet20-s2-off": {
+    "verified_frames": 2,
+    "median": {
+      "legacy": {
+        "ms": 500.765,
+        "tcks": 475565.0,
+        "rtts": 140.0,
+        "last_cycles": 29038.0,
+        "model_bytes": 42944.0,
+        "script_words": 0.0
+      },
+      "control": {
+        "ms": 499.6145,
+        "tcks": 482244.5,
+        "rtts": 96.5,
+        "last_cycles": 29038.0,
+        "model_bytes": 42944.0,
+        "script_words": 88.0
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "4d74e9edea20237efe1dc363baefd49adbbfe0f1bc7d83783db281f0753baa29",
+        "measurements": {
+          "legacy": {
+            "ms": 500.765,
+            "tcks": 475565,
+            "rtts": 140,
+            "last_cycles": 29038,
+            "model_bytes": 42944,
+            "script_words": 0
+          },
+          "control": {
+            "ms": 499.943,
+            "tcks": 482483,
+            "rtts": 97,
+            "last_cycles": 29038,
+            "model_bytes": 42944,
+            "script_words": 88
+          }
+        }
+      },
+      {
+        "index": 1,
+        "jobs": 11,
+        "host_write_bytes": 8192,
+        "host_read_bytes": 4096,
+        "output_sha256": "46d7410c62f54ab97aeef23ad1178027b7e0e3956f1554cbc797fb9f4a859dd6",
+        "measurements": {
+          "control": {
+            "ms": 499.286,
+            "tcks": 482006,
+            "rtts": 96,
+            "last_cycles": 29038,
+            "model_bytes": 42944,
+            "script_words": 88
+          },
+          "legacy": {
+            "ms": 500.765,
+            "tcks": 475565,
+            "rtts": 140,
+            "last_cycles": 29038,
+            "model_bytes": 42944,
+            "script_words": 0
+          }
+        }
+      }
+    ],
+    "backend": "rtl",
+    "tck_hz": 1000000,
+    "sys_hz": 50000000,
+    "gap_us": 180,
+    "case": "resnet20-s2",
+    "rice": "off",
+    "warmup": true
+  }
+}
