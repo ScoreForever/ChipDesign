@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 import numpy as np
 import onnx
@@ -375,6 +376,7 @@ class CompilerTilingTests(unittest.TestCase):
             def __init__(self) -> None:
                 self.loads: int = 0
                 self.cur_pkg = None
+                self.reads = []
 
             def load_model(self, pkg) -> None:
                 self.loads += 1
@@ -386,6 +388,7 @@ class CompilerTilingTests(unittest.TestCase):
                 return abi.encode_tensor([self.loads] * m['output_elements'], m['output_dtype'])
 
             def read(self, addr: int) -> int:
+                self.reads.append(addr)
                 return 10
 
         g1 = GraphIR(
@@ -406,13 +409,21 @@ class CompilerTilingTests(unittest.TestCase):
         npu_be = NpuBackend(sess)
         rt = TiledRuntime(npu_be)
         x = np.array([[[1, 2, 3, 4]]], dtype=np.int64)
-        out1, _ = rt.run(p1, x)
-        out2, _ = rt.run(p2, x)
+        out1, first = rt.run(p1, x)
+        self.assertEqual(first['npu_cycles'], 10)
+        self.assertEqual(sess.reads, [0x38])
+        sess.transport = SimpleNamespace(last_cycles=17)
+        out2, second = rt.run(p2, x)
+        self.assertEqual(second['npu_cycles'], 17)
+        self.assertEqual(sess.reads, [0x38])
         self.assertEqual(sess.loads, 2)
         self.assertEqual(int(out1[0, 0, 0]), 1)
         self.assertEqual(int(out2[0, 0, 0]), 2)
         # Re-running p2 immediately SHOULD hit residency cache (no extra load)
-        rt.run(p2, x)
+        sess.transport.last_cycles = None
+        _, repeated = rt.run(p2, x)
+        self.assertEqual(repeated['npu_cycles'], 10)
+        self.assertEqual(sess.reads, [0x38, 0x38])
         self.assertEqual(sess.loads, 2)
 
         # 2) Pooling with ceil_mode=1 or dilations=[2, 2] MUST fail closed

@@ -28,6 +28,7 @@ from demos.signals import AXES, golden_samples, har_stats, phone_csv, phone_wind
 from demos.vision import decode_faces, face_crop, infer_image, letterbox, unmap_boxes
 from demos.mnist_input import prepare as prepare_digit
 from demos.kws_audio import one_second, mfcc
+from npu_program import compile_model
 
 
 def args(backend='reference'):
@@ -149,6 +150,30 @@ class Sessions(unittest.TestCase):
             for relative,expected in hashes.items():
                 with self.subTest(model=name,file=relative):
                     self.assertEqual(hashlib.sha256((directory/relative).read_bytes()).hexdigest(),expected)
+
+    def test_reference_checks_exact_image_and_metadata_for_both_schedules(self):
+        source = HOST.parent / 'zoo/pretrained/ecg/model.json'
+        model = json.loads(source.read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            shutil.copyfile(source, directory / 'model.json')
+            for schedule in ('off', 'auto'):
+                with self.subTest(schedule=schedule):
+                    package = compile_model(model, schedule=schedule)
+                    package.save(directory / 'c8')
+                    session = InferenceSession(args(), 'ecg', directory)
+                    session.connect()
+                    session.close()
+                    # Even a one-bit change in a scheduling word must fail.
+                    image = bytearray(package.image)
+                    image[64 + 13 * 4] ^= 1
+                    (directory / 'c8/model.bin').write_bytes(image)
+                    with self.assertRaisesRegex(ValueError, '模型包不一致'):
+                        InferenceSession(args(), 'ecg', directory).connect()
+                    package.manifest['metadata'] = dict(package.manifest['metadata'], input_scale=42.0)
+                    package.save(directory / 'c8')
+                    with self.assertRaisesRegex(ValueError, '模型包不一致'):
+                        InferenceSession(args(), 'ecg', directory).connect()
 
     def test_integer_golden_and_no_fabricated_cycles(self):
         session=InferenceSession(args(),'ecg')
@@ -358,6 +383,7 @@ class Headless(unittest.TestCase):
             self.assertEqual(result.returncode,1)
             report=json.loads(target.read_text(encoding='utf-8'))
             self.assertFalse(report['passed'])
+            self.assertEqual(len(report['runs']), 1, report.get('errors'))
             self.assertFalse(report['runs'][0]['exact'])
             previous=target.read_bytes()
             result=subprocess.run(command,cwd=directory,capture_output=True,timeout=30)

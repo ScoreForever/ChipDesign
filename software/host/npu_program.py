@@ -177,6 +177,19 @@ class Package:
             raise ValueError('invalid package ABI/length')
         return pkg
 
+    def matches_model(self, model):
+        """Check a standard fused model against its packaged image and metadata."""
+        if self.manifest.get('metadata', {}) != model.get('metadata', {}):
+            return False
+        # Published packages predate automatic K-group scheduling. Their
+        # manifests do not record the policy. Require an exact rebuild with
+        # one policy for the whole image, including all scheduling words.
+        for schedule in ('auto', 'off'):
+            rebuilt = compile_model(model, cols=self.manifest['cols'], schedule=schedule)
+            if rebuilt.image == self.image:
+                return True
+        return False
+
 def pair(value,name):
     """An integer or [A,B] pair of positive integers."""
     v=(value,value) if isinstance(value,int) else tuple(value)

@@ -11,7 +11,7 @@ import time
 
 from nocpu_jtag import JtagTransport, Npu, TclRpc, FtdiMpsseTransport
 from npu_e2e import PhaseTimer, TimedTransport, measure
-from npu_program import Package, compile_model, encode_tensor, reference
+from npu_program import Package, encode_tensor, reference
 
 
 @dataclass(frozen=True)
@@ -60,11 +60,10 @@ class InferenceSession:
     def connect(self):
         self.close()
         if self.args.backend == "reference":
-            self.model = json.loads((self.directory / "model.json").read_text(encoding="utf-8"))
-            rebuilt = compile_model(self.model, cols=self.package.manifest["cols"])
-            if rebuilt.image != self.package.image or rebuilt.manifest.get('metadata') != self.metadata:
-                self.model = None
+            model = json.loads((self.directory / "model.json").read_text(encoding="utf-8"))
+            if not self.package.matches_model(model):
                 raise ValueError("model.json 与 FPGA 模型包不一致，请重新编译")
+            self.model = model
             return
         mpsse = getattr(self.args, "jtag_backend", "openocd") == "mpsse"
         rpc = (FtdiMpsseTransport(getattr(self.args, "ftdi_url", "ftdi://ftdi:232h/1"), getattr(self.args, "tck_khz", 1000)*1000, timeout=6) if mpsse else TclRpc(self.args.host, self.args.port, timeout=6))

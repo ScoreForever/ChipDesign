@@ -74,7 +74,23 @@ Vivado 2018.2 在 xc7a35tcsg324-1 上分别实现两版。旧 Rice 对照只替�
 
 - 两版在 322 组、89,889 周期内比对全部输出和缓存内容，覆盖所有指针位置、随机背压、跨字补数、非法头、超长商和错误填充。脚本默认用可移植移位寄存器实现作参考，本次也独立回放了冻结的第五阶段源码。
 - Rice 软件模型、RTL 直连和 JTAG 的模型加载推理与异常 CSR 轨迹、PCIe DMA 回归通过。FPGA 存储配置下额外回放直连和 7.5 MHz JTAG 两套轨迹。7.5 MHz 大分块另通过 4 项激活、6 项模型库及脚本引脚测试。
-- 主机相关 39 项测试中 38 项通过、1 项跳过。完整软件回归 185 项，181 项通过、1 项跳过、3 项报错。三项与第五阶段一致，涉及编译测试替身缺少 transport 以及两个 ECG 示例的模型包不匹配。
+- 生成位流时的软件基线为 185 项，181 项通过、1 项跳过、3 项报错。后续修复并增加 1 项回归测试后，**186 项全部通过，无跳过**。7 个发布模型的 112 帧整数输出与编码字节均匹配 golden。
+
+### 软件回归修复
+
+快速 MPSSE 已返回周期数时直接复用，否则通过寄存器 `0x38` 读取，兼容无 `transport` 属性的会话。参考推理与模型库校验统一检查元数据，并要求整个模型镜像能以 `auto` 或历史 `off` 调度逐字节重建。测试覆盖调度字单比特破坏、元数据不一致和错误 golden。未重写发布模型包，未修改 RTL 或编译器默认调度。
+
+本工作区已有的 ONNX、PyTorch 等依赖位于 `build/model_lib/deps`。可选 USB 依赖安装在单独目录，供后端解析测试使用，无需连接板卡。在仓库根目录复现完整软件检查可运行以下命令。
+
+```bash
+# 仅首次准备 USB 依赖时执行
+python3 -m pip install --target build/sw_regression/usb_deps pyftdi pyusb libusb-package
+PYTHONPATH="$PWD/build/sw_regression/usb_deps:$PWD/build/model_lib/deps" \
+  python3 -m unittest discover -s software/tests -v
+python3 software/zoo/check_golden.py
+```
+
+### FPGA 验证
 
 在仓库根目录运行。S2 需要已有 `build/resnet20_public_vc707` 测试数据。执行多组对比时分别启动进程以隔离冷启动与周期学习。
 
