@@ -1,0 +1,10 @@
+PASS npu_activation_codec
+PASS npu_cmd_sequencer unit
+TCK period 133.3 ns
+SEQ phase=1 commands=46 fast_words=12 ticks=11652
+SEQ phase=2 commands=187 fast_words=461 ticks=65351
+SEQ phase=3 commands=322 fast_words=893 ticks=116808
+SEQ phase=4 commands=363 fast_words=1007 ticks=131695
+SEQ phase=5 commands=406 fast_words=1119 ticks=146876
+SEQ phase=6 commands=413 fast_words=1119 ticks=148511
+PASS sequencer JTAG commands=413 fast_words=1119 ticks=148511 sim_ns=19861800
