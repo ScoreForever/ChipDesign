@@ -32,6 +32,9 @@ SEQ_ID = 0x3F000
 SEQ_STATUS = 0x3F004
 SEQ_CONTROL = 0x3F008
 SEQ_PUSH = 0x40000
+CHAIN_ID, CHAIN_OPEN, CHAIN_SEAL, CHAIN_GO, CHAIN_CYCLES = range(0x3F020, 0x3F034, 4)
+CHAIN_PUSH = 0x41000
+CHAIN_SIGNATURE = 0x43480110
 SEQ_SIGNATURE = 0x53455101
 FIFO_DEPTH = 8
 GO = 1
@@ -42,6 +45,14 @@ WAIT = 0x02000000
 _WBLK = 0x03000000
 END = 0xFF000000
 _UINT32_MAX = 0xFFFFFFFF
+
+
+@dataclass(frozen=True)
+class ResidentChain:
+    """Handle to the currently sealed FPGA script. The tag identifies its model set."""
+    tag: int
+    script_id: int
+    slots: tuple[int, ...]
 
 
 def _uint32(value: int) -> int:
@@ -60,6 +71,10 @@ def cmd(op: Op, addr: int = 0, data: int = 0) -> tuple[int, int, int]:
     if addr & 3 or (opcode != Op.WRITE and (addr or data)):
         raise ValueError('WRITE requires an aligned address; other commands require zero fields')
     return _CMD | opcode, addr, data
+
+
+# Exactly one FIFO load. Data is committed separately through the normal input window.
+SINGLE_FRAME = (*cmd(Op.START), WAIT, *cmd(Op.ACK), END)
 
 
 def wblk(addr: int, words: Iterable[int]) -> tuple[int, ...]:
@@ -168,9 +183,12 @@ class Sequencer:
                 self.transport.exchange(Op.WRITE, SEQ_PUSH + 4 * index, word)
 
     def run(self, words: Iterable[int], *, timeout: float = 30.0,
-            poll_interval: float = 0.001, burst: bool = False) -> SequencerStatus:
+            poll_interval: float = 0.001, burst: bool = False,
+            batch_refills: bool = False) -> SequencerStatus:
         """Pre-fill, start, and refill within the available FIFO credits.
 
+        With Fast-Stream, batch_refills combines each refill and the next
+        credit check without speculating about space in the FIFO.
         Transport errors or a host deadline can leave a partially executed
         segment. Inspect status and recover explicitly before sending more.
         The transport can impose a separate, per-I/O timeout.
@@ -179,6 +197,9 @@ class Sequencer:
             raise ValueError('timeout must be positive and finite')
         if not math.isfinite(poll_interval) or poll_interval < 0:
             raise ValueError('poll_interval must be nonnegative and finite')
+        if batch_refills and not (burst and getattr(self.transport, 'fast', False)
+                                  and hasattr(self.transport, 'refill_sequencer')):
+            raise ValueError('batch_refills requires Fast-Stream and burst=True')
         program = _checked_program(words)
         deadline = time.monotonic() + timeout
 
@@ -207,9 +228,11 @@ class Sequencer:
         check_deadline()
         self.transport.exchange(Op.WRITE, SEQ_CONTROL, GO)
 
+        refill_status = None
         while True:
             check_deadline()
-            status = self.status()
+            status = self.status() if refill_status is None else refill_status
+            refill_status = None
             if status.faulted:
                 raise SequencerFault(status)
             if status.done and offset == len(program):
@@ -220,7 +243,11 @@ class Sequencer:
                 next_offset = min(len(program), offset + status.free_slots)
                 check_deadline()
                 try:
-                    self._push(program[offset:next_offset], burst)
+                    group = program[offset:next_offset]
+                    if batch_refills:
+                        refill_status = SequencerStatus.decode(self.transport.refill_sequencer(group))
+                    else:
+                        self._push(group, burst)
                 except (RuntimeError, OSError) as transfer_error:
                     # A core fault can close the FIFO during a credited batch.
                     # Read the fault if available, without retrying any word.

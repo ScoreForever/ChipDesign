@@ -18,6 +18,7 @@ def main():
     args=p.parse_args();source=args.synthesis_dir.resolve();out=args.output.resolve()
     if not out.is_relative_to(ROOT/'build') or out.exists():p.error('output must be a new directory inside build/')
     provenance=json.loads((source/'provenance.json').read_text())
+    tck_khz=provenance.get('tck_khz',1000)
     for name,expected in provenance['source_sha256'].items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
             p.error(f'checkpoint sources no longer match: {name}; rebuild synthesis')
@@ -30,7 +31,7 @@ def main():
     io_script=stage/'audit_jtag_io.tcl';shutil.copy2(io_original,io_script)
     vivado=args.vivado_root/'bin'/('vivado.bat' if os.name=='nt' else 'vivado')
     command=[str(vivado),'-mode','batch','-source',str(script),'-log',str(run/'vivado.log'),
-             '-journal',str(run/'vivado.jou'),'-tclargs',str(checkpoint),str(run),str(cdc_script),str(io_script)]
+             '-journal',str(run/'vivado.jou'),'-tclargs',str(checkpoint),str(run),str(cdc_script),str(io_script),str(tck_khz)]
     env=os.environ.copy();tmp=stage/'tmp';tmp.mkdir();env['TEMP']=env['TMP']=str(tmp)
     env['XILINX_LOCAL_USER_DATA']='no'
     startup=None
@@ -42,7 +43,7 @@ def main():
             result=subprocess.run(command,cwd=run,env=env,startupinfo=startup,stdout=log,stderr=subprocess.STDOUT)
     finally:
         shutil.copytree(run,out)
-        (out/'provenance.json').write_text(json.dumps(dict(synthesis_dir=str(source),
+        (out/'provenance.json').write_text(json.dumps(dict(synthesis_dir=str(source),tck_khz=tck_khz,
              source_sha256=provenance['source_sha256'],checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
              implementation_script_sha256=hashlib.sha256(original.read_bytes()).hexdigest(),
              cdc_script_sha256=hashlib.sha256(cdc_original.read_bytes()).hexdigest(),

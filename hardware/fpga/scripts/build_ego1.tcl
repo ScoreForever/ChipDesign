@@ -5,6 +5,10 @@ set jobs [lindex $argv 2]
 set frequency_mhz 50
 set ppa_mode [expr {[llength $argv] > 3}]
 set synth_only [expr {[llength $argv] > 4 && [lindex $argv 4] eq "synth_only"}]
+set tck_khz 1000
+if {[llength $argv] > 6} {set tck_khz [lindex $argv 6]}
+if {$tck_khz ni {1000 7500}} {error "TCK profile must be 1000 or 7500 kHz"}
+set timing_xdc [expr {$tck_khz == 7500 ? "ego1_timing_fast.xdc" : "ego1_timing.xdc"}]
 set array_cols 8
 if {[llength $argv] > 5} {set array_cols [lindex $argv 5]}
 if {$array_cols ni {4 8}} {error "Array columns must be 4 or 8"}
@@ -67,6 +71,7 @@ proc summary {} {
     puts $f "Stage: $stage; last completed stage: $last_stage"
     puts $f "Part: xc7a35tcsg324-1; top: fpga_top; CPU-less JTAG controller and programmable five-operator NPU"
     puts $f "Clocking Wizard: 100 MHz input, [format %g $frequency_mhz] MHz output, locked enabled, reset disabled"
+    puts $f "JTAG profile $::tck_khz kHz ($::timing_xdc)"
     puts $f "Log: vivado.log"
     if {$failure ne ""} { puts $f "\nFailure: $failure" }
     puts $f "\n## Resources (latest available stage)\n"
@@ -82,7 +87,7 @@ proc summary {} {
             if {[regexp {^(Slice LUTs|CLB LUTs|Slice Registers|CLB Registers|Block RAM Tile|DSPs|DSP48E1|MMCME2_ADV|MMCM)(\*|$)} $name]} {
                 if {[lsearch -exact $seen_resources $name] >= 0} { continue }
                 lappend seen_resources $name
-                puts $f "| $name | [string trim [lindex $cols 2]] | [string trim [lindex $cols 5]] | [string trim [lindex $cols 6]] |"
+                puts $f "| $name | [string trim [lindex $cols 2]] | [string trim [lindex $cols end-2]] | [string trim [lindex $cols end-1]] |"
                 incr resource_count
             }
         }
@@ -136,7 +141,7 @@ if {[catch {
     read_verilog -sv $sources
     read_verilog -sv [file join $repo hardware/fpga/fpga_top.sv]
     read_xdc [file join $repo hardware/fpga/ego1_pins.xdc]
-    read_xdc [file join $repo hardware/fpga/ego1_timing.xdc]
+    read_xdc [file join $repo hardware/fpga/$timing_xdc]
     read_xdc [file join $repo hardware/fpga/ego1_configuration.xdc]
     set stage synth
     synth_design -top fpga_top -part xc7a35tcsg324-1
@@ -193,7 +198,7 @@ if {[catch {
     }
     audit_npu_jtag_cdc [file join $out route_npu_jtag_cdc.tsv]
     source [file join $repo hardware/fpga/scripts/audit_jtag_io.tcl]
-    audit_jtag_io [file join $out io_audit]
+    audit_jtag_io [file join $out io_audit] $tck_khz
     write_checkpoint -force [file join $out route.dcp]
     reports route
     report_timing -delay_type max -max_paths 50 -nworst 1 -input_pins -nets -file [file join $out route_setup_paths.rpt]

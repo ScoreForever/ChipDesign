@@ -1,10 +1,12 @@
 # Inspect effective paths; merely finding set_input/output_delay text is not evidence.
-proc audit_jtag_io {out} {
+proc audit_jtag_io {out {tck_khz 1000}} {
     file mkdir $out
     set f [open [file join $out jtag_io.tsv] w]
     puts $f "port\ttype\tpaths\tio_delay_ns\tlaunch_edge_ns\tcapture_edge_ns\tmin_slack_ns\tdirect_paths\tequivalent_paths"
     set period [get_property PERIOD [get_clocks tck_i]]
-    if {abs($period-1000.0)>0.001} {error "JTAG profile requires 1000ns clock constraint"}
+    if {$tck_khz ni {1000 7500}} {error "Unexpected JTAG profile"}
+    set target [expr {$tck_khz == 7500 ? 132.0 : 1000.0}]
+    if {abs($period-$target)>0.001} {error "JTAG profile requires ${target}ns clock constraint"}
     foreach port {td_i tms_i td_o} {
         foreach type {max min} {
             if {$port eq "td_o"} {

@@ -35,7 +35,9 @@ if {$initial_wns<0} {
     route_design -directive Explore
 }
 audit_npu_jtag_cdc [file join $out route_npu_jtag_cdc.tsv]
-audit_jtag_io [file join $out io_audit]
+set tck_khz 1000
+if {[llength $argv] > 4} {set tck_khz [lindex $argv 4]}
+audit_jtag_io [file join $out io_audit] $tck_khz
 write_checkpoint -force [file join $out route.dcp]
 report_utilization -file [file join $out route_utilization.rpt]
 report_timing_summary -delay_type min_max -report_unconstrained -file [file join $out route_timing_summary.rpt]

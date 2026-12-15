@@ -1,0 +1,201 @@
+{
+  "verified_frames": 4,
+  "median": {
+    "legacy": {
+      "ms": 213.04354999999998,
+      "last_cycles": 29038.0,
+      "model_bytes": 9412.0,
+      "script_words": 0.0
+    },
+    "chain": {
+      "ms": 109.2842,
+      "last_cycles": 29038.0,
+      "model_bytes": 0.0,
+      "script_words": 0.0,
+      "chain_cycles": 110729.0,
+      "input_wire_bytes": 8192.0,
+      "output_wire_bytes": 4096.0,
+      "input_packed": 0.0,
+      "output_packed": 0.0
+    },
+    "compressed": {
+      "ms": 100.62955,
+      "last_cycles": 29038.0,
+      "model_bytes": 0.0,
+      "script_words": 0.0,
+      "chain_cycles": 110729.0,
+      "input_wire_bytes": 7824.0,
+      "output_wire_bytes": 2522.0,
+      "input_packed": 0.5,
+      "output_packed": 1.0
+    }
+  },
+  "frames": [
+    {
+      "index": 0,
+      "jobs": 5,
+      "host_write_bytes": 8192,
+      "host_read_bytes": 4096,
+      "output_sha256": "1d851b031e4c1feb97ab0a2383c28a9c623dcfd5d9177caeb70a513999528716",
+      "measurements": {
+        "legacy": {
+          "ms": 264.3798,
+          "last_cycles": 29038,
+          "model_bytes": 9412,
+          "script_words": 0
+        },
+        "chain": {
+          "ms": 109.1929,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 8192,
+          "output_wire_bytes": 4096,
+          "input_packed": false,
+          "output_packed": false
+        },
+        "compressed": {
+          "ms": 106.3584,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 8192,
+          "output_wire_bytes": 2800,
+          "input_packed": false,
+          "output_packed": true
+        }
+      }
+    },
+    {
+      "index": 1,
+      "jobs": 5,
+      "host_write_bytes": 8192,
+      "host_read_bytes": 4096,
+      "output_sha256": "0725ada5ca1945e478aa7c02f3142f7ad45887046bccb8dc85216dc4f1561c1a",
+      "measurements": {
+        "compressed": {
+          "ms": 98.6569,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 7456,
+          "output_wire_bytes": 2320,
+          "input_packed": true,
+          "output_packed": true
+        },
+        "chain": {
+          "ms": 114.369,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 8192,
+          "output_wire_bytes": 4096,
+          "input_packed": false,
+          "output_packed": false
+        },
+        "legacy": {
+          "ms": 213.8749,
+          "last_cycles": 29038,
+          "model_bytes": 9412,
+          "script_words": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "jobs": 5,
+      "host_write_bytes": 8192,
+      "host_read_bytes": 4096,
+      "output_sha256": "8db5c6a391c463d0b4e3d1f815a66f8553da7c1c8c7a44fbddb62e7dc31a7d56",
+      "measurements": {
+        "legacy": {
+          "ms": 212.2122,
+          "last_cycles": 29038,
+          "model_bytes": 9412,
+          "script_words": 0
+        },
+        "chain": {
+          "ms": 109.3755,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 8192,
+          "output_wire_bytes": 4096,
+          "input_packed": false,
+          "output_packed": false
+        },
+        "compressed": {
+          "ms": 102.6022,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 8192,
+          "output_wire_bytes": 2724,
+          "input_packed": false,
+          "output_packed": true
+        }
+      }
+    },
+    {
+      "index": 3,
+      "jobs": 5,
+      "host_write_bytes": 8192,
+      "host_read_bytes": 4096,
+      "output_sha256": "6f4bc4463433b049fe84bcfaf747ef733446c7ba6e94c9275c26d39b876583a9",
+      "measurements": {
+        "compressed": {
+          "ms": 84.6236,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 6528,
+          "output_wire_bytes": 2144,
+          "input_packed": true,
+          "output_packed": true
+        },
+        "chain": {
+          "ms": 107.9467,
+          "last_cycles": 29038,
+          "model_bytes": 0,
+          "script_words": 0,
+          "chain_cycles": 110729,
+          "input_wire_bytes": 8192,
+          "output_wire_bytes": 4096,
+          "input_packed": false,
+          "output_packed": false
+        },
+        "legacy": {
+          "ms": 210.0705,
+          "last_cycles": 29038,
+          "model_bytes": 9412,
+          "script_words": 0
+        }
+      }
+    }
+  ],
+  "install": {
+    "tag": 133630220,
+    "slots": 5,
+    "model_bytes": 8128,
+    "directory_bytes": 160,
+    "raw_bytes": 13376,
+    "ms": 73.6413
+  },
+  "script_install": {
+    "instructions": 5,
+    "script_id": 1934885250,
+    "ms": 2.232
+  },
+  "backend": "board",
+  "tck_hz": 1000000.0,
+  "batch_stream": false,
+  "case": "directed-s2-five-program",
+  "passed": true
+}

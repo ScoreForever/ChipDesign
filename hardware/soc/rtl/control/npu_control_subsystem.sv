@@ -32,7 +32,17 @@ module npu_control_subsystem #(
  wire [7:0] ctrl_cmd_op;
  wire [4:0] ctrl_rsp_error;
  wire [31:0] ctrl_cmd_addr,ctrl_cmd_data,ctrl_rsp_data;
+ `ifdef CHIPDESIGN_FPGA_MEM
+ wire library_sealed,library_selected;
+ wire [27:0] library_tag;
+ wire [4:0] library_slots;
+ wire [3:0] library_slot;
+ `endif
  npu_cmd_sequencer i_sequencer (
+ `ifdef CHIPDESIGN_FPGA_MEM
+  .library_sealed_i(library_sealed),.library_tag_i(library_tag),.library_slots_i(library_slots),
+  .library_selected_i(library_selected),.library_slot_i(library_slot),
+ `endif
   .clk_i(clk_i),.rst_ni(rst_ni),
   .host_cmd_valid_i(cmd_valid_i),.host_cmd_ready_o(cmd_ready_o),
   .host_cmd_op_i(cmd_op_i),.host_cmd_addr_i(cmd_addr_i),.host_cmd_data_i(cmd_data_i),
@@ -42,11 +52,43 @@ module npu_control_subsystem #(
   .ctrl_cmd_op_o(ctrl_cmd_op),.ctrl_cmd_addr_o(ctrl_cmd_addr),.ctrl_cmd_data_o(ctrl_cmd_data),
   .ctrl_rsp_valid_i(ctrl_rsp_valid),.ctrl_rsp_ready_o(ctrl_rsp_ready),
   .ctrl_rsp_error_i(ctrl_rsp_error),.ctrl_rsp_data_i(ctrl_rsp_data),.ctrl_running_i(running));
+ `ifdef CHIPDESIGN_FPGA_MEM
+ wire lib_valid,lib_ready,lib_rsp_valid,lib_rsp_ready;
+ wire [7:0] lib_op;
+ wire [31:0] lib_addr,lib_data,lib_rsp_data;
+ wire [4:0] lib_error;
+ wire codec_valid,codec_ready,codec_rsp_valid,codec_rsp_ready;
+ wire [7:0] codec_op;
+ wire [31:0] codec_addr,codec_data,codec_rsp_data;
+ wire [4:0] codec_error;
+ npu_activation_codec i_codec(
+  .clk_i(clk_i),.rst_ni(rst_ni),
+  .cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),.cmd_op_i(ctrl_cmd_op),
+  .cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
+  .rsp_valid_o(ctrl_rsp_valid),.rsp_ready_i(ctrl_rsp_ready),.rsp_error_o(ctrl_rsp_error),.rsp_data_o(ctrl_rsp_data),
+  .ctrl_valid_o(codec_valid),.ctrl_ready_i(codec_ready),.ctrl_op_o(codec_op),.ctrl_addr_o(codec_addr),.ctrl_data_o(codec_data),
+  .ctrl_valid_i(codec_rsp_valid),.ctrl_ready_o(codec_rsp_ready),.ctrl_error_i(codec_error),.ctrl_data_i(codec_rsp_data));
+ npu_model_library i_library(
+  .sealed_o(library_sealed),.tag_o(library_tag),.slots_o(library_slots),
+  .selected_o(library_selected),.slot_o(library_slot),
+  .clk_i(clk_i),.rst_ni(rst_ni),
+  .cmd_valid_i(codec_valid),.cmd_ready_o(codec_ready),.cmd_op_i(codec_op),
+  .cmd_addr_i(codec_addr),.cmd_data_i(codec_data),
+  .rsp_valid_o(codec_rsp_valid),.rsp_ready_i(codec_rsp_ready),.rsp_error_o(codec_error),.rsp_data_o(codec_rsp_data),
+  .ctrl_valid_o(lib_valid),.ctrl_ready_i(lib_ready),.ctrl_op_o(lib_op),.ctrl_addr_o(lib_addr),.ctrl_data_o(lib_data),
+  .ctrl_valid_i(lib_rsp_valid),.ctrl_ready_o(lib_rsp_ready),.ctrl_error_i(lib_error),.ctrl_data_i(lib_rsp_data));
+ `endif
  npu_command_controller #(.ACT_BYTES(ACT_BYTES),.MODEL_BYTES(MODEL_BYTES),.COLS(COLS),
   .MAX_OPS(MAX_OPS),.MAX_K(MAX_K),.DEFAULT_TIMEOUT(DEFAULT_TIMEOUT)) i_controller (
-  .clk_i(clk_i),.rst_ni(rst_ni),.cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),
+  .clk_i(clk_i),.rst_ni(rst_ni),
+ `ifdef CHIPDESIGN_FPGA_MEM
+  .cmd_valid_i(lib_valid),.cmd_ready_o(lib_ready),.cmd_op_i(lib_op),.cmd_addr_i(lib_addr),.cmd_data_i(lib_data),
+  .rsp_valid_o(lib_rsp_valid),.rsp_ready_i(lib_rsp_ready),.rsp_error_o(lib_error),.rsp_data_o(lib_rsp_data),
+ `else
+  .cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),
   .cmd_op_i(ctrl_cmd_op),.cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
   .rsp_valid_o(ctrl_rsp_valid),.rsp_ready_i(ctrl_rsp_ready),.rsp_error_o(ctrl_rsp_error),.rsp_data_o(ctrl_rsp_data),
+ `endif
   .irq_o(irq_o),.running_o(running),.act_owner_o(act_owner),.core_reset_o(core_reset),.validate_o(validate),.run_o(run),
   .core_ready_i(ready),.core_busy_i(busy),.validation_done_i(vdone),.validation_ok_i(vok),.done_i(done),
   .core_error_i(error),.core_error_op_i(error_op),.cycles_i(cycles),.issues_i(issues),

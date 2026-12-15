@@ -72,9 +72,10 @@ def error_scenarios(trace):
     trace.raw(0xF2, data=1)
 
 
-def sequence_words(rows):
+def sequence_words(rows, *, jobs=4, output_words=5):
     """Encode the legacy recorder's commands; check final reads after END."""
     words, output_reads, writes = [], [], []
+    waits = 0
 
     def flush_writes():
         if writes:
@@ -93,6 +94,7 @@ def sequence_words(rows):
         else:
             flush_writes()
             if op == 0xF0:
+                waits += 1  # payload words may also equal the WAIT opcode
                 words.append(WAIT)
             elif op == Op.READ or op == 0x81:
                 if 0x20000 <= addr < 0x24000:
@@ -103,8 +105,8 @@ def sequence_words(rows):
                 raise AssertionError(f"unexpected chain op: {op:#x}")
     flush_writes()
     words.append(END)
-    if words.count(WAIT) != 4 or len(output_reads) != 5:
-        raise AssertionError("expected four jobs and five INT32 logits")
+    if waits != jobs or len(output_reads) != output_words:
+        raise AssertionError(f"expected {jobs} jobs and {output_words} output words")
     return words, output_reads
 
 

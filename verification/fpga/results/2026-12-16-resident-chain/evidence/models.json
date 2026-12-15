@@ -1,0 +1,244 @@
+{
+  "suite": "models",
+  "backend": "mpsse",
+  "sys_clk_mhz": 50.0,
+  "fpga_available": true,
+  "fpga_validated": true,
+  "cycles_note": null,
+  "passed": true,
+  "runs": [
+    {
+      "label": "tck_1mhz",
+      "tck_mhz": 1.0,
+      "tck_note": "MPSSE TCK 1 MHz (tck_khz=1000)",
+      "models": {
+        "ecg": {
+          "model": "ecg",
+          "model_bytes": 3908,
+          "input_bytes": 64,
+          "output_bytes": 20,
+          "ops": 13,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 61.100000000124055,
+            "first_infer_ms": 4.511599999887039,
+            "total_ms": 65.6116000000111,
+            "npu_cycles": 14571
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 3.2523999999511943,
+            "mean_ms": 3.3072937500122634,
+            "p95_ms": 3.5637000000861008,
+            "min_ms": 3.0718000000433676,
+            "max_ms": 3.756199999997989,
+            "fps": 302.3620142590273
+          },
+          "npu_cycles": {
+            "values": [
+              14571
+            ],
+            "median": 14571.0,
+            "compute_us": 291.42
+          }
+        },
+        "har": {
+          "model": "har",
+          "model_bytes": 4216,
+          "input_bytes": 576,
+          "output_bytes": 24,
+          "ops": 7,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 63.69599999993625,
+            "first_infer_ms": 8.453800000097544,
+            "total_ms": 72.14980000003379,
+            "npu_cycles": 16045
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 7.7529500000537155,
+            "mean_ms": 7.750287500002173,
+            "p95_ms": 7.826600000043982,
+            "min_ms": 7.6419999998051935,
+            "max_ms": 7.955300000048737,
+            "fps": 129.02747156150267
+          },
+          "npu_cycles": {
+            "values": [
+              16047
+            ],
+            "median": 16047.0,
+            "compute_us": 320.94
+          }
+        },
+        "mnist_l": {
+          "model": "mnist_l",
+          "model_bytes": 4688,
+          "input_bytes": 392,
+          "output_bytes": 40,
+          "ops": 10,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 69.5344999999179,
+            "first_infer_ms": 7.470600000033301,
+            "total_ms": 77.0050999999512,
+            "npu_cycles": 31782
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 6.572849999997743,
+            "mean_ms": 6.622499999977549,
+            "p95_ms": 6.858899999997448,
+            "min_ms": 6.467499999871507,
+            "max_ms": 7.043100000146296,
+            "fps": 151.00037750145566
+          },
+          "npu_cycles": {
+            "values": [
+              31782
+            ],
+            "median": 31782.0,
+            "compute_us": 635.64
+          }
+        },
+        "fashion_cnn": {
+          "model": "fashion_cnn",
+          "model_bytes": 8104,
+          "input_bytes": 392,
+          "output_bytes": 40,
+          "ops": 5,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 131.85040000007575,
+            "first_infer_ms": 6.60040000002482,
+            "total_ms": 138.45080000010057,
+            "npu_cycles": 36225
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 6.61505000005036,
+            "mean_ms": 6.664500000027829,
+            "p95_ms": 6.93120000005365,
+            "min_ms": 6.509400000140886,
+            "max_ms": 7.114500000170665,
+            "fps": 150.04876584827434
+          },
+          "npu_cycles": {
+            "values": [
+              36225
+            ],
+            "median": 36225.0,
+            "compute_us": 724.5
+          }
+        },
+        "kws_m": {
+          "model": "kws_m",
+          "model_bytes": 7632,
+          "input_bytes": 245,
+          "output_bytes": 48,
+          "ops": 11,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 107.09300000007715,
+            "first_infer_ms": 6.099399999811794,
+            "total_ms": 113.19239999988895,
+            "npu_cycles": 75322
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 6.195899999966059,
+            "mean_ms": 6.208768749985438,
+            "p95_ms": 6.305399999973815,
+            "min_ms": 6.074199999829943,
+            "max_ms": 6.360300000096686,
+            "fps": 161.06252950753648
+          },
+          "npu_cycles": {
+            "values": [
+              75322
+            ],
+            "median": 75322.0,
+            "compute_us": 1506.44
+          }
+        },
+        "kws_l": {
+          "model": "kws_l",
+          "model_bytes": 7896,
+          "input_bytes": 245,
+          "output_bytes": 48,
+          "ops": 9,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 104.65709999994033,
+            "first_infer_ms": 6.077700000105324,
+            "total_ms": 110.73480000004565,
+            "npu_cycles": 73706
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 6.1996500000987,
+            "mean_ms": 6.220475000006331,
+            "p95_ms": 6.362899999885485,
+            "min_ms": 6.101899999976013,
+            "max_ms": 6.452300000091782,
+            "fps": 160.75942753551493
+          },
+          "npu_cycles": {
+            "values": [
+              73706
+            ],
+            "median": 73706.0,
+            "compute_us": 1474.12
+          }
+        },
+        "gtsrb_l": {
+          "model": "gtsrb_l",
+          "model_bytes": 7736,
+          "input_bytes": 2048,
+          "output_bytes": 172,
+          "ops": 10,
+          "frames_checked": 17,
+          "golden_match": true,
+          "mismatches": [],
+          "cold": {
+            "load_model_ms": 107.2842999999466,
+            "first_infer_ms": 22.973999999976513,
+            "total_ms": 130.2582999999231,
+            "npu_cycles": 80919
+          },
+          "warm": {
+            "count": 16,
+            "median_ms": 23.184900000046582,
+            "mean_ms": 23.215162500036968,
+            "p95_ms": 23.503600000140068,
+            "min_ms": 22.83860000011373,
+            "max_ms": 23.859399999992092,
+            "fps": 43.07529615605351
+          },
+          "npu_cycles": {
+            "values": [
+              80919
+            ],
+            "median": 80919.0,
+            "compute_us": 1618.38
+          }
+        }
+      },
+      "errors": [],
+      "real_board": true
+    }
+  ]
+}

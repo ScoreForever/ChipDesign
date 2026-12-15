@@ -1,0 +1,1167 @@
+{
+  "yosys_xc7": {
+    "phase4": {
+      "default": {
+        "RAMB36E1": 12,
+        "DSP48E1": 84,
+        "logic_luts": 21428,
+        "ff": 9119
+      },
+      "abc9": {
+        "RAMB36E1": 12,
+        "DSP48E1": 84,
+        "logic_luts": 19331,
+        "ff": 9119
+      }
+    },
+    "phase5": {
+      "default": {
+        "RAMB36E1": 13,
+        "DSP48E1": 84,
+        "logic_luts": 21691,
+        "ff": 9325
+      },
+      "abc9": {
+        "RAMB36E1": 13,
+        "DSP48E1": 84,
+        "logic_luts": 19932,
+        "ff": 9325
+      }
+    }
+  },
+  "sha256": {
+    "phase4": {
+      "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+      "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+      "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+      "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+      "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+      "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+      "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+      "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "5325f2ebea8e24a98fb207c9dc6eabffc0d7e583a11fa5214827421fc0cc6386",
+      "hardware/soc/rtl/control/npu_model_library.sv": "0f0b1df9e2170aa7c5676b6dba9abeb689f4afe69e674752fa540c54f2a863c3",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv": "ccb0aaff538ed332ed9a8e75e8a17ecd4303e137cd6d03f4b5e473e4353620b9",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+      "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+      "hardware/soc/sim/filelists/chipdesign_nocpu.f": "80841c547fdeba929740a18a5cf6c153a3b2c1b72121a7a6a985f3fca169c651",
+      "hardware/fpga/fpga_top.sv": "771af27c0809587dea74d8398a36832b06f716c54e24fc74f4e61c053baa174c",
+      "hardware/fpga/ego1_configuration.xdc": "59d57e523e9515083b29f1baa4d6119329c2330443713d9c0ac8038e801400d5",
+      "hardware/fpga/ego1_pins.xdc": "872842fb761f6c97e90391acfe335ffaf757cd518791dad01ff1308b24a79044",
+      "hardware/fpga/ego1_timing.xdc": "591ffbd9982430aed692e10b4a09fd2d96bcbebe6d557aca10836b42b0effe6e",
+      "hardware/fpga/check_bram_drc.tcl": "4467ca0c148afc6f4b8cc959eec11967de46144cfadbaf2d22c42f518efe675a",
+      "hardware/fpga/scripts/audit_jtag_io.tcl": "f8ae90730d3f4ac966ef3e33a181048249233ba8c2229a5fe08137c0befe24d9",
+      "hardware/fpga/scripts/build_ego1.tcl": "e4e582c38ac96f157718053722a38cbe60030a247904e3b98ffedccb6b74d0c0",
+      "hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl": "4281145fd38ebca968196e9895059104d76adab07838a2030ba12387affeb390",
+      "hardware/fpga/scripts/implement_nocpu.tcl": "198bdbaa8706eb150bdd7851d0cecaf72a2dd743832cc32229cdd2f53e098b44",
+      "hardware/fpga/scripts/report_nocpu_cdc.tcl": "1e78c088707954770b3038cf8d55252f053c890f91aa0898a9ce6109e89deefc"
+    },
+    "phase5": {
+      "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+      "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+      "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+      "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+      "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+      "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+      "hardware/soc/rtl/control/npu_command_controller.sv": "54022a76aaec1e60999ed6bd2927517d3402e8f5e44eb5167f43a6b46d2966c9",
+      "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "5325f2ebea8e24a98fb207c9dc6eabffc0d7e583a11fa5214827421fc0cc6386",
+      "hardware/soc/rtl/control/npu_activation_codec.sv": "3aa980e09945b0af87e05cc3ae190ac994f132e3dcec03b979762dd91d1e1756",
+      "hardware/soc/rtl/control/npu_model_library.sv": "0f0b1df9e2170aa7c5676b6dba9abeb689f4afe69e674752fa540c54f2a863c3",
+      "hardware/soc/rtl/control/npu_control_subsystem.sv": "4b66eb1e153f683f8b72c7df07f7a2dee9df1971b16a060ebb228606389e8d36",
+      "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+      "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+      "hardware/soc/sim/filelists/chipdesign_nocpu.f": "e9955e88a563f223c555b378ece1d6d457adbe0650d7e2957900fbb040557d34",
+      "hardware/fpga/fpga_top.sv": "771af27c0809587dea74d8398a36832b06f716c54e24fc74f4e61c053baa174c",
+      "hardware/fpga/ego1_configuration.xdc": "59d57e523e9515083b29f1baa4d6119329c2330443713d9c0ac8038e801400d5",
+      "hardware/fpga/ego1_pins.xdc": "872842fb761f6c97e90391acfe335ffaf757cd518791dad01ff1308b24a79044",
+      "hardware/fpga/ego1_timing.xdc": "591ffbd9982430aed692e10b4a09fd2d96bcbebe6d557aca10836b42b0effe6e",
+      "hardware/fpga/check_bram_drc.tcl": "4467ca0c148afc6f4b8cc959eec11967de46144cfadbaf2d22c42f518efe675a",
+      "hardware/fpga/scripts/audit_jtag_io.tcl": "f8ae90730d3f4ac966ef3e33a181048249233ba8c2229a5fe08137c0befe24d9",
+      "hardware/fpga/scripts/build_ego1.tcl": "e4e582c38ac96f157718053722a38cbe60030a247904e3b98ffedccb6b74d0c0",
+      "hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl": "773a2eda5cb77c3c9264459d7e56fed7191961fa2ad0515a0096850de8a3c407",
+      "hardware/fpga/scripts/implement_nocpu.tcl": "198bdbaa8706eb150bdd7851d0cecaf72a2dd743832cc32229cdd2f53e098b44",
+      "hardware/fpga/scripts/report_nocpu_cdc.tcl": "1e78c088707954770b3038cf8d55252f053c890f91aa0898a9ce6109e89deefc"
+    }
+  },
+  "vivado": {
+    "tool": "Vivado 2018.2 build 2258646 Linux",
+    "top": "fpga_top",
+    "device": "xc7a35tcsg324-1",
+    "tcl": "hardware/fpga/scripts/build_ego1.tcl",
+    "args": [
+      "repo",
+      "out",
+      4,
+      50,
+      "implement",
+      8
+    ],
+    "available": {
+      "luts": 20800,
+      "ff": 41600,
+      "bram36": 50,
+      "dsp": 90
+    },
+    "phase4": {
+      "stages": {
+        "synth": {
+          "fpga_top": {
+            "luts": 19491,
+            "logic": 18526,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8766,
+            "bram36": 12,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 415,
+            "logic": 391,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 510,
+            "logic": 422,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -2.349,
+            "tns_ns": -108.264,
+            "setup_fail": 64.0,
+            "setup_total": 36512.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 36403.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10537.0
+          }
+        },
+        "opt": {
+          "fpga_top": {
+            "luts": 19459,
+            "logic": 18494,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8766,
+            "bram36": 12,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 415,
+            "logic": 391,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 517,
+            "logic": 429,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -2.349,
+            "tns_ns": -108.264,
+            "setup_fail": 64.0,
+            "setup_total": 36512.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 36403.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10537.0
+          }
+        },
+        "place": {
+          "fpga_top": {
+            "luts": 19357,
+            "logic": 18400,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 8794,
+            "bram36": 12,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 414,
+            "logic": 390,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 517,
+            "logic": 429,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -0.129,
+            "tns_ns": -1.127,
+            "setup_fail": 18.0,
+            "setup_total": 36540.0,
+            "whs_ns": -0.133,
+            "ths_ns": -0.285,
+            "hold_fail": 5.0,
+            "hold_total": 36431.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10565.0
+          }
+        },
+        "route": {
+          "fpga_top": {
+            "luts": 19365,
+            "logic": 18408,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 8795,
+            "bram36": 12,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 414,
+            "logic": 390,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 320,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 517,
+            "logic": 429,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": 0.0,
+            "tns_ns": 0.0,
+            "setup_fail": 0.0,
+            "setup_total": 36542.0,
+            "whs_ns": 0.025,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 36433.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10570.0
+          }
+        }
+      },
+      "setup": {
+        "Source": "u_soc/i_control/i_controller/model_bytes_o_reg[2]/C",
+        "Destination": "u_soc/i_control/i_controller/i_rice/bits_reg[45]/D",
+        "Data Path Delay": "20.057ns  (logic 6.470ns (32.258%)  route 13.587ns (67.742%))",
+        "Logic Levels": "29  (CARRY4=7 LUT2=2 LUT3=2 LUT4=3 LUT5=4 LUT6=11)"
+      },
+      "hold": {
+        "Source": "u_soc/i_control/i_npu/i_array/deskew[0].delayed.delay_reg[3][5]/C",
+        "Destination": "u_soc/i_control/i_npu/i_array/deskew[0].delayed.delay_reg[4][5]/D",
+        "Data Path Delay": "0.369ns  (logic 0.164ns (44.393%)  route 0.205ns (55.607%))",
+        "Logic Levels": "0"
+      },
+      "methodology": [
+        "| LUTAR-1   | Warning  | LUT drives async reset alert  | 1          |",
+        "| TIMING-18 | Warning  | Missing input or output delay | 1          |"
+      ],
+      "drc": [
+        "| DPIP-1      | Warning  | Input pipelining                | 105        |",
+        "| DPOP-1      | Warning  | PREG Output pipelining          | 16         |",
+        "| DPOP-2      | Warning  | MREG Output pipelining          | 23         |",
+        "| DPREG-4     | Warning  | DSP48E1_PregDynOpmodeZmuxP:     | 9          |",
+        "| PLBUFGOPT-1 | Warning  | Non-Optimal connections to BUFG | 4          |"
+      ],
+      "jtag_cdc": [
+        {
+          "group": "request_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "72",
+          "target_pins": "72",
+          "paths": "72",
+          "bound_ns": "20.0",
+          "min_slack_ns": "18.198",
+          "launch_clock": "tck_i",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "response_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "37",
+          "target_pins": "37",
+          "paths": "37",
+          "bound_ns": "20.0",
+          "min_slack_ns": "18.426",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "20.000",
+          "min_slack_ns": "19.192",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.160",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "1000.000",
+          "min_slack_ns": "999.241",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.160",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        }
+      ],
+      "io": [
+        {
+          "port": "td_i",
+          "type": "max",
+          "paths": "5",
+          "io_delay_ns": "532.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "1000.000",
+          "min_slack_ns": "465.676",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "td_i",
+          "type": "min",
+          "paths": "5",
+          "io_delay_ns": "475.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "473.611",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "tms_i",
+          "type": "max",
+          "paths": "215",
+          "io_delay_ns": "532.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "1000.000",
+          "min_slack_ns": "464.168",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "tms_i",
+          "type": "min",
+          "paths": "215",
+          "io_delay_ns": "475.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "473.522",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "td_o",
+          "type": "max",
+          "paths": "1",
+          "io_delay_ns": "541.000",
+          "launch_edge_ns": "500.000",
+          "capture_edge_ns": "1500.000",
+          "min_slack_ns": "446.607",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        },
+        {
+          "port": "td_o",
+          "type": "min",
+          "paths": "1",
+          "io_delay_ns": "480.000",
+          "launch_edge_ns": "500.000",
+          "capture_edge_ns": "500.000",
+          "min_slack_ns": "483.942",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        }
+      ],
+      "local_paths": [
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "9.862",
+          "from": "u_soc/i_control/i_sequencer/read_pointer_reg[2]/C",
+          "to": "u_soc/i_control/i_sequencer/block_remaining_reg[10]/CE"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.082",
+          "from": "u_soc/i_control/i_sequencer/write_pointer_reg[1]/C",
+          "to": "u_soc/i_control/i_sequencer/fifo_reg_0_7_18_23/RAMA/WADR1"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "6.187",
+          "from": "u_soc/i_control/i_controller/job_active_reg/C",
+          "to": "u_soc/i_control/i_sequencer/chain_cycles_reg[21]/R"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.082",
+          "from": "u_soc/i_control/i_sequencer/write_pointer_reg[1]/C",
+          "to": "u_soc/i_control/i_sequencer/fifo_reg_0_7_18_23/RAMA/WADR1"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "6.201",
+          "from": "u_soc/i_control/i_library/state_reg[1]/C",
+          "to": "u_soc/i_control/i_controller/state_reg[0]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.057",
+          "from": "u_soc/i_control/i_library/ctrl_data_o_reg[23]/C",
+          "to": "u_soc/i_control/i_library/memory_reg_5/DIADI[3]"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "7.785",
+          "from": "u_soc/i_control/i_library/slot_reg[0]/C",
+          "to": "u_soc/i_control/i_library/rsp_data_o_reg[14]/CE"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.054",
+          "from": "u_soc/i_host/cmd_op_o_reg[3]/C",
+          "to": "u_soc/i_control/i_library/ctrl_op_o_reg[3]/D"
+        }
+      ],
+      "files_sha256": {
+        "fpga_top.bit": "0da34e845996eb0ae45965cd3b1d01fb2702a7a7ca6f360ecf90a2df556724a7",
+        "route_utilization.rpt": "375a7cbb1526a06ba7df649d64f1674430a2117f89221bd9d29f67d37fc583da",
+        "route_utilization_hierarchical.rpt": "525b95abcd7767b77a9b172c549187f16530a52bda224690c79785d45ae08fe4",
+        "route_timing_summary.rpt": "f740df96aa7210ee752bc9ea5a6a1f9e5b59c6042026a0750cf43cd706a91dbf",
+        "route_setup_paths.rpt": "51e43ccaa763ef9fe8074b72c001f2474e1e1c525c483611e3eb5a98c516cb66",
+        "route_hold_paths.rpt": "b0462db237f41d96d2795a4abb965c5ae6ecec353c91956a6f037f54af1cf0f0",
+        "route_cdc.rpt": "ed500db0a03a518832657acb1f06bf9924f9964e8f7dcbb2ead36e89550ce31e",
+        "route_drc.rpt": "ab209e661b6e11132da11ebf80a09bb5c1505b1e578eccecf1ca22da3f55a02b",
+        "route_methodology.rpt": "2d052d1f1a7b059d361b45c5eb8069cb13f56851415d1080f282c56fe281551f",
+        "local_paths.tsv": "59780f69919548c5fde3e80a59edc025a7351a7089afea026423fb4c3d99a7f8",
+        "status.rpt": "cb888663df1a303c3e07c05bd5dd58dea953ce6fff60e1b3fd3f403ace8ad7c1"
+      }
+    },
+    "notes": "Phase 4 from resident_script_fpga.json. Phase 5 hashes include instrumentation to save intermediate checkpoints before constraints/audits. Same XDC and CDC constraints.",
+    "phase5": {
+      "stages": {
+        "synth": {
+          "fpga_top": {
+            "luts": 20004,
+            "logic": 19039,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8965,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 577,
+            "logic": 553,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 459,
+            "logic": 371,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 343,
+            "logic": 343,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 194,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -2.794,
+            "tns_ns": -136.736,
+            "setup_fail": 64.0,
+            "setup_total": 37088.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 36979.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10738.0
+          }
+        },
+        "opt": {
+          "fpga_top": {
+            "luts": 19970,
+            "logic": 19005,
+            "lutram": 940,
+            "srl": 25,
+            "ff": 8967,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 577,
+            "logic": 553,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 466,
+            "logic": 378,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 344,
+            "logic": 344,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -2.794,
+            "tns_ns": -136.736,
+            "setup_fail": 64.0,
+            "setup_total": 37091.0,
+            "whs_ns": 0.007,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 36982.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10740.0
+          }
+        },
+        "place": {
+          "fpga_top": {
+            "luts": 19878,
+            "logic": 18921,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 8995,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 576,
+            "logic": 552,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 466,
+            "logic": 378,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 344,
+            "logic": 344,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": -0.593,
+            "tns_ns": -10.041,
+            "setup_fail": 66.0,
+            "setup_total": 37125.0,
+            "whs_ns": -0.055,
+            "ths_ns": -0.617,
+            "hold_fail": 23.0,
+            "hold_total": 37016.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10768.0
+          }
+        },
+        "route": {
+          "fpga_top": {
+            "luts": 19909,
+            "logic": 18952,
+            "lutram": 940,
+            "srl": 17,
+            "ff": 8995,
+            "bram36": 13,
+            "bram18": 0,
+            "dsp": 83
+          },
+          "i_sequencer": {
+            "luts": 576,
+            "logic": 552,
+            "lutram": 24,
+            "srl": 0,
+            "ff": 321,
+            "bram36": 0,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_library": {
+            "luts": 466,
+            "logic": 378,
+            "lutram": 88,
+            "srl": 0,
+            "ff": 235,
+            "bram36": 8,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "i_codec": {
+            "luts": 344,
+            "logic": 344,
+            "lutram": 0,
+            "srl": 0,
+            "ff": 196,
+            "bram36": 1,
+            "bram18": 0,
+            "dsp": 0
+          },
+          "timing": {
+            "wns_ns": 0.102,
+            "tns_ns": 0.0,
+            "setup_fail": 0.0,
+            "setup_total": 37125.0,
+            "whs_ns": 0.031,
+            "ths_ns": 0.0,
+            "hold_fail": 0.0,
+            "hold_total": 37016.0,
+            "wpws_ns": 3.0,
+            "tpws_ns": 0.0,
+            "pulse_fail": 0.0,
+            "pulse_total": 10769.0
+          }
+        }
+      },
+      "setup": {
+        "Source": "u_soc/i_control/i_controller/model_bytes_o_reg[3]/C",
+        "Destination": "u_soc/i_control/i_controller/i_rice/bits_reg[44]/D",
+        "Data Path Delay": "19.877ns  (logic 6.716ns (33.787%)  route 13.161ns (66.213%))",
+        "Logic Levels": "27  (CARRY4=6 LUT2=1 LUT3=3 LUT4=4 LUT5=1 LUT6=12)"
+      },
+      "hold": {
+        "Source": "u_soc/i_control/i_codec/reply_reg[20]/C",
+        "Destination": "u_soc/i_host/rsp_mailbox_data_reg[20]/D",
+        "Data Path Delay": "0.387ns  (logic 0.186ns (48.094%)  route 0.201ns (51.906%))",
+        "Logic Levels": "1  (LUT5=1)"
+      },
+      "methodology": [
+        "| LUTAR-1   | Warning  | LUT drives async reset alert               | 1          |",
+        "| SYNTH-6   | Warning  | Timing of a block RAM might be sub-optimal | 2          |",
+        "| SYNTH-11  | Warning  | DSP output not registered                  | 1          |",
+        "| SYNTH-12  | Warning  | DSP input not registered                   | 1          |",
+        "| SYNTH-13  | Warning  | combinational multiplier                   | 1          |",
+        "| TIMING-18 | Warning  | Missing input or output delay              | 1          |"
+      ],
+      "drc": [
+        "| DPIP-1      | Warning  | Input pipelining                | 105        |",
+        "| DPOP-1      | Warning  | PREG Output pipelining          | 16         |",
+        "| DPOP-2      | Warning  | MREG Output pipelining          | 23         |",
+        "| DPREG-4     | Warning  | DSP48E1_PregDynOpmodeZmuxP:     | 9          |",
+        "| PLBUFGOPT-1 | Warning  | Non-Optimal connections to BUFG | 1          |"
+      ],
+      "jtag_cdc": [
+        {
+          "group": "request_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "72",
+          "target_pins": "72",
+          "paths": "72",
+          "bound_ns": "20.0",
+          "min_slack_ns": "17.952",
+          "launch_clock": "tck_i",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "response_payload",
+          "kind": "bundled_max_delay",
+          "source_registers": "37",
+          "target_pins": "37",
+          "paths": "37",
+          "bound_ns": "20.0",
+          "min_slack_ns": "17.789",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "20.000",
+          "min_slack_ns": "19.223",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.122",
+          "launch_clock": "clk_out1_clk_wiz_0",
+          "capture_clock": "clk_out1_clk_wiz_0"
+        },
+        {
+          "group": "request_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_max",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "1000.000",
+          "min_slack_ns": "999.272",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "second_stage_min",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "1",
+          "bound_ns": "0.000",
+          "min_slack_ns": "0.122",
+          "launch_clock": "tck_i",
+          "capture_clock": "tck_i"
+        },
+        {
+          "group": "response_toggle",
+          "kind": "async_entry_D_only",
+          "source_registers": "1",
+          "target_pins": "1",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "fpga_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_core_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        },
+        {
+          "group": "tap_tck_reset",
+          "kind": "async_CLR_only",
+          "source_registers": "NA",
+          "target_pins": "2",
+          "paths": "0",
+          "bound_ns": "NA",
+          "min_slack_ns": "NA",
+          "launch_clock": "NA",
+          "capture_clock": "NA"
+        }
+      ],
+      "io": [
+        {
+          "port": "td_i",
+          "type": "max",
+          "paths": "5",
+          "io_delay_ns": "532.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "1000.000",
+          "min_slack_ns": "466.558",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "td_i",
+          "type": "min",
+          "paths": "5",
+          "io_delay_ns": "475.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "472.817",
+          "direct_paths": "0",
+          "equivalent_paths": "5"
+        },
+        {
+          "port": "tms_i",
+          "type": "max",
+          "paths": "215",
+          "io_delay_ns": "532.500",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "1000.000",
+          "min_slack_ns": "464.382",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "tms_i",
+          "type": "min",
+          "paths": "215",
+          "io_delay_ns": "475.000",
+          "launch_edge_ns": "0.000",
+          "capture_edge_ns": "0.000",
+          "min_slack_ns": "473.252",
+          "direct_paths": "0",
+          "equivalent_paths": "215"
+        },
+        {
+          "port": "td_o",
+          "type": "max",
+          "paths": "1",
+          "io_delay_ns": "541.000",
+          "launch_edge_ns": "500.000",
+          "capture_edge_ns": "1500.000",
+          "min_slack_ns": "447.186",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        },
+        {
+          "port": "td_o",
+          "type": "min",
+          "paths": "1",
+          "io_delay_ns": "480.000",
+          "launch_edge_ns": "500.000",
+          "capture_edge_ns": "500.000",
+          "min_slack_ns": "483.591",
+          "direct_paths": "0",
+          "equivalent_paths": "1"
+        }
+      ],
+      "local_paths": [
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "7.952",
+          "from": "u_soc/i_control/i_sequencer/busy_reg/C",
+          "to": "u_soc/i_control/i_codec/remaining_reg[11]/CE"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.063",
+          "from": "u_soc/i_control/i_sequencer/fault_reg/C",
+          "to": "u_soc/i_control/i_sequencer/local_rsp_data_reg[6]/D"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "8.341",
+          "from": "u_soc/i_host/cmd_addr_o_reg[31]/C",
+          "to": "u_soc/i_control/i_sequencer/fault_code_reg[1]/D"
+        },
+        {
+          "cell": "i_sequencer",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.063",
+          "from": "u_soc/i_control/i_sequencer/fault_reg/C",
+          "to": "u_soc/i_control/i_sequencer/local_rsp_data_reg[6]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "7.417",
+          "from": "u_soc/i_control/i_library/slot_reg[0]/C",
+          "to": "u_soc/i_control/i_library/field_reg[0]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.085",
+          "from": "u_soc/i_control/i_library/ctrl_data_o_reg[3]/C",
+          "to": "u_soc/i_control/i_library/tag_reg[3]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "7.417",
+          "from": "u_soc/i_control/i_library/slot_reg[0]/C",
+          "to": "u_soc/i_control/i_library/field_reg[0]/D"
+        },
+        {
+          "cell": "i_library",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.065",
+          "from": "u_soc/i_control/i_codec/sink_reg[23]/C",
+          "to": "u_soc/i_control/i_library/ctrl_data_o_reg[23]/D"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-from",
+          "type": "max",
+          "slack_ns": "8.861",
+          "from": "u_soc/i_control/i_codec/stored_reg[3]/C",
+          "to": "u_soc/i_control/i_codec/reply_reg[19]/R"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-from",
+          "type": "min",
+          "slack_ns": "0.031",
+          "from": "u_soc/i_control/i_codec/reply_reg[20]/C",
+          "to": "u_soc/i_host/rsp_mailbox_data_reg[20]/D"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-to",
+          "type": "max",
+          "slack_ns": "6.950",
+          "from": "u_soc/i_host/cmd_data_o_reg[19]/C",
+          "to": "u_soc/i_control/i_codec/remaining_reg[11]/CE"
+        },
+        {
+          "cell": "i_codec",
+          "direction": "-to",
+          "type": "min",
+          "slack_ns": "0.110",
+          "from": "u_soc/i_control/i_codec/sink_reg[10]/C",
+          "to": "u_soc/i_control/i_codec/buffer_mem_reg/DIADI[9]"
+        }
+      ],
+      "files_sha256": {
+        "fpga_top.bit": "19996e10b6e152e38f4c138f842336f58c1781f78d3bc96c7a0fa7c02b6386c5",
+        "route_utilization.rpt": "6c3069c975fa602a63e2363e5898fdef867c9201bcab70908b2f7d7789c596f9",
+        "route_utilization_hierarchical.rpt": "60a5a472253c15d3bea6ce9428a0a8df274c54efc8b8ad94e36b29830e941a1c",
+        "route_timing_summary.rpt": "69704eb57b0e1a4048344c857927007c1ae25a45a09becbc5549e8d1b829c505",
+        "route_setup_paths.rpt": "89bfb2bf51112f28cf0f4092782f1f911457dc8ef2e54be670b2a271cc62b3c4",
+        "route_hold_paths.rpt": "f2c38cab02bfe2a4d28c876c5d08f1c7cd49ebd5d2e48322e1cc496a32532dc8",
+        "route_cdc.rpt": "8e47b97f29ae13f6287d04d6520aa1229b46303758455cebf23b3275ecbe37e3",
+        "route_drc.rpt": "0881b8ba787325f4464da93021541e5aa9615a3b1aea29f07c2c89078975fe7d",
+        "route_methodology.rpt": "ec759128a0177b199b91801d2d71a40dfa23c3e11d46270b473a6eadc0547a0e",
+        "local_paths.tsv": "23c73091d90f5b0c1ca4fd7700322857d3c6db30eb07b1851672e159735de8b3",
+        "status.rpt": "c8337fefdffb8db14d3629f992b5f84cd91cecf133d6704528f12788ab0dc0d0"
+      },
+      "accepted": true
+    }
+  }
+}

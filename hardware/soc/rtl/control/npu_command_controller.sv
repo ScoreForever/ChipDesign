@@ -250,7 +250,18 @@ module npu_rice_decoder(
  output reg out_valid,input wire out_ready,output reg [31:0] out_data,
  output wire finished,busy,output reg error
 );
- reg [63:0] bits; reg [6:0] count;
+ reg [6:0] count;
+`ifdef CHIPDESIGN_FPGA_MEM
+ // Two aligned words instead of two dependent 64-bit variable shifts.
+ // count<=32 guarantees that the upper bank is free for the next word.
+ // A header or symbol needs at most 20 bits, and the tail check needs 31.
+ reg [31:0] current_word, following_word;
+ reg [4:0] cursor;
+ wire [63:0] banks={following_word,current_word};
+ wire [31:0] bits=banks[{1'b0,cursor}+:32];
+`else
+ reg [63:0] bits;
+`endif
  reg in_seg; reg [3:0] mode; reg [16:0] seg_left,produced;
  reg [31:0] word; reg [2:0] nib_idx;
  wire [16:0] total={model_bytes,1'b0};
@@ -264,7 +275,7 @@ module npu_rice_decoder(
  wire [1:0] k=mode[1:0]-2'd1;
  wire [4:0] qmax=5'd15>>k;
  wire [4:0] rice_len=t+5'd1+{3'd0,k};
- wire [3:0] rem=(bits>>(t+5'd1)) & ((4'd1<<k)-4'd1);
+ wire [3:0] rem=bits[({1'b0,t}+6'd1)+:4] & ((4'd1<<k)-4'd1);
  wire [3:0] u=(t[3:0]<<k)|rem;
  wire [3:0] rice_val=u[0] ? ~{1'b0,u[3:1]} : {1'b0,u[3:1]};
  wire can_emit=!out_valid || out_ready;
@@ -278,15 +289,34 @@ module npu_rice_decoder(
  wire [4:0] consumed=error ? 5'd0 : hdr_ok ? (hdr_bad ? 5'd0 : 5'd20) :
   rice_bad ? 5'd0 : sym_ok ? (mode==0 ? 5'd4 : rice_len) : 5'd0;
  wire [6:0] kept=count-{2'd0,consumed};
+`ifdef CHIPDESIGN_FPGA_MEM
+ wire [5:0] advance={1'b0,cursor}+{1'b0,consumed};
+`endif
  // Work in hand: buffered bits still decode, or a word awaits the store.
  assign busy=!error && (out_valid || hdr_ok || rice_bad || (in_seg && (mode==0 ? count>=4 : (t<=qmax ? count>={2'd0,rice_len} : count>{2'd0,qmax}))));
  always @(posedge clk) begin
   if(rst) begin
-   bits<=0; count<=0; in_seg<=0; mode<=0; seg_left<=0; produced<=0;
+`ifdef CHIPDESIGN_FPGA_MEM
+   current_word<=0; following_word<=0; cursor<=0;
+`else
+   bits<=0;
+`endif
+   count<=0; in_seg<=0; mode<=0; seg_left<=0; produced<=0;
    word<=0; nib_idx<=0; out_valid<=0; out_data<=0; error<=0;
   end else begin
    if(out_valid && out_ready) out_valid<=0;
+`ifdef CHIPDESIGN_FPGA_MEM
+   cursor<=advance[4:0];
+   // If consumption hits a word boundary on the same edge as a refill,
+   // the incoming word immediately becomes the current word. Otherwise
+   // the next bank either advances or waits. Invalid bits stay zero.
+   if(advance[5] || count==0) begin
+    current_word<=in_fire ? in_data : following_word;
+    following_word<=0;
+   end else if(in_fire) following_word<=in_data;
+`else
    bits<=(bits>>consumed) | (in_fire ? ({32'd0,in_data}<<kept) : 64'd0);
+`endif
    count<=kept+(in_fire ? 7'd32 : 7'd0);
    if(!error) begin
     if(hdr_ok) begin

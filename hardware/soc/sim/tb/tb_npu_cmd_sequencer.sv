@@ -21,6 +21,10 @@ module tb_npu_cmd_sequencer;
 
     npu_cmd_sequencer #(.INPUT_TIMEOUT_CYCLES(32)) dut (
         .clk_i(clk), .rst_ni(rst_n),
+`ifdef CHIPDESIGN_FPGA_MEM
+        .library_sealed_i(1'b1), .library_selected_i(1'b1), .library_tag_i(28'd1),
+        .library_slots_i(5'd1), .library_slot_i(4'd0),
+`endif
         .host_cmd_valid_i(valid), .host_cmd_ready_o(ready), .host_cmd_op_i(op),
         .host_cmd_addr_i(address), .host_cmd_data_i(data),
         .host_rsp_valid_o(response_valid), .host_rsp_ready_i(response_ready),
@@ -161,6 +165,35 @@ module tb_npu_cmd_sequencer;
         exchange(2, CONTROL, 1, 0, result);
         terminal(1, 8, 4);
         if (starts != 3 || polls != 6) $fatal(1, "START without WAIT did not stop at ACK");
+`ifdef CHIPDESIGN_FPGA_MEM
+        // Hold the first START at the controller while the host attempts to
+        // overwrite the script, insert FIFO commands, restart or clear it.
+        running = 0;
+        exchange(2, 32'h3f024, 123, 0, result);
+        exchange(2, 32'h41000, 0, 0, result);
+        exchange(2, 32'h3f028, 16, 0, result);
+        put(END_WORD);
+        exchange(2, 32'h3f02c, 123, 4, result);
+        exchange(2, CONTROL, 2, 0, result);
+        fork
+            exchange(2, 32'h3f02c, 123, 0, result);
+            begin
+                wait (valid && ready && address == 32'h3f02c);
+                @(posedge clk);
+                @(negedge clk);
+                accept_command = 0;
+            end
+        join
+        exchange(2, 32'h3f024, 456, 4, result);
+        exchange(2, PUSH, END_WORD, 4, result);
+        exchange(2, 32'h3f02c, 123, 4, result);
+        exchange(2, CONTROL, 2, 4, result);
+        exchange(1, STATUS, 0, 0, result);
+        if (result !== 32'h18 || !cmd_valid || cmd_op != 7) $fatal(1, "chain lost stalled START");
+        accept_command = 1;
+        terminal(1, 22, 0);
+        if (starts != 4 || polls != 9) $fatal(1, "chain error polling count");
+`endif
         $display("PASS npu_cmd_sequencer unit");
         $finish;
     end

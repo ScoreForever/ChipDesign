@@ -6,6 +6,8 @@ hardware/npu/rtl/npu_program_core.sv
 hardware/npu/rtl/npu_trace_capture.sv
 hardware/soc/rtl/control/npu_command_controller.sv
 hardware/soc/rtl/control/npu_cmd_sequencer.sv
+hardware/soc/rtl/control/npu_activation_codec.sv
+hardware/soc/rtl/control/npu_model_library.sv
 hardware/soc/rtl/control/npu_control_subsystem.sv
 hardware/soc/rtl/control/npu_jtag_transport.sv
 hardware/soc/rtl/my_soc_top.sv

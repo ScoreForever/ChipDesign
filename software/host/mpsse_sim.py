@@ -290,7 +290,8 @@ class RtlFtdi(VirtualFtdi):
     simulator, which idles ``gap_ns`` of simulated time (a USB turnaround with the
     system clock running) and returns TDO."""
 
-    def __init__(self, *, image, root, f_tck=10e6, sys_mhz=57.143, gap_ns=650_000, workdir=None):
+    def __init__(self, *, image, root, f_tck=10e6, sys_mhz=57.143, gap_ns=650_000, workdir=None,
+                 runner="vvp"):
         import os, subprocess, tempfile
         self.workdir = workdir or tempfile.mkdtemp(prefix='cosim_')
         os.makedirs(self.workdir, exist_ok=True)
@@ -298,7 +299,8 @@ class RtlFtdi(VirtualFtdi):
         for f in (self.fin, self.fout):
             if os.path.exists(f): os.remove(f)
             os.mkfifo(f)
-        self.proc = subprocess.Popen(['vvp', str(image), f'+IN={self.fin}', f'+OUT={self.fout}',
+        command = [runner, str(image)] if runner else [str(image)]  # Verilator --binary
+        self.proc = subprocess.Popen([*command, f'+IN={self.fin}', f'+OUT={self.fout}',
                                       f'+TCK_NS={1e9 / f_tck:.3f}', f'+GAP_NS={gap_ns}',
                                       f'+SYS_HALF_NS={500.0 / sys_mhz:.4f}'],
                                      cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -340,4 +342,5 @@ class RtlFtdi(VirtualFtdi):
             for f in (self.win, self.rout):
                 try: f.close()
                 except Exception: pass
-        return self.proc.stdout.read()
+        with self.proc.stdout as output:
+            return output.read()
