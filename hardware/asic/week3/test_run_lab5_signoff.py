@@ -195,6 +195,28 @@ class Tapeout1980Tests(unittest.TestCase):
             self.assertIn('set rc_setup_scale 1.15', txt)
             self.assertIn('set rc_hold_scale 0.8', txt)
 
+    def test_resident_config_requires_expanded_die_and_seven_banks(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'seven SRAMs'):
+            geom1980.compute_fixed_die_geometry(MOCK_SIZES, asic_resident=True)
+        with tempfile.TemporaryDirectory() as td:
+            cfg = Path(td) / 'config.tcl'
+            geometry = mmmc1980.write_config_tcl(
+                cfg, {}, MOCK_SIZES, target_sealed_um=2880, asic_resident=True,
+            )
+            self.assertIn('set jtag_period_ns 132\n', cfg.read_text())
+        boxes = geometry['macros']
+        self.assertEqual(len(boxes), 7)
+        self.assertEqual({m[0] for m in boxes}, {
+            'library0', 'library1', 'library2', 'library3', 'activation', 'model', 'aux',
+        })
+        for index, (role, x, y, w, h, orient) in enumerate(boxes):
+            self.assertEqual(orient, 'R90' if role.startswith('library') else 'R270')
+            self.assertGreaterEqual(min(x, y), 196.0)
+            self.assertLessEqual(max(x + w, y + h), 2850.0 - 196.0)
+            for _, x2, y2, w2, h2, _ in boxes[:index]:
+                gap = max(x2 - x - w, x - x2 - w2, y2 - y - h, y - y2 - h2)
+                self.assertGreaterEqual(gap, 2 * geometry['halo_um'] + 20)
+
     def test_package_lab5_delivery_end_to_end(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

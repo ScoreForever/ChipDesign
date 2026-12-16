@@ -47,7 +47,7 @@ set boxes {}
 foreach inst [dbGet -p2 top.insts.cell.name RA1SHD_2048x32M8] {
  lappend boxes [lindex [dbGet $inst.box] 0]
 }
-if {[llength $boxes]!=2} {error "Expected two SRAM boxes"}
+if {[llength $boxes] ni {2 7}} {error "Unexpected SRAM count for the course or resident layout"}
 lassign [lindex $boxes 0] x0 y0 x1 y1
 foreach box $boxes {
  lassign $box a b c d

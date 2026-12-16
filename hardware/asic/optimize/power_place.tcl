@@ -109,6 +109,9 @@ verifyWellTap -cell TAPCELLBWP7T -rule 30 \
 addWellTap -cell DCAP4BWP7T -cellInterval 60 -skipRow 1 -prefix DECAP
 globalNetConnect VDD -type pgpin -pin VDD -all
 globalNetConnect VSS -type pgpin -pin VSS -all
+# The seven-bank power grid leaves M5 stripe tails past the SRAM rings.
+# Trim those endpoints before checking the complete pre-placement grid.
+if {[llength $macros] == 7} {editTrim -nets {VDD VSS}}
 verify_drc -check_only special -report my_soc_top_postPhysCells_pg_drc.rpt
 verifyConnectivity -type special -net {VDD VSS} -allPGPinPort -error 100000 \
     -report my_soc_top_postPhysCells_pg_connectivity.rpt

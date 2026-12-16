@@ -1,4 +1,9 @@
 `timescale 1ns/1ps
+`ifdef CHIPDESIGN_FPGA_MEM
+`define NPU_RESIDENT_CHAIN
+`elsif CHIPDESIGN_ASIC_RESIDENT
+`define NPU_RESIDENT_CHAIN
+`endif
 // ABI 5.0 INT4 transactional program endpoint. Opcodes 1..10:
 // READ WRITE MODEL_BEGIN MODEL_COMMIT INPUT_BEGIN INPUT_COMMIT START ACK RESET CLEAR.
 // Resident-activation extension (feature bit 0 at 0x80):
@@ -251,7 +256,7 @@ module npu_rice_decoder(
  output wire finished,busy,output reg error
 );
  reg [6:0] count;
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
  // Two aligned words instead of two dependent 64-bit variable shifts.
  // count<=32 guarantees that the upper bank is free for the next word.
  // A header or symbol needs at most 20 bits, and the tail check needs 31.
@@ -289,14 +294,14 @@ module npu_rice_decoder(
  wire [4:0] consumed=error ? 5'd0 : hdr_ok ? (hdr_bad ? 5'd0 : 5'd20) :
   rice_bad ? 5'd0 : sym_ok ? (mode==0 ? 5'd4 : rice_len) : 5'd0;
  wire [6:0] kept=count-{2'd0,consumed};
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
  wire [5:0] advance={1'b0,cursor}+{1'b0,consumed};
 `endif
  // Work in hand: buffered bits still decode, or a word awaits the store.
  assign busy=!error && (out_valid || hdr_ok || rice_bad || (in_seg && (mode==0 ? count>=4 : (t<=qmax ? count>={2'd0,rice_len} : count>{2'd0,qmax}))));
  always @(posedge clk) begin
   if(rst) begin
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
    current_word<=0; following_word<=0; cursor<=0;
 `else
    bits<=0;
@@ -305,7 +310,7 @@ module npu_rice_decoder(
    word<=0; nib_idx<=0; out_valid<=0; out_data<=0; error<=0;
   end else begin
    if(out_valid && out_ready) out_valid<=0;
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
    cursor<=advance[4:0];
    // If consumption hits a word boundary on the same edge as a refill,
    // the incoming word immediately becomes the current word. Otherwise
@@ -335,3 +340,4 @@ module npu_rice_decoder(
   end
  end
 endmodule
+`undef NPU_RESIDENT_CHAIN

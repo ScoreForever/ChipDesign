@@ -4,7 +4,7 @@ set here $opt_dir
 source $here/sram_roles.tcl
 setMultiCpuUsage -localCpu $threads
 if {[info exists ::env(TAPEOUT_RESUME_ROUTED)] && $::env(TAPEOUT_RESUME_ROUTED) eq "1" && [file exists routed.enc.dat]} {
-    puts "INFO: Resuming strict 1980 um flow from routed.enc.dat"
+    puts "INFO: Resuming ${target_sealed_um} um sealed-die flow from routed.enc.dat"
     restoreDesign routed.enc.dat my_soc_top
     source config.tcl
     source $here/cell_stats.tcl
@@ -132,7 +132,9 @@ foreach {side ori} {top R180 bottom R0 left R270 right R90} {
 # power pins; the supply PADs are bound with attachTerm above. A global
 # connection here matches nothing and raises IMPDB-1221.
 set macro_insts [dbGet -p2 top.insts.cell.name RA1SHD_2048x32M8]
-if {[llength $macro_insts]!=2 || $macro_insts eq "0x0"} {error "Expected exactly two mapped SRAMs (model and activation)"}
+if {$macro_insts eq "0x0" || [llength $macro_insts] != [llength $macro_boxes]} {
+    error "Expected [llength $macro_boxes] mapped SRAMs, got $macro_insts"
+}
 # macros: list of {instance x y w h orient}, matched by role so each store keeps
 # its box; w x h is the placed footprint and older configs default to R0.
 set macros {}
@@ -196,7 +198,8 @@ set prects_stats [capture_cell_stats prects]
 # Rebuild physical clock roots at PAD core pins without changing frequencies.
 set_interactive_constraint_modes [all_constraint_modes -active]
 create_clock -period 20 -name core_clk [get_pins i_pad_clk_i/C]
-create_clock -period 1000 -name jtag_clk [get_pins i_pad_tck_i/C]
+if {![info exists jtag_period_ns]} {set jtag_period_ns 1000}
+create_clock -period $jtag_period_ns -name jtag_clk [get_pins i_pad_tck_i/C]
 source $here/npu_jtag_cdc.tcl
 npu_cdc::apply
 set_clock_uncertainty 0.2 [get_clocks {core_clk jtag_clk}]

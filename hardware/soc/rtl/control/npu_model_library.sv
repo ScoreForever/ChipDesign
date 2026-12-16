@@ -1,10 +1,21 @@
 `timescale 1ns/1ps
 `ifdef CHIPDESIGN_FPGA_MEM
+`define NPU_RESIDENT_CHAIN
+`elsif CHIPDESIGN_ASIC_RESIDENT
+`define NPU_RESIDENT_CHAIN
+`endif
+`ifdef NPU_RESIDENT_CHAIN
 // One immutable, explicitly installed library. The host interns identical
 // parameter tails. Every selection replays a normal controller transaction,
 // including configuration checks, scratch provenance and MODEL_COMMIT.
 module npu_model_library (
     input wire clk_i, rst_ni,
+`ifdef CHIPDESIGN_ASIC_RESIDENT
+    output wire dir_enable_o, dir_write_o,
+    output wire [6:0] dir_addr_o,
+    output wire [31:0] dir_data_o,
+    input wire [31:0] dir_data_i,
+`endif
     output wire sealed_o, output wire [27:0] tag_o, output wire [4:0] slots_o,
     output reg selected_o, output wire [3:0] slot_o,
     input wire cmd_valid_i, output wire cmd_ready_o,
@@ -34,22 +45,52 @@ module npu_model_library (
     reg [11:0] image_words, header_words, index;
     reg [12:0] src, body;
     reg [2:0] field;
-    (* ram_style="distributed" *) reg [31:0] directory [0:127];
-    wire [31:0] metadata=directory[{slot,field}];
-    (* ram_style="block" *) reg [31:0] memory [0:8191];
-    reg [31:0] word_q;
     wire [31:0] addr=ctrl_addr_o, data=ctrl_data_o;
     wire image_window=addr[31:15]==17'h0000a; // 0x50000..0x57fff
     wire dir_window=addr[31:9]==23'h002c0;    // 0x58000..0x581ff
     wire append=state==DECODE && ctrl_op_o==2 && loading && addr[1:0]==0;
     wire image_we=append && image_window && words=={1'b0,addr[14:2]};
     wire dir_we=append && dir_window && entries=={1'b0,addr[8:2]};
+`ifdef CHIPDESIGN_ASIC_RESIDENT
+    // Fetch each metadata word one cycle before the state that consumes it.
+    // The WAIT_RSP for BEGIN and config 1..7 precedes config 1..8. The
+    // final two configs use opposite halves of the same directory field.
+    wire read_length = state==DECODE && ctrl_op_o==2 && addr==SELECT;
+    wire read_config = state==WAIT_RSP && step<8;
+    wire [2:0] config_field = step==7 ? 3'd6 : step[2:0];
+    assign dir_enable_o = dir_we || read_length || state==LENGTH || state==OPS || read_config;
+    assign dir_write_o = dir_we;
+    assign dir_data_o = data;
+    assign dir_addr_o = dir_we ? entries[6:0] :
+                        read_length ? {data[3:0],3'd0} :
+                        state==LENGTH ? {slot,3'd1} :
+                        state==OPS ? {slot,3'd7} : {slot,config_field};
+    wire [31:0] metadata = dir_data_i;
+
+    // Image upload and slot replay are mutually exclusive. FETCH samples
+    // src on the SRAM clock, then PREPARE consumes the selected bank's Q.
+    wire [12:0] image_addr = image_we ? words[12:0] : src;
+    wire [31:0] bank_q [0:3];
+    for (genvar bank=0; bank<4; bank=bank+1) begin : g_bank
+        wire enable = (image_we || state==FETCH) && image_addr[12:11]==bank;
+        RA1SHD_2048x32M8 i_sram (
+            .CLK(clk_i), .CEN(!enable), .OEN(1'b0), .WEN({4{!image_we}}),
+            .A(image_addr[10:0]), .D(data), .Q(bank_q[bank])
+        );
+    end
+    wire [31:0] word_q = bank_q[src[12:11]];
+`else
+    (* ram_style="distributed" *) reg [31:0] directory [0:127];
+    wire [31:0] metadata=directory[{slot,field}];
+    (* ram_style="block" *) reg [31:0] memory [0:8191];
+    reg [31:0] word_q;
     // No asynchronous control or reset on BRAM pins. Counts hide stale contents.
     always @(posedge clk_i) begin
         if (image_we) memory[words[12:0]] <= data;
         if (state==FETCH) word_q <= memory[src];
         if (dir_we) directory[entries[6:0]] <= data;
     end
+`endif
     assign cmd_ready_o=state==IDLE;
     assign rsp_valid_o=state==RETURN_RSP;
     assign ctrl_valid_o=state==ISSUE;
@@ -175,3 +216,4 @@ module npu_model_library (
     end
 endmodule
 `endif
+`undef NPU_RESIDENT_CHAIN

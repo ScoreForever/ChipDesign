@@ -1,10 +1,21 @@
 `timescale 1ns/1ps
 `ifdef CHIPDESIGN_FPGA_MEM
-// FPGA-only adapter between the sequencer and model library. Ordinary commands
+`define NPU_RESIDENT_CHAIN
+`elsif CHIPDESIGN_ASIC_RESIDENT
+`define NPU_RESIDENT_CHAIN
+`endif
+`ifdef NPU_RESIDENT_CHAIN
+// Adapter between the sequencer and model library. Ordinary commands
 // pass through unchanged. Codec SRAM accesses use the same checked ABI port.
 // Wire order: least significant bit first, eight 4-bit symbols per raw word.
 module npu_activation_codec (
     input wire clk_i, rst_ni,
+`ifdef CHIPDESIGN_ASIC_RESIDENT
+    output wire buffer_enable_o, buffer_write_o,
+    output wire [9:0] buffer_addr_o,
+    output wire [31:0] buffer_data_o,
+    input wire [31:0] buffer_data_i,
+`endif
     input wire cmd_valid_i, output wire cmd_ready_o,
     input wire [7:0] cmd_op_i, input wire [31:0] cmd_addr_i, cmd_data_i,
     output wire rsp_valid_o, input wire rsp_ready_i,
@@ -54,6 +65,13 @@ module npu_activation_codec (
 
     // Buffer at most one 4 KiB result. A full or expanding stream falls back
     // to the untouched raw activation. The RAM is never cleared by reset.
+`ifdef CHIPDESIGN_ASIC_RESIDENT
+    assign buffer_enable_o = emit_word || state==WAIT_RAM;
+    assign buffer_write_o = emit_word;
+    assign buffer_addr_o = emit_word ? stored[9:0] : address[9:0];
+    assign buffer_data_o = shifted;
+    wire [31:0] buffer_q = buffer_data_i;
+`else
     (* ram_style="block" *) reg [31:0] buffer_mem [0:1023];
     reg [31:0] buffer_q;
     always @(posedge clk_i) begin
@@ -62,6 +80,7 @@ module npu_activation_codec (
         // system-clock register may drive the RAMB36 read address.
         buffer_q <= buffer_mem[address[9:0]];
     end
+`endif
 
     wire in_window = cmd_addr_i[31:14]==18'h18;   // 0x60000..0x63fff
     wire out_window = cmd_addr_i[31:12]==20'h64;  // 0x64000..0x64fff
@@ -215,3 +234,4 @@ module npu_activation_codec (
     end
 endmodule
 `endif
+`undef NPU_RESIDENT_CHAIN

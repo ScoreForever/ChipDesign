@@ -1,4 +1,9 @@
 `timescale 1ns/1ps
+`ifdef CHIPDESIGN_FPGA_MEM
+`define NPU_RESIDENT_CHAIN
+`elsif CHIPDESIGN_ASIC_RESIDENT
+`define NPU_RESIDENT_CHAIN
+`endif
 module npu_control_subsystem #(
  parameter ACT_BYTES=16384,MODEL_BYTES=8192,COLS=8,MAX_OPS=128,MAX_K=1024,DEFAULT_TIMEOUT=10000000
 )(
@@ -32,14 +37,14 @@ module npu_control_subsystem #(
  wire [7:0] ctrl_cmd_op;
  wire [4:0] ctrl_rsp_error;
  wire [31:0] ctrl_cmd_addr,ctrl_cmd_data,ctrl_rsp_data;
- `ifdef CHIPDESIGN_FPGA_MEM
+ `ifdef NPU_RESIDENT_CHAIN
  wire library_sealed,library_selected;
  wire [27:0] library_tag;
  wire [4:0] library_slots;
  wire [3:0] library_slot;
  `endif
  npu_cmd_sequencer i_sequencer (
- `ifdef CHIPDESIGN_FPGA_MEM
+ `ifdef NPU_RESIDENT_CHAIN
   .library_sealed_i(library_sealed),.library_tag_i(library_tag),.library_slots_i(library_slots),
   .library_selected_i(library_selected),.library_slot_i(library_slot),
  `endif
@@ -52,7 +57,7 @@ module npu_control_subsystem #(
   .ctrl_cmd_op_o(ctrl_cmd_op),.ctrl_cmd_addr_o(ctrl_cmd_addr),.ctrl_cmd_data_o(ctrl_cmd_data),
   .ctrl_rsp_valid_i(ctrl_rsp_valid),.ctrl_rsp_ready_o(ctrl_rsp_ready),
   .ctrl_rsp_error_i(ctrl_rsp_error),.ctrl_rsp_data_i(ctrl_rsp_data),.ctrl_running_i(running));
- `ifdef CHIPDESIGN_FPGA_MEM
+ `ifdef NPU_RESIDENT_CHAIN
  wire lib_valid,lib_ready,lib_rsp_valid,lib_rsp_ready;
  wire [7:0] lib_op;
  wire [31:0] lib_addr,lib_data,lib_rsp_data;
@@ -61,7 +66,29 @@ module npu_control_subsystem #(
  wire [7:0] codec_op;
  wire [31:0] codec_addr,codec_data,codec_rsp_data;
  wire [4:0] codec_error;
+ `ifdef CHIPDESIGN_ASIC_RESIDENT
+ // The codec issues only activation transactions while encoding. Library
+ // directory requests are confined to uploads and model selection, which
+ // are serialized with codec commands on the same command-response path.
+ wire buffer_enable,buffer_write,dir_enable,dir_write;
+ wire [9:0] buffer_addr;
+ wire [6:0] dir_addr;
+ wire [31:0] buffer_data,dir_data,aux_q;
+ RA1SHD_2048x32M8 i_aux_sram (
+  .CLK(clk_i),.CEN(!(buffer_enable || dir_enable)),.OEN(1'b0),
+  .WEN({4{!(buffer_write || dir_write)}}),
+  .A(buffer_enable ? {1'b0,buffer_addr} : {4'b1000,dir_addr}),
+  .D(buffer_enable ? buffer_data : dir_data),.Q(aux_q));
+ `ifndef SYNTHESIS
+ always @(posedge clk_i) if (rst_ni && buffer_enable && dir_enable)
+  $fatal(1,"Concurrent codec and directory accesses to the resident SRAM");
+ `endif
+ `endif
  npu_activation_codec i_codec(
+  `ifdef CHIPDESIGN_ASIC_RESIDENT
+  .buffer_enable_o(buffer_enable),.buffer_write_o(buffer_write),
+  .buffer_addr_o(buffer_addr),.buffer_data_o(buffer_data),.buffer_data_i(aux_q),
+  `endif
   .clk_i(clk_i),.rst_ni(rst_ni),
   .cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),.cmd_op_i(ctrl_cmd_op),
   .cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
@@ -69,6 +96,10 @@ module npu_control_subsystem #(
   .ctrl_valid_o(codec_valid),.ctrl_ready_i(codec_ready),.ctrl_op_o(codec_op),.ctrl_addr_o(codec_addr),.ctrl_data_o(codec_data),
   .ctrl_valid_i(codec_rsp_valid),.ctrl_ready_o(codec_rsp_ready),.ctrl_error_i(codec_error),.ctrl_data_i(codec_rsp_data));
  npu_model_library i_library(
+  `ifdef CHIPDESIGN_ASIC_RESIDENT
+  .dir_enable_o(dir_enable),.dir_write_o(dir_write),
+  .dir_addr_o(dir_addr),.dir_data_o(dir_data),.dir_data_i(aux_q),
+  `endif
   .sealed_o(library_sealed),.tag_o(library_tag),.slots_o(library_slots),
   .selected_o(library_selected),.slot_o(library_slot),
   .clk_i(clk_i),.rst_ni(rst_ni),
@@ -81,7 +112,7 @@ module npu_control_subsystem #(
  npu_command_controller #(.ACT_BYTES(ACT_BYTES),.MODEL_BYTES(MODEL_BYTES),.COLS(COLS),
   .MAX_OPS(MAX_OPS),.MAX_K(MAX_K),.DEFAULT_TIMEOUT(DEFAULT_TIMEOUT)) i_controller (
   .clk_i(clk_i),.rst_ni(rst_ni),
- `ifdef CHIPDESIGN_FPGA_MEM
+ `ifdef NPU_RESIDENT_CHAIN
   .cmd_valid_i(lib_valid),.cmd_ready_o(lib_ready),.cmd_op_i(lib_op),.cmd_addr_i(lib_addr),.cmd_data_i(lib_data),
   .rsp_valid_o(lib_rsp_valid),.rsp_ready_i(lib_rsp_ready),.rsp_error_o(lib_error),.rsp_data_o(lib_rsp_data),
  `else
@@ -128,3 +159,4 @@ module npu_control_subsystem #(
   .w_valid(aw),.w_ready(act_write_ready && act_owner),.w_addr(wa),.w_data(wd),.w_mask(wm),
   .memory_flush(core_flush),.memory_idle(act_idle));
 endmodule
+`undef NPU_RESIDENT_CHAIN

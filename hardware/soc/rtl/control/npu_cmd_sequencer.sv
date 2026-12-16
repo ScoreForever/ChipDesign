@@ -1,11 +1,16 @@
 `timescale 1ns/1ps
+`ifdef CHIPDESIGN_FPGA_MEM
+`define NPU_RESIDENT_CHAIN
+`elsif CHIPDESIGN_ASIC_RESIDENT
+`define NPU_RESIDENT_CHAIN
+`endif
 // Runs a host-supplied command segment in the system clock domain.
 // The upload window aliases sequential byte addresses to a single 8-word FIFO.
 module npu_cmd_sequencer #(
     parameter integer INPUT_TIMEOUT_CYCLES = 50_000_000
 ) (
     input  wire        clk_i, rst_ni,
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
     input  wire        library_sealed_i, library_selected_i,
     input  wire [27:0] library_tag_i,
     input  wire [4:0]  library_slots_i,
@@ -56,7 +61,7 @@ module npu_cmd_sequencer #(
     reg [4:0] local_rsp_error;
     reg [31:0] local_rsp_data;
 
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
     // Compact resident script: each instruction names one sealed model slot.
     // The first slot and its external input are committed by the host before GO.
     localparam [31:0] CHAIN_ID=32'h3f020, CHAIN_OPEN=32'h3f024, CHAIN_SEAL=32'h3f028,
@@ -104,7 +109,7 @@ module npu_cmd_sequencer #(
 
     task automatic finish(input [4:0] code);
         begin
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
             chain_active <= 0;
 `endif
             busy <= 1'b0;
@@ -119,7 +124,7 @@ module npu_cmd_sequencer #(
 
     always @(posedge clk_i) begin
         if (!rst_ni) begin
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
             script_id <= 0;
             script_length <= 0;
             uploading <= 0;
@@ -148,7 +153,7 @@ module npu_cmd_sequencer #(
             local_rsp_error <= 0;
             local_rsp_data <= 0;
         end else begin
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
             if (!library_sealed_i) begin
                 sealed <= 0;
                 uploading <= 0;
@@ -181,7 +186,7 @@ module npu_cmd_sequencer #(
                 else if (host_cmd_op_i == 8'd1 && host_cmd_addr_i == STATUS_ADDR)
                     local_rsp_data <= {words_consumed, 3'd0, fault_code, 1'b0,
                                        fault, done, busy, (4'd8 - used)};
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
                 else if (host_cmd_op_i == 1 && host_cmd_addr_i == CHAIN_ID)
                     local_rsp_data <= 32'h43480110;
                 else if (host_cmd_op_i == 1 && host_cmd_addr_i == CHAIN_CYCLES)
@@ -280,7 +285,7 @@ module npu_cmd_sequencer #(
                     seq_data <= word;
                     state <= ISSUE;
                 end
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
                 CHAIN: begin
                     seq_addr <= 0;
                     seq_data <= 0;
@@ -309,7 +314,7 @@ module npu_cmd_sequencer #(
                     state <= REPLY;
                 REPLY: if (ctrl_rsp_valid_i) begin
                     if (ctrl_rsp_error_i != 0) finish(ctrl_rsp_error_i);
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifdef NPU_RESIDENT_CHAIN
                     else if (chain_active) begin
                         state <= CHAIN;
                         case (microstep)
@@ -361,3 +366,4 @@ module npu_cmd_sequencer #(
         end
     end
 endmodule
+`undef NPU_RESIDENT_CHAIN

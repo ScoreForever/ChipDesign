@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed 1980.000 um sealed-die True-MMMC Innovus + dual-corner SDF controller."""
+"""Innovus MMMC and dual-corner SDF with a 1980 µm course die by default."""
 from __future__ import annotations
 
 import argparse
@@ -24,9 +24,10 @@ DEFAULT_COURSE = Path('/lec/lab4/soc_cv32e40p_template_pnr-stu')
 
 
 def write_config_tcl(path: Path, paths: dict, sizes: dict, **options) -> dict:
-    """Compute strict 1980 um geometry and emit Innovus config.tcl."""
+    """Compute fixed geometry and emit Innovus config.tcl."""
     target_sealed_um = float(options.pop('target_sealed_um', 1980.0))
-    geo = compute_fixed_die_geometry(sizes, target_sealed_um=target_sealed_um)
+    resident = options.pop('asic_resident', False)
+    geo = compute_fixed_die_geometry(sizes, target_sealed_um=target_sealed_um, asic_resident=resident)
     values = dict(paths, **{k: v for k, v in geo.items() if k not in ('macros', 'pads')})
     values.update(
         threads=8,
@@ -35,6 +36,7 @@ def write_config_tcl(path: Path, paths: dict, sizes: dict, **options) -> dict:
         hold_target=0.15,
         rc_setup_scale=1.15,
         rc_hold_scale=0.80,
+        jtag_period_ns=132 if resident else 1000,
     )
     values.update(options)
     text = ''.join(
@@ -154,6 +156,9 @@ def main() -> None:
     ap.add_argument('--course', type=Path, default=DEFAULT_COURSE)
     ap.add_argument('--threads', type=int, default=8)
     ap.add_argument('--target-sealed-um', type=float, default=1980.0)
+    ap.add_argument('--asic-resident', action='store_true',
+                    help='Place seven RA1SHD SRAMs on an expanded experimental die '
+                         '(use --target-sealed-um 2880) and constrain JTAG to 132 ns')
     ap.add_argument('--setup-target', type=float, default=0.45)
     ap.add_argument('--hold-target', type=float, default=0.15)
     ap.add_argument('--rc-setup-scale', type=float, default=1.15)
@@ -186,6 +191,7 @@ def main() -> None:
             sizes,
             threads=args.threads,
             target_sealed_um=args.target_sealed_um,
+            asic_resident=args.asic_resident,
             setup_target=args.setup_target,
             hold_target=args.hold_target,
             rc_setup_scale=args.rc_setup_scale,
@@ -193,6 +199,8 @@ def main() -> None:
         )
         if args.dry_run:
             return
+        if args.asic_resident:
+            flow.verify_clocks(args.sdc, jtag_ns=132)
         with (pnr_dir / 'console.log').open('w') as log:
             subprocess.run(
                 ['innovus', '-no_gui', '-files', str(HERE / 'tapeout_1980_pnr.tcl')],

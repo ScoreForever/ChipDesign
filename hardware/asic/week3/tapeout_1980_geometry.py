@@ -8,9 +8,26 @@ SEALRING_BORDER_UM = 15.0
 DEFAULT_SEALED_DIE_UM = 1980.0
 
 
+def resident_sram_boxes(xlo, ylo, xhi, yhi, width, height, gap):
+    """Place two inward-facing stacks, leaving the central channel for logic."""
+    if xhi - xlo < 2 * width + gap or yhi - ylo < 4 * height + 3 * gap:
+        raise ValueError('Resident ASIC requires room for seven SRAMs and their power rings')
+    stacks = [
+        (xlo, 'R90', ('library0', 'library1', 'library2', 'library3')),
+        (xhi - width, 'R270', ('aux', 'model', 'activation')),
+    ]
+    boxes = []
+    for x, orientation, roles in stacks:
+        pitch = (yhi - ylo - height) / (len(roles) - 1)
+        for index, role in enumerate(roles):
+            boxes.append([role, flow.snap(x), flow.snap(ylo + index * pitch),
+                          width, height, orientation])
+    return boxes
+
+
 def compute_fixed_die_geometry(sizes, *, target_sealed_um=1980.0,
                                layout='diagonal_facing', halo=26.0,
-                               clearance_to_ref_um=0.200):
+                               clearance_to_ref_um=0.200, asic_resident=False):
     if not math.isfinite(target_sealed_um) or clearance_to_ref_um < 0 or halo < 0:
         raise ValueError('Invalid geometry')
     ref = target_sealed_um-30
@@ -22,16 +39,20 @@ def compute_fixed_die_geometry(sizes, *, target_sealed_um=1980.0,
     if cw <= 0 or ch <= 0 or min(mx,my)<150 or max(dw,dh)>ref:
         raise ValueError('Die cannot accommodate core and margins')
     mw,mh = sizes['RA1SHD_2048x32M8']
-    if layout in flow.ROTATED:
+    if asic_resident or layout in flow.ROTATED:
         mw,mh=mh,mw
     clear=max(halo,26)+20
     xlo,ylo=mx+clear,my+clear
     xhi,yhi=mx+cw-clear,my+ch-clear
-    macros=[]
-    for role,(x,y,o) in zip(flow.MACRO_ROLES, flow.macro_layout(layout,xlo,ylo,xhi,yhi,mw,mh,2*max(halo,26)+20)):
-        if x<xlo or y<ylo or x+mw>xhi or y+mh>yhi:
-            raise ValueError('Macros and halos do not fit')
-        macros.append([role,flow.snap(x),flow.snap(y),mw,mh,o])
+    gap = 2 * max(halo, 26) + 20
+    if asic_resident:
+        macros = resident_sram_boxes(xlo, ylo, xhi, yhi, mw, mh, gap)
+    else:
+        macros = []
+        for role, (x, y, o) in zip(flow.MACRO_ROLES, flow.macro_layout(layout, xlo, ylo, xhi, yhi, mw, mh, gap)):
+            if x < xlo or y < ylo or x + mw > xhi or y + mh > yhi:
+                raise ValueError('Macros and halos do not fit')
+            macros.append([role, flow.snap(x), flow.snap(y), mw, mh, o])
     corner=sizes['PCORNER'][0]
     pads=[]
     for side,signals in flow.SIGNALS.items():

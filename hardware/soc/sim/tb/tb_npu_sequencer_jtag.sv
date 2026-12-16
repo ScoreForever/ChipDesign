@@ -102,25 +102,28 @@ module tb_npu_sequencer_jtag;
         end
     endtask
 
-    // A group contains at most the eight entries guaranteed by the credit
-    // read. The regular write seeds the incrementing address for IR=15h.
-    task automatic stream_group(input integer file_handle, input integer count);
+    // The first regular write seeds the incrementing address for IR=15h.
+    // Only the command FIFO needs a credit check before each group.
+    task automatic stream_group(input integer file_handle, input [31:0] base, input integer count);
         integer index, bit_index, attempts, rc;
         reg [31:0] value, word;
         reg [71:0] reply;
         begin
-            if (count < 1 || count > 8) $fatal(1, "bad group size %0d", count);
-            exchange(1, STATUS_ADDR, 0, 0, value);
-            attempts = 1;
-            while (value[3:0] < count && value[6:5] === 2'b00 && attempts < 80) begin
+            if (count < 1 || count > 2048) $fatal(1, "bad group size %0d", count);
+            if (base == PUSH_ADDR) begin
+                if (count > 8) $fatal(1, "bad FIFO group size %0d", count);
                 exchange(1, STATUS_ADDR, 0, 0, value);
-                attempts = attempts + 1;
+                attempts = 1;
+                while (value[3:0] < count && value[6:5] === 2'b00 && attempts < 80) begin
+                    exchange(1, STATUS_ADDR, 0, 0, value);
+                    attempts = attempts + 1;
+                end
+                if (value[6:5] !== 2'b00 || (^value[3:0]) === 1'bx || value[3:0] < count)
+                    $fatal(1, "no credit for %0d words, status=%h", count, value);
             end
-            if (value[6:5] !== 2'b00 || (^value[3:0]) === 1'bx || value[3:0] < count)
-                $fatal(1, "no credit for %0d words, status=%h", count, value);
             rc = $fscanf(file_handle, "%h\n", word);
             if (rc != 1) $fatal(1, "missing first word of stream group");
-            exchange(2, PUSH_ADDR, word, 0, value);
+            exchange(2, base, word, 0, value);
             if (count > 1) begin
                 select_ir(5'h15);
                 tick(1,0,dummy); tick(0,0,dummy); tick(0,0,dummy);
@@ -132,7 +135,7 @@ module tb_npu_sequencer_jtag;
                 end
                 tick(1,0,dummy); tick(0,0,dummy);
                 poll(reply);
-                if (reply[68:64] !== 0 || reply[63:32] !== PUSH_ADDR + (count-1)*4)
+                if (reply[68:64] !== 0 || reply[63:32] !== base + (count-1)*4)
                     $fatal(1, "stream tail failed: %h", reply);
                 stream_words = stream_words + count - 1;
             end
@@ -173,8 +176,9 @@ module tb_npu_sequencer_jtag;
                 8'hf1: repeat(data) @(negedge clk);
                 8'hf2: $display("SEQ phase=%0d commands=%0d fast_words=%0d ticks=%0d",
                                 data, commands, stream_words, ticks);
-                8'hf3: stream_group(fd, data);
+                8'hf3: stream_group(fd, PUSH_ADDR, data);
                 8'hf4: reset_pins();
+                8'hf5: stream_group(fd, addr, data);
                 default: begin
                     exchange(op, addr, data, error_code, value);
                     check(value, mask, expected);

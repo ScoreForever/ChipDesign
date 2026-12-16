@@ -684,6 +684,8 @@ def main() -> None:
     ap.add_argument('--cand-dir', '--candidate', type=Path, required=True)
     ap.add_argument('--out-dir', type=Path, required=True)
     ap.add_argument('--fixed-sealed-die-um', type=float, default=None)
+    ap.add_argument('--experimental-resident', action='store_true',
+                    help='check a 2880 um sealed research die outside the 1980 um course limit')
     ap.add_argument('--threads', type=int, default=32)
     ap.add_argument('--tsmc18-oa-dir', type=Path, default=None)
     ap.add_argument('--io-oa-dir', type=Path, default=DEFAULT_IO_OA)
@@ -712,7 +714,11 @@ def main() -> None:
     if top != 'my_soc_top' or abs(units - 0.0005) > 1e-9:
         raise RuntimeError(f'Unexpected candidate GDS header: top={top}, units={units}')
 
-    sr_box = compute_sealring_box(bbox_dbu, dbu_per_um=2000, max_outer_um=1980.0, fixed_outer_um=args.fixed_sealed_die_um)
+    if args.experimental_resident and args.fixed_sealed_die_um != 2880:
+        ap.error('--experimental-resident requires --fixed-sealed-die-um 2880')
+    outer_limit = 2880.0 if args.experimental_resident else 1980.0
+    sr_box = compute_sealring_box(bbox_dbu, dbu_per_um=2000, max_outer_um=outer_limit,
+                                  fixed_outer_um=args.fixed_sealed_die_um)
     tsmc18_oa = resolve_tsmc18_oa(args.tsmc18_oa_dir)
     corner_gds, edge_gds = export_sealring_primitives(args.io_oa_dir.resolve(), tsmc18_oa, work / 'sealring')
     pimp_patch = verify_and_prepare_pimp_patch(raw_gds, work)
@@ -749,7 +755,9 @@ def main() -> None:
         'sealring_ref_box_um': sr_box['ref_um'],
         'sealed_outer_bbox_um': sr_box['outer_um'],
         'sealed_die_um': [sr_box['sealed_width_um'], sr_box['sealed_height_um']],
-        'max_allowed_sealed_die_um': 1980.0,
+        'max_allowed_sealed_die_um': outer_limit,
+        'course_sealed_limit_um': 1980.0,
+        'within_course_limit': max(actual_size) <= 1980 * 2000,
         'cor4_pimp_patch': pimp_patch,
         'dummy_config': {
             'thick_40k_m6': False,
@@ -774,7 +782,7 @@ def main() -> None:
         'formal_tapeout_signoff': False,
     }
 
-    delivery = out / 'delivery'
+    delivery = out / ('experimental' if args.experimental_resident else 'delivery')
     delivery.mkdir(exist_ok=True)
     shutil.copy2(postdummy_gds, delivery / 'postDummy.gds')
     shutil.copy2(lvs_res['netlist_cdl'], delivery / 'my_soc_top.cdl')

@@ -201,21 +201,19 @@ def run(command, log):
     return content
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "build/command_sequencer")
+def pin_parser(description, output, memory_modes):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--output", type=Path, default=ROOT / output)
     parser.add_argument("--generate-only", action="store_true")
     parser.add_argument("--simulator", choices=("iverilog", "xrun"), default="iverilog")
-    parser.add_argument("--memory", choices=("behavioral", "fpga_mem", "ra1shd"), default="behavioral")
+    parser.add_argument("--memory", choices=memory_modes, default=memory_modes[0])
     parser.add_argument("--macro-model", type=Path, help="RA1SHD simulation model for --memory ra1shd")
-    parser.add_argument("--rice", choices=("both", "on", "off"), default="both")
     parser.add_argument("--tck-ns", type=float, default=1000.0)
-    args = parser.parse_args()
-    if (args.memory == "ra1shd") != (args.macro_model is not None):
-        parser.error("--macro-model is required only for --memory ra1shd")
-    out = args.output.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    path = generate(out, {"both": [False, True], "on": [True], "off": [False]}[args.rice])
+    return parser
+
+
+def run_trace(args, path, *, resident=False):
+    out = path.parent
     print(f"Generated {path}", flush=True)
     if args.generate_only:
         return
@@ -226,6 +224,8 @@ def main():
         "fpga_mem": ["CHIPDESIGN_FPGA_MEM"],
         "ra1shd": ["NPU_USE_RA1SHD_MODEL", "NPU_USE_RA1SHD_ACTIVATION", "NPU_ENABLE_WAVE_TRACE=0"],
     }[args.memory]
+    if resident and args.memory == "ra1shd":
+        defines.append("CHIPDESIGN_ASIC_RESIDENT")
     if args.macro_model:
         sources.append(args.macro_model.resolve())
     plusargs = [f"+TRACE={path.as_posix()}", f"+TCK_NS={args.tck_ns:g}"]
@@ -248,6 +248,22 @@ def main():
         raise RuntimeError(f"missing PASS, see {out / 'run.log'}")
     print("\n".join(line for line in content.splitlines()
                     if line.startswith(("SEQ phase=", "PASS sequencer JTAG"))))
+
+
+def main():
+    parser = pin_parser(__doc__, "build/command_sequencer", ("behavioral", "fpga_mem", "ra1shd"))
+    parser.add_argument("--rice", choices=("both", "on", "off"), default="both")
+    parser.add_argument("--asic-resident", action="store_true",
+                        help="replay the original FIFO traces on the resident-chain ASIC")
+    args = parser.parse_args()
+    if args.asic_resident and args.memory != "ra1shd":
+        parser.error("--asic-resident requires --memory ra1shd")
+    if (args.memory == "ra1shd") != (args.macro_model is not None):
+        parser.error("--macro-model is required only for --memory ra1shd")
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    path = generate(out, {"both": [False, True], "on": [True], "off": [False]}[args.rice])
+    run_trace(args, path, resident=args.asic_resident)
 
 
 if __name__ == "__main__":

@@ -356,20 +356,22 @@ def common_config(libs):
     return '\n'.join('set '+key+' '+tcl(value) for key,value in libs.items())+'\n'
 
 
-def synth(output,libs):
+def synth(output,libs,*,resident=False):
     directory=output/'synthesis'
     directory.mkdir(parents=True,exist_ok=True)
     cfg=common_config(libs)+'set source_root '+tcl(ROOT)+'\nset threads 4\nset array_cols '+os.environ.get('EDA_NPU_COLS','8')+'\nset clock_gating '+os.environ.get('EDA_NPU_CLOCK_GATING','0')+'\n'
+    if resident:
+        cfg += 'set asic_resident 1\n'
     (directory/'config.tcl').write_text(cfg)
     save(directory/'rtl_sources.json',dict(sources_sha256=rtl_fingerprint(),origin='captured immediately before synthesis launch'))
     state=launch(['genus','-no_gui','-batch','-files',str(HERE/'synth.tcl')],directory,'PNR_OPT_SYNTHESIS_COMPLETE')
     if state['status']!='complete':raise RuntimeError('synthesis failed: '+str(directory))
-    verify_clocks(directory/'mapped.sdc')
+    verify_clocks(directory/'mapped.sdc', jtag_ns=132 if resident else 1000)
     if not validate_cdc_synth(directory/'cdc_paths.tsv'):raise RuntimeError('mapped CDC audit failed')
     save(directory/'handoff.json',{p:digest(directory/p) for p in ('mapped.v','mapped.sdc','area.json')})
 
 
-def verify_clocks(path):
+def verify_clocks(path, *, jtag_ns=1000):
     text=Path(path).read_text().replace('\\\n',' ')
     if re.search(r'(?m)^\s*set_clock_groups\b',text):
         raise RuntimeError('clock-group exceptions cannot cover mailbox payload; regenerate scoped CDC synthesis')
@@ -384,7 +386,7 @@ def verify_clocks(path):
         if not line.lstrip().startswith('create_clock'):continue
         name=re.search(r'-name\s+["{]?(\w+)',line);period=re.search(r'-period\s+(["{]?)([\d.]+)',line)
         if name and period:clocks[name[1]]=float(period[2])
-    if clocks.get('core_clk')!=20 or clocks.get('jtag_clk')!=1000:raise RuntimeError('unexpected clock periods: '+str(clocks))
+    if clocks.get('core_clk')!=20 or clocks.get('jtag_clk')!=jtag_ns:raise RuntimeError('unexpected clock periods: '+str(clocks))
     return clocks
 
 
@@ -590,9 +592,13 @@ def main():
     ap.add_argument('--cols',type=int,choices=(4,8),default=8)
     ap.add_argument('--congestion',action='store_true')
     ap.add_argument('--clock-gating',action='store_true',help='use library integrated clock gates for explicit RTL enables')
+    ap.add_argument('--asic-resident', action='store_true',
+                    help='synthesize resident model library and script with hard SRAM and 132 ns JTAG')
     # Innovus hold target; PrimeTime on the SPEF reads hold ~0.1 ns worse than Innovus.
     ap.add_argument('--hold-target',type=float,default=0.02)
     args=ap.parse_args();output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
+    if args.asic_resident and args.action not in ('preflight', 'synth'):
+        ap.error('resident placement requires the dedicated Week 3 resident floorplan')
     if args.action=='trial' and (not args.name or not re.fullmatch(r'[A-Za-z0-9_-]+',args.name) or not 0<args.utilization<1 or args.halo<26):
         ap.error('trial requires a simple name, utilization in (0,1) and halo >=26um')
     if args.action=='summary':summarize(output);return
@@ -601,6 +607,8 @@ def main():
     try:fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:raise RuntimeError('another controller is already running for this experiment')
     profile=dict(array_cols=args.cols,activation_bits=4,weight_bits=4,requant_fraction_bits=15,clock_gating=args.clock_gating)
+    if args.asic_resident:
+        profile.update(asic_resident=True, jtag_period_ns=132, sram_count=7)
     profile_path=output/'build_profile.json'
     if profile_path.exists() and json.loads(profile_path.read_text())!=profile:
         raise RuntimeError('hardware profile changed; use a new output directory')
@@ -615,7 +623,7 @@ def main():
     if args.action=='adopt':
         if not args.import_dir:ap.error('adopt requires --import-dir')
         adopt_synthesis(output,libs,args.import_dir)
-    elif args.action=='synth':synth(output,libs)
+    elif args.action=='synth':synth(output,libs,resident=args.asic_resident)
     elif args.action=='trial':
         if not args.name:ap.error('trial requires --name')
         frozen=output/'sources.json'

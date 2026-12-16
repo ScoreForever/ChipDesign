@@ -3,6 +3,16 @@
 # at its high end and also holds any activation spill. Legacy stores remain
 # accepted so historical netlists can still be reproduced.
 proc npu_sram_role {name} {
+    # Genus can flatten the model library. Its banks share the g_bank
+    # suffix with the two working-store banks, so decode its parent first.
+    if {[regexp {(^|[/._])i_aux_sram$} $name]} {return aux}
+    if {[regexp {(^|[/._])i_library[/._]} $name]} {
+        if {[regexp {[/._]g_bank\[([0-3])\][/._]i_sram$} $name _ bank] ||
+            [regexp {[/._]g_bank_([0-3])_+i_sram$} $name _ bank]} {
+            return library$bank
+        }
+        error "Unknown model-library SRAM bank: $name"
+    }
     set banks {}
     foreach bank {0 1} {
         if {[string first [format {g_bank[%d]} $bank] $name]>=0 ||

@@ -38,11 +38,17 @@ class FlowTests(unittest.TestCase):
             ('i_control/i_activation/i_store/g_bank[1].i_sram', 'model'),
             ('i_control_i_activation_i_store_g_bank_0__i_sram', 'activation'),
             ('i_control_i_activation_i_store_g_bank_1__i_sram', 'model'),
+            ('i_control/i_library/g_bank[0].i_sram', 'library0'),
+            ('i_control/i_library_g_bank[1].i_sram', 'library1'),
+            ('i_control_i_library_g_bank_2__i_sram', 'library2'),
+            ('i_control/i_library/g_bank[3]/i_sram', 'library3'),
+            ('i_control/i_aux_sram', 'aux'),
             ('i_control/i_model_store/i_sram', 'model'),
             ('i_control/i_activation/i_sram', 'activation'),
         ]:
             script += 'if {[npu_sram_role {'+name+'}] ne "'+role+'"} {error "wrong role"}\n'
         for name in ['i_control/i_activation/g_bank[2].i_sram', 'unknown_sram',
+                     'i_control/i_library/g_bank[4].i_sram',
                      'i_control/g_bank[0]/g_bank[1]/i_sram']:
             script += 'if {![catch {npu_sram_role {'+name+'}}]} {error "unknown bank accepted"}\n'
         script += 'set original {i_control/i_activation_i_store_g_bank[1].i_sram}\n'

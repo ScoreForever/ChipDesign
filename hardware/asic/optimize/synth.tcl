@@ -17,7 +17,14 @@ close $fh
 # Both stores map to the course SRAM macro; the waveform RAM is an FPGA/simulation
 # debug option and is explicitly excluded from the ASIC build, as are the
 # per-operator summaries (global performance counters remain).
-read_hdl -sv -define [list SYNTHESIS NPU_USE_RA1SHD_MODEL NPU_USE_RA1SHD_ACTIVATION NPU_ENABLE_WAVE_TRACE=0 NPU_ENABLE_OP_TRACE=0 NPU_ARRAY_COLS=$array_cols] $sources
+set defines [list SYNTHESIS NPU_USE_RA1SHD_MODEL NPU_USE_RA1SHD_ACTIVATION NPU_ENABLE_WAVE_TRACE=0 NPU_ENABLE_OP_TRACE=0 NPU_ARRAY_COLS=$array_cols]
+set expected_macros 2
+if {[info exists asic_resident] && $asic_resident} {
+    lappend defines CHIPDESIGN_ASIC_RESIDENT
+    set expected_macros 7
+    set ::env(EDA_JTAG_CLOCK_NS) 132
+}
+read_hdl -sv -define $defines $sources
 elaborate my_soc_top
 check_design -unresolved > check_design.rpt
 set_units -time ns -capacitance pF
@@ -47,7 +54,9 @@ foreach inst [get_db insts] {
         incr macro_count
     }
 }
-if {$macro_count != 2 || $total <= $macro_area} {error "Invalid mapped area or SRAM count (expected two macros)"}
+if {$macro_count != $expected_macros || $total <= $macro_area} {
+    error "Invalid mapped area or SRAM count (expected $expected_macros macros, found $macro_count)"
+}
 set fp [open area.json w]
 puts $fp [format {"total_area_um2":%.9f,"standard_cell_area_um2":%.9f,"macro_area_um2":%.9f,"macro_count":%d} $total [expr {$total-$macro_area}] $macro_area $macro_count]
 close $fp
