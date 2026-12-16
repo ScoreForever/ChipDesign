@@ -1,0 +1,75 @@
+{
+  "accepted_time0_input_pad_conflicts": 0,
+  "checks": {
+    "command_verified": true,
+    "commands_and_bursts": true,
+    "inputs_unchanged": true,
+    "no_fatal": true,
+    "simulator_completed": true
+  },
+  "core_ns": 20,
+  "corner": null,
+  "exit_code": 0,
+  "input_sha256": {
+    "netlist": "3c01b282dba6afcab8bfc4acd5b2140cd98178afade704af25c490224b4ec698",
+    "testbench": "71c465d58cc47ef3469f605238903876d07baf765576abd53414a00a7bf0b1ed",
+    "trace": "fa766fc4fe8b53d3c23af9fb895a366db334f9ffa2124c4647d6aeed03202e11",
+    "trace_summary": "946656b07d941fdd7129c0be224eb35280cb20620688e3ac2780fc0adbd6613f"
+  },
+  "mode": "mapped",
+  "passed": true,
+  "sim_ns": 249612520,
+  "stimulus": {
+    "act_decode": false,
+    "cases": {
+      "audio_ring": {
+        "bursts": 136,
+        "checked_sram_read_bytes": 352,
+        "commands": 131,
+        "completed_jobs": 11,
+        "expected_errors": 0,
+        "first_row": 481,
+        "rows": 278
+      },
+      "invalid_inputs": {
+        "bursts": 42,
+        "checked_sram_read_bytes": 0,
+        "commands": 33,
+        "completed_jobs": 0,
+        "expected_errors": 5,
+        "first_row": 760,
+        "rows": 75
+      },
+      "two_stage": {
+        "bursts": 216,
+        "checked_sram_read_bytes": 1656,
+        "commands": 715,
+        "completed_jobs": 9,
+        "expected_errors": 13,
+        "first_row": 836,
+        "rows": 940
+      },
+      "video_delta": {
+        "bursts": 418,
+        "checked_sram_read_bytes": 1024,
+        "commands": 57,
+        "completed_jobs": 4,
+        "expected_errors": 0,
+        "first_row": 1,
+        "rows": 479
+      }
+    },
+    "sha256": "fa766fc4fe8b53d3c23af9fb895a366db334f9ffa2124c4647d6aeed03202e11",
+    "short": false,
+    "total": {
+      "bursts": 812,
+      "checked_sram_read_bytes": 3032,
+      "commands": 939,
+      "completed_jobs": 24,
+      "expected_errors": 18,
+      "rows": 1775
+    }
+  },
+  "tck_ns": 1000,
+  "timing_checks_enabled": false
+}

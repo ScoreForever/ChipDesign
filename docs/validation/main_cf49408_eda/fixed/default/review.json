@@ -1,0 +1,43 @@
+{
+  "lec_passing_points": 13767,
+  "sta_check_timing_warnings": [
+    "Warning: There are 5 ports with parasitics but with no driving cell."
+  ],
+  "legacy": {
+    "ss125_max": {
+      "commands": 42,
+      "bursts": 301
+    },
+    "ffm40_min": {
+      "commands": 42,
+      "bursts": 301
+    }
+  },
+  "cts_named_cells": 864,
+  "expanded_worst_paths": {
+    "setup": {
+      "start": "i_control/i_npu/d_reg[0][1]/Q",
+      "end": "i_control/i_activation_i_store/g_bank[1].i_sram/WEN[1]",
+      "view": "view_ss125_rcp15",
+      "slack_ns": 0.128
+    },
+    "hold": {
+      "start": "i_control/i_npu/psum_reg[11][90]/Q",
+      "end": "i_control/i_npu/psum_reg[11][90]/D",
+      "view": "view_ffm40_rcm20",
+      "slack_ns": 0.032
+    }
+  },
+  "sha256": {
+    "signoff/sta/check_timing.rpt": "b9c9f0228890096e534cecb2ceb0a9a39423c7d878ed1cf1644eb36777037f16",
+    "signoff/lec/status.rpt": "030cb1fb2f955828cce8b0081ee69f4a8449b72b7277bafca99a3143f2ce0162",
+    "final_cells.tsv": "de14f02b75da2b6089ff5056fbebed6d75b14cc2e06531511e17b5880e8d9f90",
+    "mmmc_corners.csv": "0732f334b3204b71af5f0a1ae02332561774d985e5635ee108d158502a1f0867",
+    "sdf_ss125_max/simulation.log": "fab39976e76087daff0685c7a92669c83dc8919d3308c3bd47ab000401ae6c47",
+    "lab4_exports/my_soc_top_ss125_max.sdf.gz": "5d0a69804634b4fd076e13d1bc9cad723af8f3cf12f2f1fcdb6003eae666e86f",
+    "sdf_ffm40_min/simulation.log": "e19084b4d1de416137006f45f39368251fb7d6442c33c89c914552634f05dd6c",
+    "lab4_exports/my_soc_top_ffm40_min.sdf.gz": "425894ed325f9b88af9b5a89a0605b636acd998dd7838de089f30860b448aeea",
+    "timing_setup/my_soc_top_postRoute_all.tarpt.gz": "1121d10e110e6917935bf6fa803dc890d88b79102abcc5459f6c4841096706c0",
+    "timing_hold/my_soc_top_postRoute_all_hold.tarpt.gz": "be783bdf17acc34fe2efcb1b8a17f71d4588f086acd583984dd286d281160ecb"
+  }
+}

@@ -24,8 +24,9 @@ python3 hardware/npu/scripts/test_delta_ring.py
 
 ## 物理实现与周期模型
 
-- [FPGA 上板记录](../verification/fpga/results/2026-12-16-resident-chain/report.md)对应 `db0ebe8`。当前修改涉及核心、命令控制器、控制子系统与激活编解码器，需重新构建位流和板测。
-- [ASIC 定序器实现](validation/abi61_command_sequencer_20261210/README.md)采用 50 MHz 核心和 1 MHz TCK。当前两段式扩展的 Yosys 对照仅覆盖控制器，工艺库面积、布线、时序及功耗仍待更新。`--jtag-period-ns 132` 是综合约束选项。
+- [双 SRAM FPGA 上板记录](../verification/fpga/results/2026-12-17-asic-profile/report.md)对应 40 MHz 的 EGo1 结果。[此前的 FPGA 上板记录](../verification/fpga/results/2026-12-16-resident-chain/report.md)对应 `db0ebe8` 的驻留链。ASIC 的 50 MHz 时序检查与 FPGA 实测分开报告。
+- [2026-12-17 双 SRAM 全芯片 EDA](validation/main_cf49408_eda/README.md)覆盖 `cf49408` 的两段式早退、稀疏输入和环形输入。50 MHz 核心分别搭配 1,000 ns TCK，以及输入解压和 132 ns TCK。修订后两组多角时序和引脚后仿通过，电气超限、ERC 及严格容差 LVS 等项目仍待处理。
+- [此前的 ASIC 定序器实现](validation/abi61_command_sequencer_20261210/README.md)采用 50 MHz 核心和 1 MHz TCK。
 - [RTL2Sim 记录](RTL2SIM_IMPLEMENTATION.md)保留当时的精度结果。新功能尚未重新校准。两段式耗时来自 RTL 引脚仿真和指定的主机往返时间假设。
 
 ## 历史流程（INT4 v2）

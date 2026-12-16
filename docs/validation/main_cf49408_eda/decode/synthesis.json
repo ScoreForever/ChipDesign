@@ -1,0 +1,100 @@
+{
+  "profile": {
+    "jtag_period_ns": 132,
+    "act_decode": true,
+    "activation_bits": 4,
+    "array_cols": 8,
+    "clock_gating": true,
+    "requant_fraction_bits": 15,
+    "weight_bits": 4
+  },
+  "timing_start": "(R) i_host/req_toggle_reg/CP",
+  "timing_end": "(R) i_host/req_sync_reg[0]/D",
+  "setup_wns_ns": 3.446,
+  "area": {
+    "total_area_um2": 2122307.75332,
+    "standard_cell_area_um2": 1319420.56582,
+    "macro_area_um2": 802887.1875,
+    "macro_count": 2
+  },
+  "unresolved_references": false,
+  "empty_modules": false,
+  "cdc": {
+    "request": {
+      "count": 72,
+      "minimum_slack_ns": 19.7442
+    },
+    "response": {
+      "count": 37,
+      "minimum_slack_ns": 19.946099999999998
+    },
+    "req_sync": {
+      "count": 1,
+      "minimum_slack_ns": 19.4769
+    },
+    "ack_sync": {
+      "count": 1,
+      "minimum_slack_ns": 131.67620000000002
+    }
+  },
+  "handoff": {
+    "area.json": "ab2b18a2a71c2eb4045b4d54dd873b572d6c5574fa2d9b141ab0b5ebd6240313",
+    "mapped.sdc": "3530aca43d1386d701f8355532791ca0ae44a9d419af999d9143519ae428a3a7",
+    "mapped.v": "c5790d5ae0a5d30ce07515c40e8749d1a383cae092c50fcb434f659ec124a5e9"
+  },
+  "source_sha256": {
+    "hardware/asic/optimize/npu_jtag_cdc.tcl": "a974dbcbe8708e23dd52e09000e629c99a2d80094ac8030000e080d6538b405b",
+    "hardware/asic/optimize/synth.tcl": "a14dd2e91948dbdcd2a237c76a0a3032a3c06b57d59296206041b870928075a2",
+    "hardware/npu/rtl/npu_activation_store.sv": "514e9bfd33ae1f4c5237d7082c155ee6569b91a22a117eeeeba981a3410df9b2",
+    "hardware/npu/rtl/npu_mac_array.sv": "fe108ca40e3de612020072169a8a69358d558219bde8b625d3e78994c512047b",
+    "hardware/npu/rtl/npu_model_store.sv": "75ac211bbe6033e9749e8b4c9b8420f3b54a297c70cc93889c4627bd8b7d1bb2",
+    "hardware/npu/rtl/npu_program_core.sv": "9d48aea3948cf0a504f6087d72fabc900b9a9efde5789d63c1bb0d94052c9063",
+    "hardware/npu/rtl/npu_trace_capture.sv": "a388519e0c9abeed9850d5c10d6efbe9ec0bb35391316bf32195a94c5de9cd60",
+    "hardware/npu/rtl/requant_lane.sv": "60be7cfcbf57fb7705a08338a1f1f4328fbc646e08cfe205f66df5db84c7bae1",
+    "hardware/soc/rtl/control/npu_activation_codec.sv": "f691d31e69e0a18d5af30e3d5362e9d779d30ebe14edc3eb578706bc2b62ab38",
+    "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "dca2aef603bcfd8f0abebc2696c86b01e0d8d8cb9056e69b7898c18f32fd70e4",
+    "hardware/soc/rtl/control/npu_command_controller.sv": "6b06fb2b3087c3c8f4e34177a09423458ee4ca6a6f4964d64167b9d78cc4028d",
+    "hardware/soc/rtl/control/npu_control_subsystem.sv": "2a7810e9144f58c687ab817e759c1abc83306f277dbe5c9b6a098a4b5a58a3a5",
+    "hardware/soc/rtl/control/npu_jtag_transport.sv": "f852a652f9baf3b1d2c34756a81ac03098b586e07be41c9383f7e5046e772c19",
+    "hardware/soc/rtl/control/npu_model_library.sv": "e37551f583f2d0174f9fff30253199b7e8d43ebd04fd9520c7a1ed17af362ee2",
+    "hardware/soc/rtl/my_soc_top.sv": "5619b464e25aa41a445a1e8bd992a2910ef9e42d5e9be120b1909c5362c89486",
+    "hardware/soc/sim/filelists/chipdesign_nocpu.f": "4d5af30a5982b6ff80294de8e32e0f7de067f3fac505780b582719d7692fe0a1",
+    "hardware/soc/synth/scripts/soc_constraints.tcl": "9cf3885e9568740d929beadd0b6060c20fa064b61a04aa1f05f21ee9b270f57e"
+  },
+  "source_lf_sha256": {
+    "hardware/asic/optimize/npu_jtag_cdc.tcl": "d6435bc56be7b5ec9c5ff8694b45b5c7a2aa39e2bbf44a8a18ee2ee8ff40ea89",
+    "hardware/asic/optimize/synth.tcl": "3e0c835959affee341553b5736da3c06055c233c7ac865f8431b4d9049ac7364",
+    "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+    "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+    "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+    "hardware/npu/rtl/npu_program_core.sv": "d6af6e20541e6c68b2bba4fb1a0af890a3538a6770504f65751e2166abfec527",
+    "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+    "hardware/soc/rtl/control/npu_activation_codec.sv": "01fb798a61a5c53040d6cf8593973ea3dced9e0095340f1410af720753a1867b",
+    "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "5325f2ebea8e24a98fb207c9dc6eabffc0d7e583a11fa5214827421fc0cc6386",
+    "hardware/soc/rtl/control/npu_command_controller.sv": "f66204fe792254cd7b04361012a7d02f7863dfc49ff1228db2e9bf04bf9e2048",
+    "hardware/soc/rtl/control/npu_control_subsystem.sv": "04ab26e6a0b588910a5edf692dcddeadc3c3e5d216b1989ba0213e7d04e77b51",
+    "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+    "hardware/soc/rtl/control/npu_model_library.sv": "0f0b1df9e2170aa7c5676b6dba9abeb689f4afe69e674752fa540c54f2a863c3",
+    "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "hardware/soc/sim/filelists/chipdesign_nocpu.f": "e9955e88a563f223c555b378ece1d6d457adbe0650d7e2957900fbb040557d34",
+    "hardware/soc/synth/scripts/soc_constraints.tcl": "9b10fc3fded187abe2ae097e24962036ff14b13521537a4ee0747abce8930dcf"
+  },
+  "reports": {
+    "area.rpt": "8562c6832cc81a364ca51cbfe3ecffd9a70937145abf3ac66e24fdc710c06c87",
+    "timing.rpt": "cb682205f8fe172a513c6fabe55176d36590f43703ec418f93996bc3b312dbe5",
+    "clocks.rpt": "701e28064fe73a7437af58f5b4b4b44108aff03997acb2a76ec87714e8e304b5",
+    "clock_gating.rpt": "d07b8c75cd5d1c68749a87336353808c1d9aafc717d43621cc44fbcd011c9985",
+    "check_design.rpt": "8f5ef645e25b344c849cffb1b2aba1ed63fa69bb75fbd53a479c9d8bb903fd75"
+  },
+  "fifo": {
+    "rtl": {
+      "summary": "PASS sequencer JTAG commands=413 fast_words=1119 ticks=148511 sim_ns=19663832",
+      "sha256": "2aaa86f03ded47a09b74a68682dd8121ad5433fd4b8bec1658d587ec1f7c7d0e"
+    },
+    "mapped": {
+      "summary": "PASS sequencer JTAG commands=413 fast_words=1119 ticks=148511 sim_ns=19663832",
+      "sha256": "90e00dd3e4d56758b18fa4288ffbaf9cdcfcf97676e4d249cc577ddca2f20fc1"
+    }
+  }
+}

@@ -4,7 +4,7 @@ set here $opt_dir
 source $here/sram_roles.tcl
 setMultiCpuUsage -localCpu $threads
 if {[info exists ::env(TAPEOUT_RESUME_ROUTED)] && $::env(TAPEOUT_RESUME_ROUTED) eq "1" && [file exists routed.enc.dat]} {
-    puts "INFO: Resuming strict 1980 um flow from routed.enc.dat"
+    puts "INFO: Resuming ${target_sealed_um} um sealed-die flow from routed.enc.dat"
     restoreDesign routed.enc.dat my_soc_top
     source config.tcl
     source $here/cell_stats.tcl
@@ -81,7 +81,7 @@ setOptMode -fixHoldAllowSetupTnsDegrade false -holdTargetSlack $hold_target
 setOptMode -maxDensity 0.9
 if {$congestion} {
     setOptMode -checkRoutingCongestion true -honorDensityScreenInOpt true
-    setPlaceMode -place_global_cong_effort high
+    setPlaceMode -place_global_cong_effort high -place_global_max_density 0.86
 }
 set requested_die_w $die_w_um
 set requested_die_h $die_h_um
@@ -196,7 +196,8 @@ set prects_stats [capture_cell_stats prects]
 # Rebuild physical clock roots at PAD core pins without changing frequencies.
 set_interactive_constraint_modes [all_constraint_modes -active]
 create_clock -period 20 -name core_clk [get_pins i_pad_clk_i/C]
-create_clock -period 1000 -name jtag_clk [get_pins i_pad_tck_i/C]
+if {![info exists jtag_period_ns]} {set jtag_period_ns 1000}
+create_clock -period $jtag_period_ns -name jtag_clk [get_pins i_pad_tck_i/C]
 source $here/npu_jtag_cdc.tcl
 npu_cdc::apply
 set_clock_uncertainty 0.2 [get_clocks {core_clk jtag_clk}]
@@ -211,6 +212,7 @@ ccopt_design -check_prerequisites
 ccopt_design
 set_interactive_constraint_modes [all_constraint_modes -active]
 set_propagated_clock [get_clocks {core_clk jtag_clk}]
+report_clocks > physical_clocks.rpt
 set_interactive_constraint_modes {}
 optDesign -postCTS -setup -outDir postcts_setup
 optDesign -postCTS -hold -outDir postcts_hold
@@ -223,14 +225,24 @@ setNanoRouteMode -routeWithTimingDriven true -routeDesignRouteClockNetsFirst tru
 setExtractRCMode -engine postRoute -effortLevel low -tQuantusForPostRoute false
 set_analysis_view -setup {view_ss125_rcp15 view_ss125 view_tt25} -hold {view_ffm40_rcm20 view_ffm40 view_ff0 view_tt25 view_ss125}
 setOptMode -setupTargetSlack $setup_target -holdTargetSlack $hold_target -fixHoldAllowSetupTnsDegrade false -maxDensity 0.90 -usefulSkewPostRoute true
+proc checkpoint_route {tag} {
+    saveDesign ${tag}.enc
+    verify_drc -check_only default -limit 100000 -report ${tag}_drc.rpt
+    verifyProcessAntenna -report ${tag}_antenna.rpt
+}
 routeDesign
+checkpoint_route initial_route
 optDesign -postRoute -setup -outDir postroute_setup
 optDesign -postRoute -hold -outDir postroute_hold
+checkpoint_route first_opt
 optDesign -postRoute -setup -incremental -outDir postroute_setup_inc
 optDesign -postRoute -hold -outDir postroute_hold_inc
-saveDesign routed.enc
+checkpoint_route routed
 }
-if {[catch {addFiller -cell {DCAP16BWP7T DCAP8BWP7T DCAP4BWP7T} -prefix DCAP -fitGap true -check_signal_drc true -add_fillers_with_drc false} msg]} {puts "DECAP_SKIPPED: $msg"}
+# In Innovus 21.16 -fitGap is a switch on addFiller. The boolean
+# -add_fillers_with_drc belongs to setFillerMode. Do not skip a failed pass.
+setFillerMode -check_signal_drc true -add_fillers_with_drc false
+addFiller -cell {DCAP16BWP7T DCAP8BWP7T DCAP4BWP7T} -prefix DCAP -fitGap -check_signal_drc true
 setFillerMode -core {FILL64BWP7T FILL32BWP7T FILL16BWP7T FILL8BWP7T FILL4BWP7T FILL2BWP7T FILL1BWP7T} -corePrefix FILLER -createRows false -diffCellViol true -ecoMode true -fitGap true -scheme locationFirst -honorPrerouteAsObs false -check_signal_drc true -add_fillers_with_drc false
 addFiller
 globalNetConnect VDD -type pgpin -pin VDD -all
@@ -294,6 +306,17 @@ set cdc_f [open cdc_4corners.tsv w]
 puts $cdc_f "corner\tkind\tfrom\tto\tmode\tarrival_ns\trequired_ns\tslack_ns"
 foreach corner {ss125 tt25 ff0 ffm40} {
     set_analysis_view -setup [list view_$corner] -hold [list view_$corner]
+    set sram_slack [dict create]
+    set cdc_rows [dict create]
+    npu_cdc::index_cells
+    set specs [npu_cdc::payloads]
+    foreach bank {req_sync ack_sync} {
+        foreach check_mode {-late -early} {
+            lappend specs [list $bank [npu_cdc::pin $bank 0 Q] [npu_cdc::pin $bank 1 D] $check_mode]
+        }
+    }
+    # Keep each SI timing pass in a single delay mode, then restore the
+    # established CSV column and TSV path order when writing this corner.
     foreach {mode label} {-late setup -early hold} {
         lassign [worst_path $mode] pw start end arr req
         lassign [slack_stats $mode] wns tns nviol
@@ -301,34 +324,41 @@ foreach corner {ss125 tt25 ff0 ffm40} {
         report_timing $mode -max_paths 20 > timing_${label}_${corner}.rpt
         if {$corner eq "tt25" && $mode eq "-late"} {set setup_wns $wns; set setup_tns $tns}
         if {$corner eq "tt25" && $mode eq "-early"} {set hold_wns $wns; set hold_tns $tns}
+        foreach inst [dbGet -p2 top.insts.cell.name RA1SHD_2048x32M8] {
+            set name [npu_sram_name [dbGet $inst.name]]
+            set cell_col [get_cells -hierarchical -filter "full_name == \"$name\""]
+            foreach direction {-to -from} {
+                if {$direction eq "-to"} {
+                    set pins [get_pins -of_objects $cell_col -filter "direction == in && name != CLK"]
+                } else {
+                    set pins [get_pins -of_objects $cell_col -filter "name == CLK"]
+                }
+                set slack NA
+                if {[sizeof_collection $pins] && ![catch {worst_path $mode $direction $pins} result]} {
+                    set slack [lindex $result 0]
+                }
+                dict set sram_slack $name $direction $mode $slack
+            }
+        }
+        foreach spec $specs {
+            lassign $spec kind from to check_mode
+            if {$check_mode eq ""} {set check_mode -late}
+            if {$check_mode ne $mode} {continue}
+            lassign [worst_path $mode -from $from -to $to] slack start end arrival required
+            dict set cdc_rows $spec "$corner\t$kind\t[lindex [get_object_name $from] 0]\t[lindex [get_object_name $to] 0]\t[string range $mode 1 end]\t$arrival\t$required\t$slack"
+        }
     }
-    foreach inst [dbGet -p2 top.insts.cell.name RA1SHD_2048x32M8] {
-        set name [npu_sram_name [dbGet $inst.name]]
-        set cell_col [get_cells -hierarchical -filter "full_name == \"$name\""]
+    dict for {name values} $sram_slack {
         set row [list $corner $name [npu_sram_role $name]]
         foreach direction {-to -from} {
-            if {$direction eq "-to"} {
-                set pins [get_pins -of_objects $cell_col -filter "direction == in && name != CLK"]
-            } else {
-                set pins [get_pins -of_objects $cell_col -filter "name == CLK"]
-            }
-            foreach mode {-late -early} {
-                if {[sizeof_collection $pins]==0 || [catch {worst_path $mode $direction $pins} result]} {lappend row NA} else {lappend row [lindex $result 0]}
-            }
+            lappend row [dict get $values $direction -late] [dict get $values $direction -early]
         }
         puts $sram_f [join $row ,]
     }
-    npu_cdc::index_cells
-    set specs [npu_cdc::payloads]
-    foreach bank {req_sync ack_sync} {
-        foreach mode {-late -early} {lappend specs [list $bank [npu_cdc::pin $bank 0 Q] [npu_cdc::pin $bank 1 D] $mode]}
-    }
-    foreach spec $specs {
-        lassign $spec kind from to mode
-        if {$mode eq ""} {set mode -late}
-        lassign [worst_path $mode -from $from -to $to] slack start end arrival required
-        puts $cdc_f "$corner\t$kind\t[lindex [get_object_name $from] 0]\t[lindex [get_object_name $to] 0]\t[string range $mode 1 end]\t$arrival\t$required\t$slack"
-    }
+    foreach spec $specs {puts $cdc_f [dict get $cdc_rows $spec]}
+    flush $mmmc_f
+    flush $sram_f
+    flush $cdc_f
 }
 close $cdc_f; close $sram_f; close $mmmc_f
 
@@ -345,6 +375,7 @@ foreach {view corner scale mode label} {
     set_analysis_view -setup [list $view] -hold [list $view]
     lassign [slack_stats $mode] wns tns nviol
     puts $rc_f "$view\t$corner\t$scale\t$label\t$wns\t$tns\t$nviol"
+    flush $rc_f
 }
 close $rc_f
 

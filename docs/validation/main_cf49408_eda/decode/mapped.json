@@ -1,0 +1,84 @@
+{
+  "accepted_time0_input_pad_conflicts": 0,
+  "checks": {
+    "command_verified": true,
+    "commands_and_bursts": true,
+    "inputs_unchanged": true,
+    "no_fatal": true,
+    "simulator_completed": true
+  },
+  "core_ns": 20,
+  "corner": null,
+  "exit_code": 0,
+  "input_sha256": {
+    "netlist": "c5790d5ae0a5d30ce07515c40e8749d1a383cae092c50fcb434f659ec124a5e9",
+    "testbench": "360fea09d47eefcd2b95bb11216ee1335137f22382db477c8e42584b6b34b5c5",
+    "trace": "e7710ab3aeff47adb6fbec5567437fe10d167430b7d033298e59ead56d1b3f6b",
+    "trace_summary": "dbb7fa9ff2a1d906bac0714649ecdd32ee90f632edf6cf7c3bd13d353e5c0668"
+  },
+  "mode": "mapped",
+  "passed": true,
+  "sim_ns": 33650628,
+  "stimulus": {
+    "act_decode": true,
+    "cases": {
+      "audio_ring": {
+        "bursts": 136,
+        "checked_sram_read_bytes": 352,
+        "commands": 131,
+        "completed_jobs": 11,
+        "expected_errors": 0,
+        "first_row": 481,
+        "rows": 278
+      },
+      "invalid_inputs": {
+        "bursts": 42,
+        "checked_sram_read_bytes": 0,
+        "commands": 33,
+        "completed_jobs": 0,
+        "expected_errors": 5,
+        "first_row": 783,
+        "rows": 75
+      },
+      "two_stage": {
+        "bursts": 216,
+        "checked_sram_read_bytes": 1656,
+        "commands": 715,
+        "completed_jobs": 9,
+        "expected_errors": 13,
+        "first_row": 859,
+        "rows": 940
+      },
+      "unpack_only": {
+        "bursts": 0,
+        "checked_sram_read_bytes": 32,
+        "commands": 23,
+        "completed_jobs": 0,
+        "expected_errors": 2,
+        "first_row": 759,
+        "rows": 23
+      },
+      "video_delta": {
+        "bursts": 418,
+        "checked_sram_read_bytes": 1024,
+        "commands": 57,
+        "completed_jobs": 4,
+        "expected_errors": 0,
+        "first_row": 1,
+        "rows": 479
+      }
+    },
+    "sha256": "e7710ab3aeff47adb6fbec5567437fe10d167430b7d033298e59ead56d1b3f6b",
+    "short": false,
+    "total": {
+      "bursts": 812,
+      "checked_sram_read_bytes": 3064,
+      "commands": 962,
+      "completed_jobs": 24,
+      "expected_errors": 20,
+      "rows": 1798
+    }
+  },
+  "tck_ns": 132,
+  "timing_checks_enabled": false
+}

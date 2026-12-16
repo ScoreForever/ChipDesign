@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Run the pin-level sequencer bench on one exact-export ASIC SDF corner."""
+from pathlib import Path
+import argparse
+import fcntl
+import gzip
+import json
+import re
+import sys
+import time
+
+def diagnostic_counts(diagnostic):
+    return dict(fatal_diagnostics=len(diagnostic['fatal']),
+                unexpected_iopath_diagnostics=len(diagnostic['unexpected_sdfnep']),
+                unexpected_timing_arc_diagnostics=len(diagnostic['unexpected_sdfnet']),
+                accepted_model_ifnone_path_warnings=diagnostic['accepted_ifnone_paths']['total'],
+                accepted_sram_negedge_period_warnings=diagnostic['accepted_sram_negedge_period'])
+
+
+def annotation_statistics(log):
+    stats = {}
+    for field, label in (('path_delays', 'Pathdelays'), ('timing_checks', 'Tchecks')):
+        match = re.search(r'No\. of ' + label + r'\s*=\s*(\d+)\s+No\. of Disabled ' + label +
+                          r'\s*=\s*(\d+)\s+Annotated\s*=\s*([\d.]+)%\s*\((\d+)/(\d+)\)', log)
+        if match:
+            total, disabled, percent, annotated, eligible = match.groups()
+            stats[field] = dict(total=int(total), disabled=int(disabled), annotated=int(annotated),
+                                eligible=int(eligible), percent=float(percent))
+    return stats
+
+
+
+
+TOP = "tb_npu_sequencer_jtag"
+MARKER = "PASS sequencer JTAG"
+CORNERS = {"ss125": "MAXIMUM", "tt25": "TYPICAL", "ffm40": "MINIMUM"}
+
+
+def accept_audited_pad_diagnostics(status):
+    """The exported PAD tie cells need time to settle at time zero."""
+    pattern = re.compile(r"ERROR :\s+0 \+\+BUS CONFLICT\+\+ : "
+                         + re.escape(TOP) + r"\.dut\.i_pad_(\w+)$")
+    errors = status.get("errors") or []
+    pads = {"clk_i", "rst_ni", "tck_i", "tms_i", "td_i"}
+    allowed = [
+        line for line in errors
+        if (pattern.match(line.strip()) and pattern.match(line.strip())[1] in pads)
+    ]
+    if (status.get("status") == "failed" and status.get("exit_code") == 0
+            and status.get("marker") and errors and errors == allowed and not status.get("reason")):
+        return dict(status, status="complete"), allowed
+    return status, []
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("root", type=Path)
+    ap.add_argument("candidate", type=Path)
+    ap.add_argument("--corner", choices=CORNERS, default="tt25")
+    ap.add_argument("--tck", type=int, choices=(132,1000), required=True)
+    args = ap.parse_args()
+    root = args.root.resolve()
+    source = root / "source"
+    candidate = args.candidate.resolve()
+    sys.path.insert(0, str(source / "hardware/asic/optimize"))
+    import flow
+    import postlayout
+
+    netlist = candidate / "outputs/simulation.v"
+    source_sdf = candidate / "outputs/routed.sdf.gz"
+    bench = source / "hardware/soc/sim/tb/tb_npu_sequencer_jtag.sv"
+    trace = root.parent / "vectors/sequencer.trace"
+    original_inputs = {
+        "simulation_netlist": netlist,
+        "exported_sdf_gzip": source_sdf,
+        "testbench": bench,
+        "trace": trace,
+    }
+    hashes = {label: flow.digest(path) for label, path in original_inputs.items()}
+
+    output = root / "sequencer_gate" / args.corner
+    output.parent.mkdir(parents=True, exist_ok=True)
+    corner_lock = (output.parent / (args.corner + ".lock")).open("w")
+    fcntl.flock(corner_lock, fcntl.LOCK_EX)
+    receipt_path = output / "receipt.json"
+    if receipt_path.is_file():
+        existing = json.loads(receipt_path.read_text())
+        if (existing.get("passed") is True and all(existing.get("checks", {}).values())
+                and existing.get("tck_period_ns") == args.tck and existing.get("mtm_control") == CORNERS[args.corner]
+                and all(existing.get("input_sha256", {}).get(name) == value
+                        for name, value in hashes.items())):
+            print(f"Reusing verified {args.corner} receipt for the same inputs")
+            return
+    if output.exists():
+        output.rename(output.with_name(output.name + "_previous_" + str(time.time_ns())))
+    output.mkdir(parents=True)
+    libs = flow.libraries()
+    models = [libs[key] for key in ("std_verilog", "io_verilog", "macro_verilog")]
+    macro_model = models[-1].read_text(errors="replace")
+    with gzip.open(source_sdf, "rt") as handle:
+        prepared, rewrites = postlayout.sram_clk_q_noedge(handle.read(), macro_model)
+    (output / "routed.sdf").write_text(prepared)
+    del prepared
+    cdc = postlayout.cdc_capture_paths(netlist.read_text())
+    (output / "cdc.tfile").write_text("".join(
+        f"PATH {TOP}.dut.{name}  -tcheck\n" for name in cdc))
+    mtm = CORNERS[args.corner]
+    (output / "sdf.cmd").write_text(
+        f'SDF_FILE = "routed.sdf",\nSCOPE = {TOP}.dut,\n'
+        f'LOG_FILE = "sdf_annotation.log",\nMTM_CONTROL = "{mtm}";\n')
+    command = [
+        "xrun", "-64bit", "-sv", "-timescale", "1ns/1ps", "-access", "+rwc", "-top", TOP,
+        "-sdf_cmd_file", "sdf.cmd", "-tfile", "cdc.tfile", "+define+NTC", "+define+RECREM",
+        "+neg_tchk", "-ignr_warnmax", "SDFNEP", "-ignr_warnmax", "SDFNET",
+        "-ignr_warnmax", "SDFNDP", "-sdfstats", "sdf_stats.log", *models, netlist, bench,
+        f"+TCK_NS={args.tck}", f"+TRACE={trace}", "-l", "simulation.log",
+    ]
+    status, accepted_pad_conflicts = accept_audited_pad_diagnostics(
+        flow.launch(command, output, MARKER, timeout=14400))
+
+    def read_log(name):
+        path = output / name
+        return path.read_text(errors="replace") if path.is_file() else ""
+
+    simulation = read_log("simulation.log")
+    annotation = read_log("sdf_annotation.log")
+    console = read_log("console.log")
+    ifnone = postlayout.ifnone_arcs("\n".join(path.read_text(errors="replace") for path in models))
+    sram_ok = postlayout.sram_period_ok(macro_model)
+    diagnostics = [postlayout.classify(log, ifnone, sram_ok)
+                   for log in (annotation, simulation, console)]
+    completion = re.search(r"^PASS sequencer JTAG commands=(\d+) fast_words=(\d+) ticks=(\d+) sim_ns=(\S+)\s*$",
+                           simulation, re.M)
+    annotation_done = re.search(r"Annotation completed with (\d+) Errors and (\d+) Warnings", simulation)
+    stats = annotation_statistics(simulation)
+    checks = dict(
+        simulator_completed=status["status"] == "complete",
+        sequence_checks_completed=bool(completion and completion.groups()[:3] == ("413", "1119", "148511") and f"TCK period {args.tck}.0 ns" in simulation),
+        sram_arcs=rewrites == 64,
+        exact_export_inputs_unchanged=all(flow.digest(path) == hashes[label]
+                                          for label, path in original_inputs.items()),
+        exact_sdf_scope_and_corner=bool(re.search(r"Backannotation scope:\s*"
+                                                  + re.escape(TOP)
+                                                  + r"\.dut\s*$", annotation, re.M)
+                                        and re.search(r"MTM control:\s*" + mtm + r"\s*$", annotation, re.M)),
+        xcelium_annotation_zero_errors=bool(annotation_done and int(annotation_done[1]) == 0),
+        annotated_path_delays_and_timing_checks=set(stats) == {"path_delays", "timing_checks"}
+                                               and all(item["annotated"] > 0 for item in stats.values()),
+        timing_diagnostics_clean=all(clean for clean, _ in diagnostics),
+    )
+    receipt = dict(
+        passed=all(checks.values()), tck_period_ns=args.tck, checks=checks, corner=args.corner, candidate=candidate.name,
+        mtm_control=mtm, simulator_exit_code=status.get("exit_code"), annotation_statistics=stats,
+        annotation_errors=int(annotation_done[1]) if annotation_done else None,
+        annotation_warnings=int(annotation_done[2]) if annotation_done else None,
+        simulation_completion=completion.group(0).strip() if completion else None,
+        cdc_timing_check_exemptions=list(cdc), sram_clock_q_arc_normalizations=rewrites,
+        accepted_time0_input_pad_conflicts=accepted_pad_conflicts,
+        annotation_diagnostics=diagnostic_counts(diagnostics[0][1]),
+        simulation_diagnostics=diagnostic_counts(diagnostics[1][1]),
+        input_sha256=dict(hashes, annotated_sdf=flow.digest(output / "routed.sdf")),
+    )
+    flow.save(output / "receipt.json", receipt)
+    if not receipt["passed"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -152,6 +152,7 @@ def main() -> None:
     ap.add_argument('--sdc', type=Path, required=True)
     ap.add_argument('--pdk', type=Path, default=DEFAULT_PDK)
     ap.add_argument('--course', type=Path, default=DEFAULT_COURSE)
+    ap.add_argument('--jtag-period-ns', type=int, default=1000)
     ap.add_argument('--threads', type=int, default=8)
     ap.add_argument('--target-sealed-um', type=float, default=1980.0)
     ap.add_argument('--setup-target', type=float, default=0.45)
@@ -185,6 +186,7 @@ def main() -> None:
             paths,
             sizes,
             threads=args.threads,
+            jtag_period_ns=args.jtag_period_ns,
             target_sealed_um=args.target_sealed_um,
             setup_target=args.setup_target,
             hold_target=args.hold_target,
@@ -193,6 +195,7 @@ def main() -> None:
         )
         if args.dry_run:
             return
+        flow.verify_clocks(args.sdc, jtag_ns=args.jtag_period_ns)
         with (pnr_dir / 'console.log').open('w') as log:
             subprocess.run(
                 ['innovus', '-no_gui', '-files', str(HERE / 'tapeout_1980_pnr.tcl')],

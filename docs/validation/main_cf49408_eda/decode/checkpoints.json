@@ -1,0 +1,58 @@
+{
+  "clocks_ns": {
+    "core_clk": 20.0,
+    "jtag_clk": 132.0
+  },
+  "cts": {
+    "setup": {
+      "wns_ns": 0.002,
+      "tns_ns": 0.0,
+      "violations": 0
+    },
+    "hold": {
+      "wns_ns": 0.038,
+      "tns_ns": 0.0,
+      "violations": 0
+    }
+  },
+  "route": {
+    "initial_route": {
+      "drc": 0,
+      "antenna": 10
+    },
+    "first_opt": {
+      "drc": 20,
+      "antenna": 0
+    },
+    "routed": {
+      "drc": 0,
+      "antenna": 0
+    },
+    "final": {
+      "drc": 0,
+      "antenna": 0
+    }
+  },
+  "sdf_export_warnings": {
+    "SDF-802": 4,
+    "SDF-808": 1
+  },
+  "post_place_pg_clean": true,
+  "prects_pg_drc": 0,
+  "reports": {
+    "physical_clocks.rpt": "d4ad793919110ea5553eca5deb54fd6fdd92c89bff210dd90cfad2481c22ffc7",
+    "console.log": "4e1d44b51b2593e2756cc49673fea2c18b6158e63a8c1207fe533e01dc8654c4",
+    "drc.rpt": "e48373434f1b88655e74c6f674bedab56c0f0be908ccfe45fa64a721b008cae8",
+    "antenna.rpt": "a3d47768813afcc64ae6efc23ec01822c864b984b59bddbf50be5cc0aab82b34",
+    "pg_drc.rpt": "071e257360c4ba639a305dc9d54b60abe16edfc2e94dbc27cb1b0761ddef36f5",
+    "placement.rpt": "ad863e9423554ebf6cb5f1ae7c708dd748900a1a9460f77534615cb0663113ec",
+    "pg_connectivity.rpt": "b8497dbaa9ff25fdb49fa1a6165187c2dc4c52be5d63e177d6b50736d4b83d6b",
+    "connectivity.rpt": "3088ac1e9b8cbc563d34e0e838246f50d803974fa98a007210ca144f40dd025f",
+    "mmmc_corners.csv": "b98d5c7760bee7f50fa8e8b3b1a3fb4da37d1b28f0e721f390c3bfd969cc50f4",
+    "rc_sensitivity.tsv": "902ceaa333cf3c9d0f018d21d9dfaba9eaa89e985b22ef6db231250a0756dbcd",
+    "constraints.rpt": "96e71b262c16b2c97f2491ece94735bd01711d3d6beaeaa01d0715d5ec491cbe",
+    "power.rpt": "d18fa1c3e8cf8f072fbbdb0765b14ebbebafc527ffd5d3b73eb8cb638bc38f28",
+    "cdc_4corners.tsv": "248b76046a205ae98fecbc06b46dfa32a7b67a439de7b80325faa08cf44baf56",
+    "sram_interface_timing.csv": "5bb998703697dfcf7eefbee71d83b1a757d7648d5a804a227529434fa635196c"
+  }
+}

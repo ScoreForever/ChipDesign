@@ -1,0 +1,123 @@
+{
+  "accepted_time0_input_pad_conflicts": 5,
+  "annotation_errors": 0,
+  "annotation_statistics": {
+    "path_delays": {
+      "annotated": 559533,
+      "disabled": 0,
+      "eligible": 568944,
+      "percent": 98.35,
+      "total": 568944
+    },
+    "timing_checks": {
+      "annotated": 81384,
+      "disabled": 36,
+      "eligible": 81384,
+      "percent": 100.0,
+      "total": 81420
+    }
+  },
+  "annotation_warnings": 18996,
+  "cdc_exemptions": [
+    "i_host.\\ack_sync_reg[0]",
+    "i_host.\\req_sync_reg[0]",
+    "i_host.\\sys_reset_sync_reg[0]",
+    "i_host.\\sys_reset_sync_reg[1]",
+    "i_host.\\tck_reset_sync_reg[0]",
+    "i_host.\\tck_reset_sync_reg[1]"
+  ],
+  "checks": {
+    "annotation_zero_errors": true,
+    "command_verified": true,
+    "commands_and_bursts": true,
+    "inputs_unchanged": true,
+    "no_fatal": true,
+    "path_delays": true,
+    "scope_corner": true,
+    "simulator_completed": true,
+    "sram_arcs": true,
+    "timing_checks": true,
+    "timing_diagnostics": true
+  },
+  "clamped_negative_delays": 172,
+  "core_ns": 20,
+  "corner": "tt25",
+  "exit_code": 0,
+  "ifnone_warnings": 18822,
+  "input_sha256": {
+    "annotated_sdf": "799df0cd4d873b11f7cd9f20a7c37f489976181193c1868d48afc98ce1954c8a",
+    "netlist": "21dc336b6fec72c70d7f36b52ab1b7bea5708a0da7423c6c210947484137b606",
+    "routed_sdf_gz": "92b2280981748703883b92083e5108db51db40a01fccb3385d7913f7381ca84c",
+    "testbench": "360fea09d47eefcd2b95bb11216ee1335137f22382db477c8e42584b6b34b5c5",
+    "trace": "e7710ab3aeff47adb6fbec5567437fe10d167430b7d033298e59ead56d1b3f6b",
+    "trace_summary": "dbb7fa9ff2a1d906bac0714649ecdd32ee90f632edf6cf7c3bd13d353e5c0668"
+  },
+  "mode": "sdf",
+  "mtm": "TYPICAL",
+  "negedge_period_warnings": 2,
+  "passed": true,
+  "sim_ns": 33650628,
+  "sram_clock_q_arc_normalizations": 64,
+  "stimulus": {
+    "act_decode": true,
+    "cases": {
+      "audio_ring": {
+        "bursts": 136,
+        "checked_sram_read_bytes": 352,
+        "commands": 131,
+        "completed_jobs": 11,
+        "expected_errors": 0,
+        "first_row": 481,
+        "rows": 278
+      },
+      "invalid_inputs": {
+        "bursts": 42,
+        "checked_sram_read_bytes": 0,
+        "commands": 33,
+        "completed_jobs": 0,
+        "expected_errors": 5,
+        "first_row": 783,
+        "rows": 75
+      },
+      "two_stage": {
+        "bursts": 216,
+        "checked_sram_read_bytes": 1656,
+        "commands": 715,
+        "completed_jobs": 9,
+        "expected_errors": 13,
+        "first_row": 859,
+        "rows": 940
+      },
+      "unpack_only": {
+        "bursts": 0,
+        "checked_sram_read_bytes": 32,
+        "commands": 23,
+        "completed_jobs": 0,
+        "expected_errors": 2,
+        "first_row": 759,
+        "rows": 23
+      },
+      "video_delta": {
+        "bursts": 418,
+        "checked_sram_read_bytes": 1024,
+        "commands": 57,
+        "completed_jobs": 4,
+        "expected_errors": 0,
+        "first_row": 1,
+        "rows": 479
+      }
+    },
+    "sha256": "e7710ab3aeff47adb6fbec5567437fe10d167430b7d033298e59ead56d1b3f6b",
+    "short": false,
+    "total": {
+      "bursts": 812,
+      "checked_sram_read_bytes": 3064,
+      "commands": 962,
+      "completed_jobs": 24,
+      "expected_errors": 20,
+      "rows": 1798
+    }
+  },
+  "tck_ns": 132,
+  "timing_checks_enabled": true
+}
