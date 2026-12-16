@@ -1,0 +1,373 @@
+{
+  "scope": "Public JTAG pins, RTL functional simulation. No SDF. Hard SRAM functional model uses -notimingchecks to avoid zero-interconnect hold diagnostics.",
+  "sys_period_ns": 20,
+  "simulator": "Xcelium 21.09-s013",
+  "top": "tb_npu_sequencer_jtag",
+  "sha256_lf": {
+    "hardware/npu/rtl/npu_mac_array.sv": "17c084c8222f2c25f9ced93fa3835e23bdfa3687367552874d970d52c701c6e4",
+    "hardware/npu/rtl/requant_lane.sv": "edb58a4e3c187682bf94c591477bb49de5db283062f30d06ce131178e0af391f",
+    "hardware/npu/rtl/npu_model_store.sv": "acce594c723c4e6f07808e7fe14ad8ba434a9a54c86348866a657f0bd33fddc8",
+    "hardware/npu/rtl/npu_activation_store.sv": "6eb646faaadc6e47cf0c4ff153b6388482ec169eb4563ab83021a64c05fe5072",
+    "hardware/npu/rtl/npu_program_core.sv": "63655f68a36b1c104a9fe11ca382e216bc75106a85e971799a56706fde65e9dd",
+    "hardware/npu/rtl/npu_trace_capture.sv": "7ca692c198917144fc75f13c207a7f3635d541fdb2e7d798bbd7e1f884b32b67",
+    "hardware/soc/rtl/control/npu_command_controller.sv": "e66efdd7416edb03ec1344b89f2854e27e5229ead153c8074d16ef4e77aaa79f",
+    "hardware/soc/rtl/control/npu_cmd_sequencer.sv": "0b56b445e9be5d800fb575705f3f68a42eb3dab7bb75337d91ed3d42e68d841e",
+    "hardware/soc/rtl/control/npu_activation_codec.sv": "e5f5fde5c07df01f7f08aa237de7b2fb825ea14b9ffe805ce333cdd13da8d1cb",
+    "hardware/soc/rtl/control/npu_model_library.sv": "6b089c0545361d87bb8067eda7d66386089f4a7fcf7b2e4bb71397fe02cf41a1",
+    "hardware/soc/rtl/control/npu_control_subsystem.sv": "ddfa21eb1b7fc923903a720845a2556105846c065a2493d6c24cd80c9e8d7448",
+    "hardware/soc/rtl/control/npu_jtag_transport.sv": "12c1e62d9d5201f80ed194cc27f178d112be15473149da19863efacd7c2e32f9",
+    "hardware/soc/rtl/my_soc_top.sv": "c78ea83c14cb7b537f63ef13d1752c312cbbb25c0c766822c801651abf13cfce",
+    "hardware/soc/sim/tb/tb_npu_sequencer_jtag.sv": "01202ccfae6c705048ff037a7645dd1dc468d87591a254e7a6a21086e48f9944",
+    "hardware/npu/scripts/test_command_sequencer.py": "9dd6d9d44c0221124cd79feda312713b5764a3c4c5004b2e2e77a03696468aed",
+    "hardware/npu/scripts/test_resident_asic.py": "80a352dbe5ba897929aa066d84e7c2bc87ea5c7afbff1c7174ac448d9fa93fea"
+  },
+  "runs": {
+    "quick_final": {
+      "case": "quick",
+      "target": "asic_resident",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "NPU_USE_RA1SHD_MODEL",
+        "NPU_USE_RA1SHD_ACTIVATION",
+        "NPU_ENABLE_WAVE_TRACE=0",
+        "CHIPDESIGN_ASIC_RESIDENT"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:41:20 UTC",
+      "jtag_commands": 82,
+      "fast_stream_words": 69,
+      "tck_ticks": 21688,
+      "sim_ns": 2863016,
+      "phases_checked": 3,
+      "log_sha256": "ccebb4c69cb17c99968a27306fd01c568fd003c53b5956a89d090a3100ff60ec"
+    },
+    "quick_1mhz": {
+      "case": "quick",
+      "target": "asic_resident",
+      "passed": true,
+      "tck_period_ns": 1000,
+      "defines": [
+        "NPU_USE_RA1SHD_MODEL",
+        "NPU_USE_RA1SHD_ACTIVATION",
+        "NPU_ENABLE_WAVE_TRACE=0",
+        "CHIPDESIGN_ASIC_RESIDENT"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:42:01 UTC",
+      "jtag_commands": 82,
+      "fast_stream_words": 69,
+      "tck_ticks": 21688,
+      "sim_ns": 21688200,
+      "phases_checked": 3,
+      "log_sha256": "15921dc8f151e5ab17fa2e52efd1dd9c903e7c5c30fb6514057974e4398a1ae7"
+    },
+    "fpga_final": {
+      "case": "quick",
+      "target": "fpga_mem",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "CHIPDESIGN_FPGA_MEM"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:42:02 UTC",
+      "jtag_commands": 82,
+      "fast_stream_words": 69,
+      "tck_ticks": 21688,
+      "sim_ns": 2863016,
+      "phases_checked": 3,
+      "log_sha256": "8c183ca18093ba87cee52f131d1151f6b5c4b3c332111214102538d50bc09a48"
+    },
+    "full_final": {
+      "case": "full_library",
+      "target": "asic_resident",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "NPU_USE_RA1SHD_MODEL",
+        "NPU_USE_RA1SHD_ACTIVATION",
+        "NPU_ENABLE_WAVE_TRACE=0",
+        "CHIPDESIGN_ASIC_RESIDENT"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:41:35 UTC",
+      "jtag_commands": 222,
+      "fast_stream_words": 8344,
+      "tck_ticks": 319910,
+      "sim_ns": 42228320,
+      "phases_checked": 3,
+      "log_sha256": "2cb5ef762e59c766cd6bc975b5980065d323ae3c1440545c6d4be96e8fcd5a99"
+    },
+    "fpga_full_final": {
+      "case": "full_library",
+      "target": "fpga_mem",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "CHIPDESIGN_FPGA_MEM"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:41:35 UTC",
+      "jtag_commands": 222,
+      "fast_stream_words": 8344,
+      "tck_ticks": 319910,
+      "sim_ns": 42228320,
+      "phases_checked": 3,
+      "log_sha256": "7fb575add4cafaee55de2fb1e8b3089b3478147ec8d347ce44cfba3022307f99"
+    },
+    "s2": {
+      "case": "directed_s2",
+      "target": "asic_resident",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "NPU_USE_RA1SHD_MODEL",
+        "NPU_USE_RA1SHD_ACTIVATION",
+        "NPU_ENABLE_WAVE_TRACE=0",
+        "CHIPDESIGN_ASIC_RESIDENT"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:41:35 UTC",
+      "jtag_commands": 3440,
+      "fast_stream_words": 5984,
+      "tck_ticks": 998370,
+      "sim_ns": 134985016,
+      "phases_checked": 3,
+      "log_sha256": "9d514b3af0835bea939706c9feaa8438ad04b5a4fbbb37b3b4e9faaf72905aed"
+    },
+    "s2_fpga": {
+      "case": "directed_s2",
+      "target": "fpga_mem",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "CHIPDESIGN_FPGA_MEM"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:42:02 UTC",
+      "jtag_commands": 3442,
+      "fast_stream_words": 5984,
+      "tck_ticks": 998832,
+      "sim_ns": 135046008,
+      "phases_checked": 3,
+      "log_sha256": "78fb36021392ee3727b0435a9997029d1ecc9bcf8905675349bf9d7bead565dd"
+    },
+    "legacy_resident_final": {
+      "case": "fifo_legacy",
+      "target": "asic_resident",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "NPU_USE_RA1SHD_MODEL",
+        "NPU_USE_RA1SHD_ACTIVATION",
+        "NPU_ENABLE_WAVE_TRACE=0",
+        "CHIPDESIGN_ASIC_RESIDENT"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:43:08 UTC",
+      "jtag_commands": 413,
+      "fast_stream_words": 1119,
+      "tck_ticks": 148511,
+      "sim_ns": 19663832,
+      "phases_checked": 6,
+      "log_sha256": "2f7a57c979f6ed3f071b5b3464daedf6c71ebd64234f97081a0c95d7cd45245f"
+    },
+    "legacy": {
+      "case": "fifo_legacy",
+      "target": "asic_legacy",
+      "passed": true,
+      "tck_period_ns": 132,
+      "defines": [
+        "NPU_USE_RA1SHD_MODEL",
+        "NPU_USE_RA1SHD_ACTIVATION",
+        "NPU_ENABLE_WAVE_TRACE=0"
+      ],
+      "date_utc": "Dec 16, 2026 at 02:37:25 UTC",
+      "jtag_commands": 413,
+      "fast_stream_words": 1119,
+      "tck_ticks": 148511,
+      "sim_ns": 19663832,
+      "phases_checked": 6,
+      "log_sha256": "967262e25895cb56ff531b14ba96c2eaa46e7dc96c0180bc0850fc3f48ddab5a"
+    }
+  },
+  "vectors": {
+    "quick": {
+      "trace_sha256": "3dda5c240a9b23d5666fa65cfe812836ad24c18ba0b2e88f5d11c767770a0f26",
+      "checks": {
+        "library": {
+          "tag": 69077673,
+          "slots": 2,
+          "model_bytes": 160,
+          "directory_bytes": 64,
+          "raw_bytes": 160
+        },
+        "script_id": 3727150015,
+        "slots": [
+          0,
+          1
+        ],
+        "frames": [
+          {
+            "raw_input_bytes": 32,
+            "raw_output_bytes": 32,
+            "input_sha256": "c39139a67a833ccab44dd1a77b2c59a73b0e7a5cc6e35f6695a14fe9f10f98e1",
+            "output_sha256": "f2534753dae5f3f93dee51a5ed1e22fcd9c43724f66b4b21c56e1cff77a5026d",
+            "input_packed": true,
+            "wire_input_bytes": 32,
+            "packed_output_bytes": 20,
+            "started_and_completed": 2
+          },
+          {
+            "raw_input_bytes": 32,
+            "raw_output_bytes": 32,
+            "input_sha256": "fcc2a85cfff2d4316f5d7f1a4d446fade9c7517a1a341db60b83cc18cb1fe910",
+            "output_sha256": "b719b6ab852b8bd030b386f4a65df0f6c8346cf75062e931d397ed01b8755a03",
+            "input_packed": true,
+            "wire_input_bytes": 32,
+            "packed_output_bytes": 16,
+            "started_and_completed": 4
+          }
+        ]
+      }
+    },
+    "full_library": {
+      "trace_sha256": "9852f96031022257e012b9c40f54144de73508ed36a4def8d6fe75a94dd80dc3",
+      "checks": {
+        "library": {
+          "tag": 17554704,
+          "slots": 16,
+          "model_bytes": 32768,
+          "directory_bytes": 512,
+          "raw_bytes": 32768
+        },
+        "script_id": 2366086249,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "frames": [
+          {
+            "raw_input_bytes": 32,
+            "raw_output_bytes": 32,
+            "input_sha256": "c39139a67a833ccab44dd1a77b2c59a73b0e7a5cc6e35f6695a14fe9f10f98e1",
+            "output_sha256": "d53dab9d8289458010cb3147bc1e39e4135a8306a302f0f0c5047a6c8d3f1e9b",
+            "input_packed": true,
+            "wire_input_bytes": 32,
+            "packed_output_bytes": 16,
+            "started_and_completed": 16
+          },
+          {
+            "raw_input_bytes": 32,
+            "raw_output_bytes": 32,
+            "input_sha256": "fcc2a85cfff2d4316f5d7f1a4d446fade9c7517a1a341db60b83cc18cb1fe910",
+            "output_sha256": "d53dab9d8289458010cb3147bc1e39e4135a8306a302f0f0c5047a6c8d3f1e9b",
+            "input_packed": true,
+            "wire_input_bytes": 32,
+            "packed_output_bytes": 16,
+            "started_and_completed": 32
+          }
+        ]
+      }
+    },
+    "directed_s2": {
+      "trace_sha256": "2663b3e2e50dd48ea8096fad071ff43839b1a98378cdd643cadc693c75e88a9e",
+      "checks": {
+        "library": {
+          "tag": 133630220,
+          "slots": 5,
+          "model_bytes": 8128,
+          "directory_bytes": 160,
+          "raw_bytes": 13376
+        },
+        "script_id": 1934885250,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "frames": [
+          {
+            "raw_input_bytes": 8192,
+            "raw_output_bytes": 4096,
+            "input_sha256": "9acc326785964f8e2f59825eebaf1e150798d25ee1a54397dc180bf735773155",
+            "output_sha256": "1d851b031e4c1feb97ab0a2383c28a9c623dcfd5d9177caeb70a513999528716",
+            "input_packed": false,
+            "wire_input_bytes": 8192,
+            "packed_output_bytes": 2800,
+            "started_and_completed": 5
+          },
+          {
+            "raw_input_bytes": 8192,
+            "raw_output_bytes": 4096,
+            "input_sha256": "8a689e5aa6e7fe1a66e49e858e2925212ffa0f6f9e7001edb26e0213247a4dae",
+            "output_sha256": "0725ada5ca1945e478aa7c02f3142f7ad45887046bccb8dc85216dc4f1561c1a",
+            "input_packed": true,
+            "wire_input_bytes": 7456,
+            "packed_output_bytes": 2320,
+            "started_and_completed": 10
+          }
+        ]
+      },
+      "golden_reference": "verification/fpga/results/2026-12-16-resident-chain/evidence/s2-chain-7500.json, frames 0 and 1",
+      "note": "Directed projection/conv/add fixture with seeded synthetic weights. Compare raw and encoded outputs word by word."
+    },
+    "fifo_legacy": {
+      "trace_sha256": "ce83b59618fcba826ebff05e99daa14e1a33175e3dfaa0efcc1ad9430794379a",
+      "checks": [
+        {
+          "mode": "raw",
+          "programs": 4,
+          "words": 514,
+          "logits": [
+            4294967268,
+            17,
+            25,
+            4294967282,
+            1
+          ],
+          "logit_addresses": [
+            131076,
+            131080,
+            131084,
+            131088,
+            131092
+          ],
+          "model_payload_bytes": 1332,
+          "activation_write_bytes": 128
+        },
+        {
+          "mode": "rice",
+          "programs": 4,
+          "words": 494,
+          "logits": [
+            4294967268,
+            17,
+            25,
+            4294967282,
+            1
+          ],
+          "logit_addresses": [
+            131076,
+            131080,
+            131084,
+            131088,
+            131092
+          ],
+          "model_payload_bytes": 1252,
+          "activation_write_bytes": 128
+        }
+      ]
+    }
+  },
+  "passed": true
+}

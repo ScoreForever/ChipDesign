@@ -1,5 +1,7 @@
 # ChipDesign：可编程无 CPU NPU
 
+[2026-12-16 全功能驻留链 ASIC 实验与版图](docs/validation/abi61_resident_asic_20261216/README.md)覆盖 32 KiB 模型库、激活编解码和一次 GO 多程序执行。七宏实验版实现了 50 MHz 布线后时序收敛，7 组 SDF 回放通过。裸片边长 2.84928 mm，超过课程上限，仍有 ERC 和严格 LVS 问题，尚未通过流片签核。
+
 `main` 的统一开发基线为 **ABI 6.1，8×8 PE、128 条描述符、共享双 SRAM**。基础 ABI 寄存器为 `0x00050000`，扩展能力寄存器 `0x80` 的低两位表示激活驻留和 Rice 模型装载。该版本也支持 W2 权重、早退和 JTAG Fast-Stream。[ABI 6.1 FPGA 实测](verification/fpga/results/2026-12-07-abi61/report.md) · [历史基线](docs/BASELINE_MAIN_20261106.md)
 
 当前默认系统是 **主机 JTAG → 事务控制器 → 描述符调度 → 共享 INT4 NPU 后端**。

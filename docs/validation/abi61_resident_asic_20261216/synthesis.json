@@ -1,0 +1,106 @@
+{
+  "tool": "Genus 19.17-s144_1",
+  "stage": {
+    "started": "2026-12-16T02:38:40+00:00",
+    "finished": "2026-12-16T03:09:17+00:00",
+    "exit": "0"
+  },
+  "profile": {
+    "activation_bits": 4,
+    "array_cols": 8,
+    "asic_resident": true,
+    "clock_gating": true,
+    "jtag_period_ns": 132,
+    "requant_fraction_bits": 15,
+    "sram_count": 7,
+    "weight_bits": 4
+  },
+  "top": "my_soc_top",
+  "core_period_ns": 20,
+  "cdc_paths": 111,
+  "min_cdc_setup_ns": 19.4769,
+  "unresolved_references": false,
+  "empty_modules": false,
+  "handoff_sha256": {
+    "area.json": "5a087eb89dde495f7ae2eadd99839c44817459886e602eb79e24f9e604f24c5e",
+    "mapped.sdc": "4ad249f3d9cf5fb4bd02ba15b333d11c87a08cf066dec8f647cf9542102ab664",
+    "mapped.v": "4827e9d7a98f23c3009c00b1b1f87b1a188e5b40e53cfa1b2a0e4557175f2335"
+  },
+  "setup_ns_reported": 3.446,
+  "setup_path": [
+    "i_host/req_toggle_reg/CP",
+    "i_host/req_sync_reg[0]/D"
+  ],
+  "total_cells": 60313,
+  "clock_gate_cells": 356,
+  "area": {
+    "total_area_um2": 4151844.320446,
+    "standard_cell_area_um2": 1341739.164196,
+    "macro_area_um2": 2810105.15625,
+    "macro_count": 7
+  },
+  "report_sha256": {
+    "area.rpt": "28ab120cc5f66defe6061af7a583a44f7345ef88dba1605237532b05aa52121a",
+    "clock_gating.rpt": "4dcb6a84451ab0b057a9b32a7bc1657eabd703658b69bd77ea7ce18c42579cc8",
+    "clocks.rpt": "0dd37267e4ba66e1463f37da54fb0c3cf5004f42a661c3518ed0048f1e0bd456",
+    "timing.rpt": "ae588470c5359dd08f27e4760e87f58e6660f218754a6037c0188025008d5939",
+    "check_design.rpt": "8f5ef645e25b344c849cffb1b2aba1ed63fa69bb75fbd53a479c9d8bb903fd75",
+    "cdc_paths.tsv": "cced4429ab206a7335382eeb79a979abc1887ed8b23cdf9f6d43f29a07eb0c94"
+  },
+  "mapped_functional": {
+    "functional": {
+      "stage": {
+        "started": "2026-12-16T03:09:17+00:00",
+        "finished": "2026-12-16T03:09:36+00:00",
+        "exit": "0"
+      },
+      "output": "PASS sequencer JTAG commands=82 fast_words=69 ticks=21688 sim_ns=2863016",
+      "log_sha256": "8350d242c4f75c94b827c21961c2ebd65b7126fc373b4f46871d919a4ee25551",
+      "trace_sha256": "3dda5c240a9b23d5666fa65cfe812836ad24c18ba0b2e88f5d11c767770a0f26"
+    },
+    "full_final": {
+      "stage": {
+        "started": "2026-12-16T03:31:38+00:00",
+        "finished": "2026-12-16T03:32:09+00:00",
+        "exit": "0"
+      },
+      "output": "PASS sequencer JTAG commands=222 fast_words=8344 ticks=319910 sim_ns=42228320",
+      "log_sha256": "dadbca193867c82bc049d2903eaceb22841f9cf941c98b49b1d4d0b520759ea3",
+      "trace_sha256": "9852f96031022257e012b9c40f54144de73508ed36a4def8d6fe75a94dd80dc3"
+    },
+    "s2": {
+      "stage": {
+        "started": "2026-12-16T03:32:09+00:00",
+        "finished": "2026-12-16T03:33:42+00:00",
+        "exit": "0"
+      },
+      "output": "PASS sequencer JTAG commands=3440 fast_words=5984 ticks=998370 sim_ns=134985016",
+      "log_sha256": "423aea161d43dd45041a7c2aba4aaa2887440c17b388d042b69af6c932dabb54",
+      "trace_sha256": "2663b3e2e50dd48ea8096fad071ff43839b1a98378cdd643cadc693c75e88a9e"
+    },
+    "legacy_resident_final": {
+      "stage": {
+        "started": "2026-12-16T03:33:42+00:00",
+        "finished": "2026-12-16T03:34:04+00:00",
+        "exit": "0"
+      },
+      "output": "PASS sequencer JTAG commands=413 fast_words=1119 ticks=148511 sim_ns=19663832",
+      "log_sha256": "f7d582f10591ac0851dc785ecab836e542f3b259f91d4cdd3cfe7c5f1434f0aa",
+      "trace_sha256": "ce83b59618fcba826ebff05e99daa14e1a33175e3dfaa0efcc1ad9430794379a"
+    }
+  },
+  "post_cts": {
+    "setup": {
+      "wns_ns": 0.002,
+      "tns_ns": 0.0,
+      "violating_paths": 0,
+      "sha256": "7cd5664c56a95362e2b8a3c9fb77d54b92f8a81c4ecaa704e0f1188ece85e227"
+    },
+    "hold": {
+      "wns_ns": 0.15,
+      "tns_ns": 0.0,
+      "violating_paths": 0,
+      "sha256": "fc48ffc42557af8eae71c9b95590cfd2f93c4df6955cb1c6a038d15ae0b8982a"
+    }
+  }
+}

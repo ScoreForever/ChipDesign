@@ -1,0 +1,58 @@
+{
+  "scope": "Manually transcribed during the run from Innovus 21.16 expanded-view timing summaries and physical checks. Does not certify a GDS file, independent STA or SDF simulation.",
+  "candidate": "repaired",
+  "clock_period_ns": {
+    "core": 20,
+    "tck": 132
+  },
+  "source_commit": "3b536e4",
+  "synthesis_reference": "synthesis.json",
+  "views": {
+    "setup": {
+      "source": "timing_setup/my_soc_top_postRoute.summary.gz",
+      "all_paths": 27331,
+      "wns_ns": 0.301,
+      "tns_ns": 0,
+      "violating_paths": 0,
+      "wns_by_view_ns": {
+        "ss125_rcp15": 0.301,
+        "ss125": 0.509,
+        "tt25": 2.677
+      }
+    },
+    "hold": {
+      "source": "timing_hold/my_soc_top_postRoute_hold.summary.gz",
+      "all_paths": 27222,
+      "wns_ns": 0.067,
+      "tns_ns": 0,
+      "violating_paths": 0,
+      "wns_by_view_ns": {
+        "ffm40_rcm20": 0.067,
+        "ffm40": 0.081,
+        "ff0": 0.093,
+        "tt25": 0.242,
+        "ss125": 0.548
+      }
+    }
+  },
+  "physical_checks": {
+    "drc_violations": 0,
+    "pg_drc_violations": 0,
+    "antenna_violations": 0,
+    "unplaced": 0,
+    "decaps_added": 59777,
+    "io_rail_info_per_connectivity_report": [
+      "VDDPST",
+      "VSSPST"
+    ],
+    "max_tran_nets": 0,
+    "max_cap_nets": 0,
+    "max_fanout_nets": 0,
+    "estimated_overflow_h": 629,
+    "estimated_overflow_v": 630,
+    "cdc_paths_tsv_pass": true
+  },
+  "course_die_limit_um": 1950,
+  "fits_course_die": false,
+  "formal_tapeout_signoff": false
+}

@@ -1,0 +1,85 @@
+{
+  "accepted_time0_input_pad_conflicts": [
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_td_i",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_rst_ni",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_tms_i",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_clk_i",
+    "ERROR :                    0 ++BUS CONFLICT++ : tb_npu_sequencer_jtag.dut.i_pad_tck_i"
+  ],
+  "annotation_diagnostics": {
+    "accepted_model_ifnone_path_warnings": 18496,
+    "accepted_sram_negedge_period_warnings": 7,
+    "fatal_diagnostics": 0,
+    "unexpected_iopath_diagnostics": 0,
+    "unexpected_timing_arc_diagnostics": 0
+  },
+  "annotation_errors": 0,
+  "annotation_statistics": {
+    "path_delays": {
+      "annotated": 571358,
+      "disabled": 0,
+      "eligible": 580606,
+      "percent": 98.41,
+      "total": 580606
+    },
+    "timing_checks": {
+      "annotated": 83671,
+      "disabled": 36,
+      "eligible": 83671,
+      "percent": 100.0,
+      "total": 83707
+    }
+  },
+  "annotation_warnings": 23169,
+  "candidate": "resident",
+  "case": "quick",
+  "cdc_timing_check_exemptions": [
+    "i_host.\\ack_sync_reg[0]",
+    "i_host.\\req_sync_reg[0]",
+    "i_host.\\sys_reset_sync_reg[0]",
+    "i_host.\\sys_reset_sync_reg[1]",
+    "i_host.\\tck_reset_sync_reg[0]",
+    "i_host.\\tck_reset_sync_reg[1]"
+  ],
+  "checks": {
+    "annotated_path_delays": true,
+    "annotated_timing_checks": true,
+    "command_verified": true,
+    "exact_export_inputs_unchanged": true,
+    "exact_sdf_scope_and_corner": true,
+    "sequence_checks_completed": true,
+    "simulator_completed": true,
+    "sram_timing_arcs": true,
+    "timing_diagnostics_clean": true,
+    "xcelium_annotation_zero_errors": true
+  },
+  "completed_phases": [
+    1,
+    2,
+    3
+  ],
+  "corner": "ffm40",
+  "expected_fast_words": 69,
+  "input_sha256": {
+    "annotated_sdf": "4e14f2e6324e9a374ead83fbf7f681a27ec3b869e2a1a4bd7887575ee8b15649",
+    "exported_sdf_gzip": "c26fff56d95303eaddbd852c25679c396f6f405e6a7fc400ca04739ebb95c9f2",
+    "front_receipt": "8442855926c14c320cfdaa3f96807af2ff5c510837c5c859b1ed0512b5ff6cf7",
+    "simulation_netlist": "7a9dfa590e09270a1849dd627a45841a84da4d6ccd6c1620f722f57caa0c0ff4",
+    "testbench": "01202ccfae6c705048ff037a7645dd1dc468d87591a254e7a6a21086e48f9944",
+    "trace": "3dda5c240a9b23d5666fa65cfe812836ad24c18ba0b2e88f5d11c767770a0f26"
+  },
+  "mtm_control": "MINIMUM",
+  "passed": true,
+  "sdfndp_clamped_negative_iopaths": 41637,
+  "simulation_completion": "PASS sequencer JTAG commands=82 fast_words=69 ticks=21688 sim_ns=2863016",
+  "simulation_diagnostics": {
+    "accepted_model_ifnone_path_warnings": 18496,
+    "accepted_sram_negedge_period_warnings": 7,
+    "fatal_diagnostics": 0,
+    "unexpected_iopath_diagnostics": 0,
+    "unexpected_timing_arc_diagnostics": 0
+  },
+  "simulator_exit_code": 0,
+  "sram_clock_q_arc_normalizations": 224,
+  "tck_period_ns": 132
+}

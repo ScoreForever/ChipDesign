@@ -1,0 +1,250 @@
+{
+  "NPU/array": {
+    "cells": 6878,
+    "um2": 176810.1888,
+    "seq_cells": 2054,
+    "seq_um2": 90494.9248,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 503,
+    "clock_gates": 32,
+    "pct_of_active_plus_macro": 4.2433
+  },
+  "NPU/lookup": {
+    "cells": 481,
+    "um2": 9149.5936,
+    "seq_cells": 87,
+    "seq_um2": 3953.5552,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 56,
+    "clock_gates": 4,
+    "pct_of_active_plus_macro": 0.2196
+  },
+  "NPU/other and optimized": {
+    "cells": 30294,
+    "um2": 621895.7696,
+    "seq_cells": 5553,
+    "seq_um2": 243605.7344,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 2114,
+    "clock_gates": 157,
+    "pct_of_active_plus_macro": 14.925
+  },
+  "NPU/partial sums": {
+    "cells": 2304,
+    "um2": 121385.7792,
+    "seq_cells": 2304,
+    "seq_um2": 121385.7792,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 2.9132
+  },
+  "NPU/requant": {
+    "cells": 2695,
+    "um2": 58752.3328,
+    "seq_cells": 390,
+    "seq_um2": 17249.8816,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 269,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 1.41
+  },
+  "SRAM/codec and directory": {
+    "cells": 1,
+    "um2": 401443.5908,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 1,
+    "macro_um2": 401443.5908,
+    "buf_inv": 0,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 9.6344
+  },
+  "SRAM/library": {
+    "cells": 4,
+    "um2": 1605774.363,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 4,
+    "macro_um2": 1605774.363,
+    "buf_inv": 0,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 38.5374
+  },
+  "SRAM/working banks": {
+    "cells": 2,
+    "um2": 802887.1815,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 2,
+    "macro_um2": 802887.1815,
+    "buf_inv": 0,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 19.2687
+  },
+  "active": {
+    "cells": 61764,
+    "um2": 1356688.48,
+    "seq_cells": 13796,
+    "seq_um2": 630685.3504,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 4611,
+    "clock_gates": 356,
+    "pct_of_active_plus_macro": 32.5595
+  },
+  "all": {
+    "cells": 87509,
+    "um2": 5713203.2152,
+    "seq_cells": 13796,
+    "seq_um2": 630685.3504,
+    "macros": 7,
+    "macro_um2": 2810105.1353,
+    "buf_inv": 4611,
+    "clock_gates": 356
+  },
+  "control/codec": {
+    "cells": 220,
+    "um2": 9022.272,
+    "seq_cells": 194,
+    "seq_um2": 8451.52,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 13,
+    "pct_of_active_plus_macro": 0.2165
+  },
+  "control/controller": {
+    "cells": 4191,
+    "um2": 81859.008,
+    "seq_cells": 719,
+    "seq_um2": 32587.744,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 223,
+    "clock_gates": 30,
+    "pct_of_active_plus_macro": 1.9646
+  },
+  "control/library": {
+    "cells": 287,
+    "um2": 12031.8912,
+    "seq_cells": 235,
+    "seq_um2": 10398.6624,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 14,
+    "pct_of_active_plus_macro": 0.2888
+  },
+  "control/other and optimized": {
+    "cells": 4023,
+    "um2": 52212.832,
+    "seq_cells": 39,
+    "seq_um2": 1707.8656,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 937,
+    "clock_gates": 1,
+    "pct_of_active_plus_macro": 1.2531
+  },
+  "control/sequencer": {
+    "cells": 803,
+    "um2": 28124.9024,
+    "seq_cells": 572,
+    "seq_um2": 24537.9456,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 40,
+    "pct_of_active_plus_macro": 0.675
+  },
+  "control/working store": {
+    "cells": 8748,
+    "um2": 161893.8048,
+    "seq_cells": 1291,
+    "seq_um2": 58905.9968,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 472,
+    "clock_gates": 56,
+    "pct_of_active_plus_macro": 3.8853
+  },
+  "macro": {
+    "cells": 7,
+    "um2": 2810105.1353,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 7,
+    "macro_um2": 2810105.1353,
+    "buf_inv": 0,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 67.4405
+  },
+  "physical/DCAP": {
+    "cells": 7662,
+    "um2": 67278.4896,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 0
+  },
+  "physical/IO and other": {
+    "cells": 2650,
+    "um2": 1411404.8,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 0
+  },
+  "physical/TAPCELL": {
+    "cells": 15426,
+    "um2": 67726.3104,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 0
+  },
+  "physical_or_io": {
+    "cells": 25738,
+    "um2": 1546409.6,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 0,
+    "clock_gates": 0
+  },
+  "top/JTAG": {
+    "cells": 806,
+    "um2": 23321.8048,
+    "seq_cells": 358,
+    "seq_um2": 17405.7408,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 36,
+    "clock_gates": 9,
+    "pct_of_active_plus_macro": 0.5597
+  },
+  "top/other and optimized": {
+    "cells": 34,
+    "um2": 228.3008,
+    "seq_cells": 0,
+    "seq_um2": 0.0,
+    "macros": 0,
+    "macro_um2": 0.0,
+    "buf_inv": 1,
+    "clock_gates": 0,
+    "pct_of_active_plus_macro": 0.0055
+  }
+}

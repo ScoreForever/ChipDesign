@@ -1,0 +1,402 @@
+{
+  "scope": "Experimental seven-macro Lab 5 checks on 2,000 DBU/um postDummy.gds. Course-size limit exceeded. Not foundry signoff.",
+  "topcell": "my_soc_top",
+  "dbu_per_um": 2000,
+  "raw_die_bbox_um": [
+    0.0,
+    0.0,
+    2849.28,
+    2849.28
+  ],
+  "sealring_ref_box_um": [
+    -0.36,
+    -0.36,
+    2849.64,
+    2849.64
+  ],
+  "sealed_outer_bbox_um": [
+    -15.36,
+    -15.36,
+    2864.64,
+    2864.64
+  ],
+  "sealed_die_um": [
+    2880.0,
+    2880.0
+  ],
+  "max_allowed_sealed_die_um": 2880.0,
+  "course_sealed_limit_um": 1980.0,
+  "within_course_limit": false,
+  "cor4_pimp_patch": {
+    "cell": "B776_POSTVDD2CDG",
+    "co_um": [
+      52.23,
+      72.13,
+      52.45,
+      72.35
+    ],
+    "already_covered": false,
+    "patch_pp_um": [
+      52.3,
+      52.91,
+      52.59,
+      73.795
+    ],
+    "patch_pp_2000dbu": [
+      104600,
+      105820,
+      105180,
+      147590
+    ],
+    "adjacent_np_wall_um": 52.59
+  },
+  "dummy_config": {
+    "thick_40k_m6": false,
+    "dmW_M6_um": 0.8,
+    "dmL_M6_um": 0.8,
+    "fill_layers": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "DOD",
+      "DPO"
+    ],
+    "mixed_scheme_dummy_datatype": 1
+  },
+  "checks": {
+    "drc": {
+      "check": "drc",
+      "deck": "calibre.drc",
+      "rules_executed": 523,
+      "raw_total_hier": 2430,
+      "raw_total_expanded": 16938,
+      "accepted_teaching_categories": {
+        "ESD.24g": {
+          "hier": 30,
+          "expanded": 210
+        },
+        "ESD.25g": {
+          "hier": 2384,
+          "expanded": 16688
+        },
+        "LUP.3.3g_3.3V": {
+          "hier": 1,
+          "expanded": 7
+        },
+        "LUP.5.3g_3.3V": {
+          "hier": 13,
+          "expanded": 31
+        },
+        "MOM.R.2": {
+          "hier": 1,
+          "expanded": 1
+        },
+        "DRM.R.1": {
+          "hier": 1,
+          "expanded": 1
+        }
+      },
+      "blocking": {},
+      "passed": true
+    },
+    "lvs": {
+      "pr_0pct": {
+        "status": "INCORRECT",
+        "layout_ports": 12,
+        "source_ports": 12,
+        "errors": [
+          "Property errors."
+        ],
+        "property_error_count": 45,
+        "max_io_resistor_deviation_pct": 3.47,
+        "sample_deviations": [
+          {
+            "layout_ohm": 1785.22,
+            "source_ohm": 1725.31,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 981.331,
+            "source_ohm": 948.396,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 257.44,
+            "source_ohm": 248.8,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 1785.22,
+            "source_ohm": 1725.31,
+            "diff_pct": 3.47
+          },
+          {
+            "layout_ohm": 981.331,
+            "source_ohm": 948.396,
+            "diff_pct": 3.47
+          }
+        ],
+        "r_pr_tolerance_pct": 0.0
+      },
+      "pr_3_48pct": {
+        "status": "CORRECT",
+        "layout_ports": 12,
+        "source_ports": 12,
+        "errors": [],
+        "property_error_count": 0,
+        "max_io_resistor_deviation_pct": null,
+        "sample_deviations": [],
+        "r_pr_tolerance_pct": 3.48
+      },
+      "sram_blackboxed": false,
+      "sram_cell": "RA1SHD_2048x32M8",
+      "top_ports": [
+        "CLK_I",
+        "IRQ_O",
+        "POC",
+        "RST_NI",
+        "TCK_I",
+        "TD_I",
+        "TD_O",
+        "TMS_I",
+        "VDD",
+        "VDDPST",
+        "VSS",
+        "VSSPST"
+      ]
+    },
+    "antenna": {
+      "check": "ant",
+      "deck": "ant.drc",
+      "rules_executed": 62,
+      "total_hier": 0,
+      "total_expanded": 0,
+      "nonzero_rules": {},
+      "passed": true
+    },
+    "wirebond": {
+      "check": "wb",
+      "deck": "C18_WIRE_BOND_6M.19_1a1",
+      "rules_executed": 64,
+      "total_hier": 0,
+      "total_expanded": 0,
+      "nonzero_rules": {},
+      "passed": true
+    },
+    "erc": {
+      "rules_executed": 12,
+      "total_hier": 7,
+      "total_expanded": 977,
+      "rules": {
+        "mnpg": {
+          "hier_count": 4,
+          "expanded_count": 832,
+          "description": "MOS connected to both power and ground",
+          "marker_boxes": [
+            {
+              "bbox_um": [
+                83.525,
+                1398.23,
+                107.525,
+                1398.41
+              ],
+              "within_io_rectangles": [
+                [
+                  "i_pad_W_vdd_1",
+                  "PVDD1CDG"
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                83.525,
+                1399.35,
+                107.525,
+                1399.53
+              ],
+              "within_io_rectangles": [
+                [
+                  "i_pad_W_vdd_1",
+                  "PVDD1CDG"
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                2.24,
+                2147.525,
+                26.24,
+                2147.925
+              ],
+              "within_io_rectangles": [
+                [
+                  "i_pad_W_vddio",
+                  "PVDD2CDG"
+                ],
+                [
+                  "bond_i_pad_W_vddio",
+                  "PAD60LU_OBV"
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                2.24,
+                2148.675,
+                26.24,
+                2149.075
+              ],
+              "within_io_rectangles": [
+                [
+                  "i_pad_W_vddio",
+                  "PVDD2CDG"
+                ],
+                [
+                  "bond_i_pad_W_vddio",
+                  "PAD60LU_OBV"
+                ]
+              ]
+            }
+          ]
+        },
+        "floating.nxwell_float": {
+          "hier_count": 1,
+          "expanded_count": 72,
+          "description": "nxwell_float is not connected to POWER",
+          "marker_boxes": [
+            {
+              "bbox_um": [
+                1.575,
+                280.07,
+                18.995,
+                286.16
+              ],
+              "within_io_rectangles": [
+                [
+                  "i_pad_W_vss_1",
+                  "PVSS1CDG"
+                ],
+                [
+                  "bond_i_pad_W_vss_1",
+                  "PAD60LU_OBV"
+                ]
+              ]
+            }
+          ]
+        },
+        "floating.psub_float": {
+          "hier_count": 1,
+          "expanded_count": 1,
+          "description": "psub_float is not connected to GROUND",
+          "marker_boxes": [
+            {
+              "bbox_um": [
+                -15.365,
+                -15.365,
+                2864.645,
+                2864.645
+              ],
+              "within_io_rectangles": []
+            }
+          ]
+        },
+        "npvss49": {
+          "hier_count": 1,
+          "expanded_count": 72,
+          "description": "ntap connected to GROUND",
+          "marker_boxes": [
+            {
+              "bbox_um": [
+                1.975,
+                280.27,
+                18.595,
+                285.96
+              ],
+              "within_io_rectangles": [
+                [
+                  "i_pad_W_vss_1",
+                  "PVSS1CDG"
+                ],
+                [
+                  "bond_i_pad_W_vss_1",
+                  "PAD60LU_OBV"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "status": "manual_review_required",
+      "location_note": "Representative hierarchical marker boxes in microns. Intersection with IO cell rectangles is geometric context only, not proof of root cause."
+    }
+  },
+  "formal_tapeout_signoff": false,
+  "actual_postdummy_bbox_um": [
+    -15.36,
+    -15.36,
+    2864.64,
+    2864.64
+  ],
+  "actual_postdummy_size_um": [
+    2880.0,
+    2880.0
+  ],
+  "files": {
+    "chip_raw.gds": {
+      "sha256": "66bbde593b22cabb759d846e7be7de8591b02ba4568375f29542229c5d55cadd",
+      "bytes": 140959662
+    },
+    "preDummy.gds": {
+      "sha256": "25251eb83c524561e34c8e80a05155f72d79014883fd2146e2a1836881cfb8a1",
+      "bytes": 138500096
+    },
+    "postDummy.gds": {
+      "sha256": "d93ebaae06b532e56788250c615c7b34a638aa518ca75a9edf1a34fc55787a80",
+      "bytes": 228339712
+    },
+    "drc/DRC.rep": {
+      "sha256": "25c2ec6ce289382348b6f85a397150d931ba8014103ae988e633af25b02d9bbd",
+      "bytes": 46918
+    },
+    "ant/DRC.rep": {
+      "sha256": "83b6a9f80b010aa8551274938e5a57dccbc9d1ec8ccee25ef8d7dbc34f1216bb",
+      "bytes": 9750
+    },
+    "wb/DRC.rep": {
+      "sha256": "1babee402c638b6e78b3170596a57f4a5025b0f773e830d2e51ec581811a8728",
+      "bytes": 9112
+    },
+    "lvs/pr_0pct/lvs.rep": {
+      "sha256": "02f16a150fb92f108a0d9265e53f8b2d0ae887e447e9a290a13f4253e1257660",
+      "bytes": 310119
+    },
+    "lvs/pr_3_48pct/lvs.rep": {
+      "sha256": "cac7e347898eaf878de30d836df577bf7ed57c496a182f7ec7ed11cd86c271ee",
+      "bytes": 301426
+    },
+    "lvs/pr_3_48pct/calibre_erc.sum": {
+      "sha256": "66b653c7ecccde06f1798238b75a51ad6dd2286ee8eecc9ceca4a3fbf5075a73",
+      "bytes": 35400
+    }
+  },
+  "sha256": {
+    "chip.gds.gz": "828f68d5d80d948f9ad7ebb38f81e92e63448adea5c2430bd9d5181f2fb00aa0",
+    "physical.v": "a1cceb25ffb4def77d841e433335f1df6d5d57eca35b50a1d57ad22b6d59ced0",
+    "routed.def": "6b90c405cd3788e73bceece3df93ba6bfd4c3781e0c957cdd48ec09336b5c010",
+    "routed.sdf.gz": "c26fff56d95303eaddbd852c25679c396f6f405e6a7fc400ca04739ebb95c9f2",
+    "routed.spef.gz": "9c8cef0e87b91c761d8796af92f4c9152a3be88d262aa22cc41661d890c8c520",
+    "preDummy.gds": "25251eb83c524561e34c8e80a05155f72d79014883fd2146e2a1836881cfb8a1",
+    "DM.gds": "511df35cd083c165b548d252b85f3dded7fe57a63a85bf0c7ea95fe250307cb4",
+    "DOD.gds": "b3a2bdc0c0bf8491ec471223570c8c885c4b44cac7ab0ae6b9f23c33527d3bc2",
+    "postDummy.gds": "d93ebaae06b532e56788250c615c7b34a638aa518ca75a9edf1a34fc55787a80",
+    "netlist.cdl": "261fc8e143179aaeb5abf504cabad7d865ffa9d74428ad3096c1564cec3dfa38"
+  },
+  "summary_sha256": "481930b4306e8763ba0f24811a0aa3e0922e17083d86706f3e8b36e2db6592f0",
+  "validated_delivery": {
+    "postDummy.gds": "d93ebaae06b532e56788250c615c7b34a638aa518ca75a9edf1a34fc55787a80",
+    "my_soc_top.cdl": "261fc8e143179aaeb5abf504cabad7d865ffa9d74428ad3096c1564cec3dfa38"
+  }
+}

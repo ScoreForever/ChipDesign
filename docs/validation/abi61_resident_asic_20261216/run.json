@@ -1,0 +1,105 @@
+{
+  "scope": "Restored postroute checkpoint through final physical review, UTC",
+  "stages": {
+    "dual_sdf": {
+      "started": "2026-12-16T07:18:09+00:00",
+      "finished": "2026-12-16T07:23:32+00:00",
+      "exit": 0
+    },
+    "images": {
+      "started": "2026-12-16T07:18:09+00:00",
+      "finished": "2026-12-16T07:19:05+00:00",
+      "exit": 0
+    },
+    "lab5": {
+      "started": "2026-12-16T06:59:20+00:00",
+      "finished": "2026-12-16T07:08:46+00:00",
+      "exit": 0
+    },
+    "physical_review": {
+      "started": "2026-12-16T07:18:09+00:00",
+      "finished": "2026-12-16T07:27:02+00:00",
+      "exit": 1
+    },
+    "pnr": {
+      "started": "2026-12-16T06:36:59+00:00",
+      "finished": "2026-12-16T06:59:20+00:00",
+      "exit": 0
+    },
+    "sdf_ffm40": {
+      "started": "2026-12-16T07:00:57+00:00",
+      "finished": "2026-12-16T07:01:49+00:00",
+      "exit": 0
+    },
+    "sdf_full_tt25": {
+      "started": "2026-12-16T07:01:49+00:00",
+      "finished": "2026-12-16T07:06:36+00:00",
+      "exit": 0
+    },
+    "sdf_s2_tt25": {
+      "started": "2026-12-16T06:59:20+00:00",
+      "finished": "2026-12-16T07:18:09+00:00",
+      "exit": 0
+    },
+    "sdf_ss125": {
+      "started": "2026-12-16T07:00:10+00:00",
+      "finished": "2026-12-16T07:00:57+00:00",
+      "exit": 0
+    },
+    "sdf_tt25": {
+      "started": "2026-12-16T06:59:20+00:00",
+      "finished": "2026-12-16T07:00:10+00:00",
+      "exit": 0
+    },
+    "sta_lec": {
+      "started": "2026-12-16T06:59:20+00:00",
+      "finished": "2026-12-16T07:00:42+00:00",
+      "exit": 0
+    }
+  },
+  "physical_review_failed_checks": [
+    "active_die_limit"
+  ],
+  "course_die_limit_um": 1950,
+  "formal_tapeout_signoff": false,
+  "legacy_sdf": {
+    "ffm40_min": {
+      "simulation_completion": "PNR_OPT_JTAG_PASS commands=42 bursts=301",
+      "sdf_gz_sha256": "a09df7516eb119bf16b51997b752f4e953086e501e39c0a1f94b2388c2a0241a",
+      "annotated_sdf_sha256": "82c59c06b0539bd64d8a256cb575da716e8df0017bd83224b4cc95ac3940093b",
+      "trace_sha256": "60864e1c1db8689be3007321d4822bbf521f7a060a629ec28c575438e8277ecd",
+      "tck_period_ns": 1000,
+      "single_log_sdfndp": 41860
+    },
+    "ss125_max": {
+      "simulation_completion": "PNR_OPT_JTAG_PASS commands=42 bursts=301",
+      "sdf_gz_sha256": "a84ce76ff738080f38a2af1ad926e7406e300eb0ca04bfe73380963a8e5cb552",
+      "annotated_sdf_sha256": "1e9561522efd42148305d2ab03c00289ea770119195d6cd8ad7ba4c6c9f79ce1",
+      "trace_sha256": "60864e1c1db8689be3007321d4822bbf521f7a060a629ec28c575438e8277ecd",
+      "tck_period_ns": 1000,
+      "single_log_sdfndp": 0
+    }
+  },
+  "verified_output_sha256": {
+    "outputs/chip.gds.gz": "828f68d5d80d948f9ad7ebb38f81e92e63448adea5c2430bd9d5181f2fb00aa0",
+    "outputs/chip.lef": "5a88649c084a517de61535fd710a42db86019fdd1ecbd49cf24e46f0864a5c8d",
+    "outputs/mapped.sdc": "b3a19c294980ebd2d62f51c233284403a6fd96691bd610a0b6a19547992e568a",
+    "outputs/physical.v": "a1cceb25ffb4def77d841e433335f1df6d5d57eca35b50a1d57ad22b6d59ced0",
+    "outputs/routed.def": "6b90c405cd3788e73bceece3df93ba6bfd4c3781e0c957cdd48ec09336b5c010",
+    "outputs/routed.sdf.gz": "c26fff56d95303eaddbd852c25679c396f6f405e6a7fc400ca04739ebb95c9f2",
+    "outputs/routed.spef.gz": "9c8cef0e87b91c761d8796af92f4c9152a3be88d262aa22cc41661d890c8c520",
+    "outputs/simulation.v": "7a9dfa590e09270a1849dd627a45841a84da4d6ccd6c1620f722f57caa0c0ff4"
+  },
+  "verified_delivery_sha256": {
+    "postDummy.gds": "d93ebaae06b532e56788250c615c7b34a638aa518ca75a9edf1a34fc55787a80",
+    "my_soc_top.cdl": "261fc8e143179aaeb5abf504cabad7d865ffa9d74428ad3096c1564cec3dfa38"
+  },
+  "calibre_sdf_reports_tar_gz_sha256": "1f8376f65ca9f548a36986dd720fde5e0c1c19e1ade17c40f579e0d5681047b4",
+  "figures_sha256": {
+    "layout.png": "13dbca68a12b878a37c5d9deaa7f72de52e6f6996467a9ca3ed341ef00dbd263",
+    "placement.png": "bdb15bc47579b4133f38947ab574db8ba05cc8b1e85b7cf822021fb17a703a70",
+    "power.png": "63e34671c86bee51547bda71bdbbede2d7b366b77ceafaafa11fba84dd0bffb6",
+    "routing.png": "97bf6924af12f568f49a7cb46070f1bf1d0eb5ff8ccfd31770442bf0ac113335",
+    "sealring.png": "923166d73ba7f39cf27f63818b314f0dcf13e88d105ec651d703e1ffcdb5ea31"
+  }
+}
