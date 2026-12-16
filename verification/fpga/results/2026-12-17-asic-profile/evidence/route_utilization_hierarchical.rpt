@@ -1,0 +1,47 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Thu Dec 17 00:28:50 2026
+| Host         : DESKTOP-11V3H9E running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/13601/AppData/Local/Temp/chipdesign_nocpu_z7kz49t7/run/route_utilization_hierarchical.rpt
+| Design       : fpga_top
+| Device       : xc7a35tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|          Instance          |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| fpga_top                   |                        (top) |      19321 |      18461 |     844 |   16 | 8478 |      4 |      0 |         77 |
+|   (fpga_top)               |                        (top) |         15 |         15 |       0 |    0 |   47 |      0 |      0 |          0 |
+|   u_soc                    |                   my_soc_top |      19306 |      18446 |     844 |   16 | 8431 |      4 |      0 |         77 |
+|     i_control              |        npu_control_subsystem |      19016 |      18156 |     844 |   16 | 8073 |      4 |      0 |         77 |
+|       i_sequencer          |            npu_cmd_sequencer |        272 |        250 |      22 |    0 |  186 |      0 |      0 |          0 |
+|       i_activation         |             npu_shared_store |       2835 |       2835 |       0 |    0 | 1293 |      4 |      0 |          0 |
+|         (i_activation)     |             npu_shared_store |         60 |         60 |       0 |    0 |    2 |      0 |      0 |          0 |
+|         i_store            |         npu_activation_store |       2775 |       2775 |       0 |    0 | 1291 |      4 |      0 |          0 |
+|           (i_store)        |         npu_activation_store |       2002 |       2002 |       0 |    0 | 1291 |      0 |      0 |          0 |
+|           g_bank[0].i_sram |             RA1SHD_2048x32M8 |        201 |        201 |       0 |    0 |    0 |      2 |      0 |          0 |
+|           g_bank[1].i_sram |           RA1SHD_2048x32M8_0 |        579 |        579 |       0 |    0 |    0 |      2 |      0 |          0 |
+|       i_controller         |       npu_command_controller |       4894 |       4894 |       0 |    0 |  806 |      0 |      0 |          0 |
+|         (i_controller)     |       npu_command_controller |       2075 |       2075 |       0 |    0 |  626 |      0 |      0 |          0 |
+|         i_rice             |             npu_rice_decoder |       2821 |       2821 |       0 |    0 |  180 |      0 |      0 |          0 |
+|       i_npu                |             npu_program_core |      11077 |      10239 |     822 |   16 | 5734 |      0 |      0 |         77 |
+|         (i_npu)            |             npu_program_core |       9330 |       8508 |     822 |    0 | 4231 |      0 |      0 |          9 |
+|         i_array            |                npu_mac_array |        584 |        577 |       0 |    7 | 1217 |      0 |      0 |         64 |
+|         i_requant          |                 requant_lane |        563 |        554 |       0 |    9 |  119 |      0 |      0 |          2 |
+|         i_requant1         | requant_lane__parameterized0 |        458 |        458 |       0 |    0 |   80 |      0 |      0 |          2 |
+|         i_tensor_lookup    |            npu_tensor_lookup |        150 |        150 |       0 |    0 |   87 |      0 |      0 |          0 |
+|     i_host                 |           npu_jtag_transport |        293 |        293 |       0 |    0 |  358 |      0 |      0 |          0 |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

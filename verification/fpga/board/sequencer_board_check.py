@@ -149,11 +149,12 @@ def model_checks(seq, npu):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ftdi-url', required=True)
+    parser.add_argument('--sys-clk-mhz', type=float, default=50)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     report = dict(passed=False)
     transport, close = create_transport('mpsse', ftdi_url=args.ftdi_url, tck_khz=1000,
-                                        sys_clk_mhz=50, fast=True)
+                                        sys_clk_mhz=args.sys_clk_mhz, fast=True)
     try:
         seq, npu = Sequencer(transport), Npu(transport)
         report.update(tck_hz=transport.frequency, signature=hex(npu.read(SEQ_ID)),

@@ -12,6 +12,9 @@ set timing_xdc [expr {$tck_khz == 7500 ? "ego1_timing_fast.xdc" : "ego1_timing.x
 set array_cols 8
 if {[llength $argv] > 5} {set array_cols [lindex $argv 5]}
 if {$array_cols ni {4 8}} {error "Array columns must be 4 or 8"}
+set rtl_profile fpga
+if {[llength $argv] > 7} {set rtl_profile [lindex $argv 7]}
+if {$rtl_profile ni {fpga asic asic-act-decode}} {error "Unknown RTL profile: $rtl_profile"}
 if {[llength $argv] > 3} { set frequency_mhz [lindex $argv 3] }
 if {![string is double -strict $frequency_mhz] || $frequency_mhz <= 0} {
     error "Output frequency must be positive MHz"
@@ -137,7 +140,26 @@ if {[catch {
     # last board-validated build used 17.3k of 20.8k). Set CHIPDESIGN_TRACE=1
     # in the environment to build them in for bring-up.
     set trace_defines [expr {[info exists ::env(CHIPDESIGN_TRACE)] && $::env(CHIPDESIGN_TRACE) ? {} : {NPU_ENABLE_WAVE_TRACE=0 NPU_ENABLE_OP_TRACE=0}}]
-    set_property verilog_define [list SYNTHESIS CHIPDESIGN_FPGA_MEM NPU_ARRAY_COLS=$array_cols {*}$trace_defines] [current_fileset]
+    set hdl_defines [list SYNTHESIS NPU_ARRAY_COLS=$array_cols]
+    if {$rtl_profile eq "fpga"} {
+        lappend hdl_defines CHIPDESIGN_FPGA_MEM {*}$trace_defines
+    } else {
+        lappend hdl_defines NPU_USE_RA1SHD_MODEL NPU_USE_RA1SHD_ACTIVATION NPU_ENABLE_WAVE_TRACE=0 NPU_ENABLE_OP_TRACE=0
+        if {$rtl_profile eq "asic-act-decode"} {lappend hdl_defines NPU_ENABLE_ACT_DECODE}
+        # The ASIC hierarchy instantiates the macro twice with OEN tied low.
+        # Use its portable synchronous, byte-masked interface model on EGo1.
+        lappend sources [file join $repo hardware/npu/tb/ra1shd_functional_model.sv]
+    }
+    # Keep the ASIC profile's functional macro set. DSP mapping only changes
+    # a Vivado attribute in npu_mac_array, never the elaborated RTL behavior.
+    set mapping_define NPU_MAP_MAC_TO_DSP
+    set_property verilog_define [list {*}$hdl_defines $mapping_define] [current_fileset]
+    set profile_file [open [file join $out rtl_profile.tsv] w]
+    puts $profile_file "profile\t$rtl_profile"
+    puts $profile_file "defines\t[join $hdl_defines { }]"
+    puts $profile_file "mapping_define\t$mapping_define"
+    foreach source $sources {puts $profile_file "source\t[string range $source [expr {[string length $repo]+1}] end]"}
+    close $profile_file
     read_verilog -sv $sources
     read_verilog -sv [file join $repo hardware/fpga/fpga_top.sv]
     read_xdc [file join $repo hardware/fpga/ego1_pins.xdc]

@@ -1,0 +1,132 @@
+{
+  "suite": "scenes",
+  "backend": "mpsse",
+  "sys_clk_mhz": 40.0,
+  "fpga_available": true,
+  "fpga_validated": true,
+  "real_board_frames": 80,
+  "frames_checked": 80,
+  "frames_exact": 80,
+  "agreement_rate": 1.0,
+  "scope_note": "Representative frames only: these are the published golden inputs of the six demo scenes (mnist_l/kws_l/ecg/har 16 each, face/emotion 8 each) run on the selected backend. The full offline checks are 80/80 demo-scene golden outputs (software/host/demos/README.md, `demo.py --self-test`; docs/DEMO_SOFTWARE_20261116.md) and 112/112 zoo golden frames (7 models x 16, software/zoo/pretrained/MANIFEST.json golden_frames; docs/DEMO_SOFTWARE_20261116.md). Both counts are output-equals-golden checks, not label accuracy.",
+  "passed": true,
+  "runs": [
+    {
+      "label": "tck_7.5mhz",
+      "tck_mhz": 7.5,
+      "tck_note": "MPSSE TCK 7.5 MHz (tck_khz=7500)",
+      "scenes": {
+        "mnist": {
+          "model": "mnist_l",
+          "frames": 16,
+          "golden_exact": 16,
+          "agreement_rate": 1.0,
+          "latency": {
+            "count": 16,
+            "median_ms": 2.431849999993574,
+            "mean_ms": 2.5290812491221004,
+            "p95_ms": 2.886500005843118,
+            "min_ms": 2.314400000614114,
+            "max_ms": 3.3655000006547198,
+            "fps": 395.4005037786437
+          },
+          "transfer_ms_median": 1.3809,
+          "start_wait_ms_median": 1.01915,
+          "npu_cycles_median": 31250.0
+        },
+        "kws": {
+          "model": "kws_l",
+          "frames": 16,
+          "golden_exact": 16,
+          "agreement_rate": 1.0,
+          "latency": {
+            "count": 16,
+            "median_ms": 3.4191999948234297,
+            "mean_ms": 3.6337499986984767,
+            "p95_ms": 3.8822999922558665,
+            "min_ms": 3.2066999992821366,
+            "max_ms": 6.687699991744012,
+            "fps": 275.197798516182
+          },
+          "transfer_ms_median": 0.7511000000000001,
+          "start_wait_ms_median": 3.0155000000000003,
+          "npu_cycles_median": 73120.0
+        },
+        "ecg": {
+          "model": "ecg",
+          "frames": 16,
+          "golden_exact": 16,
+          "agreement_rate": 1.0,
+          "latency": {
+            "count": 16,
+            "median_ms": 1.3178999943193048,
+            "mean_ms": 1.4063187518331688,
+            "p95_ms": 1.484699998400174,
+            "min_ms": 1.1738000030163676,
+            "max_ms": 2.7043000009143725,
+            "fps": 711.0763464516682
+          },
+          "transfer_ms_median": 0.3035499999999999,
+          "start_wait_ms_median": 1.0128499999999998,
+          "npu_cycles_median": 14024.0
+        },
+        "har": {
+          "model": "har",
+          "frames": 16,
+          "golden_exact": 16,
+          "agreement_rate": 1.0,
+          "latency": {
+            "count": 16,
+            "median_ms": 2.3234999971464276,
+            "mean_ms": 2.537775001655973,
+            "p95_ms": 2.527899996493943,
+            "min_ms": 2.1637000027112663,
+            "max_ms": 5.64190000295639,
+            "fps": 394.0459652047445
+          },
+          "transfer_ms_median": 1.2839999999999998,
+          "start_wait_ms_median": 1.0176,
+          "npu_cycles_median": 15647.0
+        },
+        "face": {
+          "model": "face",
+          "frames": 8,
+          "golden_exact": 8,
+          "agreement_rate": 1.0,
+          "latency": {
+            "count": 8,
+            "median_ms": 3.10285000159638,
+            "mean_ms": 3.264962499088142,
+            "p95_ms": 4.145599988987669,
+            "min_ms": 2.9834000015398487,
+            "max_ms": 4.145599988987669,
+            "fps": 306.2822315047373
+          },
+          "transfer_ms_median": 1.0607,
+          "start_wait_ms_median": 2.0279499999999997,
+          "npu_cycles_median": 33559.0
+        },
+        "emotion": {
+          "model": "emotion",
+          "frames": 8,
+          "golden_exact": 8,
+          "agreement_rate": 1.0,
+          "latency": {
+            "count": 8,
+            "median_ms": 5.011400004150346,
+            "mean_ms": 5.1223999998910585,
+            "p95_ms": 5.8277999924030155,
+            "min_ms": 4.880599997704849,
+            "max_ms": 5.8277999924030155,
+            "fps": 195.220990165014
+          },
+          "transfer_ms_median": 1.91925,
+          "start_wait_ms_median": 3.036,
+          "npu_cycles_median": 65635.0
+        }
+      },
+      "errors": [],
+      "real_board": true
+    }
+  ]
+}

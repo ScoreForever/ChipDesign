@@ -27,6 +27,8 @@ def main():
     ap.add_argument('--mhz',type=float,default=50)
     ap.add_argument('--cols',type=int,choices=(4,8),default=8)
     ap.add_argument('--tck-khz',type=int,choices=(1000,7500),default=1000)
+    ap.add_argument('--rtl-profile', choices=('fpga', 'asic', 'asic-act-decode'), default='fpga',
+                    help='Select the EGo1 extensions or the ASIC RTL defines with FPGA SRAM substitutes.')
     ap.add_argument('--implement',action='store_true')
     args=ap.parse_args()
     out=args.output.resolve()
@@ -46,6 +48,8 @@ def main():
                 'hardware/fpga/scripts/build_ego1.tcl',
                 'hardware/fpga/scripts/constrain_npu_jtag_cdc.tcl',
                 'hardware/fpga/scripts/audit_jtag_io.tcl']
+    if args.rtl_profile != 'fpga':
+        sources.append('hardware/npu/tb/ra1shd_functional_model.sv')
     hashes={}
     for source in sources:
         src=ROOT/source;dest=repo/source;dest.parent.mkdir(parents=True,exist_ok=True)
@@ -55,7 +59,7 @@ def main():
     command=[str(vivado),'-mode','batch','-source',str(repo/'hardware/fpga/scripts/build_ego1.tcl'),
              '-log',str(run/'vivado.log'),'-journal',str(run/'vivado.jou'),
              '-tclargs',str(repo),str(run),str(args.jobs),str(args.mhz),
-             'full' if args.implement else 'synth_only',str(args.cols),str(args.tck_khz)]
+             'full' if args.implement else 'synth_only',str(args.cols),str(args.tck_khz),args.rtl_profile]
     startup=None
     if os.name=='nt':
         startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW
@@ -68,7 +72,8 @@ def main():
     finally:
         shutil.copytree(run,out)
         (out/'provenance.json').write_text(json.dumps({'staging':str(stage),'command':command,
-            'source_sha256':hashes,'tck_khz':args.tck_khz,'synthesis_only':not args.implement},indent=2)+'\n')
+            'source_sha256':hashes,'tck_khz':args.tck_khz,'rtl_profile':args.rtl_profile,
+            'synthesis_only':not args.implement},indent=2)+'\n')
     summary=out/'summary.md'
     if code or not summary.is_file():
         print((out/'console.log').read_text(errors='replace')[-5000:])

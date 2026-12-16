@@ -126,7 +126,11 @@ module npu_mac_array #(
                 wire signed [3:0] weight_sel = sel_link[r][c] ? weight_bank1 : weight_bank0;
                 // |u4 x i4| <= 120 and four rows <= 480 fit the 10-bit local sum.
                 wire signed [8:0] product = $signed(act_link[r][c]) * weight_sel;
-`ifdef CHIPDESIGN_FPGA_MEM
+// This only selects a Vivado primitive. The ASIC-profile FPGA build
+// uses the same arithmetic and sequential logic with or without it.
+`ifdef NPU_MAP_MAC_TO_DSP
+                (* use_dsp = "yes" *)
+`elsif CHIPDESIGN_FPGA_MEM
                 (* use_dsp = "yes" *)
 `else
                 (* use_dsp = "no" *)

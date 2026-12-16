@@ -1,8 +1,8 @@
 # FPGA 验证与签核
 
-最近的实板记录为 [2026-12-16 驻留整链与高速 JTAG](results/2026-12-16-resident-chain/report.md)。冻结提交 `db0ebe8` 在 EGo1 上以 50 MHz 运行。1 MHz 和 7.5 MHz TCK 各通过 119 次模型推理及 80 次演示推理。此前的定序器验证见 [2026-12-13 记录](results/2026-12-13-sequencer/report.md)。
+最新的 ASIC 配置实板记录见 [双 SRAM 与两段式早退验证](results/2026-12-17-asic-profile/report.md)。构建时使用 `build_nocpu.py --rtl-profile asic`，复用 ASIC 默认功能宏和源文件清单，由 FPGA BRAM 实现两颗 RA1SHD 的功能接口。构建产物 `rtl_profile.tsv` 记录核心 RTL、功能宏及仅用于 Vivado DSP 属性的 `NPU_MAP_MAC_TO_DSP`。
 
-该位流包含 FPGA 专用模型库。当前双 SRAM [两段式早退](../../docs/TWO_STAGE_EXIT.md)、稀疏增量输入和环形输入已完成 RTL 回归，仍需用更新后的 RTL 重新生成位流、检查时序并上板验证。旧位流的资源与时序数据仅适用于其冻结版本。
+`--rtl-profile asic-act-decode` 对应 ASIC 的可选输入解码配置。它启用 `NPU_ENABLE_ACT_DECODE`，输出打包仍关闭。默认 `--rtl-profile fpga` 启用 `CHIPDESIGN_FPGA_MEM`，适用于 FPGA 专用模型库、常驻脚本和输出压缩路径。[2026-12-16 FPGA 扩展实板记录](results/2026-12-16-resident-chain/report.md) · [2026-12-13 定序器验证](results/2026-12-13-sequencer/report.md)
 
 ABI 6.1 的 50 MHz EGo1 实现与实板功能回归均通过。发布模型 119 次、演示场景 80 次推理全部匹配 golden，另完成 Rice、激活驻留和 W2 早退定向板测。[2026-12-07 验证记录](results/2026-12-07-abi61/report.md)
 
