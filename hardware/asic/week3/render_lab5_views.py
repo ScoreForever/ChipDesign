@@ -153,8 +153,10 @@ def render_sealring_corner(post_gds: Path, summary: dict, out_dir: Path, work_di
     fig, ax = plt.subplots(figsize=(7.4, 5.6), dpi=220)
     keep = {(3, 0), (3, 1), (13, 1), (15, 0), (16, 0), (18, 0), (33, 0), (38, 0), (38, 1), (34, 0), (19, 0), (126, 0)}
     items = draw_clipped_layers(ax, clip, win, layers_filter=keep)
+    width, height = summary["sealed_die_um"]
+    size_note = "exceeds course limit" if max(width, height) > 1980 else "within course limit"
     ax.set_title(
-        f'Lab 5 Native Seal Ring SW Corner (outer {summary["sealed_die_um"][0]:.1f}×{summary["sealed_die_um"][1]:.1f} µm ≤ 1980 µm)',
+        f'Lab 5 Seal Ring SW Corner ({width:.1f}×{height:.1f} µm, {size_note})',
         fontsize=10.5, fontweight='bold',
     )
     rx0, ry0 = summary['sealring_ref_box_um'][:2]

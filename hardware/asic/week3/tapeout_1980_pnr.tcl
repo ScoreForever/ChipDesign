@@ -233,7 +233,10 @@ optDesign -postRoute -setup -incremental -outDir postroute_setup_inc
 optDesign -postRoute -hold -outDir postroute_hold_inc
 saveDesign routed.enc
 }
-if {[catch {addFiller -cell {DCAP16BWP7T DCAP8BWP7T DCAP4BWP7T} -prefix DCAP -fitGap true -check_signal_drc true -add_fillers_with_drc false} msg]} {puts "DECAP_SKIPPED: $msg"}
+# In Innovus 21.16 -fitGap is a switch on addFiller. The boolean
+# -add_fillers_with_drc belongs to setFillerMode. Do not skip a failed pass.
+setFillerMode -check_signal_drc true -add_fillers_with_drc false
+addFiller -cell {DCAP16BWP7T DCAP8BWP7T DCAP4BWP7T} -prefix DCAP -fitGap -check_signal_drc true
 setFillerMode -core {FILL64BWP7T FILL32BWP7T FILL16BWP7T FILL8BWP7T FILL4BWP7T FILL2BWP7T FILL1BWP7T} -corePrefix FILLER -createRows false -diffCellViol true -ecoMode true -fitGap true -scheme locationFirst -honorPrerouteAsObs false -check_signal_drc true -add_fillers_with_drc false
 addFiller
 globalNetConnect VDD -type pgpin -pin VDD -all
