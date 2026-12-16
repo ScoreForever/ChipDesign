@@ -356,20 +356,22 @@ def common_config(libs):
     return '\n'.join('set '+key+' '+tcl(value) for key,value in libs.items())+'\n'
 
 
-def synth(output,libs):
+def synth(output,libs,*,jtag_period_ns=1000,act_decode=False):
     directory=output/'synthesis'
     directory.mkdir(parents=True,exist_ok=True)
-    cfg=common_config(libs)+'set source_root '+tcl(ROOT)+'\nset threads 4\nset array_cols '+os.environ.get('EDA_NPU_COLS','8')+'\nset clock_gating '+os.environ.get('EDA_NPU_CLOCK_GATING','0')+'\n'
+    cfg=(common_config(libs)+'set source_root '+tcl(ROOT)+'\nset threads 4\nset array_cols '
+         +os.environ.get('EDA_NPU_COLS','8')+'\nset clock_gating '+os.environ.get('EDA_NPU_CLOCK_GATING','0')
+         +f'\nset jtag_period_ns {jtag_period_ns}\nset act_decode {1 if act_decode else 0}\n')
     (directory/'config.tcl').write_text(cfg)
     save(directory/'rtl_sources.json',dict(sources_sha256=rtl_fingerprint(),origin='captured immediately before synthesis launch'))
     state=launch(['genus','-no_gui','-batch','-files',str(HERE/'synth.tcl')],directory,'PNR_OPT_SYNTHESIS_COMPLETE')
     if state['status']!='complete':raise RuntimeError('synthesis failed: '+str(directory))
-    verify_clocks(directory/'mapped.sdc')
+    verify_clocks(directory/'mapped.sdc',jtag_ns=jtag_period_ns)
     if not validate_cdc_synth(directory/'cdc_paths.tsv'):raise RuntimeError('mapped CDC audit failed')
     save(directory/'handoff.json',{p:digest(directory/p) for p in ('mapped.v','mapped.sdc','area.json')})
 
 
-def verify_clocks(path):
+def verify_clocks(path,*,jtag_ns=1000):
     text=Path(path).read_text().replace('\\\n',' ')
     if re.search(r'(?m)^\s*set_clock_groups\b',text):
         raise RuntimeError('clock-group exceptions cannot cover mailbox payload; regenerate scoped CDC synthesis')
@@ -384,7 +386,7 @@ def verify_clocks(path):
         if not line.lstrip().startswith('create_clock'):continue
         name=re.search(r'-name\s+["{]?(\w+)',line);period=re.search(r'-period\s+(["{]?)([\d.]+)',line)
         if name and period:clocks[name[1]]=float(period[2])
-    if clocks.get('core_clk')!=20 or clocks.get('jtag_clk')!=1000:raise RuntimeError('unexpected clock periods: '+str(clocks))
+    if clocks.get('core_clk')!=20 or clocks.get('jtag_clk')!=jtag_ns:raise RuntimeError('unexpected clock periods: '+str(clocks))
     return clocks
 
 
@@ -590,9 +592,13 @@ def main():
     ap.add_argument('--cols',type=int,choices=(4,8),default=8)
     ap.add_argument('--congestion',action='store_true')
     ap.add_argument('--clock-gating',action='store_true',help='use library integrated clock gates for explicit RTL enables')
+    ap.add_argument('--jtag-period-ns',type=int,default=1000,help='JTAG TCK period in ns (1000 for 1 MHz, 132 for 7.576 MHz fast JTAG)')
+    ap.add_argument('--act-decode',action='store_true',help='enable zero-SRAM streaming activation input decoder (ENABLE_PACK=0)')
     # Innovus hold target; PrimeTime on the SPEF reads hold ~0.1 ns worse than Innovus.
     ap.add_argument('--hold-target',type=float,default=0.02)
     args=ap.parse_args();output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
+    if args.jtag_period_ns<=0:
+        ap.error('--jtag-period-ns must be positive')
     if args.action=='trial' and (not args.name or not re.fullmatch(r'[A-Za-z0-9_-]+',args.name) or not 0<args.utilization<1 or args.halo<26):
         ap.error('trial requires a simple name, utilization in (0,1) and halo >=26um')
     if args.action=='summary':summarize(output);return
@@ -601,6 +607,10 @@ def main():
     try:fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:raise RuntimeError('another controller is already running for this experiment')
     profile=dict(array_cols=args.cols,activation_bits=4,weight_bits=4,requant_fraction_bits=15,clock_gating=args.clock_gating)
+    if args.jtag_period_ns!=1000:
+        profile['jtag_period_ns']=args.jtag_period_ns
+    if args.act_decode:
+        profile['act_decode']=True
     profile_path=output/'build_profile.json'
     if profile_path.exists() and json.loads(profile_path.read_text())!=profile:
         raise RuntimeError('hardware profile changed; use a new output directory')
@@ -615,17 +625,17 @@ def main():
     if args.action=='adopt':
         if not args.import_dir:ap.error('adopt requires --import-dir')
         adopt_synthesis(output,libs,args.import_dir)
-    elif args.action=='synth':synth(output,libs)
+    elif args.action=='synth':synth(output,libs,jtag_period_ns=args.jtag_period_ns,act_decode=args.act_decode)
     elif args.action=='trial':
         if not args.name:ap.error('trial requires --name')
         frozen=output/'sources.json'
         if not frozen.exists():save(frozen,fingerprint())
-        if not (output/'synthesis/handoff.json').exists():synth(output,libs)
+        if not (output/'synthesis/handoff.json').exists():synth(output,libs,jtag_period_ns=args.jtag_period_ns,act_decode=args.act_decode)
         result=candidate(output,libs,args.name,args.utilization,args.layout,args.congestion,args.halo,args.hold_target)
         summarize(output)
         if not result.get('eligible'):raise RuntimeError('trial physical acceptance failed')
     elif args.action=='baseline':
-        if not (output/'synthesis/handoff.json').exists():synth(output,libs)
+        if not (output/'synthesis/handoff.json').exists():synth(output,libs,jtag_period_ns=args.jtag_period_ns,act_decode=args.act_decode)
         result=candidate(output,libs,'u60',.6,'west_stack');save(output/'baseline.json',dict(directory=result['directory']));summarize(output)
         if not result.get('eligible'):raise RuntimeError('baseline physical acceptance failed')
     else:search(output,libs)

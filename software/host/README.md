@@ -1,11 +1,54 @@
-# ABI 5.0 JTAG 主机工具
+# JTAG 主机工具（ABI 6.1 及扩展）
 
-当前主机使用 INT4 / 8×8 描述符格式。先按板卡连接配置启动 OpenOCD，加载
+当前主机使用 INT4、W2 / 8×8 描述符格式。先按板卡连接配置启动 OpenOCD，加载
 `software/host/nocpu_openocd.cfg`；默认 Tcl RPC 为本机 6666 端口，TCK 配置为 1 MHz。
 
 每条逻辑命令默认用一个 RPC，在 OpenOCD 内执行完整的 pending 预检查、提交和应答轮询。
 返回后仍检查字段宽度、完成状态、地址回显和 NPU 错误码。burst 数据通路保留，按每批最多
-64 个字传输。ABI、描述符、寄存器地址与 RTL 均未改变。
+64 个字传输。MPSSE 后端另支持 Fast-Stream。寄存器与能力探测见[控制协议](../../docs/CPU_LESS_CONTROL.md)。
+
+## 双 SRAM 浅层常驻
+
+将 `software/host` 加入模块搜索路径。`first` 和 `second` 是模型字典，`frames` 提供已打包的输入帧。会话独占设备，构造时安装浅层。
+
+```python
+from two_stage import TwoStage, compile_stages
+
+session = TwoStage(npu, compile_stages(first, second))
+for frame in frames:
+    result = session.infer(frame)
+    print(result.early, result.margin, result.model_payload_bytes, result.output)
+```
+
+浅层末条 Exit 的分差达到阈值时无需传输深层。其他帧由会话补传深层，复用片上特征，读回后恢复浅层。需要 `0x88` 返回 `0x53540101`。接口不依赖 FPGA 模型库。详见[训练、布局和验证](../../docs/TWO_STAGE_EXIT.md)。
+
+## 连续帧增量输入
+
+以下示例各自从新加载的单模型开始。先检查编译后输入区域，推理结束时要保留下一帧仍会读取的字节。若后续输出或临时张量覆盖了输入，使用全帧 `infer`。重置、切换模型或传输失败后重新初始化窗口。
+
+```python
+previous = None
+for frame in frames:
+    current = bytes(frame)
+    result = npu.infer_delta(current, previous)
+    previous = current
+    print(npu.last_delta_stats)
+```
+
+首次输入、硬件缺少 bit2 或编码器选择全帧时走普通输入。若每次只追加一列，且 `npu.features() & 0x0c == 0x0c`，可使用下列环形窗口。窗口和列长度均按字节计，须为 4 的倍数，列长度须整除窗口长度。
+
+```python
+from delta_stream import RingInputStream
+
+ring = RingInputStream(len(full_window), col_bytes)
+offset, payload = ring.initial_frame(full_window)
+npu.set_input_ring(offset)
+result = npu.infer(payload)
+for column in columns:
+    result = npu.infer_ring_step(ring, column)
+```
+
+切回普通输入前调用 `npu.set_input_ring(0)`。完整重写输入可重新同步主机和设备的窗口内容。
 
 ## 单次推理
 

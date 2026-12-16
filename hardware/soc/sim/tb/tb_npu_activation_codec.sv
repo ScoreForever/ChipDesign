@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // Four-state test of the fixed profile, with backpressure on both interfaces.
 // The raw activation is four repetitions of 10 00 01 00 02 00 00 00 (hex).
-module tb_npu_activation_codec;
+module tb_npu_activation_codec #(
+    parameter bit ENABLE_PACK = 1'b1
+);
     reg clk = 0, rst_n = 0;
     always #10 clk = ~clk;
     reg valid = 0, take = 0;
@@ -16,7 +18,7 @@ module tb_npu_activation_codec;
     integer tick = 0, writes = 0, reads = 0;
     wire accept = !pending && tick%7==3;
     wire response = pending && tick%5==2;
-    npu_activation_codec dut (
+    npu_activation_codec #(.ENABLE_PACK(ENABLE_PACK)) dut (
         .clk_i(clk), .rst_ni(rst_n),
         .cmd_valid_i(valid), .cmd_ready_o(ready), .cmd_op_i(op),
         .cmd_addr_i(addr), .cmd_data_i(data), .rsp_valid_o(reply_valid),
@@ -73,6 +75,7 @@ module tb_npu_activation_codec;
     initial begin
         repeat (3) @(negedge clk);
         rst_n = 1;
+        send(1,'h3f034,0,ENABLE_PACK ? 'h41430101 : 'h41430100);
         send(5,0,0,0);
         send(2,'h3f038,'h00200080,0);
         send(2,'h60000,'h1828f474,0);
@@ -83,13 +86,18 @@ module tb_npu_activation_codec;
         send(2,'h60014,'h21828f47,0);
         send(2,'h60018,'h00004149,0);
         send(6,0,0,0);
-        send(2,'h3f03c,'h00200080,16);
-        send(1,'h64000,0,'h97beee05);
-        send(1,'h64004,0,'hbdf53d11);
-        send(1,'h64008,0,'h32f7ddc0);
-        send(1,'h6400c,0,'h03bea7a2);
-        if (writes!=8 || reads!=8) $fatal(1, "incorrect word count");
-        $display("PASS npu_activation_codec");
+        if (ENABLE_PACK) begin
+            send(2,'h3f03c,'h00200080,16);
+            send(1,'h64000,0,'h97beee05);
+            send(1,'h64004,0,'hbdf53d11);
+            send(1,'h64008,0,'h32f7ddc0);
+            send(1,'h6400c,0,'h03bea7a2);
+            if (writes!=8 || reads!=8) $fatal(1, "incorrect word count");
+        end else begin
+            send(2,'h3f03c,'h00200080,0);
+            if (writes!=8 || reads!=0) $fatal(1, "incorrect unpack-only word count");
+        end
+        $display("PASS npu_activation_codec ENABLE_PACK=%0d", ENABLE_PACK);
         $finish;
     end
 

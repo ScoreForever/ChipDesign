@@ -1,4 +1,36 @@
-# INT4 v2 验证流程
+# 双 SRAM 验证流程
+
+## 2026-12-16 本地回归
+
+从仓库根目录执行。RTL 回归使用 Icarus Verilog。完整的四关键词引脚仿真另需 NumPy、Verilator 和训练导出的模型及特征，详见[两段式复现步骤](TWO_STAGE_EXIT.md)。
+
+```sh
+python3 -m unittest discover -s software/tests
+python3 -m unittest discover -s hardware/asic/optimize -p test_flow.py
+python3 hardware/npu/scripts/run_program_regression.py --quick --rice auto --output build/dual_sram_quick
+python3 hardware/npu/scripts/test_two_stage.py
+python3 hardware/npu/scripts/test_delta_ring.py
+```
+
+| 检查 | 结果与范围 |
+|---|---|
+| 主机软件与 ASIC 流程 | 软件 191/191，流程单元测试 24/24。流程测试出现 `controller.lock` 文件未关闭的 ResourceWarning |
+| 程序快速回归 | 8×8 原生接口，74 个正例及 24 个负例通过。`--quick` 未运行 JTAG 变体 |
+| 两段式退出 | 4/4 通过。行为存储的 RTL JTAG 引脚回放 1,655 帧，分流与输出逐帧匹配，双宏功能模型另核对 3 帧 |
+| 稀疏与环形输入 | 原生、JTAG 各通过视频增量、音频环形、非法事务三组。三帧视频载荷分别从 256 B 降到 40、8、4 B |
+| 激活编解码器 | `tb_npu_activation_codec` 的 `ENABLE_PACK=0` 和 `1` 均通过。仅验证编解码模块，双 SRAM 输入解码尚无整链实测 |
+
+[机器可读结果及哈希](validation/dual_sram_20261216/summary.json)记录本次回归。1,655 帧完全匹配指硬件与整数参考一致。按真实类别标签评分，两段分流准确率为 87.67%。
+
+## 物理实现与周期模型
+
+- [FPGA 上板记录](../verification/fpga/results/2026-12-16-resident-chain/report.md)对应 `db0ebe8`。当前修改涉及核心、命令控制器、控制子系统与激活编解码器，需重新构建位流和板测。
+- [ASIC 定序器实现](validation/abi61_command_sequencer_20261210/README.md)采用 50 MHz 核心和 1 MHz TCK。当前两段式扩展的 Yosys 对照仅覆盖控制器，工艺库面积、布线、时序及功耗仍待更新。`--jtag-period-ns 132` 是综合约束选项。
+- [RTL2Sim 记录](RTL2SIM_IMPLEMENTATION.md)保留当时的精度结果。新功能尚未重新校准。两段式耗时来自 RTL 引脚仿真和指定的主机往返时间假设。
+
+## 历史流程（INT4 v2）
+
+以下命令和结果记录旧版验证环境。复核历史数字时请使用对应冻结版本。
 
 从模型到 RTL、端到端时间、ASIC 签核和报告，每一步的命令、输入和产出。
 结果汇总见 `docs/INT4_V2_REPORT.md`；统一版本见 [main baseline](BASELINE_MAIN_20261106.md)。
@@ -14,7 +46,7 @@
 | 4 | 重新训练 | GPU、数据集（H100 上每个模型 2–15 min） |
 | ASIC | 综合、全芯片 PnR、签核、SDF 门级仿真 | 课程 EDA 节点与 PDK |
 
-## 仓库里有什么
+### 仓库里有什么
 
 | 路径 | 内容 |
 |---|---|
@@ -26,21 +58,21 @@
 | `software/zoo/pretrained/MANIFEST.json` | 每个文件的 SHA-256、完整测试集 INT4 精度、训练参数 |
 | `docs/validation/int4_v2/*.json` | 所有验证结果（精度、RTL 周期与拆解、端到端、面积、布局、签核） |
 
-## 仓库里没有什么（以及原因）
+### 仓库里没有什么（以及原因）
 
 | 内容 | 原因 | 在哪里 |
 |---|---|---|
 | 数据集、`test_frames.pt` | 体积大（7 个模型共 76 MB）、各数据集有自己的分发许可；可由脚本重新生成并逐位校验 | `software/zoo/fetch_datasets.sh` + `make_test_frames.py` |
-| GDS、DEF、LEF、SPEF、网表、SDF | 含 TSMC 0.18 µm PDK 与 SRAM 宏的授权数据，**不能进公开仓库** | 课程 EDA 节点的私有归档；当前候选名 `diagonal_facing_h25`，按交付记录定位 |
+| GDS、DEF、LEF、SPEF、网表、SDF | 含 TSMC 0.18 µm PDK 与 SRAM 宏的授权数据，**不能进公开仓库** | 课程 EDA 节点的私有归档；当时的候选名 `diagonal_facing_h25`，按交付记录定位 |
 | EDA 原始日志 | 体积大；关键数字已整理进 `docs/validation/int4_v2/` 的 JSON | 同上 |
 
-## 环境
+### 环境
 
 - Python 3.12；`pip install -r software/zoo/requirements.txt`（训练/评估用 GPU 版 torch 时按 CUDA 版本另装）
 - Icarus Verilog 12（`iverilog`/`vvp`）；FPGA 余量估算另需 yosys
 - ASIC：课程 EDA 节点，`source /opt/eda/env.sh; source /lec/eda.env`
 
-## 第 1 层：RTL 程序回归
+### 第 1 层：RTL 程序回归
 
 ```bash
 python3 hardware/npu/scripts/run_program_regression.py --jobs 32
@@ -52,7 +84,7 @@ python3 -m unittest discover -s hardware/asic/optimize -p 'test_*.py'
 32 个 fixture × 融合开/关 × 4×8、4×4、4×8 JTAG，逐条核对每个张量写回；另有 16 个非法描述符、
 20000 个 Requant 向量和 INT4/u4 MAC 穷举。
 
-## 第 2 层：发布模型逐位核对（不需要数据集）
+### 第 2 层：发布模型逐位核对（不需要数据集）
 
 ```bash
 # 当前编译器和整数参考是否还能逐字节复现发布的镜像与 golden 输出
@@ -70,7 +102,7 @@ python3 software/zoo/e2e_timing.py --runs software/zoo/pretrained \
 2026-11-04 在 PKUh100 上直接用发布文件运行：32 个可放下的配置全部逐位一致（其余 24 个配置超出描述符或
 SRAM 限制，与报告一致），第 0 帧周期数与 `zoo_rtl_final.json` 25/25 相同；ECG 端到端 TCK 数与 `e2e.json` 相同。
 
-## 第 3 层：完整测试集精度
+### 第 3 层：完整测试集精度
 
 已归档的七个完整任务测试集共 67,245 条评分，可在没有数据集和 PyTorch 的环境独立复核：
 
@@ -102,7 +134,7 @@ GTSRB 的 parquet 文件按 SHA-256 校验。`evaluate.py` 的结果应与 `docs
 | ecg | MIT-BIH AAMI 5 类（病人内划分） | 97.01% |
 | gtsrb_l | GTSRB 43 类 | 92.02% |
 
-## 第 4 层：重新训练
+### 第 4 层：重新训练
 
 参数取自各模型 `training_result.json` 的 `args`：
 
@@ -121,7 +153,7 @@ GPU 非确定性会让重新训练的结果有小幅差异；发布的 `model.js
 以 `evaluate.py` 在当前 ABI 下的重新评分为准。新训练结果可用
 `python3 software/zoo/package_models.py --runs runs --output software/zoo/pretrained` 打包。
 
-## ASIC
+### ASIC
 
 在课程 EDA 节点、冻结的源码副本中运行（细节见 `hardware/asic/optimize/README.md`）：
 
@@ -136,10 +168,10 @@ python3 hardware/asic/optimize/signoff.py   --candidate $E/candidates/diagonal_f
 ```
 
 选定版图的结果在 `docs/validation/int4_v2/layout_final.json` 和 `signoff.json`：1920 µm die，
-TT corner 的 PrimeTime setup +1.094 ns / hold +0.154 ns。当前候选 hold target 为 0.25 ns；
+TT corner 的 PrimeTime setup +1.094 ns / hold +0.154 ns。当时的候选 hold target 为 0.25 ns；
 旧 `r90_u70_h15` / 1860 µm 是过程实验，不是 main baseline。多角 STA、IR/EM 等未覆盖项保留。
 
-## 报告与图表
+### 报告与图表
 
 ```bash
 python3 docs/tools/int4_v2_report.py          # docs/INT4_V2_REPORT.md 与 int4_v2_summary.json

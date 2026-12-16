@@ -1,9 +1,17 @@
 `timescale 1ns/1ps
 `ifdef CHIPDESIGN_FPGA_MEM
-// FPGA-only adapter between the sequencer and model library. Ordinary commands
-// pass through unchanged. Codec SRAM accesses use the same checked ABI port.
+`define NPU_ACT_CODEC_PRESENT
+`elsif NPU_ENABLE_ACT_DECODE
+`define NPU_ACT_CODEC_PRESENT
+`endif
+`ifdef NPU_ACT_CODEC_PRESENT
+// Adapter between the sequencer and model library (or controller when
+// ENABLE_PACK=0 for zero-SRAM ASIC input decoding). Ordinary commands pass
+// through unchanged. Codec SRAM accesses use the same checked ABI port.
 // Wire order: least significant bit first, eight 4-bit symbols per raw word.
-module npu_activation_codec (
+module npu_activation_codec #(
+    parameter bit ENABLE_PACK = 1'b1
+) (
     input wire clk_i, rst_ni,
     input wire cmd_valid_i, output wire cmd_ready_o,
     input wire [7:0] cmd_op_i, input wire [31:0] cmd_addr_i, cmd_data_i,
@@ -52,16 +60,25 @@ module npu_activation_codec (
                        cmd_data_i[1:0]==0 && size_words!=0 &&
                        {1'b0,size_words}+{2'd0,cmd_data_i[13:2]}<=14'd4096;
 
-    // Buffer at most one 4 KiB result. A full or expanding stream falls back
-    // to the untouched raw activation. The RAM is never cleared by reset.
-    (* ram_style="block" *) reg [31:0] buffer_mem [0:1023];
-    reg [31:0] buffer_q;
-    always @(posedge clk_i) begin
-        if (emit_word) buffer_mem[stored[9:0]] <= shifted;
-        // The TAP command address has asynchronous reset. Only the local
-        // system-clock register may drive the RAMB36 read address.
-        buffer_q <= buffer_mem[address[9:0]];
-    end
+    // Buffer at most one 4 KiB result when ENABLE_PACK is set. A full or
+    // expanding stream falls back to the untouched raw activation. The RAM is
+    // never cleared by reset. When ENABLE_PACK=0, no RAM is instantiated.
+    wire [31:0] buffer_q;
+    generate
+        if (ENABLE_PACK) begin : g_pack_buf
+            (* ram_style="block" *) reg [31:0] buffer_mem [0:1023];
+            reg [31:0] buffer_q_r;
+            always @(posedge clk_i) begin
+                if (emit_word) buffer_mem[stored[9:0]] <= shifted;
+                // The TAP command address has asynchronous reset. Only the local
+                // system-clock register may drive the RAMB36 read address.
+                buffer_q_r <= buffer_mem[address[9:0]];
+            end
+            assign buffer_q = buffer_q_r;
+        end else begin : g_no_pack_buf
+            assign buffer_q = 32'd0;
+        end
+    endgenerate
 
     wire in_window = cmd_addr_i[31:14]==18'h18;   // 0x60000..0x63fff
     wire out_window = cmd_addr_i[31:12]==20'h64;  // 0x64000..0x64fff
@@ -104,11 +121,12 @@ module npu_activation_codec (
                     if (cmd_op_i==3 || cmd_op_i==5 || cmd_op_i==6 || cmd_op_i==9 ||
                         (cmd_op_i==2 && cmd_addr_i==32'h3f01c)) unpacking <= 0;
                 end else if (blocked) finish(7,0);
-                else if (cmd_op_i==1 && cmd_addr_i==ID) finish(0,32'h41430101);
+                else if (cmd_op_i==1 && cmd_addr_i==ID) finish(0,ENABLE_PACK ? 32'h41430101 : 32'h41430100);
                 else if (cmd_op_i==2 && (cmd_addr_i==UNPACK || cmd_addr_i==PACK)) begin
                     available <= 0;
                     if (unpacking) finish(5,0);
                     else if (!valid_range || (cmd_addr_i==PACK && size_words>1024)) finish(7,0);
+                    else if (cmd_addr_i==PACK && !ENABLE_PACK) finish(0,0);
                     else begin
                         address <= cmd_data_i[13:2];
                         remaining <= size_words;
@@ -137,7 +155,7 @@ module npu_activation_codec (
                         bit_index <= 0;
                         state <= DECODE;
                     end
-                end else if (cmd_op_i==1 && out_window && available && cmd_addr_i[1:0]==0 &&
+                end else if (ENABLE_PACK && cmd_op_i==1 && out_window && available && cmd_addr_i[1:0]==0 &&
                              {1'b0,cmd_addr_i[11:2]}<stored) begin
                     address <= {2'b0,cmd_addr_i[11:2]};
                     state <= WAIT_RAM;
@@ -173,21 +191,23 @@ module npu_activation_codec (
                     else state <= DECODE;
                 end
             end
-            READ_REQ: if (ctrl_ready_i) state <= READ_ACK;
-            READ_ACK: if (ctrl_valid_i) begin
-                if (ctrl_error_i!=0) finish(ctrl_error_i,0);
-                else begin
-                    source <= ctrl_data_i;
-                    address <= address+1'b1;
-                    state <= LOOKUP;
+            READ_REQ: if (ENABLE_PACK) begin if (ctrl_ready_i) state <= READ_ACK; end else state <= IDLE;
+            READ_ACK: if (ENABLE_PACK) begin
+                if (ctrl_valid_i) begin
+                    if (ctrl_error_i!=0) finish(ctrl_error_i,0);
+                    else begin
+                        source <= ctrl_data_i;
+                        address <= address+1'b1;
+                        state <= LOOKUP;
+                    end
                 end
-            end
-            LOOKUP: begin
+            end else state <= IDLE;
+            LOOKUP: if (ENABLE_PACK) begin
                 {length,code} <= lookup;
                 source <= source>>4;
                 state <= ENCODE;
-            end
-            ENCODE, PAD: begin
+            end else state <= IDLE;
+            ENCODE, PAD: if (ENABLE_PACK) begin
                 sink <= shifted;
                 code <= code>>1;
                 length <= length-1'b1;
@@ -206,12 +226,13 @@ module npu_activation_codec (
                         state <= READ_REQ;
                     end else state <= LOOKUP;
                 end
-            end
-            WAIT_RAM: state <= RESULT;
-            RESULT: finish(0,buffer_q);
+            end else state <= IDLE;
+            WAIT_RAM: state <= ENABLE_PACK ? RESULT : IDLE;
+            RESULT: if (ENABLE_PACK) finish(0,buffer_q); else state <= IDLE;
             REPLY: if (rsp_ready_i) state <= IDLE;
             default: state <= IDLE;
         endcase
     end
 endmodule
+`undef NPU_ACT_CODEC_PRESENT
 `endif

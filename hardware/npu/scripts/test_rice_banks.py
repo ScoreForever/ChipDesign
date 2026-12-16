@@ -97,8 +97,9 @@ def main():
     decoder = source[start:source.index('endmodule', start) + len('endmodule')]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
-        (path / 'both.sv').write_text(decoder.replace('npu_rice_decoder', 'reference_decoder')
-                                      + '\n`define CHIPDESIGN_FPGA_MEM\n' + decoder + '\n' + TB)
+        (path / 'both.sv').write_text('`define NPU_RICE_SHIFT_REF\n'
+                                      + decoder.replace('npu_rice_decoder', 'reference_decoder')
+                                      + '\n`undef NPU_RICE_SHIFT_REF\n' + decoder + '\n' + TB)
         with (path / 'vectors.txt').open('w') as out:
             for words, expected in vectors():
                 print(len(words), int(expected is None), file=out)

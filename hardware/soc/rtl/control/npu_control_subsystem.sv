@@ -12,7 +12,7 @@ module npu_control_subsystem #(
  reg rst;
  always @(posedge clk_i) rst<=!rst_ni || core_reset;
  wire [4:0] error; wire [7:0] error_op,op_count;wire input_i32;wire [15:0] scratch_base;
- wire [15:0] model_bytes,input_base,input_bytes,output_base,output_bytes;
+ wire [15:0] model_bytes,model_footprint,input_base,input_bytes,output_base,output_bytes,input_ring;
  wire [31:0] cycles,issues,model_reads,act_reads,act_writes,exit_status,exit_margin;
  wire [24*32-1:0] perf_counters;
  wire trace_clear,trace_active,trace_read,trace_valid;
@@ -61,7 +61,7 @@ module npu_control_subsystem #(
  wire [7:0] codec_op;
  wire [31:0] codec_addr,codec_data,codec_rsp_data;
  wire [4:0] codec_error;
- npu_activation_codec i_codec(
+ npu_activation_codec #(.ENABLE_PACK(1'b1)) i_codec(
   .clk_i(clk_i),.rst_ni(rst_ni),
   .cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),.cmd_op_i(ctrl_cmd_op),
   .cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
@@ -77,6 +77,18 @@ module npu_control_subsystem #(
   .rsp_valid_o(codec_rsp_valid),.rsp_ready_i(codec_rsp_ready),.rsp_error_o(codec_error),.rsp_data_o(codec_rsp_data),
   .ctrl_valid_o(lib_valid),.ctrl_ready_i(lib_ready),.ctrl_op_o(lib_op),.ctrl_addr_o(lib_addr),.ctrl_data_o(lib_data),
   .ctrl_valid_i(lib_rsp_valid),.ctrl_ready_o(lib_rsp_ready),.ctrl_error_i(lib_error),.ctrl_data_i(lib_rsp_data));
+ `elsif NPU_ENABLE_ACT_DECODE
+ wire codec_valid,codec_ready,codec_rsp_valid,codec_rsp_ready;
+ wire [7:0] codec_op;
+ wire [31:0] codec_addr,codec_data,codec_rsp_data;
+ wire [4:0] codec_error;
+ npu_activation_codec #(.ENABLE_PACK(1'b0)) i_codec(
+  .clk_i(clk_i),.rst_ni(rst_ni),
+  .cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),.cmd_op_i(ctrl_cmd_op),
+  .cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
+  .rsp_valid_o(ctrl_rsp_valid),.rsp_ready_i(ctrl_rsp_ready),.rsp_error_o(ctrl_rsp_error),.rsp_data_o(ctrl_rsp_data),
+  .ctrl_valid_o(codec_valid),.ctrl_ready_i(codec_ready),.ctrl_op_o(codec_op),.ctrl_addr_o(codec_addr),.ctrl_data_o(codec_data),
+  .ctrl_valid_i(codec_rsp_valid),.ctrl_ready_o(codec_rsp_ready),.ctrl_error_i(codec_error),.ctrl_data_i(codec_rsp_data));
  `endif
  npu_command_controller #(.ACT_BYTES(ACT_BYTES),.MODEL_BYTES(MODEL_BYTES),.COLS(COLS),
   .MAX_OPS(MAX_OPS),.MAX_K(MAX_K),.DEFAULT_TIMEOUT(DEFAULT_TIMEOUT)) i_controller (
@@ -84,6 +96,9 @@ module npu_control_subsystem #(
  `ifdef CHIPDESIGN_FPGA_MEM
   .cmd_valid_i(lib_valid),.cmd_ready_o(lib_ready),.cmd_op_i(lib_op),.cmd_addr_i(lib_addr),.cmd_data_i(lib_data),
   .rsp_valid_o(lib_rsp_valid),.rsp_ready_i(lib_rsp_ready),.rsp_error_o(lib_error),.rsp_data_o(lib_rsp_data),
+ `elsif NPU_ENABLE_ACT_DECODE
+  .cmd_valid_i(codec_valid),.cmd_ready_o(codec_ready),.cmd_op_i(codec_op),.cmd_addr_i(codec_addr),.cmd_data_i(codec_data),
+  .rsp_valid_o(codec_rsp_valid),.rsp_ready_i(codec_rsp_ready),.rsp_error_o(codec_error),.rsp_data_o(codec_rsp_data),
  `else
   .cmd_valid_i(ctrl_cmd_valid),.cmd_ready_o(ctrl_cmd_ready),
   .cmd_op_i(ctrl_cmd_op),.cmd_addr_i(ctrl_cmd_addr),.cmd_data_i(ctrl_cmd_data),
@@ -97,25 +112,29 @@ module npu_control_subsystem #(
   .perf_counters_i(perf_counters),
   .trace_control_o(trace_control),.trace_offset_o(trace_offset),
   .trace_read_o(trace_read),.trace_addr_o(trace_addr),.trace_valid_i(trace_valid),.trace_data_i(trace_data),.trace_error_i(trace_error),
-  .model_bytes_o(model_bytes),.input_base_o(input_base),.input_bytes_o(input_bytes),
-  .output_base_o(output_base),.output_bytes_o(output_bytes),.op_count_o(op_count),.input_i32_o(input_i32),.scratch_base_o(scratch_base),
+  .model_footprint_o(model_footprint),.model_bytes_o(model_bytes),.input_base_o(input_base),.input_bytes_o(input_bytes),
+  .output_base_o(output_base),.output_bytes_o(output_bytes),.op_count_o(op_count),.input_i32_o(input_i32),.scratch_base_o(scratch_base),.input_ring_o(input_ring),
   .model_we_o(mw),.model_addr_o(mwa),.model_data_o(mwd),.model_ready_i(mready),
   .act_we_o(host_aw),.act_addr_o(host_wa),.act_data_o(host_wd),.act_mask_o(host_wm),
   .act_write_ready_i(act_write_ready && !act_owner),.act_idle_i(act_idle),.act_flush_o(host_flush),
   .read_valid_o(host_ar),.read_ready_i(host_arr),.read_addr_o(host_ra),
   .read_rsp_valid_i(arv && !act_owner),.read_rsp_ready_o(host_rsp_ready),.read_data_i(act_data));
  assign host_arr=arr && !act_owner;
+ wire [15:0] ring_lo=input_base<<1,ring_len=input_bytes<<1,ring_hi=ring_lo+ring_len,ring_off=input_ring<<1;
+ wire ring_hit=running && ring_off!=16'd0 && aa>=ring_lo && aa<ring_hi;
+ wire [16:0] ring_sum={1'b0,aa}+{1'b0,ring_off};
+ wire [15:0] aa_ring=ring_hit ? ((ring_sum>={1'b0,ring_hi}) ? (ring_sum[15:0]-ring_len) : ring_sum[15:0]) : aa;
  npu_shared_store #(.BYTES(ACT_BYTES)) i_activation (
   .clk(clk_i),.rst(rst),
-  .model_bytes(model_bytes),.model_write(mw),.model_write_ready(mready),.model_write_addr(mwa),.model_write_data(mwd),
-  .model_read(mv),.model_read_ready(mr),.model_read_addr(ma),.model_rsp_valid(mrv),.model_rsp_data(md),.read_valid(act_owner ? av : host_ar),.read_ready(arr),.read_addr(act_owner ? aa : (host_ra<<1)),
+  .model_bytes(model_footprint),.model_write(mw),.model_write_ready(mready),.model_write_addr(mwa),.model_write_data(mwd),
+  .model_read(mv),.model_read_ready(mr),.model_read_addr(ma),.model_rsp_valid(mrv),.model_rsp_data(md),.read_valid(act_owner ? av : host_ar),.read_ready(arr),.read_addr(act_owner ? aa_ring : (host_ra<<1)),
   .rsp_valid(arv),.rsp_ready(act_owner ? 1'b1 : host_rsp_ready),.rsp_data(act_data),
   .write_valid(act_owner ? aw : host_aw),.write_addr(act_owner ? wa : (host_wa<<1)),
   .write_data(act_owner ? wd : host_wd),.write_mask(act_owner ? wm : {{2{host_wm[3]}},{2{host_wm[2]}},{2{host_wm[1]}},{2{host_wm[0]}}}),
   .write_ready(act_write_ready),.flush(act_owner ? core_flush : host_flush),.idle(act_idle));
  npu_program_core #(.ACT_BYTES(ACT_BYTES),.MODEL_BYTES(MODEL_BYTES),.COLS(COLS),.MAX_OPS(MAX_OPS),.MAX_K(MAX_K),.SHARED_MODEL(1)) i_npu (
   .clk(clk_i),.rst(rst),.validate(validate),.run(run),.ready(ready),.busy(busy),
-  .model_bytes(model_bytes),.input_base(input_base),.input_bytes(input_bytes),
+  .model_footprint(model_footprint),.model_bytes(model_bytes),.input_base(input_base),.input_bytes(input_bytes),
   .output_base(output_base),.output_bytes(output_bytes),.op_count(op_count),.input_i32(input_i32),.scratch_base(scratch_base),
   .validation_done(vdone),.validation_ok(vok),.done(done),.error(error),.error_op(error_op),
   .cycles(cycles),.issues(issues),.model_reads(model_reads),.act_reads(act_reads),.act_writes(act_writes),

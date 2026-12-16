@@ -361,4 +361,20 @@ proc attachTerm {args} {global bindings;lappend bindings $args}
                 (root/'candidates/u60/sdf/input').write_text('changed')
                 self.assertFalse(flow.summarize(root)['release_eligible'])
 
+    def test_fast_jtag_and_act_decode_profile_and_clock_verification(self):
+        import os,sys
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ):
+            sdc=Path(d)/'mapped.sdc'
+            sdc.write_text('set_units -time 1000ps\ncreate_clock -name core_clk -period 20 [get_ports clk_i]\ncreate_clock -name jtag_clk -period 132 [get_ports tck_i]\n')
+            self.assertEqual(flow.verify_clocks(sdc,jtag_ns=132),{'core_clk':20.0,'jtag_clk':132.0})
+            with self.assertRaisesRegex(RuntimeError,'unexpected clock periods'):
+                flow.verify_clocks(sdc,jtag_ns=1000)
+            out=Path(d)/'fast'
+            with patch.object(sys,'argv',['flow.py','preflight','--jtag-period-ns','132','--act-decode','--output',str(out)]), \
+                 patch('flow.preflight',return_value={}):
+                flow.main()
+            profile=json.loads((out/'build_profile.json').read_text())
+            self.assertEqual(profile['jtag_period_ns'],132)
+            self.assertTrue(profile['act_decode'])
+
 if __name__=='__main__':unittest.main()

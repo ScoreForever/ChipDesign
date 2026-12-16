@@ -1,6 +1,6 @@
-# 无 CPU 主机控制与模型 ABI 5.0（INT4 / u4）
+# 无 CPU 主机控制与模型协议（ABI 6.1 及扩展）
 
-本协议用于七算子可配置 NPU，不兼容旧固定 TinyCNN JTAG/MMIO ABI，也不兼容 ABI 3.0 模型包
+当前版本提供七种计算算子和 Exit。基础 ABI 版本号仍为 `0x00050000`，扩展须逐项探测。本协议不兼容旧固定 TinyCNN JTAG/MMIO ABI，也不兼容 ABI 3.0 模型包
 （参数字、clamp 编码和描述符 flags 都已改变，须用当前 `npu_program.py` 重新编译）。
 数据包仍由专用 JTAG TAP 传输；主机无需 RISC-V Debug Module。
 
@@ -28,6 +28,8 @@ IR=0x13（突发写）和 IR=0x14（突发读）的 DR 为 32 bit。地址接续
 IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型、输入和输出，每 64 次扫描
 合并为一次 OpenOCD Tcl RPC，并在每段突发后检查 overrun。
 
+MPSSE 快速路径还支持 IR=0x15 连续写和 IR=0x16 连续读。实现见 [JTAG 传输层](../hardware/soc/rtl/control/npu_jtag_transport.sv)和[主机驱动](../software/host/nocpu_jtag.py)。
+
 | opcode | 命令 | 作用 |
 |---|---|---|
 | 1 | READ | 读寄存器或空闲激活存储 |
@@ -43,7 +45,7 @@ IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型
 
 除 READ/WRITE 外 address/data 必须为 0；READ/WRITE 地址必须 4-byte 对齐。
 结果未 ACK 时禁止新模型/输入写入及新任务；模型提交后可跨多次推理复用。
-错误模型提交不会写激活存储。主机在 MODEL_BEGIN 前先完成本地检查，避免无谓使旧模型失效。
+模型校验可能在失败之前写入来源记录区。主机在 MODEL_BEGIN 前先完成本地检查，避免无谓使旧模型失效。
 
 ## 寄存器与窗口（byte address）
 
@@ -52,7 +54,7 @@ IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型
 | 0x00 | ABI=0x00050000（5.0） |
 | 0x04 | bit0 busy、1 model_valid、2 input_valid、3 done、4 model_loading、5 input_loading、6 fault |
 | 0x08 | 最近错误码 |
-| 0x0c | 支持算子位图=0x1f |
+| 0x0c | 支持算子位图=0xff（opcode 1..8） |
 | 0x10 | 模型总 byte 数（4-byte 对齐） |
 | 0x14 | 物理描述符数量（1..128） |
 | 0x18 / 0x1c | 输入基址 / byte 长度 |
@@ -63,22 +65,30 @@ IR=0x12 Capture 报告。主机 `write_block`/`read_block` 用突发传送模型
 | 0x38 / 0x3c | 执行周期 / MAC 向量发射次数 |
 | 0x40 / 0x44 / 0x48 | 激活逻辑写握手 / 模型读事务 / 激活读事务 |
 | 0x4c | 控制器任务经过周期 |
-| 0x50 / 0x54 | 激活 / 模型 byte 容量，当前分别为16384（物理总量）、8192；每个程序可用激活容量为16384-model_bytes |
+| 0x50 / 0x54 | 激活 / 模型 byte 容量，当前分别为16384（物理总量）、8192；可用激活容量为 16384-model_footprint |
 | 0x58 | 高16位阵列行数、低16位列数 |
 | 0x5c / 0x60 | MAX_K / MAX_OPS |
 | 0x64 | 输入 dtype：0=INT4、1=INT32，模型装载时必须配置 |
+| 0x68 | 性能计数器版本与数量 `0x00010018`（v1，24 项） |
 | 0x6c | 数值格式=0x0f200404：高到低四 byte 为 Q15 接口小数位数15（硬件保留 8 位有效位，见参数字）、raw位宽32、权重位宽4、激活位宽4 |
+| 0x70 | EXIT_STATUS，`{taken[31], reserved[30:24], exit_id[23:16], exit_pc[15:8], top1_idx[7:0]}` |
+| 0x74 | EXIT_MARGIN，命中时锁存的有符号 32 位最高分与次高分之差 |
 | 0x78 | SCRATCH_BASE：MODEL_COMMIT 来源记录区起点（byte，4 对齐），记录区为 `[base, base+4*(op_count+1))`；与其他模型配置一起写，MODEL_BEGIN 复位为 0 |
 | 0x7c | HOST_SPAN：`{enable[31], bytes[30:16], offset[15:0]}`，INPUT 事务只写输入区 `[input_base+offset, +bytes)`；空闲且不在输入事务时可写，MODEL_BEGIN 复位为 0 |
-| 0x80 | 扩展特性位：bit0=驻留激活（SCRATCH_BASE、HOST_SPAN），bit1=Rice 编码模型装载 |
+| 0x80 | 扩展特性位：bit0=驻留激活（SCRATCH_BASE、HOST_SPAN），bit1=Rice 模型装载，bit2=稀疏增量输入，bit3=环形输入。当前值 `0x0f`，按位探测 |
 | 0x84 | RICE_STATUS：`{error[31], finished[30], active[29], 13'd0, stream_bytes[15:0]}`，MODEL_BEGIN/RESET 清零 |
+| 0x88 | 两段式装载，读签名 `0x53540101`，写 `{restore[31], top_bytes[30:0]}` |
+| 0x8c | INPUT_RING，逻辑输入起点相对物理输入首地址的字节偏移 |
 | 0x10000 + offset | 模型写窗口 |
 | 0x20000 + offset | 激活读/输入写窗口 |
 | 0x30000 + 4·i | Rice 编码模型流写窗口（特性位 bit1），i 从 0 顺序递增，与 0x10000 窗口在一次装载中互斥 |
+| 0x38000 + 4·i | 增量输入写窗口，i 从 0 顺序递增 |
+| 0x3f000 | 命令定序器签名 `0x53455101` |
+| 0x3f034 | 可选激活编解码器，输入解码 `0x41430100`，输入解码和输出打包 `0x41430101` |
 
-MODEL_BEGIN 后先写完 0x10..0x24 六个配置及 0x64 输入 dtype，再从模型 offset=0 顺序写完整模型。
+普通装载在 MODEL_BEGIN 后先写完 0x10..0x24 六个配置及 0x64 输入 dtype，再从模型 offset=0 顺序写完整模型。
 开始模型数据传输后配置不可再改；MODEL_COMMIT 会等待全部描述符/参数检查结束才应答。
-MODEL_COMMIT 预验证时把来源记录写入激活区字节 `[0, 4*(op_count+1))`（每条一个 32-bit word），会覆盖该范围的旧内容；应答前等待这些写入落地。输入只能在提交成功后写入，START 不再重复来源检查（错误码 21 只在 MODEL_COMMIT 出现）。
+MODEL_COMMIT 预验证时把来源记录写入激活区字节 `[SCRATCH_BASE, SCRATCH_BASE+4*(op_count+1))`（每条一个 32-bit word），会覆盖该范围的旧内容；应答前等待这些写入落地。输入只能在提交成功后写入，START 不再重复来源检查（错误码 21 只在 MODEL_COMMIT 出现）。
 INPUT_BEGIN 后从输入基址顺序写入，最后一个 word 不足 4 B 的部分按长度屏蔽。
 WRITE 成功代表存储已按握手接收数据；INPUT_COMMIT 等待部分word和在途写入全部提交。
 硬件每层结束及最终完成前也会等待激活存储排空，done/ACK不会早于结果写入完成。
@@ -101,7 +111,7 @@ INT4 张量长度为 `ceil(H*W*C/2)` byte；INT32 为 `H*W*C*4` byte，禁止按
 深度0时采样count、first/last timestamp和captured control/offset为0；
 flags只保留任务完成位bit2，started/full/truncated均为0，波形数据窗口读返回地址错误2。
 `Npu.trace(include_samples=False)`仍可读取算子摘要；波形导出会明确报未启用，而非生成空波形。
-ASIC综合默认关闭波形RAM，仿真/FPGA默认开启，构建时可显式覆盖。
+ASIC 与生产 FPGA 默认关闭波形 RAM，普通仿真默认开启，构建时可显式覆盖。
 
 ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`，
 波形窗口迁至 `0x2000..0x5fff`，sample[127:120] 为完整 PC，原 opcode/quantized 位移除；
@@ -115,13 +125,13 @@ ABI 5 的 trace 扩展版本为 `0x00040080`：摘要窗口为 `0x200..0x11ff`�
 - **校验输入区**：`input_base/input_bytes`（0x18/0x1c）仍是来源校验的种子区间，可同时覆盖主机输入和多个驻留张量。
   种子区间内的 4-bit 数据（或全部 INT32）都视为已初始化来源。
 - **来源记录区**：MODEL_COMMIT 把记录写到 `SCRATCH_BASE` 起的 `4*(op_count+1)` byte。要求 4 对齐且不超过
-  `16384-model_bytes`，否则后续模型数据写入报错 6、MODEL_COMMIT 报错 7。记录区不得覆盖任何还要用的驻留数据，
+  `16384-model_footprint`，否则后续模型数据写入报错 6、MODEL_COMMIT 报错 7。记录区不得覆盖任何还要用的驻留数据，
   编译器自动选择（会避开输入、驻留张量和 reserved 区间）。
 - **主机写入范围**：HOST_SPAN 使能时，INPUT_BEGIN 检查 `offset` 4 对齐且 `offset+bytes<=input_bytes`（否则错误 8），
   随后只接受该子区间的顺序写入，INPUT_COMMIT 按 `bytes` 判断完整性。`bytes=0` 时 INPUT_BEGIN/INPUT_COMMIT 只表示
   "输入已驻留"。一次 START 前可以做多次 INPUT 事务，每次换一个 HOST_SPAN。
 - **主机读出**：任务完成后、ACK 前，可以从 `0x20000+offset` 读取任意激活区域（例如需要回传的中间张量）。
-- **模型区**：模型镜像仍占 `[16384-model_bytes,16384)`，驻留张量必须放在所有后续程序的模型区以下。
+- **模型区**：普通单模型镜像占 `[16384-model_bytes,16384)`，驻留张量必须放在所有后续程序的模型区以下。
 
 主机：`Npu.features()`、`Npu.run_resident(writes, reads)`、`Npu.read_activation()`（`software/host/nocpu_jtag.py`）。
 编译器：`compile_model(..., placement=, persist=, reserved=, scratch_base=)` 与模型 JSON 的 `resident` 字段
@@ -154,28 +164,44 @@ mode 0 为原样 4 bit，mode 1..4 为 k=0..3 的 zigzag Rice 码。
 验证：`hardware/npu/scripts/test_rice_codec.py`（软件往返、原生/JTAG/PCIe-XDMA 压缩装载 + 推理、错误规则）。
 设计与后续训练侧计划见 [权重流压缩规划](RICE_WEIGHT_COMPRESSION_PLAN.md)。
 
+## 两段式装载（0x88）
+
+先用普通流程装载并成功校验浅层。A 和 B 分别表示浅层、深层解压后镜像的字节数，均为 4 的倍数且各不超过 8192。浅层末条 Exit 命中时直接读回并 ACK。未命中时，主机读回浅层状态和分数、ACK 后执行以下事务。
+
+1. 发 MODEL_BEGIN，写深层全部配置，再写 `0x88 = A`。这一步冻结配置。按顺序传入深层 Rice 流，发 MODEL_COMMIT。深层占 `[16384-A-B,16384-A)`，顶端 A 字节保持不变。
+2. 深层输入与浅层保留特征使用同一地址。写 `HOST_SPAN=0x80000000`，依次发 INPUT_BEGIN、INPUT_COMMIT、START。读回结果并 ACK。
+3. 发 MODEL_BEGIN，写浅层原配置，写 `0x88 = 0x80000000 | A` 后直接发 MODEL_COMMIT。无需发送镜像数据，仍要等重新校验成功。
+
+顶端长度来自上一个已校验模型。复位、超时或装载中止后重新开始时应重装浅层。深层执行时 `model_footprint=A+B`，激活与校验工作区共用其下方的空间。深层权重和参数只能引用当前 B 字节镜像。详见[布局和验证](TWO_STAGE_EXIT.md)。
+
+## 稀疏与环形输入（0x80 bit2、bit3）
+
+- 增量事务在 INPUT_BEGIN 和 INPUT_COMMIT 之间连续写 `0x38000 + 4*i`。每段用 `(skip_words << 16) | run_words` 开头，紧跟 run_words 个数据字。游标从输入首字开始，跳过 skip_words 后顺序写入，保留未写部分。无变化可只写一个零头字。尾字按实际输入长度屏蔽，禁止混用普通输入写入、越界或提交未完成的段。
+- 环形偏移在输入事务开始前写入 `0x8c`，要求 4 字节对齐且小于输入长度。运行中只有落在输入范围内的计算核读地址按该偏移循环平移。写地址、校验和主机读回仍使用物理布局。MODEL_BEGIN 和 RESET 清零偏移。
+- 两种方式均依赖 SRAM 中保留的输入。先写完整帧，确保后续算子不会复用需保留的区域。复位、模型切换或事务失败后重新同步完整帧。见[主机示例](../software/host/README.md)。
+
 ## 64-byte 物理执行描述符
 
-模型物理区为统一 byte 地址 `[16384-model_bytes,16384)`；硬件模型端口自动重定位。
-激活合法范围为 `[0,16384-model_bytes)`，校验器禁止源/目标覆盖模型。
+当前镜像的起点为 `16384-model_footprint`，长度为 `model_bytes`，普通单模型满足 `model_footprint=model_bytes`。硬件模型端口自动重定位。
+激活合法范围为 `[0,16384-model_footprint)`，校验器禁止源/目标覆盖模型。
 模型区从 offset=0 开始连续存放描述符，每条 16 个 little-endian uint32。
 描述符后放权重和参数，二者都引用模型区 byte offset；不能引用描述符区。
 
 | word | 内容 |
 |---|---|
-| 0 | bits7:0 opcode：Conv=1、FC=2、MaxPool=3、ReLU=4、Requant=5、AvgPool=6、Add=7；flags 见下 |
+| 0 | bits7:0 opcode：Conv=1、FC=2、MaxPool=3、ReLU=4、Requant=5、AvgPool=6、Add=7、Exit=8。flags 见下 |
 | 1 / 2 | 激活源 / 目标 byte offset，4-byte 对齐 |
 | 3 | bits7:0 输入 H、bits23:16 输入 W（1..255），其余位0 |
 | 4 | 低16位输入 C（FC 为展平长度）、高16位输出 C |
 | 5 | 四个 byte：KH、KW、SH、SW。Conv/FC：核 1..7、步长 1/2；独立 Max/AvgPool：窗口与步长（全0 = 2×2/2）；其余填0 |
 | 6 | 四个 byte：pad top、left、bottom、right（每个 < 对应核尺寸）；非 MAC 填0 |
-| 7 / 8 | 权重 / 参数 byte offset；不适用时填0 |
+| 7 / 8 | Conv/FC 的权重 / 参数 byte offset，Requant 使用参数 offset，Exit 的编码见下。未使用时填 0 |
 | 9 | bits4:0 clamp min、bits9:5 clamp max（5-bit 有符号；INT4 输出 -8..7，u4 输出 0..15）；无 Requant 时填0 |
 | 10 | 低16位最终输出 H、高16位最终输出 W（融合/独立池化后的尺寸，硬件按 floor 校验） |
 | 11 | Add：第二操作数 byte offset（4-byte 对齐）；其余算子为0 |
 | 12 | Add：bits7:0 第一操作数权重 wa、bits15:8 第二操作数权重 wb（有符号 8 位）；其余为0 |
 | 13..14 | Conv/FC：K 组错峰调度（见下）；其余算子必须为0 |
-| 15 | 格式标识 `0x49340f80 \| COLS`，4列为0x49340f44，8列为0x49340f48 |
+| 15 | 格式标识 `0x49340f80 \| COLS`，8 列为 `0x49340f88` |
 
 保留字段在取指时检查（错误码 18），不进入执行寄存器。
 
@@ -191,18 +217,22 @@ word14 bits27:0 存 e(8..14)，每项 4 bit。G 个 K 组时，第 t 轮第 g �
 word0 flags：bit8 融合 Requant、bit9 融合 ReLU、bit10 融合 MaxPool（Conv/FC，默认 2×2/2）、
 bit11 源为 INT32、bit12 目标为 INT32、bit13 深度可分离（Conv，groups=C，C 须为 COLS 的倍数）、
 bit14 融合池化为 1×2/(1,2)（须同时置 bit10）、bit15 源为 u4、bit16 Add 第二操作数为 u4、
-bit17 目标为 u4；其余位必须0。
+bit17 目标为 u4。bits19:18 为 Exit 模式，bits21:20 为 Conv/FC 权重类型。未使用的位填 0。
+
+Exit 输入为 1×1×C，输出形状和类型相同。模式 0 比较最高分与次高分之差（至少两类），模式 1 比较最高分，模式 2 无条件跳转。word7 为有符号 32 位阈值，比较采用大于等于。word8 的 bits7:0 为目标物理 PC，bits15:8 为 exit_id。必须满足 `pc < target_pc <= op_count`。目标在程序内时源和目标地址必须相同。目标等于 op_count 时命中即完成，地址不同时先复制分类分数。未命中则顺序执行。校验或运行开始时清空退出寄存器，只有命中才更新。主机若需未命中帧的分差，应从分数复算。
 
 - Requant/ReLU 融合可用于 Conv/FC、MaxPool、AvgPool、Add 头；独立 ReLU/Requant 不能再带融合位。
 - AvgPool 输出窗口内的 INT32 和（1/N 并入后续 Requant）；输入须为 INT4/u4。
 - Add 输出 `wa*a + wb*b`（INT32），两路输入须为同形状的 INT4/u4；可原地写回任一操作数（同尺寸），
-  ReLU 也可原地执行，其余源/目标重叠一律拒绝。
+  ReLU 和 Exit 也可原地执行，其余源/目标重叠一律拒绝。
 - Conv/FC 输入须为 INT4 或 u4；u4 不能与 INT32 同时声明。
 - 硬件执行顺序固定：MAC → +bias → [融合池化] → Requant → [ReLU/clamp] → 写回。
 
 ## 权重和参数打包
 
-阵列固定 8×8，COLS=8。权重按 `[输出通道 tile][K 行][lane]` 存放，lane 为连续 nibble，低 nibble 优先。
+默认阵列为 8×8，COLS=8。word0 bits21:20 的 0..3 依次表示 i4、t2、i2、s2。W2 每字节从低位起打包四个值，普通 Conv/FC 每个 K 行保留 8 个 lane（2 B），末 tile 不缩窄。t2 的 -1、0、1 编为 2、0、1。i2 为二位补码。s2 的 -2、-1、1、2 编为 0、1、2、3，编译器用 +1 填充无效位置。
+
+i4 权重按 `[输出通道 tile][K 行][lane]` 存放，lane 为连续 nibble，低 nibble 优先。
 K 按每八行补齐，未用输出 lane 和 K 行必须填0，权重区起始 offset 4-byte 对齐。
 COLS=8 时每个 K 行为4 B；最后一个 tile 的真实输出通道数≤4时每行为2 B，高4个 lane 补0。
 模型端口支持2-byte对齐的半字读取并返回到低16位，不增加第二个物理端口。
@@ -211,8 +241,7 @@ ABI 2/3/4 的模型包须重新编译；主机按寄存器0拒绝版本不符，
 一般 Conv 的 K 顺序为 KH→KW→IC，FC 为连续输入特征。
 行填充布局：IC=1、KW≤8、KH>1 时，每个 kernel 行补到一个八行组 `[kx0..kx(KW-1),0..]`，
 共 KH 组，每组一次连续读激活；由 kernel/IC 字段推导，不需要额外标志。
-深度可分离：每个输出 tile 每个 tap 存一行（COLS 个 lane 的该 tap 权重），tile 长 `taps*COLS/2` B；
-COLS=8 时该 tap 的两个 K 组复用同一行，阵列装载时展开成块对角。
+深度卷积每个输出 tile 每个 tap 存一行（COLS 个 lane 的该 tap 权重）。i4 的 tile 长 `taps*COLS/2` B，W2 的 tile 长 `taps*COLS/4` B。阵列装载时展开成块对角。
 
 每个输出通道参数为一个 little-endian uint32：`bias[17:0] | (q8 << 18) | ((shift & 63) << 26)`。
 bias 为 18 位有符号数（INT4 累加不超过 ±2^17）；q8 为 0..255 的 Q8 乘数；shift=-31..31，编码 -32 非法。
@@ -259,5 +288,5 @@ python software/host/nocpu_jtag.py infer --package build/program --input build/n
 `Npu.infer_values(values)` 按 manifest 检查逻辑元素数，自动打包输入并解码输出；也可直接使用 `pack_i4/unpack_i4`。
 输出 dtype/shape 在 manifest 中，INT32 按小端有符号解码。预处理和分类由主机负责。
 编译器固定按两颗 8 KiB SRAM 编译：`--act-bytes` 只接受默认值 8192（第一颗 SRAM 字节数），其他值直接报错；
-实际可用激活容量为 `16384-model_bytes` B，超出时编译失败，不会自动换用较小配置。
-模型包仍由描述符/权重/参数组成；JTAG 命令格式保留（突发 IR 自 ABI 4 起提供），数值与描述符 ABI 为 5.0。
+普通单模型可用激活容量为 `16384-model_bytes` B，超出时编译失败，不会自动换用较小配置。
+模型包仍由描述符/权重/参数组成；JTAG 命令格式保留（突发 IR 自 ABI 4 起提供），使用 Exit、W2 或两段式装载前应确认目标 RTL 支持相应扩展。

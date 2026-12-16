@@ -14,6 +14,7 @@ import time
 from npu_program import ABI, NUMERIC_FORMAT, encode_tensor, decode_tensor
 import rice_codec
 import activation_codec as act_codec
+import delta_stream
 
 
 @lru_cache(maxsize=128)
@@ -1288,7 +1289,7 @@ class FtdiMpsseTransport(JtagTransport):
     # output chunks pipelined behind it. The output is used only if that status poll shows
     # the job done; otherwise it is discarded (refused accesses only set the sticky
     # overrun, which the next command clears) and the output is read after polling.
-    def _fast_infer(self, frame_words, expected_in_bytes, timeout):
+    def _fast_infer(self, frame_words, expected_in_bytes, timeout, *, with_exit=False):
         try:
             geometry = self._cached_io_geometry or tuple(self.read_words_batch(_IO_GEOMETRY_REGS))
             self._cached_io_geometry = geometry
@@ -1308,6 +1309,11 @@ class FtdiMpsseTransport(JtagTransport):
             head += (self._cmd_bytes(Op.INPUT_COMMIT, 0, 0, commit_idle) + self._cmd_bytes(Op.START, 0, 0)
                      + self._idle(min(wait, 2_000_000)) + self._cmd_bytes(Op.READ, 4, 0))
             head_rx += 3*RX72
+            # Sample EXIT_STATUS in the same USB transfer as the done poll.
+            # A premature sample is discarded and read again after completion.
+            if with_exit:
+                head += self._cmd_bytes(Op.READ, 0x70, 0)
+                head_rx += RX72
             started = time.monotonic()
             pieces = self._output_plan(out_base, count) if (expected and count) else []
             if pieces:
@@ -1355,7 +1361,12 @@ class FtdiMpsseTransport(JtagTransport):
             self.last_cycles = cycles
             if key is not None and cycles: self._expected_job_cycles[key] = cycles
             wait_ms = int((time.monotonic()-started)*1000)
-            return b''.join(w.to_bytes(4,'little') for w in words)[:out_len], wait_ms
+            output = b''.join(w.to_bytes(4,'little') for w in words)[:out_len]
+            if with_exit:
+                exit_status = (self._check(self._decode(head_raw[-RX72:], 72), Op.READ, 0x70)
+                               if done else self.exchange(Op.READ, 0x70))
+                return output, exit_status
+            return output, wait_ms
         except Exception:
             self._invalidate_residency()
             raise
@@ -1628,10 +1639,16 @@ class Npu:
                 if 4*len(candidate) + 20 < len(payload):
                     packed_input = candidate
             pack_output = 256 <= size <= 4096 and size % 4 == 0
-            if (packed_input or pack_output) and not getattr(self, '_activation_profile', False):
-                if self.read(act_codec.ID) != act_codec.SIGNATURE:
+            if (packed_input or pack_output) and not getattr(self, '_activation_profile', None):
+                sig = self.read(act_codec.ID)
+                if sig == act_codec.SIGNATURE:
+                    self._activation_profile = 'full'
+                elif sig == act_codec.SIGNATURE_UNPACK_ONLY:
+                    self._activation_profile = 'unpack'
+                else:
                     raise RuntimeError('FPGA activation profile unavailable')
-                self._activation_profile = True
+            if getattr(self, '_activation_profile', None) == 'unpack':
+                pack_output = False
         self.select_model(chain.slots[0], expected_tag=chain.tag)
         self.__dict__.pop('manifest', None)
         result = self.transport.sequenced_infer(words, geometry, timeout, span=(1 << 31) | (len(payload) << 16),
@@ -1650,6 +1667,18 @@ class Npu:
         pipeline = getattr(self.transport,'supports_pipeline_rpc',False)
         image_addr_supported = getattr(self.transport, 'supports_image_addr', False)
         addr, words, stats, encode_ms = self._model_stream(package, rice, not pipeline or image_addr_supported)
+        self._commit_image(m, pairs, addr, words)
+        if stats is not None:
+            self.rice_stats = {**stats, 'modes': list(stats['modes'])}
+        return dict(image_bytes=len(package.image), payload_bytes=4 * len(words),
+                    rice_used=addr == 0x30000, rice_encode_ms=encode_ms)
+
+    def _commit_image(self, m, pairs, addr, words):
+        """Submit a checked configuration and stream. A staged restore has no stream."""
+        pipeline = getattr(self.transport, 'supports_pipeline_rpc', False)
+        image_addr_supported = getattr(self.transport, 'supports_image_addr', False)
+        if pipeline and not image_addr_supported and addr != 0x10000:
+            raise RuntimeError('transport cannot select the Rice window')
         self.__dict__.pop('manifest', None)
         self.__dict__.pop('rice_stats', None)
         if pipeline:
@@ -1665,10 +1694,6 @@ class Npu:
             self.command(Op.MODEL_COMMIT)
         self.manifest=dict(m)
         self._host_span_set = False
-        if stats is not None:
-            self.rice_stats = {**stats, 'modes': list(stats['modes'])}
-        return dict(image_bytes=len(package.image), payload_bytes=4 * len(words),
-                    rice_used=addr == 0x30000, rice_encode_ms=encode_ms)
     def infer_values(self,values,timeout=10):
         if not hasattr(self,'manifest'):raise RuntimeError('load a model before typed inference')
         m=self.manifest;values=list(values)
@@ -1698,7 +1723,8 @@ class Npu:
         self._host_span_set = False
         return result
 
-    def infer(self,frame,timeout=10):
+    def infer(self,frame,timeout=10,*,with_exit=False):
+        """Return raw logits or (logits, EXIT_STATUS) from this job."""
         frame=bytes(frame)
         if getattr(self.transport,'supports_pipeline_rpc',False):
             m=getattr(self,'manifest',None)
@@ -1708,11 +1734,16 @@ class Npu:
             if getattr(self, '_host_span_set', False):
                 self.write(0x7c, 0)
                 self._host_span_set = False
+            if with_exit and isinstance(self.transport, FtdiMpsseTransport) and self.transport.fast:
+                result, status = self.transport._fast_infer(words, len(frame), timeout, with_exit=True)
+                if m and len(result) != m['output_bytes']:
+                    raise ValueError('output length mismatch')
+                return result, status
             result,_wait_ms=self.transport.pipeline_infer(words,len(frame),timeout=timeout)
             if m and len(result)!=m['output_bytes']: raise ValueError('output length mismatch')
             if not getattr(self.transport,'acked',False):  # the fast MPSSE path ACKs in its output batch
                 self.command(Op.ACK)
-            return result
+            return (result, self.read(0x70)) if with_exit else result
         if getattr(self,'_host_span_set',False):
             self.write(0x7c,0);self._host_span_set=False
         base=self.read(0x18);length=self.read(0x1c)
@@ -1733,16 +1764,59 @@ class Npu:
         base=self.read(0x20);length=self.read(0x24)
         result=b''.join(v.to_bytes(4,'little') for v in self.read_block(0x20000+base,(length+3)//4))[:length]
         self.command(Op.ACK)
-        return result
+        return (result, self.read(0x70)) if with_exit else result
 
     # ---------------------------------------------------------------- resident activations
     def features(self):
-        """Feature bits at 0x80 (bit0: resident activations, bit1: Rice model load);
+        """Feature bits at 0x80 (bit0: resident activations, bit1: Rice model load,
+        bit2: sparse delta input 0x38000, bit3: ring input buffer 0x8c);
         0 on hardware without the register. Read once per Npu."""
         if not hasattr(self,'_features'):
             try:self._features=self.read(0x80)
             except Exception:self._features=0
         return self._features
+    def set_input_ring(self, offset_bytes: int):
+        """Set CSR 0x8c (INPUT_RING) for circular 1D/audio sliding-window input."""
+        if not (self.features() & delta_stream.FEATURE_RING_INPUT):
+            raise RuntimeError('hardware lacks the ring-input-buffer extension')
+        if offset_bytes < 0 or (offset_bytes & 3) != 0:
+            raise ValueError('input ring offset must be non-negative and 4-byte aligned')
+        self.write(delta_stream.INPUT_RING_CSR, offset_bytes)
+    def _run_delta_words(self, delta_words, timeout=10):
+        self.command(Op.INPUT_BEGIN)
+        self.write_block(delta_stream.DELTA_WINDOW, delta_words)
+        self.command(Op.INPUT_COMMIT);self.command(Op.START)
+        deadline=time.monotonic()+timeout
+        while True:
+            s=self.read(4)
+            if s&64:raise RuntimeError(f'NPU fault {self.read(8)}, operator {self.read(0x34)}')
+            if s&8:break
+            if time.monotonic()>deadline:raise TimeoutError('inference still active; inspect status, do not automatically retry START')
+            time.sleep(0.001)
+        base=self.read(0x20);length=self.read(0x24)
+        result=b''.join(v.to_bytes(4,'little') for v in self.read_block(0x20000+base,(length+3)//4))[:length]
+        self.command(Op.ACK)
+        return result
+    def infer_delta(self, frame, prev_frame=None, timeout=10, *, merge_gap=1):
+        """Run inference sending only changed 32-bit words via 0x38000 SKIP_AND_WRITE."""
+        frame=bytes(frame)
+        if prev_frame is not None and (self.features() & delta_stream.FEATURE_DELTA_INPUT):
+            words, stats = delta_stream.encode_sparse_delta(bytes(prev_frame), frame, merge_gap=merge_gap)
+            self.last_delta_stats = stats
+            if words is not None:
+                return self._run_delta_words(words, timeout=timeout)
+        self.last_delta_stats = dict(raw_bytes=len(frame), wire_bytes=((len(frame)+3)//4)*4,
+                                     changed_words=(len(frame)+3)//4, runs=0, savings_ratio=0.0)
+        return self.infer(frame, timeout=timeout)
+    def infer_ring_step(self, ring, new_column, timeout=10):
+        """Push one new column into the on-chip ring buffer and run inference."""
+        need = delta_stream.FEATURE_DELTA_INPUT | delta_stream.FEATURE_RING_INPUT
+        if (self.features() & need) != need:
+            raise RuntimeError('hardware lacks sparse-delta or ring-input extension')
+        write_offset, next_ring, col = ring.push_column(bytes(new_column))
+        delta_words = delta_stream.ring_column_delta_words(write_offset, col)
+        self.set_input_ring(next_ring)
+        return self._run_delta_words(delta_words, timeout=timeout)
     def read_activation(self,base,length):
         """Read bytes from activation SRAM while idle or holding an un-ACKed result."""
         if length<=0:return b''

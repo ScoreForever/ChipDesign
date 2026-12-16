@@ -67,6 +67,8 @@ class ChainRecorder:
                 value, mask = self.expect(addr - 0x20000, 4)
             else:
                 value = self.regs.get(addr, 0)
+                if addr == 0x80:  # higher bits are independent extensions
+                    mask = 3
         if op == Op.ACK:
             self.started = False
         if op in (Op.READ, Op.WRITE):

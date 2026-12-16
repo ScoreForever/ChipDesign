@@ -133,7 +133,7 @@ def csr_trace():
             raw(2, reg, m[key])
         raw(2, 0x64, int(m['input_dtype'] == 'i32'))
 
-    raw(1, 0x80, value=3)
+    raw(1, 0x80, mask=3, value=3)
     raw(1, 0x84, value=0)
     raw(2, 0x30000, words[0], error=5)                        # no MODEL_BEGIN
     begin()

@@ -17,11 +17,16 @@ close $fh
 # Both stores map to the course SRAM macro; the waveform RAM is an FPGA/simulation
 # debug option and is explicitly excluded from the ASIC build, as are the
 # per-operator summaries (global performance counters remain).
-read_hdl -sv -define [list SYNTHESIS NPU_USE_RA1SHD_MODEL NPU_USE_RA1SHD_ACTIVATION NPU_ENABLE_WAVE_TRACE=0 NPU_ENABLE_OP_TRACE=0 NPU_ARRAY_COLS=$array_cols] $sources
+if {![info exists jtag_period_ns]} {set jtag_period_ns 1000}
+if {![info exists act_decode]} {set act_decode 0}
+set hdl_defines [list SYNTHESIS NPU_USE_RA1SHD_MODEL NPU_USE_RA1SHD_ACTIVATION NPU_ENABLE_WAVE_TRACE=0 NPU_ENABLE_OP_TRACE=0 NPU_ARRAY_COLS=$array_cols]
+if {$act_decode} {lappend hdl_defines NPU_ENABLE_ACT_DECODE}
+read_hdl -sv -define $hdl_defines $sources
 elaborate my_soc_top
 check_design -unresolved > check_design.rpt
 set_units -time ns -capacitance pF
 set ::env(EDA_CLOCK_NS) 20
+set ::env(EDA_JTAG_CLOCK_NS) $jtag_period_ns
 set ::env(EDA_IO_DELAY_NS) 2
 set ::env(EDA_CLOCK_UNCERTAINTY_NS) 0.2
 set ::env(EDA_NPU_CDC_SCOPED) 1

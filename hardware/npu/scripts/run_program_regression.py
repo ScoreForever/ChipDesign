@@ -201,6 +201,7 @@ class Recorder:
             elif 0x20000<=addr<0x24000:
                 at=addr-0x20000-self.pkg.manifest['output_base']
                 chunk=self.output[at:at+4];value=int.from_bytes(chunk.ljust(4,b'\0'),'little');mask=(1<<(8*len(chunk)))-1
+            elif addr==0x80:value=self.regs[addr];mask=3  # resident and Rice capability bits
             else:value=self.regs.get(addr,0)
         if op==Op.ACK:self.started=False
         if op in (Op.READ,Op.WRITE):self.burst_addr=addr+4

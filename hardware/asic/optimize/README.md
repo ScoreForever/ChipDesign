@@ -1,5 +1,18 @@
 # No-CPU full-chip physical optimization
 
+## Dual-SRAM build options
+
+`flow.py` keeps the core clock at 20 ns. The default JTAG period is 1,000 ns
+(1 MHz). Use `--jtag-period-ns 132` for a 132 ns timing constraint (about
+7.576 MHz). This selects a synthesis constraint and verifies the mapped SDC.
+Board operation at 7.5 MHz requires separate validation.
+
+`--act-decode` enables the streaming activation input decoder with
+`NPU_ENABLE_ACT_DECODE` and `ENABLE_PACK=0`. The two SRAM macros are unchanged.
+Output packing and the FPGA model library remain disabled. Use a fresh output
+directory when changing the build profile and pass the same options on later
+runs. See the [architecture](../../../docs/ARCHITECTURE.md) for platform limits.
+
 ## Scoped mailbox CDC constraints (2026-11-02)
 
 The optimize flow now opts into scoped CDC constraints with

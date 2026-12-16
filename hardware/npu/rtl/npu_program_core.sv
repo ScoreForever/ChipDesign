@@ -16,11 +16,11 @@ module npu_program_core #(
     parameter MAX_OPS=128, MAX_K=1024, PSUM_BITS=18
 ) (
     input wire clk,rst, input wire validate,run,
-    input wire [15:0] model_bytes,input_base,input_bytes,output_base,output_bytes,
+    input wire [15:0] model_bytes,model_footprint,input_base,input_bytes,output_base,output_bytes,
     input wire [7:0] op_count,
     input wire input_i32,
     // Byte offset of the provenance scratch (0 = legacy). The controller checks
-    // scratch_base+4*(op_count+1) <= ACT_BYTES-model_bytes before validation.
+    // scratch_base+4*(op_count+1) <= ACT_BYTES-model_footprint before validation.
     input wire [15:0] scratch_base,
     output wire ready, output wire busy,
     output reg validation_done,validation_ok,done,
@@ -232,9 +232,11 @@ module npu_program_core #(
             (elem_pool && (ih<pkh || iw<pkw || pool_chk_h+pkh>ih || pool_chk_h+psh+pkh<=ih ||
                            pool_chk_w+pkw>iw || pool_chk_w+psw+pkw<=iw)) ||
             d[10]!={xdw[15:0],xdh[15:0]} || skew_bad;
-        range_bad=(SHARED_MODEL && (src+xsrc>(ACT_BYTES-model_bytes)*2 ||
-            dst+xdst>(ACT_BYTES-model_bytes)*2 ||
-            (op==ADD && src2+xsrc>(ACT_BYTES-model_bytes)*2))) || xsrc<1 || xsrc>ACT_BYTES*2 || xdst<1 || xdst>ACT_BYTES*2 ||
+        // Activations must clear BOTH images. Weight/parameter offsets below
+        // are bounded by the active image alone, never by the combined size.
+        range_bad=(SHARED_MODEL && (src+xsrc>(ACT_BYTES-model_footprint)*2 ||
+            dst+xdst>(ACT_BYTES-model_footprint)*2 ||
+            (op==ADD && src2+xsrc>(ACT_BYTES-model_footprint)*2))) || xsrc<1 || xsrc>ACT_BYTES*2 || xdst<1 || xdst>ACT_BYTES*2 ||
             $signed({1'b0,src})+xsrc>ACT_BYTES*2 || $signed({1'b0,dst})+xdst>ACT_BYTES*2 ||
             (mac_op && ($signed({1'b0,weights})+xweight>model_bytes || weights<op_count*64)) ||
             (need_params && ($signed({1'b0,params})+xparam>model_bytes || params<op_count*64)) ||

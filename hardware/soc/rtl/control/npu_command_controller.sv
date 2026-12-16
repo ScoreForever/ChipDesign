@@ -14,6 +14,15 @@
 // the plain image to 0x10000; the two windows cannot be mixed in one load.
 // npu_rice_decoder expands it into the model store; MODEL_COMMIT is unchanged.
 //  0x84 RICE_STATUS {error[31], finished[30], active[29], 13'd0, stream_bytes[15:0]}
+//  0x88 STAGE: after the model CSRs, before image data. Write the validated
+//  top image size to place a second image immediately below it, or set bit 31
+//  to revalidate the top image in place. A plain load retains its legacy layout.
+// Sparse delta-frame input (feature bit 2): during INPUT_BEGIN..INPUT_COMMIT the
+// host may write {skip_words[15:0], run_words[15:0]} headers followed by run_words
+// changed data words sequentially to 0x38000+4*i; unchanged words remain in SRAM.
+// Ring input buffer (feature bit 3):
+//  0x8c INPUT_RING: 4-byte aligned byte offset (< input_bytes) added modulo
+//       input_bytes to NPU reads inside [input_base, input_base+input_bytes).
 module npu_command_controller #(
  parameter ACT_BYTES=16384,MODEL_BYTES=8192,COLS=8,MAX_OPS=128,MAX_K=1024,DEFAULT_TIMEOUT=10000000
 )(
@@ -30,9 +39,11 @@ module npu_command_controller #(
  output wire trace_read_o,output wire [15:0] trace_addr_o,
  input wire trace_valid_i,input wire [31:0] trace_data_i,input wire [4:0] trace_error_i,
  output reg [15:0] model_bytes_o,input_base_o,input_bytes_o,output_base_o,output_bytes_o,
+ output wire [15:0] model_footprint_o,
  output reg [7:0] op_count_o,
  output reg input_i32_o,
  output reg [15:0] scratch_base_o,
+ output reg [15:0] input_ring_o,
  output wire model_we_o,output wire [15:0] model_addr_o,output wire [31:0] model_data_o,input wire model_ready_i,
  output wire act_we_o,output wire [15:0] act_addr_o,output wire [31:0] act_data_o,output wire [3:0] act_mask_o,
  input wire act_write_ready_i,act_idle_i,output wire act_flush_o,
@@ -46,23 +57,35 @@ module npu_command_controller #(
  reg [31:0] timeout_limit,elapsed,command_elapsed,job_id,completed_id;
  reg [15:0] model_count,input_count; reg [6:0] config_written;
  reg [31:0] host_span;
+ reg delta_active; reg [15:0] delta_stream_bytes,delta_cursor; reg [12:0] delta_run;
  reg codec_active,codec_clear; reg [15:0] codec_bytes;
  wire codec_in_ready,codec_out_valid,codec_finished,codec_busy,codec_error; wire [31:0] codec_out_data;
  // Configuration is frozen once any image data (plain or coded) has arrived.
- wire cfg_frozen=model_count!=0 || codec_active;
+ // Only a successfully validated image can be reused. Never cache a second
+ // configuration: restore goes through the regular descriptor validator.
+ reg [11:0] top_words;
+ reg under_top;
+ wire [15:0] top_bytes={2'b0,top_words,2'b0};
+ assign model_footprint_o=model_bytes_o+(under_top ? top_bytes : 16'd0);
+ wire cfg_frozen=model_count!=0 || codec_active || under_top;
  wire rice_window=addr>=32'h30000 && addr<32'h30000+2*MODEL_BYTES;
+ wire delta_window=addr>=32'h38000 && addr<32'h38000+ACT_BYTES;
+ wire [17:0] delta_limit={2'b0,(input_bytes_o+16'd3)&16'hfffc};
+ wire [17:0] delta_next_cursor={2'b0,delta_cursor}+{data[31:16],2'b00};
+ wire [17:0] delta_run_end=delta_next_cursor+{data[15:0],2'b00};
+ wire delta_hdr_ok=data[15:13]==3'd0 && delta_run_end<=delta_limit;
  wire host_en=host_span[31];
  wire [15:0] host_off=host_en ? host_span[15:0] : 16'd0;
  wire [15:0] host_len=host_en ? {1'b0,host_span[30:16]} : input_bytes_o;
  wire host_span_ok=!host_en || (host_off[1:0]==0 && {1'b0,host_off}+{1'b0,host_len}<={1'b0,input_bytes_o});
  wire owned=job_active || core_busy_i || core_reset_o;
  wire locked=owned || done || faulted;
- wire config_fields_ok= (input_base_o+input_bytes_o<=ACT_BYTES-model_bytes_o) &&
-  (output_base_o+output_bytes_o<=ACT_BYTES-model_bytes_o) && &config_written && model_bytes_o>=op_count_o*64 && model_bytes_o<=MODEL_BYTES &&
+ wire config_fields_ok= model_footprint_o<=ACT_BYTES && (input_base_o+input_bytes_o<=ACT_BYTES-model_footprint_o) &&
+  (output_base_o+output_bytes_o<=ACT_BYTES-model_footprint_o) && &config_written && model_bytes_o>=op_count_o*64 && model_bytes_o<=MODEL_BYTES &&
   model_bytes_o[1:0]==0 && op_count_o>0 && op_count_o<=MAX_OPS && input_bytes_o>0 && output_bytes_o>0 &&
   input_base_o[1:0]==0 && output_base_o[1:0]==0 &&
   {1'b0,input_base_o}+{1'b0,input_bytes_o}<=ACT_BYTES && {1'b0,output_base_o}+{1'b0,output_bytes_o}<=ACT_BYTES &&
-  scratch_base_o[1:0]==0 && {1'b0,scratch_base_o}+{7'd0,op_count_o,2'd0}+17'd4<=17'(ACT_BYTES)-{1'b0,model_bytes_o};
+  scratch_base_o[1:0]==0 && {1'b0,scratch_base_o}+{7'd0,op_count_o,2'd0}+17'd4<=17'(ACT_BYTES)-{1'b0,model_footprint_o};
  // Configuration changes in EXEC. The next command reaches EXEC only after
  // its reply and IDLE handshake, so this check is current before any access.
  // Register it to keep bounds arithmetic out of the SRAM queue controls.
@@ -77,8 +100,11 @@ module npu_command_controller #(
   addr==32'h30000+codec_bytes && (codec_active || model_count==0) && !codec_error && !codec_finished;
  // Decoded words go to the store only for the load that produced them.
  wire codec_write=codec_out_valid && codec_active && model_loading && !locked && !codec_clear;
- wire input_write=state==EXEC && op==2 && !locked && input_loading &&
+ wire input_write=state==EXEC && op==2 && !locked && input_loading && !delta_active &&
   addr==32'h20000+input_base_o+host_off+input_count && input_count<host_len;
+ wire delta_seq_ok=state==EXEC && op==2 && !locked && input_loading && input_count==0 &&
+  addr==32'h38000+delta_stream_bytes;
+ wire delta_data_write=delta_seq_ok && delta_active && delta_run!=0;
  wire inspect=addr>=32'h20000 && addr<32'h20000+ACT_BYTES;
  wire commit_ok=state==EXEC && op==4 && addr==0 && data==0 && !locked &&
   model_loading && config_ok && model_count==model_bytes_o && core_ready_i &&
@@ -96,9 +122,13 @@ module npu_command_controller #(
   .in_valid(rice_write),.in_ready(codec_in_ready),.in_data(data),
   .out_valid(codec_out_valid),.out_ready(codec_write && model_ready_i),.out_data(codec_out_data),
   .finished(codec_finished),.busy(codec_busy),.error(codec_error));
- assign act_we_o=input_write; assign act_addr_o=input_base_o+host_off+input_count; assign act_data_o=data;
+ assign act_we_o=input_write || delta_data_write;
+ assign act_addr_o=delta_data_write ? (input_base_o+delta_cursor) : (input_base_o+host_off+input_count);
+ assign act_data_o=data;
  assign act_flush_o=state==IFLUSH;
- assign act_mask_o={input_count+3<host_len,input_count+2<host_len,input_count+1<host_len,1'b1};
+ assign act_mask_o=delta_data_write ?
+  {delta_cursor+3<input_bytes_o,delta_cursor+2<input_bytes_o,delta_cursor+1<input_bytes_o,1'b1} :
+  {input_count+3<host_len,input_count+2<host_len,input_count+1<host_len,1'b1};
  assign read_valid_o=state==EXEC && op==1 && inspect && !owned && addr[1:0]==0;
  assign read_addr_o=addr[15:0]; assign read_rsp_ready_o=state==RWAIT;
  wire trace_selected=(addr>='h180 && addr<'h1b4) || (addr>='h200 && addr<'h1200) ||
@@ -111,7 +141,8 @@ module npu_command_controller #(
  task automatic invalidate;
  begin model_valid<=0; input_valid<=0; model_loading<=0; input_loading<=0;
  model_count<=0; input_count<=0; config_written<=0; scratch_base_o<=0; host_span<=0;
- codec_active<=0; codec_bytes<=0; codec_clear<=1; end endtask
+ input_ring_o<=0; delta_active<=0; delta_stream_bytes<=0; delta_cursor<=0; delta_run<=0;
+ codec_active<=0; codec_bytes<=0; codec_clear<=1; under_top<=0; top_words<=0; end endtask
  // Synchronous payload/control reset prevents asynchronous paths into BRAM pins.
  always @(posedge clk_i) begin
   if(!rst_ni) begin
@@ -159,8 +190,10 @@ module npu_command_controller #(
        'h70:reply(0,exit_status_i); // ABI 6.0: {exit_taken, 7'd0, exit_id, exit_pc, top1_idx}
        'h74:reply(0,exit_margin_i); // ABI 6.0: signed 32-bit (max1 - max2) margin
        'h78:reply(0,scratch_base_o); 'h7c:reply(0,host_span);
-       'h80:reply(0,32'h00000003); // feature bits: 0 = resident activations (SCRATCH_BASE, HOST_SPAN), 1 = Rice model load
+       'h80:reply(0,32'h0000000f); // feature bits: 0=resident, 1=Rice, 2=sparse delta input, 3=ring input buffer
+       'h88:reply(0,32'h53540101); // ST v1.1
        'h84:reply(0,{codec_error,codec_finished,codec_active,13'd0,codec_bytes});
+       'h8c:reply(0,input_ring_o);
        default:reply(2,0);
       endcase
       2:if(locked) reply(owned ? 4 : done ? 9 : 5,0);
@@ -168,6 +201,16 @@ module npu_command_controller #(
        if((data & 32'hfffff00c)!=0 || data[11:4]>=MAX_OPS)reply(8,0);else begin trace_control_o<=data;reply(0,0);end
       end else if(addr=='h18c)begin trace_offset_o<=data;reply(0,0);end
       else if(addr=='h28) begin if(data==0) reply(8,0); else begin timeout_limit<=data; reply(0,0); end end
+      else if(addr=='h88)begin
+       if(!model_loading || cfg_frozen || top_words==0)reply(5,0);
+       else if(!config_ok || data[30:0]!={15'd0,top_bytes} ||
+               (data[31] ? model_bytes_o!=top_bytes : model_bytes_o>ACT_BYTES-top_bytes))reply(8,0);
+       else begin
+        if(data[31])model_count<=model_bytes_o; // no data writes, still require MODEL_COMMIT
+        else under_top<=1;
+        reply(0,0);
+       end
+      end
       else if(addr=='h78)begin
        if(!model_loading || cfg_frozen)reply(5,0);
        else if(data>65535 || data[1:0]!=0)reply(8,0);
@@ -176,6 +219,10 @@ module npu_command_controller #(
        if(input_loading)reply(5,0);
        else if(!data[31] && data!=0)reply(8,0);
        else begin host_span<=data;reply(0,0);end
+      end else if(addr=='h8c)begin
+       if(input_loading)reply(5,0);
+       else if(data>65535 || data[1:0]!=0 || (model_valid && data[15:0]>=input_bytes_o))reply(8,0);
+       else begin input_ring_o<=data[15:0];reply(0,0);end
       end else if(addr=='h64)begin
        if(!model_loading || cfg_frozen)reply(5,0);
        else if(data>1)reply(8,0);
@@ -196,11 +243,29 @@ module npu_command_controller #(
       end else if(rice_window) begin
        if(!model_loading) reply(5,0); else if(!rice_write) reply(6,0);
        else if(codec_in_ready) begin codec_active<=1; codec_bytes<=codec_bytes+4; reply(0,0); end
+      end else if(delta_window) begin
+       if(!input_loading) reply(5,0);
+       else if(!delta_seq_ok) reply(6,0);
+       else if(delta_run==0) begin
+        if(!delta_hdr_ok) reply(7,0);
+        else begin
+         delta_active<=1; delta_cursor<=delta_next_cursor[15:0]; delta_run<=data[12:0];
+         delta_stream_bytes<=delta_stream_bytes+16'd4; reply(0,0);
+        end
+       end else if(act_write_ready_i) begin
+        delta_cursor<=delta_cursor+16'd4; delta_run<=delta_run-13'd1;
+        delta_stream_bytes<=delta_stream_bytes+16'd4; reply(0,0);
+       end
       end else if(inspect) begin
        if(!input_loading) reply(5,0); else if(!input_write) reply(6,0);
        else if(act_write_ready_i) begin input_count<=input_count+4; reply(0,0); end
       end else reply(2,0);
-      3:if(locked) reply(owned ? 4 : done ? 9 : 5,0); else begin invalidate; model_loading<=1; reply(0,0); end
+      3:if(locked) reply(owned ? 4 : done ? 9 : 5,0); else begin
+       invalidate;
+       // A second BEGIN after a partial/failed load must discard the old pin.
+       if(model_valid)top_words<=under_top ? top_words : model_bytes_o[13:2];
+       model_loading<=1; reply(0,0);
+      end
       4:if(locked) reply(owned ? 4 : 9,0); else if(!model_loading) reply(5,0);
        // A coded load may still be expanding buffered bits: wait for them.
        else if(codec_active && codec_busy) ;
@@ -209,10 +274,11 @@ module npu_command_controller #(
        else if(!config_ok || model_count!=model_bytes_o) reply(7,0);
        else if(!core_ready_i) reply(4,0); else state<=VWAIT;
       5:if(locked) reply(owned ? 4 : 9,0); else if(!model_valid) reply(5,0);
-       else if(!host_span_ok) reply(8,0);
-       else begin input_valid<=0; input_loading<=1; input_count<=0; reply(0,0); end
+       else if(!host_span_ok || input_ring_o>=input_bytes_o) reply(8,0);
+       else begin input_valid<=0; input_loading<=1; input_count<=0;
+        delta_active<=0; delta_stream_bytes<=0; delta_cursor<=0; delta_run<=0; reply(0,0); end
       6:if(locked || !input_loading) reply(5,0);
-       else if(input_count!=(($signed({1'b0,host_len})+3)/4)*4) reply(7,0);
+       else if(delta_active ? (delta_run!=0) : (input_count!=(($signed({1'b0,host_len})+3)/4)*4)) reply(7,0);
        else state<=IFLUSH;
       7:if(owned) reply(4,0); else if(done) reply(9,0); else if(!start_ok) reply(5,0);
        else begin input_valid<=0; job_active<=1; elapsed<=0; job_id<=job_id+1; reply(0,job_id+1); end
@@ -251,7 +317,7 @@ module npu_rice_decoder(
  output wire finished,busy,output reg error
 );
  reg [6:0] count;
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifndef NPU_RICE_SHIFT_REF
  // Two aligned words instead of two dependent 64-bit variable shifts.
  // count<=32 guarantees that the upper bank is free for the next word.
  // A header or symbol needs at most 20 bits, and the tail check needs 31.
@@ -289,14 +355,14 @@ module npu_rice_decoder(
  wire [4:0] consumed=error ? 5'd0 : hdr_ok ? (hdr_bad ? 5'd0 : 5'd20) :
   rice_bad ? 5'd0 : sym_ok ? (mode==0 ? 5'd4 : rice_len) : 5'd0;
  wire [6:0] kept=count-{2'd0,consumed};
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifndef NPU_RICE_SHIFT_REF
  wire [5:0] advance={1'b0,cursor}+{1'b0,consumed};
 `endif
  // Work in hand: buffered bits still decode, or a word awaits the store.
  assign busy=!error && (out_valid || hdr_ok || rice_bad || (in_seg && (mode==0 ? count>=4 : (t<=qmax ? count>={2'd0,rice_len} : count>{2'd0,qmax}))));
  always @(posedge clk) begin
   if(rst) begin
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifndef NPU_RICE_SHIFT_REF
    current_word<=0; following_word<=0; cursor<=0;
 `else
    bits<=0;
@@ -305,7 +371,7 @@ module npu_rice_decoder(
    word<=0; nib_idx<=0; out_valid<=0; out_data<=0; error<=0;
   end else begin
    if(out_valid && out_ready) out_valid<=0;
-`ifdef CHIPDESIGN_FPGA_MEM
+`ifndef NPU_RICE_SHIFT_REF
    cursor<=advance[4:0];
    // If consumption hits a word boundary on the same edge as a refill,
    // the incoming word immediately becomes the current word. Otherwise

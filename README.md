@@ -1,19 +1,24 @@
 # ChipDesign：可编程无 CPU NPU
 
-`main` 的统一开发基线为 **ABI 6.1，8×8 PE、128 条描述符、共享双 SRAM**。基础 ABI 寄存器为 `0x00050000`，扩展能力寄存器 `0x80` 的低两位表示激活驻留和 Rice 模型装载。该版本也支持 W2 权重、早退和 JTAG Fast-Stream。[ABI 6.1 FPGA 实测](verification/fpga/results/2026-12-07-abi61/report.md) · [历史基线](docs/BASELINE_MAIN_20261106.md)
+`main` 采用 **ABI 6.1 及扩展、8×8 PE、128 条描述符、两颗 8 KiB 共享 SRAM**。基础 ABI 寄存器保持 `0x00050000`。读取 `0x80` 的 bit0..3 分别检测激活驻留、Rice 模型装载、稀疏增量输入和环形输入。两段式装载单独检测 `0x88` 的签名 `0x53540101`。
 
-当前默认系统是 **主机 JTAG → 事务控制器 → 描述符调度 → 共享 INT4 NPU 后端**。
+**双 SRAM 两段式早退**将浅层放在共享区顶端。安装后，简单帧仍需输入、控制和结果读回，模型载荷为 0 B。难帧按需补传深层，复用片上特征。四关键词测试集 1,655 帧中有 1,417 帧早退，分流准确率 87.67%，平均模型载荷 716.16 B。7.5 MHz JTAG 引脚仿真下平均每帧 1.675 ms，条件与复现见[两段式验证](docs/TWO_STAGE_EXIT.md)。
+
+[最近的 FPGA 实板记录](verification/fpga/results/2026-12-16-resident-chain/report.md)对应冻结版本 `db0ebe8`。FPGA 专用模型库不计入双 SRAM ASIC。当前 RTL 的物理验证范围见[验证流程](docs/VALIDATION_FLOW.md)。
+
+当前默认系统是 **主机 JTAG → 命令定序器 → 事务控制器 → 描述符调度 → 共享 NPU 后端**。
 权重支持 signed INT4 与 W2，激活支持 i4/u4，每 byte 打包两个值；原始累加结果为 INT32。
 每通道参数用一个 32-bit 字打包 18-bit bias、Q8 multiplier 和 6-bit shift；JSON 接口仍接收 Q15 multiplier，编译后采用单次舍入。
 旧 ABI 3/4 模型包不兼容，必须重新编译。
-支持 Conv（含 depthwise、矩形核和 1D）、FC、MaxPool、AvgPool/GAP、Add、ReLU、Requant；形状、参数、执行顺序由模型包提供。
+支持 Conv（含 depthwise、矩形核和 1D）、FC、MaxPool、AvgPool/GAP、Add、ReLU、Requant，以及 Exit 早退。形状、参数、执行顺序由模型包提供。
 常见 Conv/FC 后处理链通过局部缓冲直接传递，避免完整中间张量写回。
-两颗 8 KiB SRAM 提供统一存储：模型镜像放在第二颗高地址端，激活可用空间为 `16384-model_bytes` B。
+单模型镜像位于共享区高端，低端可用 `16384-model_bytes` B。两段同时驻留时需扣除两个解压后镜像的大小，并为校验工作区留出空间。
 编译器按张量生命周期分配连续地址，大中间张量可以跨越两颗 SRAM；统一缓存、写合并和轮转读仲裁维护一致性。
-本次实现与验证、复现命令及 EDA 交接见 [SoC 扩展记录](docs/SOC_EXPANSION_20261106.md)。
+ABI 5 的实现与验证、复现命令及 EDA 交接见 [SoC 扩展记录](docs/SOC_EXPANSION_20261106.md)。
 波形和逐算子 trace 为可选调试配置：ASIC 与生产 FPGA 构建默认关闭，普通仿真默认开启。
 24 项全局性能计数器保留；主机根据能力寄存器判断调试功能是否可用。
 
+- [双 SRAM 两段式早退、训练与 JTAG 验证](docs/TWO_STAGE_EXIT.md)
 - [架构与实现边界](docs/ARCHITECTURE.md)
 - [RTL2Sim 周期模型闭环设计](docs/RTL2SIM_DESIGN.md) · [实施与精度状态](docs/RTL2SIM_IMPLEMENTATION.md)
 - [六场景桌面 Demo 与无板运行](software/host/demos/README.md) · [2026-11-16 软件验收](docs/DEMO_SOFTWARE_20261116.md)
@@ -50,12 +55,14 @@ python software/host/npu_program.py software/models/tinycnn8_flatten_strong.npz 
 
 ```powershell
 python hardware/npu/scripts/run_program_regression.py --output build/program_regression
+python hardware/npu/scripts/test_two_stage.py
+python hardware/npu/scripts/test_delta_ring.py
 python hardware/npu/scripts/run_trace_configuration.py --output build/trace_configuration
 python software/host/explore_conv_streaming.py --output build/conv_streaming.json
 ```
 
-回归覆盖 8×8、七种算子、融合/独立、INT4/u4 MAC、单次舍入、PTQ 包执行、控制事务、JTAG 引脚、
-随机存储响应延迟、存储背压、复位与非法模型。`--quick` 只运行 8×8 原生控制接口。
+回归覆盖 8×8、七种计算算子、Exit 分流、增量和环形输入、融合/独立、INT4/u4 MAC、单次舍入、PTQ 包执行、控制事务、JTAG 引脚、
+随机存储响应延迟、存储背压、复位与非法模型。主回归的 `--quick` 只运行 8×8 原生控制接口。
 真实课程宏仿真可以追加 `--macro-model build/private_ip/RA1SHD_2048x32M8.v`；工艺 IP 不提交。
 该模式在统一存储内部实例化两颗同类型宏；未提供宏时使用同步行为存储。
 
