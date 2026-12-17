@@ -114,7 +114,7 @@ for prof in default decode; do
 done
 ```
 
-[physical.py](flow/physical.py) 复核物理时钟、填充前后检查、布线输入和封环外框。[collect.py](flow/collect.py) 只复制实际存在的回执及截图，默认输出到 `wide/publish/`。若 Lab 5 未通过，查看 `lab5_diagnostics.json` 和 `lab5/work/` 的原始报告。即使已生成 `postDummy.gds`，也需分别核对 DRC、天线、键合、LVS、ERC 和尺寸结果。网表、工艺库、完整 GDSII 与 CDL 留在授权环境中。
+[physical.py](flow/physical.py) 复核物理时钟、填充前后检查、布线输入和封环外框。[collect.py](flow/collect.py) 只复制实际存在的回执及截图，默认输出到 `wide/publish/`。若 Lab 5 未通过，查看 `lab5_diagnostics.json` 和 `lab5/work/` 的原始报告。即使已生成 `postDummy.gds`，也需分别核对 DRC、天线、键合、LVS、ERC 和尺寸结果。本次获准发布的两份修订版完整 GDSII 见[下载与校验](layout/README.md)。网表、独立工艺库与 CDL 留在授权环境中。
 
 ## 5. 从检查点复跑物理修改
 
@@ -133,7 +133,7 @@ bash recheck.sh decode
 
 ## 6. 收集并核对完整回执
 
-下面的命令只整理摘要。若需在课程节点保存完整设计，可在每个运行根目录使用 `bash flow/finish.sh <配置> <新的私有归档目录>`，它会等待阶段结束并调用[归档脚本](flow/archive.sh)核验交付件和压缩包。建议每版预留至少 400 MiB 持久空间。暂存文件仍留在临时盘。课程库、原始网表、版图及日志不随仓库发布。
+下面的命令只整理摘要。若需在课程节点保存完整设计，可在每个运行根目录使用 `bash flow/finish.sh <配置> <新的私有归档目录>`，它会等待阶段结束并调用[归档脚本](flow/archive.sh)核验交付件和压缩包。建议每版预留至少 400 MiB 持久空间。暂存文件仍留在临时盘。课程库、原始网表、初版版图及日志不随仓库发布。
 
 ```bash
 for root in "$run/wide" "$run/wide/fixed"; do

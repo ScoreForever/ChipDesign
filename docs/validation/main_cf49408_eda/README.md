@@ -17,7 +17,9 @@
 
 **仍不能签核流片。** 主要问题是信号转换时间和电容超限、ERC 残项、原始 DRC 报告中的项目接受类别以及严格电阻容差下的 LVS 差异。流片签核还需要对最终填充版图做独立 PEX 与多角复核，并验证电源网格。全流程脚本保留了电气审计的非零退出码。
 
-[GDSII 展示图下载及原件校验](layout/README.md) · [面积与层级明细](AREA.md) · [后仿逐角覆盖率](SDF.md) · [完整复跑步骤](REPRODUCE.md) · [向量设计](replay/README.md)
+**完整 GDSII 下载**　[主配置修订版](layout/default-postDummy.gds.gz) · [输入解压修订版](layout/decode-postDummy.gds.gz) · [校验码及展示图](layout/README.md)
+
+[面积与层级明细](AREA.md) · [后仿逐角覆盖率](SDF.md) · [完整复跑步骤](REPRODUCE.md) · [向量设计](replay/README.md)
 
 ## 1. 本次实现的硬件
 
@@ -170,4 +172,4 @@ SS 三列取 setup，FFM40 三列取 hold，单位 ns。
 | decode | bb3fd200eeb831e9 | [stages](decode/stages.json) | [checkpoints](decode/checkpoints.json) | [review](decode/review.json) | [synthesis](decode/synthesis.json) |
 | fixed/decode | 4aa86dd1a12e99ea | [stages](fixed/decode/stages.json) | [checkpoints](fixed/decode/checkpoints.json) | [review](fixed/decode/review.json) | [synthesis](fixed/decode/synthesis.json) |
 
-每份 `delivery/` 目录保存 `postDummy.gds`、`my_soc_top.cdl` 和 `final_inputs.sha256`。在该目录执行 `sha256sum -c final_inputs.sha256` 即可核对。每份 `final.tar.gz` 含最终 Innovus 检查点、GDS、网表、SDC、SPEF、SDF、DEF、LEF 与额外分角文件。`evidence.tar.gz` 包含本轮原始检查、日志和仿真回执。工艺相关网表和版图留在授权环境，仓库只存放脚本、图片和可复核的摘要。
+每份 `delivery/` 目录保存 `postDummy.gds`、`my_soc_top.cdl` 和 `final_inputs.sha256`。在该目录执行 `sha256sum -c final_inputs.sha256` 即可核对。每份 `final.tar.gz` 含最终 Innovus 检查点、GDS、网表、SDC、SPEF、SDF、DEF、LEF 与额外分角文件。`evidence.tar.gz` 包含本轮原始检查、日志和仿真回执。本次获准公开的两份修订版完整 GDSII 已收入 [layout](layout/README.md)。初版 GDS、独立工艺库、网表、CDL 和原始日志仍保存在课程节点。
